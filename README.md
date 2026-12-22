@@ -1,10 +1,20 @@
-# 数学探险岛：小小思维家（Math Adventure Island）V2.1
+# 数学探险岛：小小思维家（Math Adventure Island）V2.1.1
 
 面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在游戏图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
 
 - 🌐 **在线体验（GitHub Pages 自动部署）**：<https://z393072248.github.io/gux/>
-- 🏷️ **当前版本**：`2.1.0` / V2.1
+- 🏷️ **当前版本**：`2.1.1` / V2.1.1
 - 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`）。
+
+---
+
+## 🔧 V2.1.1 极简精修（基于 V2.1，不动题库 / 804 条 MP3 / 架构）
+
+1. **七巧板浮空积木与落点对齐**：`.shape-ghost` 改为 `translate(-50%, -100%) translateY(-16px) rotate(-2deg)`（视觉中心约 `clientY - 52`，紧贴指尖上方不挡手）；拖拽命中改为优先按视觉中心检测、未命中再回退到指针原坐标（同时照顾盯积木对齐的触屏孩子和直接对准槽位的鼠标用户）。
+2. **连续答错第 4 / 5 次语音修正**：第 3 次及以上答错轮换数组改为 `['keep_going', 'look_carefully', 'try_again']`，第 4 次不再播 “You found another way!”、第 5 次不再播 “Well done!”，全部为温和鼓励观察的短句。
+3. **拖拽苹果时篮子不再纵向跳动**：`QuantityEngine` 的 `.drag-tip` 提示条移到 `.buckets-grid` 下方渲染，开始拖拽瞬间所有 `.bucket-box` 的 `top` 保持完全一致（自动化实测差值 0）。
+4. **版本与缓存**：`2.1.1` / `V2.1.1`；壳缓存 `math-adventure-island-v2.1.1-<hash>`；**`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 保持不变**，iPad 已缓存语音零重下。
+5. **验证**：`validate:strict` 34 项 0 error / 0 warning；`npm run build`、`npm run build:single` 通过；Playwright 冒烟 **73/73**（含 V2.1.1 新增 3 项专项断言）；V2.0 回归 **48/48**。
 
 ---
 
@@ -49,7 +59,7 @@
 
 - **前端**：React 18 + TypeScript 5.6（strict）+ Vite 5 + 原生 CSS
 - **PWA**：手写 `public/sw.js`（不引入 Workbox），两个缓存桶：
-  - 壳缓存 `math-adventure-island-v2.1-<buildHash>`：仅预缓存 9 条核心资源（0 条 audio）
+  - 壳缓存 `math-adventure-island-v2.1.1-<buildHash>`：仅预缓存 9 条核心资源（0 条 audio）
   - 音频桶 `math-adventure-island-audio-v1`：按需缓存 804 条英文 MP3，应用壳升级时自动保留
   - 版本更新采用「发现新版本 → 用户点击『立即更新』→ 跳过等待并刷新」流程，不打断答题
 - **数据与引擎解耦**：课程数据全部位于 `src/data/lessons/*.json`，`TaskRunner` 统一调度 5 大引擎（`ChoiceEngine` / `QuantityEngine` / `SortOrderEngine` / `ShapePuzzleEngine` / `GridPathEngine`）与 `ThinkingLabEngine`
@@ -109,10 +119,10 @@ npm run validate:strict
 # 开发调试（不注册 Service Worker）
 npm run dev
 
-# 生产构建 → dist/（PWA 壳缓存名自动注入 math-adventure-island-v2.1-<hash>）
+# 生产构建 → dist/（PWA 壳缓存名自动注入 math-adventure-island-v2.1.1-<hash>）
 npm run build
 
-# 单文件预览版 → ../math-adventure-island-v2.1.html + ../audio/（804 条 MP3）
+# 单文件预览版 → ../math-adventure-island-v2.1.1.html + ../audio/（804 条 MP3）
 npm run build:single
 
 # 本地预览生产构建（http://localhost:4173）
@@ -143,8 +153,8 @@ npm run validate:strict
 版本发布建议：
 
 ```bash
-git tag v2.1.0
-git push origin v2.1.0
+git tag v2.1.1
+git push origin v2.1.1
 ```
 
 ---
@@ -165,6 +175,7 @@ git push origin v2.1.0
 | :--- | :--- |
 | [`docs/DEPLOY_AND_TABLET_GUIDE.md`](docs/DEPLOY_AND_TABLET_GUIDE.md) | GitHub Actions 自动部署、iPad / 安卓安装、离线验收、版本更新机制 |
 | [`docs/CURRICULUM_JSON_GUIDE.md`](docs/CURRICULUM_JSON_GUIDE.md) | 题库 JSON 配置与扩展指南 |
+| [`docs/V2.1.1_REVIEW_REPORT.md`](docs/V2.1.1_REVIEW_REPORT.md) | V2.1.1 极简精修评审与回归测试报告（3 项专项断言、冒烟 73/73、回归 48/48） |
 | [`docs/V2.1_REVIEW_REPORT.md`](docs/V2.1_REVIEW_REPORT.md) | V2.1 体验升级评审与自动化测试报告（含真机视口冒烟 67/67、回归 48/48） |
 | [`docs/V2.0_REVIEW_REPORT.md`](docs/V2.0_REVIEW_REPORT.md) | V2.0 完整终版评审报告（历史存档） |
 | [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) | V2.0 开发与测试报告（历史存档） |

@@ -2856,7 +2856,8 @@ button:disabled {
   border: 2.5px solid var(--primary);
   border-radius: 18px;
   box-shadow: 0 22px 40px rgba(48, 86, 134, 0.32);
-  transform: translate(-50%, -100%) translateY(-46px) rotate(-2deg);
+  /* V2.1.1：浮空积木紧贴指尖上方（视觉中心约为 clientY - 52），与 findSlotAt 的命中偏移保持一致 */
+  transform: translate(-50%, -100%) translateY(-16px) rotate(-2deg);
 }
 
 @media (prefers-reduced-motion: reduce) {

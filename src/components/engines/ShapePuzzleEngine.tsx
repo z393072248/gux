@@ -277,7 +277,9 @@ export const ShapePuzzleEngine: React.FC<ShapePuzzleEngineProps> = ({
         }
       }
       if (e.cancelable) e.preventDefault();
-      const slotId = findSlotAt(e.clientX, e.clientY);
+      // V2.1.1 浮空积木视觉中心约在 clientY - 52：优先按视觉中心判命中，未命中再回退到指针原坐标
+      // （兼顾 6 岁孩子盯着积木对齐槽位，以及鼠标指针直接对准槽位的两种习惯）
+      const slotId = findSlotAt(e.clientX, e.clientY - 52) ?? findSlotAt(e.clientX, e.clientY);
       const ok = slotId ? evaluateSlot(meta.pieceId, slotId).ok : false;
       meta.overSlotId = slotId;
       meta.overSlotOk = ok;

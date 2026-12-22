@@ -1,4 +1,4 @@
-# 自动部署、平板安装与离线使用指南（V2.1）
+# 自动部署、平板安装与离线使用指南（V2.1.1）
 
 本项目是**纯前端 PWA**：不需要服务器、数据库或账号。仓库采用「源码入库 + GitHub Actions 自动构建发布」结构：推送到 `main` 后自动执行校验与构建，并把 `dist/` 发布到 GitHub Pages。
 
@@ -12,7 +12,7 @@
 1. 打开 GitHub 仓库 **Settings → Pages**。
 2. 在 **Build and deployment → Source** 下拉框中选择 **`GitHub Actions`**（不要再选 `Deploy from a branch`）。
 3. 进入 **Actions** 标签页，确认 `Deploy to GitHub Pages` 工作流运行通过（绿色 ✅）。
-4. 浏览器打开 <https://z393072248.github.io/gux/>，确认首页标题为 **数学探险岛 · 小小思维家 V2.1**。
+4. 浏览器打开 <https://z393072248.github.io/gux/>，确认首页标题为 **数学探险岛 · 小小思维家 V2.1.1**。
 
 之后每次更新代码：
 
@@ -40,7 +40,7 @@ git push origin main
    ```bash
    npm ci
    npm run validate:strict   # 34 项题库/逻辑/语音/源码校验，要求 0 error / 0 warning
-   npm run build             # 生产构建 → dist/（壳缓存名 math-adventure-island-v2.1-<hash>）
+   npm run build             # 生产构建 → dist/（壳缓存名 math-adventure-island-v2.1.1-<hash>）
    npm run preview           # 本地预览生产构建（默认 http://localhost:4173）
    ```
 
@@ -48,7 +48,7 @@ git push origin main
    - 开发模式**不注册 Service Worker**，不会缓存源码，改代码刷新即生效。
    - 离线 PWA 能力请在 `npm run build && npm run preview` 或正式 HTTPS 部署后验证。
 
-> 单文件预览版：`npm run build:single` 会从同一份源码生成 `../math-adventure-island-v2.1.html`（约 651 KB）并同步 `../audio/`（804 条 MP3），双击即可离线体验；它只作预览/分享，**不提供 PWA 安装与版本更新**。
+> 单文件预览版：`npm run build:single` 会从同一份源码生成 `../math-adventure-island-v2.1.1.html`（约 651 KB）并同步 `../audio/`（804 条 MP3），双击即可离线体验；它只作预览/分享，**不提供 PWA 安装与版本更新**。
 
 ---
 
@@ -65,10 +65,10 @@ git push origin main
 2. 点右上角 **分享图标**（方框带向上箭头）。
 3. 向下滑动，点 **「添加到主屏幕」**。
 4. 确认名称为 **数学探险岛**，点右上角 **「添加」**。
-5. 回到桌面点击新图标，即可以独立全屏窗口启动；**建议横屏放置**：V2.1 已针对 1194×834（11 寸横屏）与 1024×768 做了一屏免滚动布局优化，所有儿童操作按钮触控热区 ≥ 48×48px。
+5. 回到桌面点击新图标，即可以独立全屏窗口启动；**建议横屏放置**：V2.1/V2.1.1 已针对 1194×834（11 寸横屏）与 1024×768 做了一屏免滚动布局优化，所有儿童操作按钮触控热区 ≥ 48×48px。
 
 > iPad 为 WLAN 版时：首次打开、安装和更新需要 Wi-Fi；完成首次加载并打开过课程后即可离线使用。
-> V2.1 升级不会让已缓存的英文语音重新下载：音频桶 `math-adventure-island-audio-v1` 跨版本保留。
+> V2.1 → V2.1.1 及后续更新不会让已缓存的英文语音重新下载：音频桶 `math-adventure-island-audio-v1` 跨版本保留。
 
 ---
 
@@ -124,7 +124,7 @@ git push origin main
 | 打开是白屏 / 404 | 确认访问的是 `https://z393072248.github.io/gux/`；本项目 `vite.config.ts` 已配置 `base: './'`，支持子路径部署。 |
 | 断网后打不开 | 首次打开需在联网状态下等首页完全加载；确认使用的是 HTTPS 地址；确认没有开启浏览器“无痕/隐私模式”（无痕模式不持久化 Service Worker 与本地记录）。 |
 | 看不到“安装应用” | 安卓请用 Chrome；iPad 请用 Safari 分享菜单“添加到主屏幕”；必须 HTTPS。 |
-| V2.0 → V2.1 更新后语音要重下吗 | 不需要。壳缓存名升级为 `math-adventure-island-v2.1-<hash>`，音频桶仍为 `math-adventure-island-audio-v1`，已缓存语音完整保留。 |
+| V2.1 → V2.1.1 更新后语音要重下吗 | 不需要。壳缓存名升级为 `math-adventure-island-v2.1.1-<hash>`（V2.1 升级时为 `v2.1-<hash>`），音频桶仍为 `math-adventure-island-audio-v1`，已缓存语音完整保留。 |
 | 发布新版本后设备没反应 | 让设备重新打开应用或切到后台再回来；更新提示出现后点「立即更新」。 |
 | 更新后记录会丢吗 | 不会。更新只清理旧壳缓存，`localStorage` 学习记录完整保留（自动化实测音频缓存与记录跨更新保留）。 |
 | 换了新平板记录不见 | 记录仅在本机；请用家长面板的 JSON 导出 → 导入迁移。 |
@@ -134,7 +134,7 @@ git push origin main
 ## 10. 发布前检查清单
 
 - [ ] `npm run validate:strict` 通过（34 项，0 错误 0 警告）
-- [ ] `npm run build` 通过（tsc 0 报错；`dist/sw.js` 缓存名为 `math-adventure-island-v2.1-<hash>`，`AUDIO_CACHE_NAME` 仍为 `math-adventure-island-audio-v1`）
+- [ ] `npm run build` 通过（tsc 0 报错；`dist/sw.js` 缓存名为 `math-adventure-island-v2.1.1-<hash>`，`AUDIO_CACHE_NAME` 仍为 `math-adventure-island-audio-v1`）
 - [ ] 仓库内无 `node_modules/`、`dist/`、`dist-single/`、`*.zip`、API Key、个人信息或学习记录 JSON
 - [ ] 推送到 `main` 后 Actions 绿灯，线上 https://z393072248.github.io/gux/ 首页标题为 V2.1
 - [ ] 真机（iPad Safari / 安卓 Chrome）完成一次“安装到主屏幕 → 飞行模式离线 → 重新打开”

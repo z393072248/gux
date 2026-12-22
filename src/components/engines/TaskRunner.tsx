@@ -188,7 +188,8 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
     // 3 次及以上：具象操作小帮手卡片展开（逻辑题与数感题均生效）
     const concrete = currentTask.concreteTip || '用手指着图，一个一个数一数、摆一摆，把想到的办法说给爸爸妈妈听。';
     setSpeechText(`🧱 没关系，我们用小手来试一试：${concrete}`);
-    const rotateDeep = ['keep_going', 'another_way', 'well_done'];
+    // V2.1.1：第 4 / 5 次及以上答错也必须保持温和鼓励观察，绝不播放 another_way / well_done 等表扬语
+    const rotateDeep = ['keep_going', 'look_carefully', 'try_again'];
     const keyDeep = rotateDeep[(nextAttempts - 3) % rotateDeep.length];
     setSpeechVoice(lessonVoice ? getSharedVoice(keyDeep) ?? taskVoice?.hint ?? null : null);
   };

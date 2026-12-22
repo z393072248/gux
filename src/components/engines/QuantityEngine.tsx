@@ -358,12 +358,6 @@ export const QuantityEngine: React.FC<QuantityEngineProps> = ({
         </div>
       </div>
 
-      {dragState && (
-        <p className="drag-tip">
-          ✋ 拖到想放的篮子上松手就放好啦！{draggingFromBucket ? '拖到篮子外面就是放回桌面。' : ''}
-        </p>
-      )}
-
       {/* Buckets */}
       <div className={`buckets-grid cols-${task.buckets.length}`}>
         {task.buckets.map((b) => {
@@ -441,6 +435,13 @@ export const QuantityEngine: React.FC<QuantityEngineProps> = ({
           );
         })}
       </div>
+
+      {/* V2.1.1：拖拽提示放到篮子下方，避免开始拖拽瞬间上方插入元素导致所有目标篮子纵向跳动 */}
+      {dragState && (
+        <p className="drag-tip">
+          ✋ 拖到想放的篮子上松手就放好啦！{draggingFromBucket ? '拖到篮子外面就是放回桌面。' : ''}
+        </p>
+      )}
 
       {/* Discovered combinations gallery */}
       {task.mode === 'decompose-discover' && (
