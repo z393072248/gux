@@ -3,70 +3,84 @@
     "id": "number",
     "name": "数字王国",
     "englishName": "Number Kingdom",
-    "emoji": "🍎",
-    "mascot": "🐻",
-    "tagline": "数感、拆分与数量关系",
-    "color": "#e5f6ec",
-    "accent": "#4ca87a",
+    "emoji": "🐷",
+    "mascot": "🐷",
+    "tagline": "小粉猪家庭 · 数感、拆分、购物与凑十",
+    "color": "#ffe9ef",
+    "accent": "#e56a8c",
     "position": {
       "x": 16,
-      "y": 54
+      "y": 24
     }
   },
   {
     "id": "pattern",
     "name": "规律森林",
     "englishName": "Pattern Forest",
-    "emoji": "🌳",
-    "mascot": "🦉",
-    "tagline": "观察、分类与创造规律",
+    "emoji": "🎵",
+    "mascot": "🧚",
+    "tagline": "节奏精灵 · 观察、规律与数独",
     "color": "#eef7df",
     "accent": "#6aa84f",
     "position": {
-      "x": 38,
-      "y": 24
+      "x": 50,
+      "y": 22
     }
   },
   {
     "id": "logic",
     "name": "逻辑城堡",
     "englishName": "Logic Castle",
-    "emoji": "🏰",
+    "emoji": "🚒",
     "mascot": "🦊",
-    "tagline": "条件分析、排除与推理",
+    "tagline": "救援小队 · 线索、排除与推理",
     "color": "#efeaff",
     "accent": "#7b68d6",
     "position": {
-      "x": 63,
-      "y": 26
+      "x": 84,
+      "y": 24
     }
   },
   {
     "id": "space",
     "name": "空间迷宫",
     "englishName": "Space Maze",
-    "emoji": "🧩",
+    "emoji": "🪄",
     "mascot": "🐰",
-    "tagline": "方向、七巧板、对称与路线",
+    "tagline": "奇妙道具 · 方向、七巧板与对称",
     "color": "#fff2de",
     "accent": "#e08d3c",
     "position": {
-      "x": 82,
-      "y": 56
+      "x": 16,
+      "y": 75
     }
   },
   {
     "id": "life",
     "name": "智慧生活岛",
-    "englishName": "Smart Life Island",
-    "emoji": "🌈",
-    "mascot": "🐼",
-    "tagline": "长短轻重、分配、购物与时间",
-    "color": "#ffeef4",
-    "accent": "#dc6d91",
+    "englishName": "Happy Cat & Mouse World",
+    "emoji": "🧀",
+    "mascot": "🐭",
+    "tagline": "猫和老鼠欢乐世界 · 生活数学与追逐乐趣",
+    "color": "#fff3dd",
+    "accent": "#d98a2b",
     "position": {
       "x": 50,
-      "y": 72
+      "y": 73
+    }
+  },
+  {
+    "id": "shanhai",
+    "name": "万国山海经",
+    "englishName": "World Bestiary",
+    "emoji": "🐉",
+    "mascot": "🐉",
+    "tagline": "世界奇兽探索世界 · 分类、比较与宝石推理",
+    "color": "#e3f5f1",
+    "accent": "#2f9d8a",
+    "position": {
+      "x": 84,
+      "y": 75
     }
   }
 ]

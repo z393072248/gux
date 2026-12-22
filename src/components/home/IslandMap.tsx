@@ -21,11 +21,12 @@ interface Point {
 
 /** 每座岛屿的手绘轮廓参数：8 个方向上的半径系数，让每座岛形状各不相同 */
 const ISLAND_SHAPES: Record<ModuleId, { rx: number; ry: number; factors: number[] }> = {
-  number: { rx: 62, ry: 51, factors: [1.02, 0.94, 1.05, 0.96, 1.03, 0.92, 1.04, 0.97] },
-  pattern: { rx: 60, ry: 50, factors: [0.96, 1.05, 0.94, 1.02, 1.0, 0.93, 1.06, 0.96] },
-  logic: { rx: 62, ry: 50, factors: [1.04, 0.96, 1.02, 0.93, 1.05, 0.97, 0.95, 1.03] },
-  space: { rx: 61, ry: 50, factors: [0.97, 1.03, 0.95, 1.06, 0.96, 1.02, 0.94, 1.04] },
-  life: { rx: 64, ry: 51, factors: [1.03, 0.95, 1.04, 0.97, 1.0, 0.94, 1.05, 0.96] }
+  number: { rx: 59, ry: 47, factors: [1.02, 0.94, 1.05, 0.96, 1.03, 0.92, 1.04, 0.97] },
+  pattern: { rx: 58, ry: 46, factors: [0.96, 1.05, 0.94, 1.02, 1.0, 0.93, 1.06, 0.96] },
+  logic: { rx: 60, ry: 46, factors: [1.04, 0.96, 1.02, 0.93, 1.05, 0.97, 0.95, 1.03] },
+  space: { rx: 59, ry: 46, factors: [0.97, 1.03, 0.95, 1.06, 0.96, 1.02, 0.94, 1.04] },
+  life: { rx: 61, ry: 47, factors: [1.03, 0.95, 1.04, 0.97, 1.0, 0.94, 1.05, 0.96] },
+  shanhai: { rx: 60, ry: 47, factors: [1.01, 0.97, 1.04, 0.95, 1.03, 0.94, 1.02, 0.98] }
 };
 
 /** 装饰徽章在岛缘的 6 个摆放位置（按 rx / ry 的比例系数），右上角留给阶段标签 */
@@ -38,13 +39,16 @@ const DECO_SLOTS: Array<[number, number]> = [
   [-0.62, -0.66]
 ];
 
-/** 把 modules.json 中的百分比坐标映射到 640×540 的海图区域 */
+/** 把 modules.json 中的百分比坐标映射到 700×560 的海图区域（2×3 错落排布） */
 function islandCenter(mod: ModuleMeta): Point {
   return {
-    x: 58 + (mod.position.x / 100) * 524,
-    y: 58 + (mod.position.y / 100) * 410
+    x: 64 + (mod.position.x / 100) * 572,
+    y: 62 + (mod.position.y / 100) * 436
   };
 }
+
+/** 手绘航线按蛇形穿过六岛，避免长对角线横穿海图 */
+const ROUTE_ORDER: ModuleId[] = ['number', 'space', 'life', 'shanhai', 'logic', 'pattern'];
 
 function blobPoints(cx: number, cy: number, rx: number, ry: number, factors: number[]): Point[] {
   const n = factors.length;
@@ -102,7 +106,10 @@ export const IslandMap: React.FC<IslandMapProps> = ({
     .filter((l) => progress.unlockedDecorations.includes(l.rewardDecoration.id))
     .map((l) => l.rewardDecoration);
 
-  const routePath = smoothOpenPath(modules.map((m) => islandCenter(m)));
+  const routeNodes = ROUTE_ORDER
+    .map((id) => modules.find((m) => m.id === id))
+    .filter((m): m is ModuleMeta => Boolean(m));
+  const routePath = smoothOpenPath(routeNodes.map((m) => islandCenter(m)));
 
   return (
     <main className="home-layout">
@@ -153,19 +160,19 @@ export const IslandMap: React.FC<IslandMapProps> = ({
         </div>
       </section>
 
-      {/* Right/Bottom: Hand-drawn SVG Five-Island Sea Map with placed decorations */}
-      <section className="map-panel" aria-label="五大主题海岛地图">
+      {/* Right/Bottom: Hand-drawn SVG Six-Island Sea Map with placed decorations */}
+      <section className="map-panel" aria-label="六大主题海岛地图">
         <div className="map-header">
           <h3>🗺️ 选择一座岛屿去探险</h3>
-          <span>点亮岛屿，收集装饰品摆满小岛</span>
+          <span>点亮六座主题岛，收集装饰品摆满小岛</span>
         </div>
 
         <div className="sea-canvas sea-canvas-svg">
           <svg
             className="island-map-svg"
-            viewBox="0 0 640 540"
+            viewBox="0 0 700 560"
             role="group"
-            aria-label="五大主题海岛分布图"
+            aria-label="六大主题海岛分布图"
           >
             <defs>
               <linearGradient id="seaGradient" x1="0" y1="0" x2="0.6" y2="1">
@@ -187,30 +194,30 @@ export const IslandMap: React.FC<IslandMapProps> = ({
             </defs>
 
             {/* Sea background */}
-            <rect x="0" y="0" width="640" height="540" rx="26" fill="url(#seaGradient)" />
+            <rect x="0" y="0" width="700" height="560" rx="26" fill="url(#seaGradient)" />
 
             {/* Sun & clouds */}
             <circle cx="56" cy="50" r="34" fill="url(#sunGlow)" />
             <circle cx="56" cy="50" r="17" fill="#ffe27a" />
             <g className="sea-cloud" opacity="0.85" fill="#ffffff">
-              <ellipse cx="298" cy="44" rx="34" ry="13" />
-              <ellipse cx="276" cy="49" rx="20" ry="10" />
-              <ellipse cx="322" cy="50" rx="22" ry="9" />
-              <ellipse cx="556" cy="96" rx="30" ry="11" />
-              <ellipse cx="538" cy="100" rx="17" ry="8" />
-              <ellipse cx="574" cy="101" rx="18" ry="8" />
+              <ellipse cx="300" cy="42" rx="34" ry="13" />
+              <ellipse cx="278" cy="47" rx="20" ry="10" />
+              <ellipse cx="324" cy="48" rx="22" ry="9" />
+              <ellipse cx="610" cy="84" rx="28" ry="10" />
+              <ellipse cx="592" cy="88" rx="16" ry="7" />
+              <ellipse cx="628" cy="89" rx="17" ry="7" />
             </g>
 
             {/* Soft wave strokes */}
             <g fill="none" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="3" strokeLinecap="round">
-              <path className="sea-wave wave-a" d="M 36 132 q 16 -8 32 0 t 32 0" />
-              <path className="sea-wave wave-b" d="M 190 436 q 16 -8 32 0 t 32 0" />
-              <path className="sea-wave wave-c" d="M 520 428 q 16 -8 32 0 t 32 0" />
-              <path className="sea-wave wave-a" d="M 40 452 q 16 -8 32 0 t 32 0" />
-              <path className="sea-wave wave-b" d="M 560 180 q 16 -8 32 0 t 32 0" />
+              <path className="sea-wave wave-a" d="M 30 138 q 16 -8 32 0 t 32 0" />
+              <path className="sea-wave wave-b" d="M 258 282 q 16 -8 32 0 t 32 0" />
+              <path className="sea-wave wave-c" d="M 440 286 q 16 -8 32 0 t 32 0" />
+              <path className="sea-wave wave-a" d="M 34 276 q 16 -8 32 0 t 32 0" />
+              <path className="sea-wave wave-b" d="M 630 274 q 16 -8 32 0 t 32 0" />
             </g>
 
-            {/* Dashed boat route through the five islands */}
+            {/* Dashed boat route through the six islands */}
             <path
               d={routePath}
               fill="none"
@@ -222,7 +229,7 @@ export const IslandMap: React.FC<IslandMapProps> = ({
             />
 
             {/* Compass rose */}
-            <g transform="translate(596 492)" opacity="0.85">
+            <g transform="translate(650 520)" opacity="0.85">
               <circle r="22" fill="#ffffff" fillOpacity="0.55" stroke="#6ea7d6" strokeOpacity="0.45" strokeWidth="1.5" />
               <polygon points="0,-16 4,-3 0,0 -4,-3" fill="#ef6f6c" />
               <polygon points="0,16 4,3 0,0 -4,3" fill="#5b86c9" />
@@ -230,7 +237,7 @@ export const IslandMap: React.FC<IslandMapProps> = ({
             </g>
 
             {/* Sailboat & little sea friends */}
-            <g transform="translate(474 442)">
+            <g transform="translate(628 336)">
               <g className="sea-boat">
                 <path d="M -22 6 L 22 6 L 15 18 L -15 18 Z" fill="#e9a45b" />
                 <rect x="-2" y="-24" width="3" height="30" fill="#8b6b4a" />
@@ -238,14 +245,14 @@ export const IslandMap: React.FC<IslandMapProps> = ({
                 <path d="M -4 -17 L -17 2 L -4 2 Z" fill="#ffd166" />
               </g>
             </g>
-            <text x="78" y="494" fontSize="22" opacity="0.8" aria-hidden="true">🐳</text>
-            <text x="200" y="504" fontSize="17" opacity="0.75" aria-hidden="true">🐠</text>
-            <text x="404" y="508" fontSize="16" opacity="0.7" aria-hidden="true">🐚</text>
+            <text x="36" y="522" fontSize="22" opacity="0.8" aria-hidden="true">🐳</text>
+            <text x="238" y="540" fontSize="17" opacity="0.75" aria-hidden="true">🐠</text>
+            <text x="452" y="540" fontSize="16" opacity="0.7" aria-hidden="true">🐚</text>
 
-            {/* Five interactive islands */}
+            {/* Six interactive islands */}
             {modules.map((mod) => {
               const center = islandCenter(mod);
-              const shape = ISLAND_SHAPES[mod.id];
+              const shape = ISLAND_SHAPES[mod.id] ?? ISLAND_SHAPES.number;
               const { rx, ry } = shape;
               const state = progress.moduleStates[mod.id];
               const modLessons = allLessons.filter((l) => l.moduleId === mod.id);
@@ -253,6 +260,7 @@ export const IslandMap: React.FC<IslandMapProps> = ({
                 modLessons.some((l) => l.id === id)
               ).length;
               const total = modLessons.length;
+              const comingSoon = total === 0;
               const pct = total ? Math.round((doneCount / total) * 100) : 0;
               const blob = smoothClosedPath(blobPoints(center.x, center.y, rx, ry, shape.factors));
               const highlight = smoothClosedPath(
@@ -264,6 +272,8 @@ export const IslandMap: React.FC<IslandMapProps> = ({
               const extraDecos = modDecos.length - DECO_SLOTS.length;
               const levelName = LEVEL_LABELS[state.level].name;
               const decoNames = modDecos.map((d) => d.name).join('、');
+              const pillText = comingSoon ? '筹备中' : levelName;
+              const pillWidth = comingSoon ? 58 : 60;
 
               return (
                 <g
@@ -273,7 +283,11 @@ export const IslandMap: React.FC<IslandMapProps> = ({
                   data-testid={`island-${mod.id}`}
                   role="button"
                   tabIndex={0}
-                  aria-label={`${mod.name}：已完成 ${doneCount}/${total} 关，当前 ${levelName}${decoNames ? `，岛上已摆放装饰：${decoNames}` : ''}。点击查看课程`}
+                  aria-label={
+                    comingSoon
+                      ? `${mod.name}：${mod.tagline}。新世界正在筹备中，点击查看`
+                      : `${mod.name}：已完成 ${doneCount}/${total} 关，当前 ${levelName}${decoNames ? `，岛上已摆放装饰：${decoNames}` : ''}。点击查看课程`
+                  }
                   onClick={() => {
                     soundEngine.playPop();
                     onSelectIsland(mod.id);
@@ -289,7 +303,7 @@ export const IslandMap: React.FC<IslandMapProps> = ({
                   <title>{`${mod.name} · ${mod.tagline}`}</title>
 
                   {/* sandy beach ring + hand-drawn island body */}
-                  <ellipse cx={center.x} cy={center.y + 7} rx={rx + 9} ry={ry + 8} fill="#f9e6b8" opacity="0.95" />
+                  <ellipse cx={center.x} cy={center.y + 6} rx={rx + 8} ry={ry + 7} fill="#f9e6b8" opacity="0.95" />
                   <path
                     className="island-blob"
                     d={blob}
@@ -321,29 +335,29 @@ export const IslandMap: React.FC<IslandMapProps> = ({
                   {/* module emoji + name + progress */}
                   <text
                     x={center.x}
-                    y={center.y - 18}
+                    y={center.y - 17}
                     textAnchor="middle"
                     dominantBaseline="central"
-                    fontSize="28"
+                    fontSize="26"
                     aria-hidden="true"
                   >
                     {mod.emoji}
                   </text>
                   <text
                     x={center.x}
-                    y={center.y + 13}
+                    y={center.y + 12}
                     textAnchor="middle"
-                    fontSize="16"
+                    fontSize="15.5"
                     fontWeight="800"
                     fill="#22324d"
                     style={{ fontFamily: 'inherit' }}
                   >
                     {mod.name}
                   </text>
-                  <rect x={center.x - 37} y={center.y + 22} width="74" height="8" rx="4" fill="#ffffff" fillOpacity="0.88" />
+                  <rect x={center.x - 37} y={center.y + 21} width="74" height="8" rx="4" fill="#ffffff" fillOpacity="0.88" />
                   <rect
                     x={center.x - 37}
-                    y={center.y + 22}
+                    y={center.y + 21}
                     width={Math.max(0, (74 * pct) / 100)}
                     height="8"
                     rx="4"
@@ -351,20 +365,20 @@ export const IslandMap: React.FC<IslandMapProps> = ({
                   />
                   <text
                     x={center.x}
-                    y={center.y + 43}
+                    y={center.y + 42}
                     textAnchor="middle"
                     fontSize="10.5"
                     fontWeight="700"
                     fill="#4b5d78"
                   >
-                    {doneCount} / {total} 关
+                    {comingSoon ? '🐉 筹备中' : `${doneCount} / ${total} 关`}
                   </text>
 
                   {/* level pill on the top-right rim */}
                   <g transform={`translate(${center.x + rx * 0.56} ${center.y - ry * 0.92})`}>
-                    <rect x="-30" y="-10" width="60" height="20" rx="10" fill="#ffffff" stroke={mod.accent} strokeOpacity="0.45" strokeWidth="1.4" />
+                    <rect x={-pillWidth / 2} y="-10" width={pillWidth} height="20" rx="10" fill="#ffffff" stroke={mod.accent} strokeOpacity="0.45" strokeWidth="1.4" />
                     <text x="0" y="0.5" textAnchor="middle" dominantBaseline="central" fontSize="10" fontWeight="800" fill={mod.accent}>
-                      {levelName}
+                      {pillText}
                     </text>
                   </g>
 

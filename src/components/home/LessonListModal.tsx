@@ -70,6 +70,17 @@ export const LessonListModal: React.FC<LessonListModalProps> = ({
         </div>
 
         <div className="lesson-path-list">
+          {visibleLessons.length === 0 && (
+            <div className="lesson-empty-state">
+              <div className="lesson-empty-icon" aria-hidden="true">{moduleMeta.emoji}</div>
+              <strong>{lessons.length === 0 ? '新世界正在筹备中' : '这个阶段暂时没有课程'}</strong>
+              <p>
+                {lessons.length === 0
+                  ? `${moduleMeta.name}（${moduleMeta.tagline}）的首批奇兽探索关卡很快就会来到这里，先去其他五座小岛探险吧！`
+                  : '切换到「全部课程」看看其他阶段的精彩挑战。'}
+              </p>
+            </div>
+          )}
           {visibleLessons.map((lesson, idx) => {
             const done = completedSet.has(lesson.id);
             const st = getLessonStage(lesson);

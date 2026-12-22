@@ -1,4 +1,4 @@
-export type ModuleId = 'number' | 'pattern' | 'logic' | 'space' | 'life';
+export type ModuleId = 'number' | 'pattern' | 'logic' | 'space' | 'life' | 'shanhai';
 export type AdaptiveLevel = 1 | 2 | 3 | 4;
 export type CurriculumStage = 1 | 2 | 3;
 export type TransferStatus = 'passed' | 'needs-practice' | 'not-tested';
@@ -10,7 +10,8 @@ export type TaskEngineType =
   | 'sort-order'
   | 'shape-puzzle'
   | 'grid-path'
-  | 'thinking-lab';
+  | 'thinking-lab'
+  | 'chase-maze';
 
 export interface VisualSpec {
   kind:
@@ -167,6 +168,25 @@ export interface GridPathTask extends BaseTask {
   requireDistinctPaths?: number;
 }
 
+export type ChaseMazeDirection = 'up' | 'down' | 'left' | 'right';
+export type ChaseMazePropKind = 'box' | 'bait';
+
+export interface ChaseMazeTask extends BaseTask {
+  engine: 'chase-maze';
+  rows: number;
+  cols: number;
+  start: GridCoord;
+  goal: GridCoord;
+  tom: GridCoord;
+  baseDir: ChaseMazeDirection;
+  sight: number;
+  walls: GridCoord[];
+  cheeses: GridCoord[];
+  inventory: ChaseMazePropKind[];
+  hintText: string;
+  parentQ?: string;
+}
+
 export interface ThinkingLabTask extends BaseTask {
   engine: 'thinking-lab';
   labMode:
@@ -191,7 +211,8 @@ export type LessonTask =
   | SortOrderTask
   | ShapePuzzleTask
   | GridPathTask
-  | ThinkingLabTask;
+  | ThinkingLabTask
+  | ChaseMazeTask;
 
 export interface Lesson {
   id: string;

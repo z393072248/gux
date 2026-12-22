@@ -18,6 +18,7 @@ import { QuantityEngine } from './QuantityEngine';
 import { SortOrderEngine } from './SortOrderEngine';
 import { ShapePuzzleEngine } from './ShapePuzzleEngine';
 import { GridPathEngine } from './GridPathEngine';
+import { ChaseMazeEngine } from './ChaseMazeEngine';
 import { soundEngine } from '../../utils/sound';
 import { speechEngine } from '../../utils/speech';
 
@@ -607,6 +608,18 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
           onComplete={handleTaskSolved}
         />
       )}
+      {currentTask.engine === 'chase-maze' && (
+        <ChaseMazeEngine
+          key={currentTask.id}
+          task={currentTask}
+          solved={solved}
+          onAttemptWrong={handleAttemptWrong}
+          onMilestone={handleMilestone}
+          onComplete={handleTaskSolved}
+          onNext={handleNext}
+          onHintUsed={() => setUsedHint(true)}
+        />
+      )}
 
       <MascotSpeech
         mascot={lesson.mascot}
@@ -628,9 +641,11 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
       <div className="task-bottom-bar">
         {!solved ? (
           <div className="bottom-btn-row">
-            <button className="btn-hint" onClick={handleShowHint}>
-              💡 给我一点提示
-            </button>
+            {currentTask.engine !== 'chase-maze' && (
+              <button className="btn-hint" onClick={handleShowHint}>
+                💡 给我一点提示
+              </button>
+            )}
             <button
               className="btn-speak"
               onClick={() =>

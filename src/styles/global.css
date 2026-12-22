@@ -2869,7 +2869,7 @@ button:disabled {
 /* 5) iPad 11 寸横屏（1194×834）与 1024×768：压缩纵向留白，核心操作区与按钮一屏可见 */
 @media (min-width: 900px) and (orientation: landscape) {
   .app-shell {
-    padding: 10px 18px 18px;
+    padding: 10px 18px 14px;
   }
 
   .top-bar {
@@ -3171,6 +3171,535 @@ button:disabled {
   }
 
   .app-footer {
-    margin-top: 10px;
+    margin-top: 8px;
+  }
+
+  /* V2.2：六岛海图在横屏一屏内完整显示（700×560 等比缩放，底部页脚不溢出） */
+  .island-map-svg {
+    width: auto;
+    max-width: 100%;
+    max-height: max(360px, calc(100vh - 340px));
+    margin: 0 auto;
+  }
+}
+
+/* ==================== V2.2 万国山海经 / 新世界空状态 ==================== */
+.lesson-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 34px 20px;
+  border: 2px dashed #cfe3dc;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #f4fbf8, #fffdf6);
+  color: #4b5d62;
+}
+.lesson-empty-icon {
+  font-size: 46px;
+  line-height: 1;
+}
+.lesson-empty-state strong {
+  font-size: 18px;
+  color: #234a45;
+}
+.lesson-empty-state p {
+  margin: 0;
+  max-width: 430px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #5d7378;
+}
+
+/* ==================== V2.2 ChaseMazeEngine · 杰瑞的奶酪迷宫 ==================== */
+.chase-engine {
+  --chase-wood: #b0743f;
+  --chase-wood-dark: #7d4e27;
+  --chase-tile-a: #fffaf0;
+  --chase-tile-b: #f4e8d2;
+  --chase-ink: #2d2620;
+  --chase-muted: #6f6256;
+  --chase-primary: #4b79e0;
+  margin-bottom: 8px;
+}
+.chase-stage-head {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 6px;
+}
+.chase-stats-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chase-stat-chip {
+  background: #fff7e6;
+  border: 1.5px solid #f2d49b;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #6b4506;
+}
+.chase-play-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(250px, 0.85fr);
+  gap: 14px;
+  align-items: start;
+}
+.chase-board-col {
+  min-width: 0;
+}
+.chase-board-frame {
+  background: linear-gradient(145deg, #c98c53, #a66a35);
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: inset 0 2px 6px rgba(255,255,255,0.28), 0 6px 0 var(--chase-wood-dark);
+  display: flex;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.chase-maze-grid {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.chase-cell {
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  border-radius: 13px;
+  background: var(--chase-tile-a);
+  border: 2.5px solid #e6d4b5;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  overflow: visible;
+  touch-action: none;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.chase-cell.checker { background: var(--chase-tile-b); }
+.chase-cell.wall {
+  background: linear-gradient(160deg, #9c7453, #7c583b);
+  border-color: #634329;
+  box-shadow: inset 0 3px 0 rgba(255,255,255,0.2);
+  cursor: default;
+}
+.chase-wall-icon { font-size: 26px; }
+.chase-cell.watched {
+  background: #fff0d1;
+  border-color: #f4a246;
+  box-shadow: inset 0 0 0 2px rgba(244, 162, 70, 0.35);
+}
+.chase-cell.watched::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 9px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 165, 58, 0.16),
+    rgba(255, 165, 58, 0.16) 7px,
+    rgba(255, 210, 120, 0.08) 7px,
+    rgba(255, 210, 120, 0.08) 14px
+  );
+  pointer-events: none;
+}
+.chase-cell.hint-path::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgba(46, 168, 111, 0.58);
+  box-shadow: 0 0 0 5px rgba(46, 168, 111, 0.18);
+  pointer-events: none;
+  animation: chasePulseDot 1s ease-in-out infinite alternate;
+}
+.chase-cell.adj-safe {
+  border-color: #65c497;
+  box-shadow: 0 0 0 3px rgba(46, 168, 111, 0.22);
+}
+.chase-cell.drop-over {
+  border-color: #2ea86f;
+  border-style: dashed;
+  background: #e9fbf1;
+  box-shadow: 0 0 0 4px rgba(46, 168, 111, 0.25);
+}
+.chase-cell.drop-bad {
+  border-color: #f3a655;
+  border-style: dashed;
+  background: #fff5e3;
+}
+.chase-cell.visited-dot::after {
+  content: "🐾";
+  position: absolute;
+  font-size: 13px;
+  opacity: 0.42;
+  bottom: 3px;
+  right: 4px;
+  pointer-events: none;
+}
+.chase-cell.goal-cell {
+  background: #e9f5ed;
+  border-color: #82c8a3;
+}
+.chase-hole-svg,
+.chase-cheese-svg,
+.chase-prop-svg,
+.chase-char-svg {
+  width: 82%;
+  height: 82%;
+  display: block;
+  pointer-events: none;
+}
+.chase-char-wrap {
+  width: 92%;
+  height: 92%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 3;
+  touch-action: none;
+  cursor: grab;
+}
+.chase-char-wrap:active { cursor: grabbing; }
+.chase-char-wrap .chase-char-svg { width: 100%; height: 100%; }
+.chase-placed-prop {
+  width: 88%;
+  height: 88%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 2;
+  touch-action: none;
+  cursor: grab;
+}
+.chase-fx-badge {
+  position: absolute;
+  top: -10px;
+  right: -4px;
+  font-size: 17px;
+  z-index: 6;
+  pointer-events: none;
+  animation: chaseFloatPop 0.9s ease-in-out infinite alternate;
+}
+.chase-watch-eye {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  font-size: 11px;
+  opacity: 0.78;
+  pointer-events: none;
+}
+.chase-bait-sparkle {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  pointer-events: none;
+  animation: chaseFloatPop 0.7s ease-in-out infinite alternate;
+}
+@keyframes chaseIdleBreathe {
+  0%, 100% { transform: scale(1, 1) translateY(0); }
+  50% { transform: scale(1.03, 0.97) translateY(1.5px); }
+}
+@keyframes chaseCheeseBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.09); }
+}
+@keyframes chaseComicBonk {
+  0% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-6px) rotate(-10deg); }
+  45% { transform: translateX(6px) rotate(10deg); }
+  70% { transform: translateX(-4px) rotate(-5deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+@keyframes chaseTomSurprise {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-9px) scale(1.12); }
+  65% { transform: translateY(-2px) scale(0.96); }
+}
+@keyframes chaseTomSniff {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(5deg) scale(1.05); }
+}
+@keyframes chaseVictoryHop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-10px) rotate(6deg); }
+}
+@keyframes chasePulseDot {
+  from { transform: scale(0.85); opacity: 0.45; }
+  to { transform: scale(1.12); opacity: 0.9; }
+}
+@keyframes chaseFloatPop {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+@keyframes chaseCheeseShimmer {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-3px) rotate(3deg); }
+}
+.chase-jerry-idle { animation: chaseIdleBreathe 2.1s ease-in-out infinite; }
+.chase-jerry-happy { animation: chaseCheeseBounce 0.45s ease-in-out 2; }
+.chase-jerry-bonk { animation: chaseComicBonk 0.55s ease-in-out 1; }
+.chase-jerry-hide { transform: scale(0.9) translateY(3px); opacity: 0.95; }
+.chase-jerry-celebrate { animation: chaseVictoryHop 0.52s ease-in-out infinite; }
+.chase-tom-idle { animation: chaseIdleBreathe 2.4s ease-in-out infinite; }
+.chase-tom-surprise { animation: chaseTomSurprise 0.55s ease-in-out 1; }
+.chase-tom-bait { animation: chaseTomSniff 0.9s ease-in-out infinite; }
+.chase-tom-dizzy { animation: chaseComicBonk 0.75s ease-in-out infinite; }
+.chase-cheese-float { animation: chaseCheeseShimmer 2.2s ease-in-out infinite; }
+.chase-drag-tip {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  text-align: center;
+  color: var(--chase-muted);
+  font-weight: 600;
+  min-height: 18px;
+}
+.chase-side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+.chase-bubble-box {
+  background: #fff9ec;
+  border: 2px solid #f4d28b;
+  border-radius: 18px;
+  padding: 9px 12px;
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+.chase-bubble-box.tone-good { background: #ecfbf3; border-color: #7bd2a7; }
+.chase-bubble-box.tone-bonk { background: #fff3e6; border-color: #f6b16a; }
+.chase-bubble-box.tone-hint { background: #eef5ff; border-color: #9ec0fa; }
+.chase-bubble-en { font-size: 14px; font-weight: 800; color: #462e18; }
+.chase-bubble-zh { font-size: 12.5px; color: var(--chase-muted); line-height: 1.4; }
+.chase-panel-block {
+  background: #faf7f2;
+  border: 2px solid #ede2d1;
+  border-radius: 18px;
+  padding: 9px 11px;
+}
+.chase-block-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #6b533e;
+  margin: 0 0 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.chase-block-label small { font-weight: 600; color: #8d7a68; font-size: 10.5px; }
+.chase-prop-tray {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.chase-prop-card {
+  background: #fff;
+  border: 2.5px solid #e4d2b7;
+  border-radius: 16px;
+  padding: 7px 5px;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: inherit;
+}
+.chase-prop-card.selected {
+  border-color: var(--chase-primary);
+  background: #f0f6ff;
+  box-shadow: 0 0 0 3px rgba(75, 121, 224, 0.2);
+}
+.chase-prop-card.used { opacity: 0.45; border-style: dashed; cursor: default; }
+.chase-prop-icon { width: 38px; height: 38px; display: grid; place-items: center; }
+.chase-prop-icon .chase-prop-svg,
+.chase-prop-icon .chase-cheese-svg { width: 100%; height: 100%; }
+.chase-prop-card strong { font-size: 12.5px; color: #3d2c1e; }
+.chase-prop-card small { font-size: 10.5px; color: var(--chase-muted); text-align: center; }
+.chase-dpad-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.chase-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  grid-template-rows: repeat(2, 46px);
+  gap: 5px;
+  flex-shrink: 0;
+}
+.chase-dpad button {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid #e1cfa9;
+  box-shadow: 0 3px 0 #d5bd91;
+  font-size: 19px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-family: inherit;
+}
+.chase-dpad button:active { transform: scale(0.95); }
+.chase-tool-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.chase-action-btn {
+  min-height: 44px;
+  border-radius: 14px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.chase-action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.chase-btn-hint { background: #eef4ff; color: #2953b8; border: 2px solid #b5cefa; }
+.chase-btn-undo { background: #fff; color: #5c4b3c; border: 2px solid #e3d5c0; }
+.chase-btn-next { background: #2ea86f; color: #fff; border: 2px solid #2ea86f; box-shadow: 0 3px 0 #1f7a4f; width: 100%; font-size: 14px; }
+.chase-pill-btn {
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--chase-ink);
+  font-weight: 700;
+  font-size: 13px;
+  border: 2px solid #ebd7bb;
+  box-shadow: 0 2px 0 #e0c7a4;
+  cursor: pointer;
+  font-family: inherit;
+}
+.chase-hint-suggestion {
+  background: #eef8f2;
+  border: 1.5px solid #9bd6b8;
+  border-radius: 12px;
+  padding: 7px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1f6b47;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.chase-win-banner {
+  background: linear-gradient(135deg, #e7fbf0, #fff8d6);
+  border: 2.5px solid #6ec998;
+  border-radius: 18px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.chase-win-banner h3 { margin: 0 0 2px; font-size: 15px; color: #1f6b47; }
+.chase-win-banner p { margin: 0; font-size: 12.5px; color: #365949; line-height: 1.4; }
+.chase-win-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chase-win-actions .chase-pill-btn { flex: 1; }
+.chase-win-actions .chase-btn-next { flex: 1; }
+.chase-parent-note {
+  margin-top: 8px;
+  background: #fffdf9;
+  border: 2px dashed #e2cda8;
+  border-radius: 16px;
+  padding: 8px 13px;
+  font-size: 12.5px;
+  color: #5b4b3c;
+}
+.chase-parent-note summary { font-weight: 800; cursor: pointer; }
+.chase-parent-note p { margin: 5px 0 0; line-height: 1.5; }
+.chase-drag-ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  width: 62px;
+  height: 62px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2.5px solid var(--chase-primary, #4b79e0);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 18px 34px rgba(45, 38, 32, 0.28);
+  transform: translate(-50%, -100%) translateY(-16px) rotate(-3deg);
+}
+.chase-drag-ghost svg { width: 78%; height: 78%; }
+
+@media (max-width: 780px) {
+  .chase-play-layout { grid-template-columns: 1fr; }
+  .chase-maze-grid { max-width: 360px; }
+  .chase-parent-note { display: none; }
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .chase-play-layout { gap: 10px; }
+  .chase-board-frame { padding: 7px; border-radius: 18px; }
+  .chase-maze-grid { max-width: 318px; gap: 4px; }
+  .chase-cell { border-radius: 10px; border-width: 2px; }
+  .chase-wall-icon { font-size: 21px; }
+  .chase-side-panel { gap: 6px; }
+  .chase-bubble-box { min-height: 52px; padding: 6px 10px; border-radius: 14px; }
+  .chase-bubble-en { font-size: 12.5px; }
+  .chase-bubble-zh { font-size: 11.5px; }
+  .chase-panel-block { padding: 6px 9px; border-radius: 14px; }
+  .chase-block-label { margin-bottom: 4px; font-size: 11px; }
+  .chase-prop-card { min-height: 58px; padding: 4px; border-radius: 12px; }
+  .chase-prop-icon { width: 28px; height: 28px; }
+  .chase-prop-card strong { font-size: 11.5px; }
+  .chase-prop-card small { display: none; }
+  .chase-dpad { grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(2, 40px); gap: 4px; }
+  .chase-dpad button { width: 40px; height: 40px; font-size: 17px; border-radius: 12px; }
+  .chase-action-btn { min-height: 38px; padding: 5px 8px; font-size: 12px; border-radius: 12px; }
+  .chase-drag-tip { margin-top: 7px; font-size: 11.5px; }
+  .chase-parent-note { margin-top: 5px; padding: 5px 11px; font-size: 11.5px; }
+  .chase-stage-head { margin-bottom: 3px; }
+  .chase-stat-chip { padding: 3px 10px; font-size: 11.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chase-cell.hint-path::after,
+  .chase-fx-badge,
+  .chase-bait-sparkle,
+  .chase-jerry-idle,
+  .chase-jerry-happy,
+  .chase-jerry-bonk,
+  .chase-jerry-celebrate,
+  .chase-tom-idle,
+  .chase-tom-surprise,
+  .chase-tom-bait,
+  .chase-tom-dizzy,
+  .chase-cheese-float {
+    animation: none;
   }
 }

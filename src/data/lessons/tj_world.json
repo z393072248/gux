@@ -1,0 +1,870 @@
+[
+  {
+    "id": "TJ01",
+    "code": "TJ01",
+    "moduleId": "life",
+    "stage": 3,
+    "week": 12,
+    "order": 1,
+    "title": "奶酪大收集",
+    "subtitle": "数数与数量对应",
+    "story": "智慧生活岛来了一位新朋友——机灵的小老鼠杰瑞！厨房里飘着香喷喷的奶酪味，杰瑞想数清楚、分明白每一块奶酪，再带回温暖的小洞。我们一起帮帮它吧！",
+    "mascot": "🐭",
+    "learningGoal": "在猫和老鼠的欢乐厨房情境中，练习手口一致点数、数字与数量对应，以及把总数准确分配到不同容器中。",
+    "reflectionPrompt": "数奶酪的时候，你是怎么做到不漏数也不重复数的？可以指着屏幕再数给爸爸妈妈看一遍吗？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 1,
+    "rewardDecoration": {
+      "id": "deco_tj_cheese_house",
+      "name": "奶酪小屋",
+      "emoji": "🧀"
+    },
+    "tasks": [
+      {
+        "id": "TJ01-T1",
+        "title": "数一数厨房里有几块奶酪",
+        "prompt": "杰瑞在厨房台面上发现了一排金灿灿的奶酪，请从左往右数一数，一共有几块？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": ["🧀", "🧀", "🧀", "🧀", "🧀", "🧀", "🧀"],
+            "groupBy": 4
+          }
+        },
+        "options": [
+          {
+            "id": "6",
+            "label": "6 块",
+            "distractorPurpose": "漏数了最后一块"
+          },
+          {
+            "id": "7",
+            "label": "7 块"
+          },
+          {
+            "id": "8",
+            "label": "8 块",
+            "distractorPurpose": "多算了一块"
+          }
+        ],
+        "validAnswers": ["7"],
+        "hint": "用小手指着屏幕，从左往右一个一个数，每数一块就轻轻点一下头。",
+        "concreteTip": "前面 4 块排一排，后面还有 3 块，4 和 3 合起来就是 7 块。",
+        "successMessage": "数得真清楚！正好是 7 块奶酪！",
+        "explanation": "从左往右一块一块点数，4 块加 3 块一共是 7 块奶酪，数字 7 就代表这么多。"
+      },
+      {
+        "id": "TJ01-T2",
+        "title": "把 7 块奶酪分进两个储藏罐",
+        "prompt": "杰瑞要把 7 块奶酪分别装进蓝色储藏罐和红色储藏罐。蓝罐要装 4 块，红罐要装 3 块，请你点一点奶酪把它们分好吧！",
+        "engine": "quantity",
+        "difficulty": 1,
+        "mode": "distribute-exact",
+        "itemEmoji": "🧀",
+        "itemName": "奶酪",
+        "totalItems": 7,
+        "buckets": [
+          {
+            "id": "blue_jar",
+            "label": "蓝色储藏罐 (要 4 块)",
+            "emoji": "🫙",
+            "targetCount": 4
+          },
+          {
+            "id": "red_jar",
+            "label": "红色储藏罐 (要 3 块)",
+            "emoji": "🏺",
+            "targetCount": 3
+          }
+        ],
+        "hint": "先选蓝色储藏罐，放进去 4 块奶酪，一边放一边数 1、2、3、4；剩下的 3 块放进红罐。",
+        "concreteTip": "蓝罐放 4 块，红罐放 3 块，4 + 3 = 7，正好把奶酪分完。",
+        "successMessage": "分得刚刚好！两个储藏罐都装对啦！",
+        "explanation": "蓝罐 4 块、红罐 3 块，合起来一共 7 块，正好是杰瑞找到的全部奶酪。"
+      },
+      {
+        "id": "TJ01-T3",
+        "title": "杰瑞一共能带回几块奶酪",
+        "prompt": "杰瑞的袋子里已经装了 3 块奶酪，回家的路上又找到了 4 块。它一共能带回几块奶酪？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "apple-groups",
+          "data": {
+            "left": 3,
+            "right": 4,
+            "emoji": "🧀"
+          }
+        },
+        "options": [
+          {
+            "id": "6",
+            "label": "6 块",
+            "distractorPurpose": "加法少算了 1"
+          },
+          {
+            "id": "7",
+            "label": "7 块"
+          },
+          {
+            "id": "8",
+            "label": "8 块",
+            "distractorPurpose": "把两边都多算了"
+          }
+        ],
+        "validAnswers": ["7"],
+        "hint": "左边有 3 块，右边有 4 块，把两堆放一起，从 3 接着往后数：4、5、6、7。",
+        "concreteTip": "3 和 4 合起来是 7，所以一共能带回 7 块奶酪。",
+        "successMessage": "真棒！3 块加 4 块，一共 7 块奶酪！",
+        "explanation": "袋子里原来有 3 块，又找到 4 块，3 + 4 = 7，所以一共能带回 7 块奶酪。"
+      },
+      {
+        "id": "TJ01-T4",
+        "title": "迁移挑战：8 块奶酪装进纸箱篮和野餐布",
+        "prompt": "这次一共有 8 块奶酪！杰瑞想把 5 块放进纸箱篮，3 块放在野餐布上，请你帮它分一分。",
+        "engine": "quantity",
+        "difficulty": 2,
+        "isTransfer": true,
+        "mode": "distribute-exact",
+        "itemEmoji": "🧀",
+        "itemName": "奶酪",
+        "totalItems": 8,
+        "buckets": [
+          {
+            "id": "box_basket",
+            "label": "纸箱篮 (要 5 块)",
+            "emoji": "🧺",
+            "targetCount": 5
+          },
+          {
+            "id": "picnic_cloth",
+            "label": "野餐布 (要 3 块)",
+            "emoji": "🧣",
+            "targetCount": 3
+          }
+        ],
+        "hint": "先给纸箱篮放 5 块奶酪，数一数 1、2、3、4、5，再把剩下的全部放到野餐布上。",
+        "concreteTip": "5 块和 3 块合起来是 8 块，两种容器都要刚好分到目标数量。",
+        "successMessage": "太厉害了！换了容器，你也能把 8 块奶酪准确分好！",
+        "explanation": "不管装在篮子里还是放在野餐布上，5 块加 3 块都是 8 块，数量和容器一一对应。"
+      }
+    ]
+  },
+  {
+    "id": "TJ02",
+    "code": "TJ02",
+    "moduleId": "life",
+    "stage": 3,
+    "week": 12,
+    "order": 2,
+    "title": "汤姆追杰瑞",
+    "subtitle": "观察视线与道具规划",
+    "story": "哎呀，汤姆在厨房门口守着，眼睛还盯着杰瑞最爱的那块奶酪！别紧张，这是一场欢乐的猫鼠追逐喜剧——帮杰瑞用纸箱挡住汤姆的视线，或者放一块香奶酪引开他，再收齐奶酪安全回洞吧！",
+    "mascot": "🐭",
+    "learningGoal": "学会观察“面朝方向 + 距离”形成的警戒区域，用遮挡或转移注意力的办法规划安全路线，并理解同一种目标可以有不同解法。",
+    "reflectionPrompt": "你刚才用纸箱挡住了汤姆，还是用香奶酪把他引开的？为什么汤姆的视线会被挡住或转开呢？",
+    "estimatedMinutes": 14,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_tj_cheese_door",
+      "name": "奶酪小拱门",
+      "emoji": "🚪"
+    },
+    "tasks": [
+      {
+        "id": "TJ02-T1",
+        "title": "观察汤姆的黄色警戒区",
+        "prompt": "汤姆面朝左边，可以看到前面 2 格。杰瑞想拿的奶酪正好在汤姆左边第 1 格，直接走过去会发生什么？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "汤姆面朝左边，视线可以伸到前面 2 格。",
+              "被汤姆看到的格子会亮起黄色斜纹警戒区。",
+              "杰瑞想拿的奶酪正好在汤姆左边第 1 格。"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "safe_direct",
+            "label": "汤姆看不见，直接走过去拿",
+            "distractorPurpose": "忽略黄色警戒区"
+          },
+          {
+            "id": "spotted",
+            "label": "会被汤姆看到，要先挡视线或引开他"
+          },
+          {
+            "id": "cheese_jump",
+            "label": "奶酪会自己跳到杰瑞手里",
+            "distractorPurpose": "没有根据规则思考"
+          }
+        ],
+        "validAnswers": ["spotted"],
+        "hint": "先找到汤姆面前那几格黄色警戒区，奶酪就在里面哦！",
+        "concreteTip": "汤姆朝左看 2 格，左边第 1 格就在视线里，所以不能直接走过去。",
+        "successMessage": "观察得真仔细！那格奶酪正被汤姆盯着呢！",
+        "explanation": "汤姆的视线从它所在的位置朝面朝方向延伸 2 格，左边第 1 格属于警戒区，直接走进去会被发现，需要先用道具。"
+      },
+      {
+        "id": "TJ02-T2",
+        "title": "奶酪小陷阱：纸箱挡视线",
+        "prompt": "杰瑞要从左下角出发，收齐 2 块奶酪再溜回右上角的老鼠洞。汤姆正盯着左边，快试试用纸箱挡住它的视线，或者用香奶酪把它引开吧！",
+        "engine": "chase-maze",
+        "difficulty": 2,
+        "rows": 4,
+        "cols": 4,
+        "start": { "r": 3, "c": 0 },
+        "goal": { "r": 0, "c": 3 },
+        "tom": { "r": 1, "c": 3 },
+        "baseDir": "left",
+        "sight": 2,
+        "walls": [{ "r": 2, "c": 2 }],
+        "cheeses": [{ "r": 2, "c": 0 }, { "r": 1, "c": 1 }],
+        "inventory": ["box", "bait"],
+        "hint": "汤姆面朝左边，左边第 2 格放纸箱可以挡住它的视线，或者把香奶酪放在汤姆下面同一列引它低头。",
+        "hintText": "试试把「📦 纸箱」放在汤姆左手边那一格挡住视线，或者把「🧀 香奶酪」放在汤姆下面那一列引他转头！",
+        "parentQ": "你刚才是用纸箱挡住了汤姆，还是用香奶酪把他引开的？这两种办法有什么不一样？",
+        "concreteTip": "把纸箱放在汤姆和奶酪之间的格子上，汤姆的黄色视线就会被截断。",
+        "successMessage": "太聪明啦！杰瑞安全拿到奶酪回洞了！",
+        "explanation": "纸箱既能挡住路线也能截断汤姆的视线；把香奶酪放在汤姆同一列的下方，会让汤姆转头向下看，原来被盯着的格子就安全了。"
+      },
+      {
+        "id": "TJ02-T3",
+        "title": "客厅大绕行：3 块奶酪与两条思路",
+        "prompt": "客厅里有 3 块奶酪！汤姆在中间盯着左边，试试用纸箱或香奶酪创造一条安全路线，帮杰瑞绕回去。",
+        "engine": "chase-maze",
+        "difficulty": 2,
+        "rows": 4,
+        "cols": 5,
+        "start": { "r": 3, "c": 0 },
+        "goal": { "r": 0, "c": 4 },
+        "tom": { "r": 1, "c": 2 },
+        "baseDir": "left",
+        "sight": 2,
+        "walls": [{ "r": 2, "c": 1 }, { "r": 3, "c": 3 }],
+        "cheeses": [{ "r": 1, "c": 0 }, { "r": 0, "c": 2 }, { "r": 2, "c": 4 }],
+        "inventory": ["box", "bait"],
+        "hint": "左边第 1 块奶酪被汤姆盯着。可以放纸箱挡在汤姆左边，也可以把香奶酪放在汤姆右边或下面让他转头。",
+        "hintText": "左边奶酪被汤姆盯着啦！放个纸箱挡在汤姆左边，或者把香奶酪放在汤姆右边、下面让他转头吧！",
+        "parentQ": "这关把香奶酪放右边和放下面都能通，哪一种让杰瑞走的步数更少呢？",
+        "concreteTip": "先在脑子里画一画：汤姆的视线像一条直线，纸箱能把它截断，香奶酪能让它换方向。",
+        "successMessage": "哇！这么多奶酪都收齐了，路线规划得真棒！",
+        "explanation": "这关不止一种解法：纸箱能挡住汤姆向左的视线；把香奶酪放在汤姆同一行右边或同一列下方，会让它转身，杰瑞就能从另一边安全通过。"
+      },
+      {
+        "id": "TJ02-T4",
+        "title": "迁移挑战：午夜厨房大冒险",
+        "prompt": "最后一关来啦！5×5 的午夜厨房里藏着 3 块奶酪，汤姆正抬头往上看。请你自己设计一条安全路线，收齐奶酪再回家吧！",
+        "engine": "chase-maze",
+        "difficulty": 3,
+        "isTransfer": true,
+        "rows": 5,
+        "cols": 5,
+        "start": { "r": 4, "c": 0 },
+        "goal": { "r": 0, "c": 4 },
+        "tom": { "r": 2, "c": 2 },
+        "baseDir": "up",
+        "sight": 2,
+        "walls": [{ "r": 3, "c": 1 }, { "r": 1, "c": 3 }, { "r": 3, "c": 3 }],
+        "cheeses": [{ "r": 1, "c": 0 }, { "r": 0, "c": 2 }, { "r": 2, "c": 4 }],
+        "inventory": ["box", "bait"],
+        "hint": "汤姆正往上看，上面那格奶酪在警戒区里。纸箱放在汤姆正上方能挡住视线，香奶酪放在他左边、右边或下面能让他转头。",
+        "hintText": "汤姆正往上看呢！放纸箱在他正上方挡住视线，或者把香奶酪放到他左边、右边或下面，上面那块奶酪就安全啦！",
+        "parentQ": "你能给爸爸妈妈讲讲，你是怎么一步一步帮杰瑞规划出这条秘密路线的吗？",
+        "concreteTip": "先用道具解决最危险的那一格奶酪，再安排先去哪块、后去哪块，最后回到老鼠洞。",
+        "successMessage": "了不起！你自己设计出了安全路线，杰瑞为你鼓掌！",
+        "explanation": "面对新的厨房地图，仍然可以用“看视线—选道具—排路线”的方法：遮挡或引开汤姆后，再按顺序收齐所有奶酪到达老鼠洞。"
+      }
+    ]
+  },
+  {
+    "id": "TJ03",
+    "code": "TJ03",
+    "moduleId": "life",
+    "stage": 3,
+    "week": 12,
+    "order": 3,
+    "title": "奶酪分一分",
+    "subtitle": "分解与公平分配",
+    "story": "杰瑞的好朋友图菲也来厨房找奶酪啦！两个小伙伴要公平地分奶酪，有时候还要把不同数量的奶酪分进盘子里，看看总数和每一份有什么关系吧。",
+    "mascot": "🐭",
+    "learningGoal": "在分奶酪的情境中理解“总数不变、部分变化”的分解规律，能完成平均分配并主动发现多种不同的分法。",
+    "reflectionPrompt": "把 8 块奶酪分给两个盘子时，你发现了什么小秘密？一边多 1 块，另一边会怎么样呢？",
+    "estimatedMinutes": 11,
+    "recommendedLevel": 1,
+    "rewardDecoration": {
+      "id": "deco_tj_cheese_plate",
+      "name": "分享奶酪盘",
+      "emoji": "🍽️"
+    },
+    "tasks": [
+      {
+        "id": "TJ03-T1",
+        "title": "公平分奶酪：6 块分给两只小老鼠",
+        "prompt": "杰瑞和图菲一共有 6 块奶酪，两个小伙伴要分得一样多。请把奶酪拖进两个盘子里，让每个盘子都有 3 块。",
+        "engine": "quantity",
+        "difficulty": 1,
+        "mode": "distribute-exact",
+        "itemEmoji": "🧀",
+        "itemName": "奶酪",
+        "totalItems": 6,
+        "buckets": [
+          {
+            "id": "jerry_plate",
+            "label": "杰瑞的盘子 (要 3 块)",
+            "emoji": "🐭",
+            "targetCount": 3
+          },
+          {
+            "id": "tuffy_plate",
+            "label": "图菲的盘子 (要 3 块)",
+            "emoji": "🐹",
+            "targetCount": 3
+          }
+        ],
+        "hint": "先给杰瑞的盘子放 3 块，再给图菲的盘子放 3 块，看看两边是不是一样多。",
+        "concreteTip": "你一块、我一块地轮流放，放完两轮后每个盘子正好 3 块。",
+        "successMessage": "分得真公平！两只小老鼠都拿到 3 块奶酪！",
+        "explanation": "6 块奶酪平均分给 2 只小老鼠，每只分到 3 块，3 + 3 = 6，两边一样多就是公平分配。"
+      },
+      {
+        "id": "TJ03-T2",
+        "title": "8 块奶酪有几种分法",
+        "prompt": "现在有 8 块奶酪，要全部放进两个盘子（每个盘子至少放 1 块）。请找出 2 种不一样的分法并记录下来！",
+        "engine": "quantity",
+        "difficulty": 2,
+        "mode": "decompose-discover",
+        "itemEmoji": "🧀",
+        "itemName": "奶酪",
+        "totalItems": 8,
+        "requiredUniqueSolutions": 2,
+        "forbidZero": true,
+        "buckets": [
+          {
+            "id": "left_plate",
+            "label": "左边盘子",
+            "emoji": "🍽️"
+          },
+          {
+            "id": "right_plate",
+            "label": "右边盘子",
+            "emoji": "🥣"
+          }
+        ],
+        "hint": "先试 4 块和 4 块，记录下来；再从左边拿 1 块放到右边，就变成 3 块和 5 块啦！",
+        "concreteTip": "记录一次后移动 1 块奶酪到另一个盘子，一边少 1、另一边多 1，总数还是 8。",
+        "successMessage": "你发现了 8 的拆分秘密！一边少 1，另一边就多 1！",
+        "explanation": "8 可以分成 1和7、2和6、3和5、4和4、5和3、6和2、7和1。只要两份合起来是 8，就都是正确的分法。"
+      },
+      {
+        "id": "TJ03-T3",
+        "title": "4 块奶酪平均分给 2 只小老鼠",
+        "prompt": "盘子里有 4 块奶酪，要平均分给杰瑞和图菲两只小老鼠。每只可以分到几块？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "apple-groups",
+          "data": {
+            "left": 2,
+            "right": 2,
+            "emoji": "🧀"
+          }
+        },
+        "options": [
+          {
+            "id": "1",
+            "label": "1 块",
+            "distractorPurpose": "以为只分一轮"
+          },
+          {
+            "id": "2",
+            "label": "2 块"
+          },
+          {
+            "id": "3",
+            "label": "3 块",
+            "distractorPurpose": "超过总数的一半"
+          }
+        ],
+        "validAnswers": ["2"],
+        "hint": "把 4 块奶酪你一块、我一块地轮流分，看看每只小老鼠手里有几块。",
+        "concreteTip": "左边 2 块，右边 2 块，2 + 2 = 4，一样多就是平均分。",
+        "successMessage": "答对啦！4 平均分成 2 份，每份是 2 块！",
+        "explanation": "4 块奶酪平均分给 2 只小老鼠，每只得到 2 块，因为 2 + 2 = 4。"
+      },
+      {
+        "id": "TJ03-T4",
+        "title": "迁移挑战：9 块奶酪分给三只小老鼠",
+        "prompt": "又来了第三只小老鼠图菲的妹妹！9 块奶酪要平均分给三只小老鼠，每只分到 3 块，请你分一分。",
+        "engine": "quantity",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "distribute-exact",
+        "itemEmoji": "🧀",
+        "itemName": "奶酪",
+        "totalItems": 9,
+        "buckets": [
+          {
+            "id": "mouse_1",
+            "label": "第一只小老鼠 (要 3 块)",
+            "emoji": "🐭",
+            "targetCount": 3
+          },
+          {
+            "id": "mouse_2",
+            "label": "第二只小老鼠 (要 3 块)",
+            "emoji": "🐹",
+            "targetCount": 3
+          },
+          {
+            "id": "mouse_3",
+            "label": "第三只小老鼠 (要 3 块)",
+            "emoji": "🐿️",
+            "targetCount": 3
+          }
+        ],
+        "hint": "三只小老鼠每只都要 3 块。一只一只分：先给第一只 3 块，再给第二只 3 块，剩下的 3 块给第三只。",
+        "concreteTip": "3 + 3 + 3 = 9，三份一样多，正好把 9 块奶酪全部分完。",
+        "successMessage": "太棒了！三只小老鼠每只都拿到 3 块，分得又公平又准确！",
+        "explanation": "9 块奶酪平均分给 3 只小老鼠，每只分到 3 块；和 6 块分给 2 只一样，都是每份数量相等。"
+      }
+    ]
+  },
+  {
+    "id": "TJ04",
+    "code": "TJ04",
+    "moduleId": "life",
+    "stage": 3,
+    "week": 12,
+    "order": 4,
+    "title": "厨房大混乱",
+    "subtitle": "分类、观察与排除推理",
+    "story": "糟糕又搞笑的一幕发生啦——汤姆追杰瑞时撞翻了厨房的架子和碗柜，水果、蔬菜和碗都混在了一起！快当小侦探，靠观察和线索把厨房重新整理好吧！",
+    "mascot": "🐱",
+    "learningGoal": "能按“是不是水果/蔬菜”等特征分类，并根据“不是……也不是……”的线索一步步排除，推出唯一答案。",
+    "reflectionPrompt": "厨房里有那么多东西，你是怎么先分类、再根据线索排除不可能的答案的？说给爸爸妈妈听听吧。",
+    "estimatedMinutes": 11,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_tj_kitchen_bell",
+      "name": "厨房小铃铛",
+      "emoji": "🔔"
+    },
+    "tasks": [
+      {
+        "id": "TJ04-T1",
+        "title": "找出不是水果的那一样",
+        "prompt": "被撞翻的果盘里混进了一样不是水果的东西！请仔细观察，把它找出来。",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": ["🍎", "🍌", "🍇", "🧀"],
+            "groupBy": 4
+          }
+        },
+        "options": [
+          {
+            "id": "apple",
+            "label": "苹果 🍎",
+            "distractorPurpose": "苹果是水果"
+          },
+          {
+            "id": "banana",
+            "label": "香蕉 🍌",
+            "distractorPurpose": "香蕉是水果"
+          },
+          {
+            "id": "grape",
+            "label": "葡萄 🍇",
+            "distractorPurpose": "葡萄是水果"
+          },
+          {
+            "id": "cheese",
+            "label": "奶酪 🧀"
+          }
+        ],
+        "validAnswers": ["cheese"],
+        "hint": "想一想：苹果、香蕉和葡萄长在果树上或藤上，都是水果；奶酪是用牛奶做的。",
+        "concreteTip": "苹果、香蕉、葡萄都是水果；奶酪不是水果，是杰瑞最爱的乳制品。",
+        "successMessage": "找得真准！奶酪不是水果，是杰瑞偷偷放进果盘的！",
+        "explanation": "按“是不是水果”这个标准分类，苹果、香蕉、葡萄属于水果，奶酪不属于水果，所以它是混进来的那一样。"
+      },
+      {
+        "id": "TJ04-T2",
+        "title": "三个碗里各装着什么",
+        "prompt": "厨房里有三个碗：红碗、蓝碗、黄碗，分别装着苹果、香蕉和奶酪。请根据线索想一想，黄碗里装的是什么？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "红碗里装的不是奶酪。",
+              "蓝碗里装的不是苹果，也不是奶酪。",
+              "每个碗里只装一样东西，苹果、香蕉、奶酪各一个。"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "apple",
+            "label": "苹果 🍎",
+            "distractorPurpose": "苹果应该在红碗里"
+          },
+          {
+            "id": "banana",
+            "label": "香蕉 🍌",
+            "distractorPurpose": "香蕉应该在蓝碗里"
+          },
+          {
+            "id": "cheese",
+            "label": "奶酪 🧀"
+          }
+        ],
+        "validAnswers": ["cheese"],
+        "hint": "先看蓝碗：既不是苹果也不是奶酪，那它只能装什么？确定了蓝碗，再排除红碗。",
+        "concreteTip": "蓝碗不是苹果也不是奶酪 → 蓝碗是香蕉；红碗不是奶酪，也不能是香蕉 → 红碗是苹果；剩下黄碗就是奶酪。",
+        "successMessage": "小侦探太厉害了！你一步一步排除了不可能的答案！",
+        "explanation": "蓝碗只能装香蕉；红碗不能装奶酪，又不能装香蕉，所以红碗装苹果；剩下的黄碗里装的就是奶酪。"
+      },
+      {
+        "id": "TJ04-T3",
+        "title": "哪一样不是蔬菜",
+        "prompt": "杰瑞把蔬菜筐也撞翻啦！萝卜、西兰花、番茄里混进了一样别的东西，请把它找出来。",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": ["🥕", "🥦", "🍅", "🧀"],
+            "groupBy": 4
+          }
+        },
+        "options": [
+          {
+            "id": "carrot",
+            "label": "胡萝卜 🥕",
+            "distractorPurpose": "胡萝卜是蔬菜"
+          },
+          {
+            "id": "broccoli",
+            "label": "西兰花 🥦",
+            "distractorPurpose": "西兰花是蔬菜"
+          },
+          {
+            "id": "tomato",
+            "label": "番茄 🍅",
+            "distractorPurpose": "番茄常被当作蔬菜做菜"
+          },
+          {
+            "id": "cheese",
+            "label": "奶酪 🧀"
+          }
+        ],
+        "validAnswers": ["cheese"],
+        "hint": "胡萝卜、西兰花和番茄都是蔬菜，奶酪是用牛奶做的，不属于蔬菜哦。",
+        "concreteTip": "把属于蔬菜的放在一边，剩下的那一样就是混进来的奶酪。",
+        "successMessage": "整理得又快又准！蔬菜筐里再也没有奶酪啦！",
+        "explanation": "胡萝卜、西兰花和番茄都属于蔬菜，奶酪不是蔬菜，所以应该把奶酪拿出去。"
+      },
+      {
+        "id": "TJ04-T4",
+        "title": "迁移挑战：三角形奶酪藏在哪个抽屉",
+        "prompt": "杰瑞把三块不同形状的奶酪藏进了上、中、下三个抽屉。请根据线索推理：三角形的奶酪在哪个抽屉里？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "三块奶酪分别是：圆形、三角形、正方形，每个抽屉只放一块。",
+              "上面抽屉里不是圆形奶酪。",
+              "中间抽屉里不是三角形奶酪。",
+              "下面抽屉里是圆形奶酪。"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "top",
+            "label": "上面抽屉"
+          },
+          {
+            "id": "middle",
+            "label": "中间抽屉",
+            "distractorPurpose": "中间抽屉不能放三角形"
+          },
+          {
+            "id": "bottom",
+            "label": "下面抽屉",
+            "distractorPurpose": "下面抽屉已经放了圆形"
+          }
+        ],
+        "validAnswers": ["top"],
+        "hint": "下面已经确定是圆形。三角形只能在上面和中间里面选，可是中间说“不是三角形”，那三角形只能在？",
+        "concreteTip": "下面=圆形；中间不是三角形，也不能是圆形 → 中间=正方形；剩下上面就是三角形。",
+        "successMessage": "推理得太精彩了！你像真正的小侦探一样找到了三角形奶酪！",
+        "explanation": "下面抽屉是圆形；剩下三角形和正方形分给上面和中间。中间不是三角形，所以中间是正方形；上面抽屉里就是三角形的奶酪。"
+      }
+    ]
+  },
+  {
+    "id": "TJ05",
+    "code": "TJ05",
+    "moduleId": "life",
+    "stage": 3,
+    "week": 12,
+    "order": 5,
+    "title": "陷阱设计师",
+    "subtitle": "进阶迷宫与路线对比",
+    "story": "汤姆想了新办法，在厨房里布置了更多障碍！杰瑞请你当“陷阱设计师”：用纸箱和香奶酪设计巧妙机关，比一比不同路线，找出最安全、步数更少的方案吧！",
+    "mascot": "🐭",
+    "learningGoal": "在更复杂的地图中比较多条路线的安全性与长短，灵活组合遮挡与诱饵，并尝试发现同一关卡的多种解法。",
+    "reflectionPrompt": "设计陷阱的时候，你是怎么判断哪条路线更安全、哪条路线更短的？换个道具位置还能不能通关？",
+    "estimatedMinutes": 15,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_tj_trap_blueprint",
+      "name": "陷阱设计图",
+      "emoji": "🗺️"
+    },
+    "tasks": [
+      {
+        "id": "TJ05-T1",
+        "title": "比一比两条路线",
+        "prompt": "杰瑞画了两条回洞路线：路线 A 只要 6 步，但会穿过黄色警戒区；路线 B 要 8 步，但全程都在安全区。哪条路线更安全？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "路线 A：一共 6 步，会经过 2 格黄色警戒区。",
+              "路线 B：一共 8 步，全程都在绿色安全区。",
+              "安全回洞比步数少更重要，不能被汤姆看到。"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "route_a",
+            "label": "路线 A，因为步数更少",
+            "distractorPurpose": "只比较步数，忽略安全"
+          },
+          {
+            "id": "route_b",
+            "label": "路线 B，因为全程安全"
+          },
+          {
+            "id": "both",
+            "label": "两条都一样安全",
+            "distractorPurpose": "没有注意警戒区"
+          }
+        ],
+        "validAnswers": ["route_b"],
+        "hint": "路线短虽然好，但安全回洞更重要。路线 A 会经过汤姆的黄色警戒区哦！",
+        "concreteTip": "路线 A 有 2 格在警戒区，会被汤姆发现；路线 B 虽然多走 2 步，但每一格都安全。",
+        "successMessage": "分析得真全面！先保证安全，再考虑步数！",
+        "explanation": "路线 A 虽然短，但经过警戒区会被汤姆发现；路线 B 全程在安全区，虽然多走 2 步，却是能安全回洞的路线。"
+      },
+      {
+        "id": "TJ05-T2",
+        "title": "四块奶酪大机关",
+        "prompt": "5×5 厨房里有 4 块奶酪！汤姆抬头盯着上方的奶酪，请你设计机关，让杰瑞收齐全部 4 块奶酪再安全回到老鼠洞。",
+        "engine": "chase-maze",
+        "difficulty": 3,
+        "rows": 5,
+        "cols": 5,
+        "start": { "r": 4, "c": 0 },
+        "goal": { "r": 0, "c": 4 },
+        "tom": { "r": 2, "c": 2 },
+        "baseDir": "up",
+        "sight": 2,
+        "walls": [{ "r": 3, "c": 1 }, { "r": 1, "c": 3 }],
+        "cheeses": [{ "r": 1, "c": 0 }, { "r": 0, "c": 2 }, { "r": 2, "c": 4 }, { "r": 3, "c": 2 }],
+        "inventory": ["box", "bait"],
+        "hint": "汤姆上面第 1 格就是挡住视线的关键位置；把香奶酪放到汤姆左边或右边，也能让它的视线转开。",
+        "hintText": "4 块奶酪一个都不能少！先放纸箱在汤姆正上方挡住视线，或者把香奶酪放到汤姆左边、右边引他转头，再规划收奶酪的顺序。",
+        "parentQ": "这关有 4 块奶酪，你是先收哪一块的？为什么先收那一块更安全？",
+        "concreteTip": "先解决被汤姆盯住的那块奶酪，再把剩下的奶酪按位置分成两片，一片一片收完回洞。",
+        "successMessage": "太了不起了！4 块奶酪全部收齐，你这个陷阱设计师真专业！",
+        "explanation": "先观察汤姆向上的视线，用纸箱截断视线或用香奶酪让它转身；安全后再规划经过每块奶酪的路线，就能全部收集并回到老鼠洞。"
+      },
+      {
+        "id": "TJ05-T3",
+        "title": "走廊关卡：只能从警戒区穿过",
+        "prompt": "这条走廊被墙挡住了，去楼上的唯一通道就在汤姆面前的警戒区里！快想想办法，让杰瑞安全穿过走廊并收齐 4 块奶酪。",
+        "engine": "chase-maze",
+        "difficulty": 3,
+        "rows": 5,
+        "cols": 5,
+        "start": { "r": 4, "c": 4 },
+        "goal": { "r": 0, "c": 0 },
+        "tom": { "r": 2, "c": 1 },
+        "baseDir": "right",
+        "sight": 2,
+        "walls": [{ "r": 1, "c": 1 }, { "r": 3, "c": 0 }, { "r": 2, "c": 0 }, { "r": 2, "c": 4 }],
+        "cheeses": [{ "r": 4, "c": 0 }, { "r": 0, "c": 2 }, { "r": 1, "c": 4 }, { "r": 3, "c": 1 }],
+        "inventory": ["box", "bait"],
+        "hint": "汤姆面朝右边，正盯着走廊。把纸箱放在它右边第 1 格可以截断视线，或者把香奶酪放在它正上方/正下方让它转头。",
+        "hintText": "墙上只留了汤姆面前的通道！在汤姆右边第 1 格放纸箱截断视线（纸箱挡住后面那格仍然安全），或者把香奶酪放在同一列上方，让汤姆抬头！",
+        "parentQ": "纸箱放在汤姆旁边时，汤姆的视线还能看到更远的格子吗？你能指着棋盘解释吗？",
+        "concreteTip": "纸箱像一面小墙，汤姆的视线一碰到纸箱就停住了；香奶酪在汤姆同一列时，汤姆会扭头向上或向下看。",
+        "successMessage": "哇！你发现了“截断视线”的关键位置，太机智了！",
+        "explanation": "汤姆向右看 2 格本来是警戒区，把纸箱放在它右边第 1 格后视线被挡住，右边第 2 格就安全了；把香奶酪放在它同一列上方，汤姆转头向上，走廊也安全了。"
+      },
+      {
+        "id": "TJ05-T4",
+        "title": "迁移挑战：双机关大迷宫",
+        "prompt": "最后的 5×5 大迷宫来啦！汤姆守在中间偏右，只有一条窄路通往楼上的老鼠洞，还有 3 块奶酪要收集。请把前面的本领都用上，设计一条安全路线！",
+        "engine": "chase-maze",
+        "difficulty": 3,
+        "isTransfer": true,
+        "rows": 5,
+        "cols": 5,
+        "start": { "r": 4, "c": 0 },
+        "goal": { "r": 0, "c": 0 },
+        "tom": { "r": 1, "c": 2 },
+        "baseDir": "left",
+        "sight": 2,
+        "walls": [
+          { "r": 2, "c": 1 },
+          { "r": 2, "c": 2 },
+          { "r": 2, "c": 3 },
+          { "r": 2, "c": 4 },
+          { "r": 0, "c": 3 },
+          { "r": 1, "c": 4 },
+          { "r": 3, "c": 3 }
+        ],
+        "cheeses": [{ "r": 4, "c": 2 }, { "r": 3, "c": 1 }, { "r": 3, "c": 4 }],
+        "inventory": ["box", "bait"],
+        "hint": "先把楼下的 3 块奶酪收齐，再想办法通过左边那条窄路。汤姆正朝左看，纸箱放在它左边第 1 格能挡住视线，香奶酪放在它上方也能引开它。",
+        "hintText": "楼下收完奶酪后，唯一上楼的路经过汤姆的警戒区：把纸箱放在汤姆左边第 1 格截断视线，或者把香奶酪放在汤姆同一列上方，让汤姆抬头看！",
+        "parentQ": "如果先上楼再下楼收奶酪，和先在楼下收完再上楼，有什么不同？",
+        "concreteTip": "先观察哪一格被盯住，再找哪一格放纸箱能挡住汤姆的视线，最后再走路线。",
+        "successMessage": "太厉害了！你用前面学到的所有本领完成了终极陷阱设计！",
+        "explanation": "汤姆朝左看 2 格覆盖左边的上楼通道。把纸箱放在汤姆左边第 1 格会截断视线、让通道安全；把香奶酪放在同一列上方会让汤姆抬头，也同样能通过。收齐奶酪再回洞就完成啦！"
+      }
+    ]
+  },
+  {
+    "id": "TJ06",
+    "code": "TJ06",
+    "moduleId": "life",
+    "stage": 3,
+    "week": 12,
+    "order": 6,
+    "title": "杰瑞的秘密图案",
+    "subtitle": "规律识别与创造",
+    "story": "杰瑞每天晚上都会用小奶酪、小星星摆出一串只有自己知道的秘密图案，用来记住回家的路。今天它想请你也来当图案设计师，找出规律、修好图案，再创造一条属于自己的秘密密码！",
+    "mascot": "🐭",
+    "learningGoal": "识别并延续 AB、AAB、ABC 等重复规律，发现被破坏的规律并进行修复，还能自己创造有规律的图案。",
+    "reflectionPrompt": "你创造的秘密图案是按几个一组重复的？你能大声念出你的规律让爸爸妈妈猜一猜吗？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_tj_secret_pattern",
+      "name": "秘密图案灯",
+      "emoji": "🎇"
+    },
+    "tasks": [
+      {
+        "id": "TJ06-T1",
+        "title": "补全奶酪星星秘密图案 (AAB)",
+        "prompt": "杰瑞摆的图案是“奶酪、星星、星星”不断重复。请把最后两个空位补完整！",
+        "engine": "sort-order",
+        "difficulty": 1,
+        "mode": "fill-blanks",
+        "tokens": [
+          { "id": "cheese", "label": "奶酪", "emoji": "🧀" },
+          { "id": "star", "label": "星星", "emoji": "⭐" }
+        ],
+        "slots": [
+          { "id": "s1", "fixedTokenId": "cheese" },
+          { "id": "s2", "fixedTokenId": "star" },
+          { "id": "s3", "fixedTokenId": "star" },
+          { "id": "s4", "fixedTokenId": "cheese" },
+          { "id": "s5", "expectedTokenIds": ["star"] },
+          { "id": "s6", "expectedTokenIds": ["star"] }
+        ],
+        "hint": "小声念一念：奶酪、星星、星星，奶酪、星星、……每一组都是 1 块奶酪加 2 颗星星。",
+        "concreteTip": "第一组是“奶酪、星星、星星”，第二组也要一样，所以后面接星星、星星。",
+        "successMessage": "规律找得真准！奶酪星星秘密图案补完整啦！",
+        "explanation": "规律是“奶酪、星星、星星”每 3 个一组重复出现，所以奶酪后面应该接星星、星星。"
+      },
+      {
+        "id": "TJ06-T2",
+        "title": "修复被踩乱的秘密图案 (AB)",
+        "prompt": "汤姆一脚踩乱了杰瑞的“奶酪、星星”交替图案！有一格放错了，请找出错误的那一格，再换成正确的图案。",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "fix-one",
+        "tokens": [
+          { "id": "cheese", "label": "奶酪", "emoji": "🧀" },
+          { "id": "star", "label": "星星", "emoji": "⭐" }
+        ],
+        "sequence": ["cheese", "star", "cheese", "cheese", "cheese", "star"],
+        "brokenIndex": 3,
+        "expectedReplacementIds": ["star"],
+        "hint": "从左往右念：奶酪、星星、奶酪、奶酪、奶酪、星星……哪里听起来怪怪的？",
+        "concreteTip": "原本应该是奶酪、星星、奶酪、星星、奶酪、星星，第 4 格放成奶酪了，把它换成星星。",
+        "successMessage": "修好啦！秘密图案又变得整整齐齐！",
+        "explanation": "“奶酪、星星”两个一组交替出现，第 4 格应该是星星，换好之后就是奶酪、星星、奶酪、星星、奶酪、星星。"
+      },
+      {
+        "id": "TJ06-T3",
+        "title": "创造你的秘密图案",
+        "prompt": "现在轮到你当设计师！用奶酪、星星、月亮和杰瑞，至少摆出 6 个有规律的秘密图案，让汤姆怎么猜也猜不透。",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "create-pattern",
+        "minPatternLength": 6,
+        "tokens": [
+          { "id": "cheese", "label": "奶酪", "emoji": "🧀" },
+          { "id": "star", "label": "星星", "emoji": "⭐" },
+          { "id": "moon", "label": "月亮", "emoji": "🌙" },
+          { "id": "mouse", "label": "杰瑞", "emoji": "🐭" }
+        ],
+        "hint": "可以试试 2 个一组的“奶酪、星星、奶酪、星星”，或者 3 个一组的“奶酪、月亮、杰瑞”重复两遍！",
+        "concreteTip": "先想好一组有规律的图案，再把这组完整地重复一次，至少摆满 6 个。",
+        "successMessage": "哇！你创造的秘密图案太有创意了！",
+        "explanation": "只要同一组图案按顺序重复出现（比如 AB、AAB 或 ABC），就是一条可以让别人猜出来的秘密规律。"
+      },
+      {
+        "id": "TJ06-T4",
+        "title": "迁移挑战：三元素秘密路灯 (ABC)",
+        "prompt": "最后一条秘密小路需要“奶酪、星星、月亮”三个一组不断重复。前面已经摆好了四个，请把最后两个补完整！",
+        "engine": "sort-order",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "fill-blanks",
+        "tokens": [
+          { "id": "cheese", "label": "奶酪", "emoji": "🧀" },
+          { "id": "star", "label": "星星", "emoji": "⭐" },
+          { "id": "moon", "label": "月亮", "emoji": "🌙" }
+        ],
+        "slots": [
+          { "id": "s1", "fixedTokenId": "cheese" },
+          { "id": "s2", "fixedTokenId": "star" },
+          { "id": "s3", "fixedTokenId": "moon" },
+          { "id": "s4", "fixedTokenId": "cheese" },
+          { "id": "s5", "expectedTokenIds": ["star"] },
+          { "id": "s6", "expectedTokenIds": ["moon"] }
+        ],
+        "hint": "三个一组：奶酪、星星、月亮。第一组摆完了，第二组又从头开始：奶酪、星星、……下一个是谁？",
+        "concreteTip": "第一组是奶酪、星星、月亮；第二组也要按同样顺序，所以奶酪后面接星星，再接月亮。",
+        "successMessage": "太棒了！你把两元素的规律本领用到了三元素规律上！",
+        "explanation": "规律是“奶酪、星星、月亮”每 3 个一组重复，第二组从奶酪重新开始，所以后面依次是星星、月亮。"
+      }
+    ]
+  }
+]

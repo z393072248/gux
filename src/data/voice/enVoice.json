@@ -3794,6 +3794,414 @@
           }
         }
       }
+    },
+    "TJ01": {
+      "story": {
+        "text": "Welcome to Jerry's happy kitchen! Let's count and share yummy cheese together!",
+        "audio": "./audio/en/TJ01_story.mp3"
+      },
+      "reflect": {
+        "text": "When you count cheese, how do you make sure you don't miss any or count one twice?",
+        "audio": "./audio/en/TJ01_reflect.mp3"
+      },
+      "tasks": {
+        "TJ01-T1": {
+          "prompt": {
+            "text": "Look at the row of cheese in the kitchen. Count from left to right. How many pieces of cheese are there?",
+            "audio": "./audio/en/TJ01-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Point to each cheese and count slowly, one by one.",
+            "audio": "./audio/en/TJ01-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Great counting! There are seven pieces of cheese!",
+            "audio": "./audio/en/TJ01-T1_success.mp3"
+          }
+        },
+        "TJ01-T2": {
+          "prompt": {
+            "text": "Jerry has seven pieces of cheese. Put four in the blue jar and three in the red jar.",
+            "audio": "./audio/en/TJ01-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Put four cheese in the blue jar first. Then put the rest in the red jar.",
+            "audio": "./audio/en/TJ01-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Perfect share! Four in the blue jar and three in the red jar!",
+            "audio": "./audio/en/TJ01-T2_success.mp3"
+          }
+        },
+        "TJ01-T3": {
+          "prompt": {
+            "text": "Jerry has three pieces of cheese in his bag, and he finds four more. How many pieces does he have now?",
+            "audio": "./audio/en/TJ01-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Start with three, and count on four more: four, five, six, seven.",
+            "audio": "./audio/en/TJ01-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Three plus four makes seven pieces of cheese!",
+            "audio": "./audio/en/TJ01-T3_success.mp3"
+          }
+        },
+        "TJ01-T4": {
+          "prompt": {
+            "text": "Now there are eight pieces of cheese. Put five in the basket and three on the picnic cloth.",
+            "audio": "./audio/en/TJ01-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Count five cheese into the basket, then put all the rest on the cloth.",
+            "audio": "./audio/en/TJ01-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Wonderful! Five and three make eight pieces of cheese!",
+            "audio": "./audio/en/TJ01-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "TJ02": {
+      "story": {
+        "text": "Oh no, Tom is guarding the kitchen! Don't worry. Let's help Jerry hide with a box or lure Tom with yummy cheese!",
+        "audio": "./audio/en/TJ02_story.mp3"
+      },
+      "reflect": {
+        "text": "Did you block Tom's eyes with a box, or did you lure him away with cheese? Why did it work?",
+        "audio": "./audio/en/TJ02_reflect.mp3"
+      },
+      "tasks": {
+        "TJ02-T1": {
+          "prompt": {
+            "text": "Tom is facing left and can see two squares ahead. Jerry's cheese is one square to Tom's left. What will happen if Jerry walks there?",
+            "audio": "./audio/en/TJ02-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Look for the yellow warning squares in front of Tom. The cheese is inside them.",
+            "audio": "./audio/en/TJ02-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Great observation! Tom is watching that cheese!",
+            "audio": "./audio/en/TJ02-T1_success.mp3"
+          }
+        },
+        "TJ02-T2": {
+          "prompt": {
+            "text": "Help Jerry collect two pieces of cheese and reach the mouse hole. Place the box to block Tom's sight, or place the cheese bait to turn Tom's head.",
+            "audio": "./audio/en/TJ02-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Try putting the box right next to Tom to block his view, or put the cheese bait below Tom.",
+            "audio": "./audio/en/TJ02-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Clever! Jerry got all the cheese and ran home safely!",
+            "audio": "./audio/en/TJ02-T2_success.mp3"
+          }
+        },
+        "TJ02-T3": {
+          "prompt": {
+            "text": "There are three pieces of cheese in the living room. Use the box or the cheese bait to make a safe path for Jerry.",
+            "audio": "./audio/en/TJ02-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Tom is watching the cheese on his left. Block his view with the box, or lure him to look right or down.",
+            "audio": "./audio/en/TJ02-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Amazing! You found a safe path and collected all three pieces!",
+            "audio": "./audio/en/TJ02-T3_success.mp3"
+          }
+        },
+        "TJ02-T4": {
+          "prompt": {
+            "text": "Welcome to the midnight kitchen! Tom is looking up. Design a safe route, collect all three pieces of cheese, and reach the mouse hole.",
+            "audio": "./audio/en/TJ02-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Put the box right above Tom to block his sight, or put the cheese bait to his left, right, or below.",
+            "audio": "./audio/en/TJ02-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Fantastic! You designed the route all by yourself!",
+            "audio": "./audio/en/TJ02-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "TJ03": {
+      "story": {
+        "text": "Jerry's friend Tuffy is here! Let's share the cheese fairly and discover different ways to split it.",
+        "audio": "./audio/en/TJ03_story.mp3"
+      },
+      "reflect": {
+        "text": "When you split eight pieces of cheese between two plates, what happens when one plate gets one more?",
+        "audio": "./audio/en/TJ03_reflect.mp3"
+      },
+      "tasks": {
+        "TJ03-T1": {
+          "prompt": {
+            "text": "Jerry and Tuffy have six pieces of cheese. Share them fairly so each plate gets three.",
+            "audio": "./audio/en/TJ03-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Give three pieces to Jerry's plate, then three pieces to Tuffy's plate.",
+            "audio": "./audio/en/TJ03-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Fair share! Each little mouse gets three pieces!",
+            "audio": "./audio/en/TJ03-T1_success.mp3"
+          }
+        },
+        "TJ03-T2": {
+          "prompt": {
+            "text": "There are eight pieces of cheese. Put them all into two plates, with at least one on each plate. Find two different ways to split them.",
+            "audio": "./audio/en/TJ03-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Try four and four first. Then move one piece to the other plate to make three and five.",
+            "audio": "./audio/en/TJ03-T2_hint.mp3"
+          },
+          "success": {
+            "text": "You found the secret of eight! One less on one side means one more on the other!",
+            "audio": "./audio/en/TJ03-T2_success.mp3"
+          }
+        },
+        "TJ03-T3": {
+          "prompt": {
+            "text": "There are four pieces of cheese for Jerry and Tuffy to share equally. How many does each mouse get?",
+            "audio": "./audio/en/TJ03-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Give one piece to Jerry, one to Tuffy, and keep going until all four are shared.",
+            "audio": "./audio/en/TJ03-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Four shared equally gives two pieces each!",
+            "audio": "./audio/en/TJ03-T3_success.mp3"
+          }
+        },
+        "TJ03-T4": {
+          "prompt": {
+            "text": "Now there are three little mice and nine pieces of cheese. Give each mouse three pieces.",
+            "audio": "./audio/en/TJ03-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Give three pieces to the first mouse, three to the second, and three to the third.",
+            "audio": "./audio/en/TJ03-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Wonderful! Three pieces for each mouse, and all nine pieces are shared!",
+            "audio": "./audio/en/TJ03-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "TJ04": {
+      "story": {
+        "text": "What a funny mess! Tom bumped into the kitchen shelves. Let's be little detectives and sort everything out!",
+        "audio": "./audio/en/TJ04_story.mp3"
+      },
+      "reflect": {
+        "text": "How did you use clues to rule out the wrong answers and find the right one?",
+        "audio": "./audio/en/TJ04_reflect.mp3"
+      },
+      "tasks": {
+        "TJ04-T1": {
+          "prompt": {
+            "text": "Something that is not a fruit fell into the fruit bowl. Look carefully. Which one is not a fruit?",
+            "audio": "./audio/en/TJ04-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Apples, bananas, and grapes are fruits. Cheese is made from milk.",
+            "audio": "./audio/en/TJ04-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Spot on! Cheese is not a fruit!",
+            "audio": "./audio/en/TJ04-T1_success.mp3"
+          }
+        },
+        "TJ04-T2": {
+          "prompt": {
+            "text": "Three bowls hold an apple, a banana, and cheese. The red bowl is not cheese. The blue bowl is neither apple nor cheese. What is in the yellow bowl?",
+            "audio": "./audio/en/TJ04-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "The blue bowl can only hold a banana. Then the red bowl cannot hold cheese, so what is left?",
+            "audio": "./audio/en/TJ04-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Great detective work! The yellow bowl has cheese!",
+            "audio": "./audio/en/TJ04-T2_success.mp3"
+          }
+        },
+        "TJ04-T3": {
+          "prompt": {
+            "text": "Something that is not a vegetable fell into the vegetable basket. Which one is not a vegetable?",
+            "audio": "./audio/en/TJ04-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Carrot, broccoli, and tomato are vegetables. Cheese is made from milk.",
+            "audio": "./audio/en/TJ04-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Well done! Cheese is not a vegetable!",
+            "audio": "./audio/en/TJ04-T3_success.mp3"
+          }
+        },
+        "TJ04-T4": {
+          "prompt": {
+            "text": "Jerry hid three cheeses in the top, middle, and bottom drawers: round, triangle, and square. The top is not round. The middle is not triangle. The bottom is round. Where is the triangle cheese?",
+            "audio": "./audio/en/TJ04-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "The bottom is round. The middle is not triangle, so the middle is square. Where must the triangle be?",
+            "audio": "./audio/en/TJ04-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Brilliant! The triangle cheese is in the top drawer!",
+            "audio": "./audio/en/TJ04-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "TJ05": {
+      "story": {
+        "text": "Tom has a new plan with more obstacles! Be a trap designer with Jerry. Compare the routes and find the safest way home!",
+        "audio": "./audio/en/TJ05_story.mp3"
+      },
+      "reflect": {
+        "text": "How did you decide which route is safer and shorter? Can you solve it again with a different prop?",
+        "audio": "./audio/en/TJ05_reflect.mp3"
+      },
+      "tasks": {
+        "TJ05-T1": {
+          "prompt": {
+            "text": "Route A takes six steps but crosses the yellow warning zone. Route B takes eight steps and stays safe all the way. Which route is safer?",
+            "audio": "./audio/en/TJ05-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "A shorter route is not always better. Route A passes through Tom's warning zone.",
+            "audio": "./audio/en/TJ05-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Great thinking! Stay safe first, then think about steps!",
+            "audio": "./audio/en/TJ05-T1_success.mp3"
+          }
+        },
+        "TJ05-T2": {
+          "prompt": {
+            "text": "There are four pieces of cheese in this five by five kitchen. Tom is looking up. Design a trap so Jerry can collect all four and reach the hole.",
+            "audio": "./audio/en/TJ05-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Place the box right above Tom to block his sight, or put the cheese bait to his left or right to turn his head.",
+            "audio": "./audio/en/TJ05-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Amazing! You collected all four pieces of cheese, chief trap designer!",
+            "audio": "./audio/en/TJ05-T2_success.mp3"
+          }
+        },
+        "TJ05-T3": {
+          "prompt": {
+            "text": "The corridor is blocked, and the only way upstairs goes through Tom's warning zone. Find a clever way for Jerry to pass safely and collect all four cheeses.",
+            "audio": "./audio/en/TJ05-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Put the box in the first square to Tom's right to stop his sight. Or put cheese bait above Tom to make him look up.",
+            "audio": "./audio/en/TJ05-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Wow! You found the key spot to stop Tom's sight!",
+            "audio": "./audio/en/TJ05-T3_success.mp3"
+          }
+        },
+        "TJ05-T4": {
+          "prompt": {
+            "text": "Final maze! Collect the three pieces of cheese below, then find the only safe way upstairs to the mouse hole. Use everything you learned!",
+            "audio": "./audio/en/TJ05-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Tom is looking left along the narrow path. Put the box right next to him on his left to block his view, or put cheese bait above him.",
+            "audio": "./audio/en/TJ05-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Incredible! You used all your trap design skills to finish the final maze!",
+            "audio": "./audio/en/TJ05-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "TJ06": {
+      "story": {
+        "text": "Every night Jerry makes a secret pattern with cheese and stars. Today, let's find the pattern, fix it, and create your own secret code!",
+        "audio": "./audio/en/TJ06_story.mp3"
+      },
+      "reflect": {
+        "text": "How many items repeat in your secret pattern? Can you read it aloud for your family to guess?",
+        "audio": "./audio/en/TJ06_reflect.mp3"
+      },
+      "tasks": {
+        "TJ06-T1": {
+          "prompt": {
+            "text": "Jerry's pattern repeats cheese, star, star. Fill in the last two blank spaces.",
+            "audio": "./audio/en/TJ06-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Say it softly: cheese, star, star, cheese, star... What comes next?",
+            "audio": "./audio/en/TJ06-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Great job! The cheese and star pattern is complete!",
+            "audio": "./audio/en/TJ06-T1_success.mp3"
+          }
+        },
+        "TJ06-T2": {
+          "prompt": {
+            "text": "Tom stepped on Jerry's cheese and star pattern! One piece is in the wrong place. Fix it and make the pattern right again.",
+            "audio": "./audio/en/TJ06-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Read from left to right: cheese, star, cheese, cheese, cheese, star. Where does it sound strange?",
+            "audio": "./audio/en/TJ06-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Fixed it! The secret pattern is neat and tidy again!",
+            "audio": "./audio/en/TJ06-T2_success.mp3"
+          }
+        },
+        "TJ06-T3": {
+          "prompt": {
+            "text": "Now you are the designer! Use cheese, star, moon, and Jerry to make a secret pattern with at least six items. Let Tom try to guess it!",
+            "audio": "./audio/en/TJ06-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Try repeating cheese, star, cheese, star. Or repeat cheese, moon, Jerry twice!",
+            "audio": "./audio/en/TJ06-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Wow! What a creative secret pattern!",
+            "audio": "./audio/en/TJ06-T3_success.mp3"
+          }
+        },
+        "TJ06-T4": {
+          "prompt": {
+            "text": "This secret path repeats cheese, star, moon. Fill in the last two blank spaces.",
+            "audio": "./audio/en/TJ06-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "One group is cheese, star, moon. The second group starts with cheese again. What comes after cheese?",
+            "audio": "./audio/en/TJ06-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Excellent! You used the same pattern skill with three items!",
+            "audio": "./audio/en/TJ06-T4_success.mp3"
+          }
+        }
+      }
     }
   },
   "labs": {

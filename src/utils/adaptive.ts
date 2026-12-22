@@ -91,7 +91,7 @@ export interface AdaptiveTaskPlan {
   modeLabel: string;
 }
 
-const CONCRETE_ENGINES: TaskEngineType[] = ['quantity', 'grid-path', 'shape-puzzle', 'sort-order'];
+const CONCRETE_ENGINES: TaskEngineType[] = ['quantity', 'grid-path', 'shape-puzzle', 'sort-order', 'chase-maze'];
 
 export function buildAdaptiveTaskPlan(
   lesson: Lesson,
@@ -222,6 +222,6 @@ export function getRecommendedLesson(
   return {
     lesson: revisit,
     strategy: 'revisit',
-    reason: `全部 60 节课程都完成啦！可以重新挑战《${revisit.title}》，试试用不同方法并讲出思路。`
+    reason: `全部 ${ordered.length} 节课程都完成啦！可以重新挑战《${revisit.title}》，试试用不同方法并讲出思路。`
   };
 }

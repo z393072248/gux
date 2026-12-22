@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
-Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.1
+Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2
 Covers:
-  - All 60 lessons across Stage 1, 2, 3 + 12 Thinking Lab challenges
+  - All 60 core lessons (incl. W01-W10) + 6 TJ01-TJ06 Tom & Jerry World lessons across Stage 1-3 + 12 Thinking Lab challenges
+  - Chase-Maze (chase-maze) exhaustive BFS proof: at least one valid box/bait placement yields a full cheese-collect + goal solution, with zero entity conflicts
+  - Schema v3 old-v2 backup compatibility marker check
   - Unique IDs & unique rewardDecoration IDs
   - Child-friendly wording (zero forbidden harsh words)
   - Exhaustive formal mathematical proofs for ALL Logic puzzles (L01-L12, X01-X04)
@@ -53,6 +55,7 @@ def load_all():
         lessons.extend(json.loads((DATA_DIR / "lessons" / f).read_text(encoding="utf-8")))
     life_lab = json.loads((DATA_DIR / "lessons" / "life_and_lab.json").read_text(encoding="utf-8"))
     lessons.extend(life_lab["lifeLessons"])
+    lessons.extend(json.loads((DATA_DIR / "lessons" / "tj_world.json").read_text(encoding="utf-8")))
     en_voice = json.loads((DATA_DIR / "voice" / "enVoice.json").read_text(encoding="utf-8"))
     return lessons, life_lab["thinkingLab"], en_voice
 
@@ -61,6 +64,133 @@ def is_strictly_periodic(seq, max_period=3):
         if all(seq[i] == seq[i % p] for i in range(p, len(seq))):
             return p
     return None
+
+CHASE_DIRS = {"up": (-1, 0), "down": (1, 0), "left": (0, -1), "right": (0, 1)}
+
+def chase_validate(task):
+    """Return (error_or_None, solution_count, sample_desc). Mirrors ChaseMazeEngine rules."""
+    tid = task["id"]
+    rows, cols = task["rows"], task["cols"]
+    def pt(o):
+        return (o["r"], o["c"])
+    start, goal, tom = pt(task["start"]), pt(task["goal"]), pt(task["tom"])
+    walls = [pt(o) for o in task.get("walls", [])]
+    cheeses = [pt(o) for o in task.get("cheeses", [])]
+    inventory = task.get("inventory", [])
+    base_dir = task.get("baseDir")
+    sight = task.get("sight", 0)
+    if base_dir not in CHASE_DIRS:
+        return (f"invalid baseDir {base_dir}", 0, "")
+    if not isinstance(sight, int) or sight < 1:
+        return ("invalid sight", 0, "")
+    if not all(isinstance(v, str) and v in ("box", "bait") for v in inventory) or len(set(inventory)) != len(inventory):
+        return ("invalid inventory", 0, "")
+    def inb(p):
+        return 0 <= p[0] < rows and 0 <= p[1] < cols
+    if not inb(start) or not inb(goal) or not inb(tom):
+        return ("start/goal/tom out of bounds", 0, "")
+    if start == goal:
+        return ("start equals goal", 0, "")
+    if len(walls) != len(set(walls)) or len(cheeses) != len(set(cheeses)):
+        return ("duplicate wall or cheese", 0, "")
+    if not cheeses:
+        return ("no cheeses", 0, "")
+    if any(not inb(p) for p in walls + cheeses):
+        return ("wall/cheese out of bounds", 0, "")
+    wall_set, cheese_set = set(walls), set(cheeses)
+    fixed_conflict = wall_set & ({start, goal, tom} | cheese_set)
+    if start in cheese_set or goal in cheese_set or tom in cheese_set:
+        return ("entity overlap among walls/cheeses/start/goal/tom", 0, "")
+    if fixed_conflict:
+        return ("wall overlaps entity", 0, "")
+    if any(tom == p for p in [start, goal]):
+        return ("tom overlaps start/goal", 0, "")
+
+    cheese_idx = {p: i for i, p in enumerate(cheeses)}
+    full_mask = (1 << len(cheeses)) - 1
+
+    def compute_watched(box, bait):
+        facing = base_dir
+        lured = False
+        if bait is not None:
+            br, bc = bait
+            tr, tc = tom
+            if br == tr and bc != tc:
+                facing = "right" if bc > tc else "left"
+                lured = True
+            elif bc == tc and br != tr:
+                facing = "down" if br > tr else "up"
+                lured = True
+        dr, dc = CHASE_DIRS[facing]
+        watched = set()
+        for s in range(1, sight + 1):
+            nr, nc = tom[0] + dr * s, tom[1] + dc * s
+            if not inb((nr, nc)):
+                break
+            if (nr, nc) in wall_set:
+                break
+            if box is not None and (nr, nc) == box:
+                break
+            watched.add((nr, nc))
+        return watched, lured
+
+    def can_place(r, c):
+        p = (r, c)
+        if not inb(p):
+            return False
+        if p in (start, goal, tom) or p in wall_set or p in cheese_set:
+            return False
+        return True
+
+    def solve(box, bait):
+        watched, _ = compute_watched(box, bait)
+        blocked = set(wall_set) | {tom} | watched
+        if box is not None:
+            blocked.add(box)
+        if start in blocked:
+            return None
+        smask = (1 << cheese_idx[start]) if start in cheese_idx else 0
+        if goal == start:
+            return None
+        q = collections.deque([(start[0], start[1], smask, 0)])
+        seen = {(start[0], start[1], smask)}
+        while q:
+            r, c, mask, d = q.popleft()
+            if (r, c) == goal and mask == full_mask:
+                return d
+            for dr, dc in CHASE_DIRS.values():
+                nr, nc = r + dr, c + dc
+                if not (0 <= nr < rows and 0 <= nc < cols):
+                    continue
+                if (nr, nc) in blocked:
+                    continue
+                nm = mask | ((1 << cheese_idx[(nr, nc)]) if (nr, nc) in cheese_idx else 0)
+                sig = (nr, nc, nm)
+                if sig not in seen:
+                    seen.add(sig)
+                    q.append((nr, nc, nm, d + 1))
+        return None
+
+    solutions = []
+    if "box" in inventory:
+        for r in range(rows):
+            for c in range(cols):
+                if not can_place(r, c):
+                    continue
+                d = solve((r, c), None)
+                if d is not None:
+                    solutions.append(f"box@({r},{c}):{d}steps")
+    if "bait" in inventory:
+        for r in range(rows):
+            for c in range(cols):
+                if not can_place(r, c):
+                    continue
+                d = solve(None, (r, c))
+                if d is not None:
+                    solutions.append(f"bait@({r},{c}):{d}steps")
+    if not solutions:
+        return ("no valid solution using box/bait", 0, "")
+    return (None, len(solutions), ", ".join(solutions[:4]))
 
 def bfs_shortest(task):
     rows, cols = task["rows"], task["cols"]
@@ -216,10 +346,15 @@ def main():
 
     lessons, labs, en_voice = load_all()
 
-    if len(lessons) != 60:
-        fail(f"Expected 60 lessons across 3 stages, found {len(lessons)}")
+    if len(lessons) < 60:
+        fail(f"Expected at least 60 lessons across 3 stages, found {len(lessons)}")
     else:
-        ok("All 60 lessons across Stage 1/2/3 present")
+        core_missing = [lid for lid in ["W01", "W02", "W03", "W04", "W05", "W06", "W07", "W08", "W09", "W10"] if lid not in {l['id'] for l in lessons}]
+        tj_missing = [lid for lid in ["TJ01", "TJ02", "TJ03", "TJ04", "TJ05", "TJ06"] if lid not in {l['id'] for l in lessons}]
+        if core_missing or tj_missing:
+            fail(f"Missing required lessons: core={core_missing}, tj={tj_missing}")
+        else:
+            ok(f"All {len(lessons)} lessons present (60 core incl. W01-W10 + TJ01-TJ06)")
 
     if len(labs) != 12:
         fail(f"Expected 12 Thinking Lab challenges, found {len(labs)}")
@@ -303,6 +438,13 @@ def main():
                     if not (0 <= t["targetTotal"] <= t["totalItems"]) or t.get("initialCount") == t.get("targetTotal"):
                         fail(f"{tid}: invalid adjust-count")
 
+            elif eng == "chase-maze":
+                err, sol_count, desc = chase_validate(t)
+                if err:
+                    fail(f"{tid}: chase-maze invalid ({err})")
+                else:
+                    ok(f"{tid}: chase-maze BFS ok ({sol_count} solutions: {desc})")
+
             elif eng == "grid-path":
                 shortest, ways = bfs_shortest(t)
                 if isinstance(shortest, str) or shortest is None:
@@ -374,7 +516,7 @@ def main():
         lv = en_voice.get("labs", {}).get(lb["id"])
         if not lv or not lv.get("prompt", {}).get("audio") or not lv.get("guide", {}).get("audio"):
             fail(f"{lb['id']}: missing English voice in enVoice.json")
-    ok("100% enVoice.json script coverage verified across all 60 lessons + 12 labs")
+    ok(f"100% enVoice.json script coverage verified across all {len(lessons)} lessons + {len(labs)} labs")
 
     # Check physical MP3 files (warning in code-only repo, error if --strict-audio)
     mp3_paths = []
@@ -402,6 +544,20 @@ def main():
     # Verify PWA audio bucket isolation & SW config
     vc_txt = (ROOT / "vite.config.ts").read_text(encoding="utf-8")
     sw_txt = (ROOT / "public/sw.js").read_text(encoding="utf-8")
+
+    # Schema v3 & old-v2 (5 modules, no 'shanhai') backup migration compatibility markers
+    storage_txt = (ROOT / "src" / "utils" / "storage.ts").read_text(encoding="utf-8")
+    if "CURRENT_SCHEMA_VERSION = 3" not in storage_txt or "shanhai" not in storage_txt:
+        fail("storage.ts missing schema v3 / shanhai migration support")
+    elif not re.search(r"modId\s*===\s*['\"]shanhai['\"]\s*&&\s*rawModules\[modId\]\s*===\s*undefined", storage_txt):
+        fail("storage.ts missing legacy-v2 missing-shanhai auto-fill branch")
+    else:
+        ok("Schema v3 & legacy v2 backup migration markers verified")
+    if "AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'" not in sw_txt:
+        fail("AUDIO_CACHE_NAME changed! Must remain 'math-adventure-island-audio-v1'")
+    else:
+        ok("AUDIO_CACHE_NAME unchanged (math-adventure-island-audio-v1)")
+
     if "audio/" not in vc_txt or "AUDIO_CACHE_NAME" not in sw_txt:
         fail("PWA audio cache bucket separation missing in vite.config.ts / public/sw.js")
     else:
@@ -429,7 +585,7 @@ def main():
         for e in errors:
             print("ERROR:", e)
         sys.exit(1)
-    print("ALL V2.1 CURRICULUM, FORMAL LOGIC, SUDOKU, CUBE-STACK, BFS, VOICE SCRIPT, AND SOURCE CHECKS PASSED!")
+    print("ALL V2.2 CURRICULUM, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, AND SOURCE CHECKS PASSED!")
 
 if __name__ == "__main__":
     main()

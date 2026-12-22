@@ -12,16 +12,17 @@ import {
 } from '../types/curriculum';
 
 const STORAGE_KEY = 'math_adventure_island_v1';
-export const CURRENT_SCHEMA_VERSION = 2;
+export const CURRENT_SCHEMA_VERSION = 3;
 
-const VALID_MODULES: ModuleId[] = ['number', 'pattern', 'logic', 'space', 'life'];
+const VALID_MODULES: ModuleId[] = ['number', 'pattern', 'logic', 'space', 'life', 'shanhai'];
 const VALID_ENGINES: TaskEngineType[] = [
   'choice',
   'quantity',
   'sort-order',
   'shape-puzzle',
   'grid-path',
-  'thinking-lab'
+  'thinking-lab',
+  'chase-maze'
 ];
 const VALID_TRANSFER_STATUSES: TransferStatus[] = ['passed', 'needs-practice', 'not-tested'];
 const VALID_EXPRESSION_LEVELS: ExpressionLevel[] = ['explained', 'demonstrated', 'guided', 'skipped'];
@@ -71,7 +72,8 @@ export function createDefaultProgress(): AppProgressData {
       pattern: createDefaultModuleState(),
       logic: createDefaultModuleState(),
       space: createDefaultModuleState(),
-      life: createDefaultModuleState()
+      life: createDefaultModuleState(),
+      shanhai: createDefaultModuleState()
     },
     lessonHistory: [],
     labNotes: [],
@@ -319,6 +321,12 @@ export function validateAndMigrateProgress(
   const rawModules = isRecord(input.moduleStates) ? input.moduleStates : {};
   const mergedModules = { ...base.moduleStates };
   for (const modId of VALID_MODULES) {
+    // V2.2 存档迁移：旧版 v2（仅 5 模块）备份缺少 shanhai 时自动补齐默认空状态，
+    // 不拒绝旧备份导入；其余模块缺失仍按严格模式报错，shanhai 若存在但结构非法也照常报错。
+    if (modId === 'shanhai' && rawModules[modId] === undefined) {
+      mergedModules[modId] = createDefaultModuleState();
+      continue;
+    }
     const res = validateModuleState(rawModules[modId], modId, strict);
     if (!res.ok) return res;
     mergedModules[modId] = res.value;

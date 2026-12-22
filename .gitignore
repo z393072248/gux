@@ -18,6 +18,9 @@ Thumbs.db
 .env*
 !.env.example
 
+# Optional local-only custom character skins (never commit third-party assets)
+public/custom-skins/
+
 # Logs
 *.log
 npm-debug.log*
