@@ -1,0 +1,488 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { AppProgressData, CurriculumStage, Lesson, ModuleMeta, ThinkingLabTask } from '../../types/curriculum';
+import { LEVEL_LABELS, RecommendationResult } from '../../utils/adaptive';
+import { exportProgressJson, parseImportedProgress } from '../../utils/storage';
+import {
+  AudioCacheProgress,
+  getAudioCacheStats,
+  isAudioCacheSupported,
+  precacheAllEnglishAudio
+} from '../../utils/audioCache';
+
+interface ParentPanelProps {
+  modules: ModuleMeta[];
+  allLessons: Lesson[];
+  labChallenges: ThinkingLabTask[];
+  progress: AppProgressData;
+  recommendation: RecommendationResult;
+  onUpdateDailyMinutes: (mins: number) => void;
+  onSelectLesson: (lesson: Lesson) => void;
+  onSelectLab: (challenge: ThinkingLabTask) => void;
+  onImportProgress: (data: AppProgressData) => void;
+  onResetProgress: () => void;
+  onClose: () => void;
+}
+
+const STAGE_META: Array<{ id: CurriculumStage; label: string; weeks: number[]; desc: string }> = [
+  { id: 1, label: '第 1 阶段 · 启蒙（第 1–4 周）', weeks: [1, 2, 3, 4], desc: '10以内数感、一维规律、双条件逻辑、方向对称与整点' },
+  { id: 2, label: '第 2 阶段 · 进阶（第 5–8 周）', weeks: [5, 6, 7, 8], desc: '20以内凑十数位、二维规律、逻辑表格、旋转拼图与立体方块' },
+  { id: 3, label: '第 3 阶段 · 跃升（第 9–12 周）', weeks: [9, 10, 11, 12], desc: '百数表未知数、4×4数独、重叠计数、图形分割与周期余数' }
+];
+
+export const ParentPanel: React.FC<ParentPanelProps> = ({
+  modules,
+  allLessons,
+  labChallenges,
+  progress,
+  recommendation,
+  onUpdateDailyMinutes,
+  onSelectLesson,
+  onSelectLab,
+  onImportProgress,
+  onResetProgress,
+  onClose
+}) => {
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [importNotice, setImportNotice] = useState<string | null>(null);
+  const [resetStep, setResetStep] = useState<0 | 1>(0);
+  const [activeTab, setActiveTab] = useState<'overview' | 'lessons' | 'history' | 'data'>('overview');
+  const [selectedStage, setSelectedStage] = useState<CurriculumStage>(1);
+  const [audioStats, setAudioStats] = useState<{ cached: number; total: number } | null>(null);
+  const [cachingProgress, setCachingProgress] = useState<AudioCacheProgress | null>(null);
+  const [isCachingAudio, setIsCachingAudio] = useState(false);
+
+  useEffect(() => {
+    if (activeTab === 'data') {
+      void getAudioCacheStats().then((st) => setAudioStats(st));
+    }
+  }, [activeTab]);
+
+  const totalIndependent = progress.lessonHistory.reduce((acc, h) => acc + h.independentTasks, 0);
+  const totalHinted = progress.lessonHistory.reduce((acc, h) => acc + h.hintedTasks, 0);
+  const totalMulti = progress.lessonHistory.reduce((acc, h) => acc + h.multiAttemptTasks, 0);
+  const totalCompletedTasks = progress.lessonHistory.reduce((acc, h) => acc + h.totalTasks, 0);
+
+  // V2.1 🌱 近期思维观察小结：只做温和的观察描述，不打分、不评级
+  const recentHistory = progress.lessonHistory.slice(0, 12);
+  const moduleCounts = new Map<string, number>();
+  recentHistory.forEach((h) => {
+    moduleCounts.set(h.moduleId, (moduleCounts.get(h.moduleId) || 0) + 1);
+  });
+  const topModuleEntry = [...moduleCounts.entries()].sort((a, b) => b[1] - a[1])[0];
+  const topModule = topModuleEntry ? modules.find((m) => m.id === topModuleEntry[0]) || null : null;
+  const topModuleCount = topModuleEntry ? topModuleEntry[1] : 0;
+  const recentTasks = recentHistory.reduce((s, h) => s + h.totalTasks, 0);
+  const recentIndependent = recentHistory.reduce((s, h) => s + h.independentTasks, 0);
+  const independentPct = recentTasks > 0 ? Math.round((recentIndependent / recentTasks) * 100) : null;
+  const recentTransfers = recentHistory.filter((h) => h.transferStatus !== 'not-tested');
+  const transferPassed = recentTransfers.filter((h) => h.transferStatus === 'passed').length;
+  const transferGrowing = recentTransfers.length - transferPassed;
+  const labMethodTotal = progress.labNotes.reduce((s, n) => s + (n.methodsTried || 0), 0);
+  const recentExpressions = [
+    ...progress.lessonHistory
+      .filter((h) => h.expressionNote && h.expressionNote.trim())
+      .slice(0, 2)
+      .map((h) => ({ text: h.expressionNote!.trim(), from: h.lessonTitle })),
+    ...progress.labNotes
+      .filter((n) => n.childSummary && n.childSummary.trim())
+      .slice(0, 1)
+      .map((n) => ({ text: n.childSummary.trim(), from: n.challengeTitle }))
+  ].slice(0, 2);
+  const hasAnyObservation = progress.lessonHistory.length > 0 || progress.labNotes.length > 0;
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const res = parseImportedProgress(String(reader.result || ''));
+      if (res.ok) {
+        onImportProgress(res.data);
+        setImportNotice('✅ 学习记录已成功导入并恢复！');
+      } else {
+        setImportNotice(`⚠️ ${res.error}`);
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const handlePrecacheAudio = async () => {
+    if (isCachingAudio) return;
+    setIsCachingAudio(true);
+    const result = await precacheAllEnglishAudio((p) => {
+      setCachingProgress(p);
+    });
+    setIsCachingAudio(false);
+    setAudioStats({ cached: result.cached, total: result.total });
+  };
+
+  const stageInfo = STAGE_META.find((s) => s.id === selectedStage) || STAGE_META[0];
+
+  return (
+    <section className="parent-panel">
+      <div className="parent-head">
+        <div>
+          <h2>👨‍👧 家长观察与课程面板</h2>
+          <p className="muted-text">
+            本面板仅用于记录日常游戏观察，不代表专业教育或智力测评。重点关注孩子是否敢于尝试与表达思路。
+          </p>
+        </div>
+        <button className="btn-secondary" onClick={onClose}>← 返回探险地图</button>
+      </div>
+
+      <div className="parent-tabs">
+        <button className={activeTab === 'overview' ? 'tab-active' : ''} onClick={() => setActiveTab('overview')}>
+          📊 模块进度与推荐
+        </button>
+        <button className={activeTab === 'lessons' ? 'tab-active' : ''} onClick={() => setActiveTab('lessons')}>
+          📚 手动选择课程（{allLessons.length}课）
+        </button>
+        <button className={activeTab === 'history' ? 'tab-active' : ''} onClick={() => setActiveTab('history')}>
+          📝 学习与思考记录
+        </button>
+        <button className={activeTab === 'data' ? 'tab-active' : ''} onClick={() => setActiveTab('data')}>
+          💾 语音缓存与数据管理
+        </button>
+      </div>
+
+      {activeTab === 'overview' && (
+        <div className="parent-section">
+          <div className="recommend-box">
+            <div>
+              <span className="rec-tag">系统推荐下一节</span>
+              <h3>{recommendation.lesson.code} · {recommendation.lesson.title}</h3>
+              <p>{recommendation.reason}</p>
+            </div>
+            <button className="btn-primary" onClick={() => onSelectLesson(recommendation.lesson)}>
+              直接开始此课 →
+            </button>
+          </div>
+
+          <div className="summary-cards">
+            <div className="sum-card">
+              <strong>{progress.lessonHistory.length}</strong>
+              <span>完成课次</span>
+            </div>
+            <div className="sum-card">
+              <strong>{totalIndependent} / {totalCompletedTasks}</strong>
+              <span>独立完成题数</span>
+            </div>
+            <div className="sum-card">
+              <strong>{totalHinted}</strong>
+              <span>使用提示次数</span>
+            </div>
+            <div className="sum-card">
+              <strong>{totalMulti}</strong>
+              <span>多次尝试题数</span>
+            </div>
+          </div>
+
+          {/* V2.1 🌱 近期思维观察小结（纯观察描述，不打分、不评级） */}
+          <div className="observation-card">
+            <h3>🌱 近期思维观察小结</h3>
+            {!hasAnyObservation ? (
+              <p className="observation-empty">
+                还没有探索记录。等孩子完成第一节探险课或思考实验室后，这里会慢慢积累一些温和的观察线索。
+              </p>
+            ) : (
+              <ul className="observation-list">
+                <li>
+                  <span className="observation-emoji">🏝️</span>
+                  <span>
+                    最近探索最活跃的模块：
+                    {topModule
+                      ? <><strong>{topModule.emoji} {topModule.name}</strong>（最近 {recentHistory.length} 次探险中有 {topModuleCount} 次来到这里）</>
+                      : '最近还没有完成正式课时，可以先去思考实验室自由探索。'}
+                  </span>
+                </li>
+                <li>
+                  <span className="observation-emoji">🙌</span>
+                  <span>
+                    独立完成比例：
+                    {independentPct !== null
+                      ? `最近 ${recentHistory.length} 次探险中，约 ${independentPct}% 的小挑战是孩子独立完成的（${recentIndependent}/${recentTasks}），其余是在提示或多次尝试中慢慢想出来的。`
+                      : '还没有正式课记录，完成课程后这里会记录独立完成的观察。'}
+                  </span>
+                </li>
+                <li>
+                  <span className="observation-emoji">🌟</span>
+                  <span>
+                    迁移任务进展：
+                    {recentTransfers.length === 0
+                      ? '最近还没有遇到迁移小挑战，后续课程会自然出现。'
+                      : `最近遇到 ${recentTransfers.length} 次迁移小挑战，其中 ${transferPassed} 次顺利理解，${transferGrowing} 次正在慢慢巩固。`}
+                  </span>
+                </li>
+                <li>
+                  <span className="observation-emoji">🧪</span>
+                  <span>
+                    思考实验室：共留下 {progress.labNotes.length} 篇观察笔记，累计尝试了 {labMethodTotal} 种方法。
+                  </span>
+                </li>
+                <li>
+                  <span className="observation-emoji">💬</span>
+                  <span>
+                    表达记录摘录：
+                    {recentExpressions.length > 0 ? (
+                      recentExpressions.map((ex, idx) => (
+                        <span key={idx} className="observation-quote">“{ex.text}” —— {ex.from}</span>
+                      ))
+                    ) : (
+                      '还没有留下孩子的原话摘录，可在「说说你是怎么想的」环节或实验室笔记里随手记一句。'
+                    )}
+                  </span>
+                </li>
+              </ul>
+            )}
+          </div>
+
+          <h3>五大模块探索进度</h3>
+          <div className="module-progress-grid">
+            {modules.map((mod) => {
+              const state = progress.moduleStates[mod.id];
+              const modLessons = allLessons.filter((l) => l.moduleId === mod.id);
+              const done = state.completedLessonIds.filter((id) => modLessons.some((l) => l.id === id)).length;
+              return (
+                <div key={mod.id} className="mod-stat-card">
+                  <div className="mod-stat-top">
+                    <span>{mod.emoji} <strong>{mod.name}</strong></span>
+                    <span className="level-pill">{LEVEL_LABELS[state.level].name}</span>
+                  </div>
+                  <p className="muted-small">{LEVEL_LABELS[state.level].desc}</p>
+                  <div className="island-progress-bar">
+                    <i style={{ width: `${modLessons.length ? (done / modLessons.length) * 100 : 0}%`, backgroundColor: mod.accent }} />
+                  </div>
+                  <div className="mod-stat-meta">
+                    <span>已完成 {done}/{modLessons.length} 节</span>
+                    <span>{state.needsConsolidation ? '建议多用动手操作巩固' : `迁移题通过 ${state.transferPassedCount} 次`}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {activeTab === 'lessons' && (
+        <div className="parent-section">
+          <h3>全三阶段完整课程（共 {allLessons.length} 节正式课）</h3>
+          <div className="stage-filter-tabs">
+            {STAGE_META.map((st) => (
+              <button
+                key={st.id}
+                type="button"
+                className={`stage-tab ${selectedStage === st.id ? 'stage-tab-active' : ''}`}
+                onClick={() => setSelectedStage(st.id)}
+              >
+                {st.label}
+              </button>
+            ))}
+          </div>
+          <p className="muted-small" style={{ marginBottom: 14 }}>{stageInfo.desc}</p>
+
+          {stageInfo.weeks.map((wk) => {
+            const wkLessons = allLessons
+              .filter((l) => l.week === wk)
+              .sort((a, b) => a.order - b.order);
+            if (wkLessons.length === 0) return null;
+            return (
+              <div key={wk} className="week-group">
+                <h4>第 {wk} 周课程</h4>
+                <div className="manual-lesson-grid">
+                  {wkLessons.map((lesson) => {
+                    const done = progress.moduleStates[lesson.moduleId].completedLessonIds.includes(lesson.id);
+                    return (
+                      <button
+                        key={lesson.id}
+                        className={`manual-lesson-btn ${done ? 'is-done' : ''}`}
+                        onClick={() => onSelectLesson(lesson)}
+                      >
+                        <span><strong>{lesson.code}</strong> {lesson.title}</span>
+                        <small>{done ? '⭐ 已完成（可重玩）' : `${lesson.tasks.length} 关 · ${lesson.subtitle}`}</small>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+
+          <h3>🧪 思考实验室（共 {labChallenges.length} 项开放挑战，每周建议 1–2 次）</h3>
+          <div className="manual-lesson-grid">
+            {labChallenges.map((ch) => (
+              <button key={ch.id} className="manual-lesson-btn" onClick={() => onSelectLab(ch)}>
+                <span><strong>{ch.id}</strong> {ch.title}</span>
+                <small>开放式探索 · 无唯一标准答案</small>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {activeTab === 'history' && (
+        <div className="parent-section">
+          <h3>最近课程完成情况</h3>
+          {progress.lessonHistory.length === 0 ? (
+            <p className="muted-text">还没有课程记录，完成一节探险课后这里会自动记录孩子独立完成、使用提示和尝试次数。</p>
+          ) : (
+            <div className="history-list">
+              {progress.lessonHistory.slice(0, 25).map((h, idx) => (
+                <div key={idx} className="history-card">
+                  <div className="history-top">
+                    <strong>{h.lessonId} · {h.lessonTitle}</strong>
+                    <span>{new Date(h.completedAt).toLocaleString('zh-CN')}</span>
+                  </div>
+                  <div className="history-metrics">
+                    <span>独立完成：{h.independentTasks}/{h.totalTasks}</span>
+                    <span>使用提示：{h.hintedTasks} 次</span>
+                    <span>多次尝试：{h.multiAttemptTasks} 题</span>
+                    <span>迁移题：{h.transferStatus === 'passed' ? '✅ 顺利理解' : h.transferStatus === 'needs-practice' ? '🌱 持续巩固中' : '— 本课未测迁移'}</span>
+                    {h.expressionLevel && h.expressionLevel !== 'skipped' && (
+                      <span>表达：{h.expressionLevel === 'explained' ? '🌟 能讲出思路' : h.expressionLevel === 'demonstrated' ? '🖐️ 能边操作边展示' : '🌱 引导下表达'}</span>
+                    )}
+                    <span>用时：{Math.max(1, Math.round(h.durationSeconds / 60))} 分钟</span>
+                  </div>
+                  {h.expressionNote && <p className="muted-small" style={{ marginTop: 6 }}>💬 孩子思路记录：{h.expressionNote}</p>}
+                </div>
+              ))}
+            </div>
+          )}
+
+          <h3>🧪 思考实验室观察笔记</h3>
+          {progress.labNotes.length === 0 ? (
+            <p className="muted-text">还没有思考实验室笔记。玩开放挑战时，家长可以记录孩子说出的想法。</p>
+          ) : (
+            <div className="history-list">
+              {progress.labNotes.map((note) => (
+                <div key={note.id} className="history-card">
+                  <div className="history-top">
+                    <strong>{note.challengeTitle}</strong>
+                    <span>尝试了 {note.methodsTried} 种方法 · {new Date(note.createdAt).toLocaleDateString('zh-CN')}</span>
+                  </div>
+                  {note.childSummary && <p><strong>探索记录：</strong>{note.childSummary}</p>}
+                  {note.expressionLevel && note.expressionLevel !== 'skipped' && (
+                    <p><strong>表达情况：</strong>{note.expressionLevel === 'explained' ? '🌟 能说出规律/思路' : note.expressionLevel === 'demonstrated' ? '🖐️ 能边操作边展示' : '🌱 还需要引导'}</p>
+                  )}
+                  {note.parentNote && <p><strong>家长观察：</strong>{note.parentNote}</p>}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {activeTab === 'data' && (
+        <div className="parent-section">
+          <div className="setting-card">
+            <h3>⏰ 每日建议探险时长</h3>
+            <p className="muted-text">仅作为温和的护眼提醒，不会出现倒计时惩罚或强制打断。</p>
+            <div className="duration-pills">
+              {[10, 15, 20].map((m) => (
+                <button
+                  key={m}
+                  className={progress.dailyGoalMinutes === m ? 'btn-primary' : 'btn-secondary'}
+                  onClick={() => onUpdateDailyMinutes(m)}
+                >
+                  每天约 {m} 分钟
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="setting-card">
+            <h3>🎧 英文语音陪伴与离线缓存（V2.1 全量 English Voice Mode）</h3>
+            <p className="muted-text">
+              全部三阶段（60 节正式课 + 12 项思考实验室）均已配备小甜豆 Ana 英文神经语音，帮助孩子在游戏画面和操作中自然建立英文声音与思维的链接。V2.1 新增「🐢 慢一点」0.85 倍速重听按钮（不改动原 MP3 文件）；答题页右上角保留家长可控的「🀄 中文帮助」（默认收起），孩子卡住时可随时展开并用中文朗读。
+            </p>
+            <p className="muted-small">
+              音频采用独立持久化缓存桶（升级应用版本不重复下载）。孩子玩过的关卡会自动缓存；如需在飞机或完全无网环境下畅玩全部课程，可在连网时点击下方按钮一键离线缓存。
+            </p>
+            <div className="data-actions">
+              <button
+                className="btn-primary"
+                disabled={isCachingAudio || !isAudioCacheSupported()}
+                onClick={handlePrecacheAudio}
+              >
+                {isCachingAudio
+                  ? '⏳ 正在缓存英文语音…'
+                  : '📥 一键离线缓存全部英文语音'}
+              </button>
+              {audioStats && (
+                <span className="muted-small">
+                  当前已离线缓存：{audioStats.cached} / {audioStats.total} 条
+                </span>
+              )}
+            </div>
+            {cachingProgress && (
+              <div className="audio-cache-progress">
+                <div className="island-progress-bar">
+                  <i
+                    style={{
+                      width: `${cachingProgress.total ? Math.round(((cachingProgress.cached + cachingProgress.failed) / cachingProgress.total) * 100) : 0}%`,
+                      backgroundColor: '#53b584'
+                    }}
+                  />
+                </div>
+                <small className="muted-small">
+                  {cachingProgress.done
+                    ? cachingProgress.failed === 0
+                      ? `✅ 全部 ${cachingProgress.cached} 条英文语音已离线就绪！`
+                      : `已完成：成功缓存 ${cachingProgress.cached} 条，未找到/跳过 ${cachingProgress.failed} 条（若尚未运行 generate_voice_en.py 生成 MP3 属正常现象）。`
+                    : `正在缓存 ${cachingProgress.cached + cachingProgress.failed} / ${cachingProgress.total}…`}
+                </small>
+              </div>
+            )}
+          </div>
+
+          <div className="setting-card">
+            <h3>💾 学习数据备份与恢复 (JSON)</h3>
+            <p className="muted-text">所有记录仅保存在当前浏览器本地。更换平板或清理缓存前，可先导出 JSON 备份。</p>
+            <div className="data-actions">
+              <button className="btn-primary" onClick={() => exportProgressJson(progress)}>
+                📤 导出 JSON 学习记录
+              </button>
+              <button className="btn-secondary" onClick={() => fileInputRef.current?.click()}>
+                📥 导入历史 JSON 记录
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/json,.json"
+                className="hidden-input"
+                onChange={handleFileChange}
+              />
+            </div>
+            {importNotice && <p className="import-notice">{importNotice}</p>}
+          </div>
+
+          <div className="setting-card danger-soft">
+            <h3>🗑️ 清空本机学习记录</h3>
+            <p className="muted-text">清空后无法自动恢复，建议先导出备份。</p>
+            {resetStep === 0 ? (
+              <button className="btn-secondary" onClick={() => setResetStep(1)}>
+                我要清空学习记录…
+              </button>
+            ) : (
+              <div className="confirm-reset-row">
+                <span>请再次确认：确定要清空所有星星、徽章和历史记录吗？</span>
+                <button
+                  className="btn-danger-soft"
+                  onClick={() => {
+                    onResetProgress();
+                    setResetStep(0);
+                  }}
+                >
+                  确认清空
+                </button>
+                <button className="btn-secondary" onClick={() => setResetStep(0)}>
+                  取消
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};

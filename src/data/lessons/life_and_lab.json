@@ -1,0 +1,1185 @@
+{
+  "lifeLessons": [
+    {
+      "id": "W01",
+      "code": "W01",
+      "moduleId": "life",
+      "week": 1,
+      "order": 6,
+      "title": "长短与轻重小实验",
+      "subtitle": "真实比例测量与天平比较",
+      "story": "智慧生活岛的实验室开张啦！小熊猫准备了真实的刻度尺和翘翘板天平，我们一起来比比长短和轻重吧。",
+      "mascot": "🐼",
+      "learningGoal": "学会“一端对齐”比较长短，看懂天平下沉的一边更重，并能结合两条天平线索做简单轻重比较。",
+      "estimatedMinutes": 10,
+      "recommendedLevel": 1,
+      "rewardDecoration": {
+        "id": "deco_scale",
+        "name": "智慧小天平",
+        "emoji": "⚖️"
+      },
+      "tasks": [
+        {
+          "id": "W01-T1",
+          "title": "一端对齐比长短",
+          "prompt": "两支彩笔的左端已经对齐在同一条起跑线上啦！看清楚长度，哪一支更长？",
+          "engine": "choice",
+          "difficulty": 1,
+          "visual": {
+            "kind": "compare-bars",
+            "data": {
+              "mode": "pencils",
+              "items": [
+                {
+                  "label": "蓝铅笔",
+                  "length": 8,
+                  "color": "#557fe0"
+                },
+                {
+                  "label": "粉蜡笔",
+                  "length": 5,
+                  "color": "#ee82a1"
+                }
+              ]
+            }
+          },
+          "options": [
+            {
+              "id": "blue",
+              "label": "蓝铅笔更长"
+            },
+            {
+              "id": "pink",
+              "label": "粉蜡笔更长",
+              "distractorPurpose": "看反长短"
+            },
+            {
+              "id": "same",
+              "label": "一样长",
+              "distractorPurpose": "未仔细观察刻度"
+            }
+          ],
+          "validAnswers": [
+            "blue"
+          ],
+          "hint": "两支笔左端都在 0 刻度对齐了，看看右边哪一支伸得更远！",
+          "concreteTip": "蓝铅笔长 8 格，粉蜡笔长 5 格，蓝铅笔长 3 格。",
+          "successMessage": "看得很清楚！一端对齐比长短最公平！",
+          "explanation": "左端对齐后，蓝铅笔占 8 格，粉蜡笔占 5 格，所以蓝铅笔更长。"
+        },
+        {
+          "id": "W01-T2",
+          "title": "没对齐时怎么比？数一数格子！",
+          "prompt": "注意！绿色彩带和黄色彩带没有对齐左端！请数一数它们各自占了几个尺子格子，哪条更长？",
+          "engine": "choice",
+          "difficulty": 2,
+          "visual": {
+            "kind": "compare-bars",
+            "data": {
+              "mode": "offset-ruler",
+              "items": [
+                {
+                  "label": "绿彩带",
+                  "start": 0,
+                  "length": 5,
+                  "color": "#5dbd8a"
+                },
+                {
+                  "label": "黄彩带",
+                  "start": 2,
+                  "length": 6,
+                  "color": "#f3b74c"
+                }
+              ]
+            }
+          },
+          "options": [
+            {
+              "id": "green",
+              "label": "绿彩带更长",
+              "distractorPurpose": "只看左端起点"
+            },
+            {
+              "id": "yellow",
+              "label": "黄彩带更长"
+            },
+            {
+              "id": "same",
+              "label": "一样长",
+              "distractorPurpose": "没有实际数格子"
+            }
+          ],
+          "validAnswers": [
+            "yellow"
+          ],
+          "hint": "不要只看谁靠右边，真正数一数每条彩带盖住了几个小方格！",
+          "concreteTip": "绿彩带盖住 5 格，黄彩带从 2 到 8 盖住了 6 格！",
+          "successMessage": "真聪明！没有对齐时，数格子就是测量的小秘密！",
+          "explanation": "绿彩带长 5 格，黄彩带长 6 格，所以黄彩带更长。"
+        },
+        {
+          "id": "W01-T3",
+          "title": "天平翘翘板：谁更重？",
+          "prompt": "看一看翘翘板天平：左边放着西瓜，右边放着苹果，左边沉下去了。谁更重？",
+          "engine": "choice",
+          "difficulty": 1,
+          "visual": {
+            "kind": "balance-scale",
+            "data": {
+              "leftEmoji": "🍉",
+              "leftLabel": "西瓜",
+              "rightEmoji": "🍎",
+              "rightLabel": "苹果",
+              "tilt": "left"
+            }
+          },
+          "options": [
+            {
+              "id": "watermelon",
+              "label": "西瓜更重",
+              "emoji": "🍉"
+            },
+            {
+              "id": "apple",
+              "label": "苹果更重",
+              "emoji": "🍎",
+              "distractorPurpose": "误以为翘得高更重"
+            },
+            {
+              "id": "same",
+              "label": "一样重",
+              "distractorPurpose": "忽略天平倾斜"
+            }
+          ],
+          "validAnswers": [
+            "watermelon"
+          ],
+          "hint": "想一想玩翘翘板的时候，重的人会沉在下面还是翘在上面？",
+          "concreteTip": "沉下去的那一边更重哦！",
+          "successMessage": "完全正确！大西瓜把天平压沉下去啦！",
+          "explanation": "天平向下沉的一边更重，向上翘的一边更轻，所以西瓜比苹果重。"
+        },
+        {
+          "id": "W01-T4",
+          "title": "迁移挑战：1 个菠萝和几个苹果一样重？",
+          "prompt": "天平现在平平的（一样重）！左边有 1 个菠萝，右边有 4 个一样的苹果。如果左边放 2 个一样的菠萝，右边要放几个苹果才会平？",
+          "engine": "choice",
+          "difficulty": 3,
+          "isTransfer": true,
+          "visual": {
+            "kind": "balance-scale",
+            "data": {
+              "leftEmoji": "🍍",
+              "leftLabel": "1个菠萝",
+              "rightEmoji": "🍎🍎🍎🍎",
+              "rightLabel": "4个苹果",
+              "tilt": "level"
+            }
+          },
+          "options": [
+            {
+              "id": "6",
+              "label": "6 个苹果",
+              "distractorPurpose": "只多加了2个"
+            },
+            {
+              "id": "8",
+              "label": "8 个苹果"
+            },
+            {
+              "id": "5",
+              "label": "5 个苹果",
+              "distractorPurpose": "加1而非翻倍"
+            }
+          ],
+          "validAnswers": [
+            "8"
+          ],
+          "hint": "1 个菠萝配 4 个苹果，那再来 1 个菠萝，也要再来 4 个苹果！",
+          "concreteTip": "4 个苹果再加 4 个苹果，合起来是 8 个苹果！",
+          "successMessage": "太厉害了！你用等量代换解出了天平难题！",
+          "explanation": "1 个菠萝等于 4 个苹果重，2 个菠萝就等于 4 + 4 = 8 个苹果重。"
+        }
+      ],
+      "reflectionPrompt": "两条彩带没有对齐左端时，为什么不能只看谁伸到更右边？你用什么办法比出来的？",
+      "stage": 1
+    },
+    {
+      "id": "W02",
+      "code": "W02",
+      "moduleId": "life",
+      "week": 2,
+      "order": 6,
+      "title": "小动物的公平派对",
+      "subtitle": "物品公平分配与数量统计",
+      "story": "智慧生活岛开派对啦！小熊猫准备了曲奇、果汁和水果，怎样分才能让每只小动物都一样多、开开心心呢？",
+      "mascot": "🐼",
+      "learningGoal": "通过轮流分配理解“平均分”，并能对混合在一起的物品进行分类统计数量。",
+      "estimatedMinutes": 10,
+      "recommendedLevel": 2,
+      "rewardDecoration": {
+        "id": "deco_cake",
+        "name": "派对小蛋糕",
+        "emoji": "🎂"
+      },
+      "tasks": [
+        {
+          "id": "W02-T1",
+          "title": "把 8 块饼干公平分给 2 只小兔",
+          "prompt": "请把 8 块饼干平均分给小白兔和小灰兔，让它们拿到的数量一样多！",
+          "engine": "quantity",
+          "difficulty": 1,
+          "mode": "distribute-exact",
+          "itemEmoji": "🍪",
+          "itemName": "饼干",
+          "totalItems": 8,
+          "buckets": [
+            {
+              "id": "r1",
+              "label": "小白兔",
+              "emoji": "🐰",
+              "targetCount": 4
+            },
+            {
+              "id": "r2",
+              "label": "小灰兔",
+              "emoji": "🐇",
+              "targetCount": 4
+            }
+          ],
+          "hint": "你一块、我一块，轮流分完，看看每只小兔拿到几块！",
+          "concreteTip": "每只小兔拿到 4 块就完全公平啦。",
+          "successMessage": "每只小兔都是 4 块饼干，太公平啦！",
+          "explanation": "8 块饼干平均分成 2 份，每份是 4 块（4 + 4 = 8）。"
+        },
+        {
+          "id": "W02-T2",
+          "title": "把 9 颗草莓公平分给 3 位朋友",
+          "prompt": "现在有 3 位好朋友来啦！请把 9 颗草莓平均分给它们，每人一样多。",
+          "engine": "quantity",
+          "difficulty": 2,
+          "mode": "distribute-exact",
+          "itemEmoji": "🍓",
+          "itemName": "草莓",
+          "totalItems": 9,
+          "buckets": [
+            {
+              "id": "a1",
+              "label": "小猫",
+              "emoji": "🐱",
+              "targetCount": 3
+            },
+            {
+              "id": "a2",
+              "label": "小狗",
+              "emoji": "🐶",
+              "targetCount": 3
+            },
+            {
+              "id": "a3",
+              "label": "小熊",
+              "emoji": "🐻",
+              "targetCount": 3
+            }
+          ],
+          "hint": "先给每只小动物各分 1 颗，再各分 1 颗，一直分到草莓分完！",
+          "concreteTip": "3 + 3 + 3 = 9，每只小动物分 3 颗。",
+          "successMessage": "哇，3 只小动物每人 3 颗草莓，正好分完！",
+          "explanation": "9 颗草莓平均分给 3 位朋友，每人拿到 3 颗。"
+        },
+        {
+          "id": "W02-T3",
+          "title": "迁移挑战：派对水果大统计",
+          "prompt": "桌上摆着一堆派对水果，请仔细数一数，哪一种水果数量最多？",
+          "engine": "choice",
+          "difficulty": 2,
+          "isTransfer": true,
+          "visual": {
+            "kind": "emoji-row",
+            "data": {
+              "items": [
+                "🍎",
+                "🍌",
+                "🍇",
+                "🍎",
+                "🍇",
+                "🍎",
+                "🍌",
+                "🍇",
+                "🍇"
+              ],
+              "groupBy": 3
+            }
+          },
+          "options": [
+            {
+              "id": "apple",
+              "label": "苹果最多",
+              "emoji": "🍎",
+              "distractorPurpose": "苹果有3个"
+            },
+            {
+              "id": "banana",
+              "label": "香蕉最多",
+              "emoji": "🍌",
+              "distractorPurpose": "香蕉有2个"
+            },
+            {
+              "id": "grape",
+              "label": "葡萄最多",
+              "emoji": "🍇"
+            }
+          ],
+          "validAnswers": [
+            "grape"
+          ],
+          "hint": "一种一种分开数：先只数苹果有几个，再只数香蕉，最后只数葡萄！",
+          "concreteTip": "苹果 3 个，香蕉 2 个，葡萄 4 串。",
+          "successMessage": "分类统计得真准确！葡萄有 4 串，是最多的！",
+          "explanation": "把混在一起的东西按种类分开计数：苹果 3、香蕉 2、葡萄 4，所以葡萄最多。"
+        }
+      ],
+      "reflectionPrompt": "把 9 颗草莓公平分给 3 位好朋友时，你是怎么分才能保证大家都一样多的？",
+      "stage": 1
+    },
+    {
+      "id": "W03",
+      "code": "W03",
+      "moduleId": "life",
+      "week": 3,
+      "order": 6,
+      "title": "森林小超市",
+      "subtitle": "简单购物与10以内预算",
+      "story": "欢迎光临智慧生活岛小超市！小熊猫手里有 10 枚闪亮亮的小金币，看看能买到哪些喜欢的文具和零食吧。",
+      "mascot": "🐼",
+      "learningGoal": "在 10 以内购物情境中理解价格相加、找零和预算范围内的多方案选择。",
+      "estimatedMinutes": 10,
+      "recommendedLevel": 2,
+      "rewardDecoration": {
+        "id": "deco_cart",
+        "name": "超市小推车",
+        "emoji": "🛒"
+      },
+      "tasks": [
+        {
+          "id": "W03-T1",
+          "title": "买两样东西一共多少钱？",
+          "prompt": "一支铅笔 2 元，一本图画书 5 元。买这两样一共要付几元？",
+          "engine": "choice",
+          "difficulty": 1,
+          "visual": {
+            "kind": "coin-shop",
+            "data": {
+              "items": [
+                {
+                  "emoji": "✏️",
+                  "name": "铅笔",
+                  "price": 2
+                },
+                {
+                  "emoji": "📘",
+                  "name": "图画书",
+                  "price": 5
+                }
+              ]
+            }
+          },
+          "options": [
+            {
+              "id": "6",
+              "label": "6 元",
+              "distractorPurpose": "加法少算1"
+            },
+            {
+              "id": "7",
+              "label": "7 元"
+            },
+            {
+              "id": "8",
+              "label": "8 元",
+              "distractorPurpose": "加法多算1"
+            }
+          ],
+          "validAnswers": [
+            "7"
+          ],
+          "hint": "把 2 元和 5 元合起来：5 接着数 2 下是几？",
+          "concreteTip": "5 加 2 等于 7 元。",
+          "successMessage": "收银员点头啦！一共 7 元，算得真准！",
+          "explanation": "铅笔 2 元加上图画书 5 元，一共需要 7 元（2 + 5 = 7）。"
+        },
+        {
+          "id": "W03-T2",
+          "title": "付了 10 元要找回多少？",
+          "prompt": "小熊猫有 10 枚 1 元金币，买了一个 6 元的皮球。请点“-”付掉 6 枚金币，看看手里还剩几元？",
+          "engine": "quantity",
+          "difficulty": 2,
+          "mode": "adjust-count",
+          "itemEmoji": "🪙",
+          "itemName": "金币",
+          "totalItems": 10,
+          "initialCount": 10,
+          "targetTotal": 4,
+          "buckets": [
+            {
+              "id": "wallet",
+              "label": "小熊猫的钱包",
+              "emoji": "👛",
+              "targetCount": 4
+            }
+          ],
+          "hint": "原来有 10 枚金币，点 6 下“-”付给店员，数数钱包里还剩几枚！",
+          "concreteTip": "10 拿走 6 枚，还剩 4 枚（6 + 4 = 10）。",
+          "successMessage": "找零算得清清楚楚！还剩 4 元！",
+          "explanation": "10 元花掉 6 元，还剩 4 元（10 - 6 = 4）。"
+        },
+        {
+          "id": "W03-T3",
+          "title": "迁移挑战：8 元买哪两样钱够？（多种买法都对！）",
+          "prompt": "小熊猫有 8 元，想买两样不同的东西且**钱足够**（不超过 8 元）。商品：苹果 3 元、牛奶 4 元、面包 5 元。下面哪种买法钱够？",
+          "engine": "choice",
+          "difficulty": 3,
+          "isTransfer": true,
+          "visual": {
+            "kind": "coin-shop",
+            "data": {
+              "items": [
+                {
+                  "emoji": "🍎",
+                  "name": "苹果",
+                  "price": 3
+                },
+                {
+                  "emoji": "🥛",
+                  "name": "牛奶",
+                  "price": 4
+                },
+                {
+                  "emoji": "🍞",
+                  "name": "面包",
+                  "price": 5
+                }
+              ]
+            }
+          },
+          "options": [
+            {
+              "id": "apple_milk",
+              "label": "苹果(3元) + 牛奶(4元)"
+            },
+            {
+              "id": "apple_bread",
+              "label": "苹果(3元) + 面包(5元)"
+            },
+            {
+              "id": "milk_bread",
+              "label": "牛奶(4元) + 面包(5元)",
+              "distractorPurpose": "4+5=9元，超过了8元"
+            }
+          ],
+          "validAnswers": [
+            "apple_milk",
+            "apple_bread"
+          ],
+          "allowAnyValidNote": "苹果+牛奶=7元（还剩1元），苹果+面包=8元（刚好花完），两种买法都对哦！",
+          "hint": "把每种搭配的价钱加起来，看看哪一组不超过 8 元！",
+          "concreteTip": "3 + 4 = 7 元（够！）；3 + 5 = 8 元（刚好够！）；4 + 5 = 9 元（超了 1 元）。",
+          "successMessage": "太会当家啦！你算出总价没有超过 8 元！",
+          "explanation": "购物时先把两样价钱加起来和 8 元比：7 元和 8 元都够买，只有 9 元超过了预算。"
+        }
+      ],
+      "reflectionPrompt": "手里只有 8 元钱买两样东西，你怎么很快知道哪两种搭配钱够、哪一种钱不够？",
+      "stage": 1
+    },
+    {
+      "id": "W04",
+      "code": "W04",
+      "moduleId": "life",
+      "week": 4,
+      "order": 6,
+      "title": "小熊的一天",
+      "subtitle": "时间顺序、整点与星期",
+      "story": "嘀嗒嘀嗒！从太阳公公升起到月亮婆婆出来，小熊每天都有开心的时间安排。我们来认识钟表整点、生活顺序和星期日历吧。",
+      "mascot": "🐼",
+      "learningGoal": "建立一天事件的时间顺序感，认识整点钟面，理解星期循环中昨天/今天/明天的关系。",
+      "estimatedMinutes": 10,
+      "recommendedLevel": 2,
+      "rewardDecoration": {
+        "id": "deco_clock",
+        "name": "阳光小闹钟",
+        "emoji": "⏰"
+      },
+      "tasks": [
+        {
+          "id": "W04-T1",
+          "title": "按一天的时间排顺序",
+          "prompt": "把小熊一天做的事情，按从早到晚的顺序排好队吧！",
+          "engine": "sort-order",
+          "difficulty": 1,
+          "mode": "order-all",
+          "tokens": [
+            {
+              "id": "sleep",
+              "label": "晚上睡觉",
+              "emoji": "🌙"
+            },
+            {
+              "id": "wakeup",
+              "label": "早上起床",
+              "emoji": "🌅"
+            },
+            {
+              "id": "lunch",
+              "label": "中午吃饭",
+              "emoji": "☀️"
+            }
+          ],
+          "validOrders": [
+            [
+              "wakeup",
+              "lunch",
+              "sleep"
+            ]
+          ],
+          "hint": "太阳刚出来是早上，太阳在头顶是中午，月亮出来是晚上。",
+          "concreteTip": "早上起床 → 中午吃饭 → 晚上睡觉。",
+          "successMessage": "作息时间排得井井有条！",
+          "explanation": "一天的时间顺序是：早上 → 中午 → 晚上。"
+        },
+        {
+          "id": "W04-T2",
+          "title": "看钟面认整点",
+          "prompt": "小闹钟响啦！长长的分针指着 12，短短的时针指着 8，现在是几点钟？",
+          "engine": "choice",
+          "difficulty": 2,
+          "visual": {
+            "kind": "clock",
+            "data": {
+              "hour": 8,
+              "minute": 0
+            }
+          },
+          "options": [
+            {
+              "id": "7",
+              "label": "7 点整",
+              "distractorPurpose": "看错相邻刻度"
+            },
+            {
+              "id": "8",
+              "label": "8 点整"
+            },
+            {
+              "id": "12",
+              "label": "12 点整",
+              "distractorPurpose": "混淆时针和分针"
+            }
+          ],
+          "validAnswers": [
+            "8"
+          ],
+          "hint": "长针指着 12 就是整点，这时短针指着几，就是几点钟哦！",
+          "concreteTip": "看看短短粗粗的时针正对着数字 8。",
+          "successMessage": "叮铃铃！8 点整，准备去幼儿园探险啦！",
+          "explanation": "分针指向 12、时针指向 8，合起来就是 8 点整。"
+        },
+        {
+          "id": "W04-T3",
+          "title": "迁移挑战：星期日历推理",
+          "prompt": "今天是星期三，明天去动物园，昨天画了一幅画。请问：去动物园是星期几？",
+          "engine": "choice",
+          "difficulty": 2,
+          "isTransfer": true,
+          "visual": {
+            "kind": "clue-cards",
+            "data": {
+              "clues": [
+                "📅 今天：星期三",
+                "去动物园的时间：明天"
+              ]
+            }
+          },
+          "options": [
+            {
+              "id": "tue",
+              "label": "星期二",
+              "distractorPurpose": "混淆昨天和明天"
+            },
+            {
+              "id": "thu",
+              "label": "星期四"
+            },
+            {
+              "id": "fri",
+              "label": "星期五",
+              "distractorPurpose": "多往后推了一天"
+            }
+          ],
+          "validAnswers": [
+            "thu"
+          ],
+          "hint": "星期三的后面一天是星期几？顺着念：一、二、三、……",
+          "concreteTip": "昨天是星期二，今天是星期三，明天就是星期四！",
+          "successMessage": "星期四去动物园玩得开心呀！",
+          "explanation": "星期三往后数 1 天是星期四，所以明天是星期四。"
+        }
+      ],
+      "reflectionPrompt": "看钟面时，长针和短针分别帮我们看什么？如果今天是星期五，明天和昨天分别是星期几？",
+      "stage": 1
+    }
+  ],
+  "thinkingLab": [
+    {
+      "id": "LAB01",
+      "title": "9个苹果怎么分给3只小动物？",
+      "prompt": "没有唯一标准答案！可以一样多，也可以大动物多分点、小动物少分点。试着摆出不同的分法，并说说你的理由！",
+      "engine": "thinking-lab",
+      "difficulty": 2,
+      "labMode": "split-items",
+      "config": {
+        "total": 9,
+        "itemEmoji": "🍎",
+        "buckets": [
+          {
+            "id": "b1",
+            "label": "大熊",
+            "emoji": "🐻"
+          },
+          {
+            "id": "b2",
+            "label": "小兔",
+            "emoji": "🐰"
+          },
+          {
+            "id": "b3",
+            "label": "小松鼠",
+            "emoji": "🐿️"
+          }
+        ]
+      },
+      "guidingQuestions": [
+        "你刚刚的分法是几、几、几？",
+        "如果想要每只动物一样多，怎么分？如果大熊肚子最大呢？",
+        "你还能想出和刚才完全不一样的分法吗？"
+      ],
+      "hint": "把 9 个苹果全部放到三个小动物篮子里，点“记下这个方法”，再移动苹果试试新方法！",
+      "successMessage": "每一种有理由的分法都是好方法！",
+      "explanation": "开放分法鼓励孩子体会：公平平均分（3、3、3）是一种好办法，按需要分配（如 5、2、2）也是有道理的！"
+    },
+    {
+      "id": "LAB02",
+      "title": "怎样用不同方法走出迷宫？",
+      "prompt": "从起点走到宝藏，不止有一条路！先走出一条路记下来，再换一条完全不一样的路试试看！",
+      "engine": "thinking-lab",
+      "difficulty": 2,
+      "labMode": "free-maze",
+      "config": {
+        "rows": 4,
+        "cols": 4,
+        "start": {
+          "r": 3,
+          "c": 0
+        },
+        "goal": {
+          "r": 0,
+          "c": 3
+        },
+        "obstacles": [
+          {
+            "r": 1,
+            "c": 1,
+            "emoji": "🌲"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "emoji": "🪨"
+          }
+        ]
+      },
+      "guidingQuestions": [
+        "你找到的两条路，哪一条步数更少？",
+        "如果绕远一点，还能走出第三条不一样的路线吗？"
+      ],
+      "hint": "点相邻的格子一步一步走，到达宝藏后可以点“收藏这条路线”，再重新出发探索新路线！",
+      "successMessage": "真棒！你学会用不同路线解决同一个问题啦！",
+      "explanation": "比较不同路线的长短与转弯次数，能很好地锻炼空间规划与灵活思考。"
+    },
+    {
+      "id": "LAB03",
+      "title": "搭一座又高又稳的积木塔",
+      "prompt": "点选宽积木、中积木、窄积木往上叠！试试把宽的放下面，还是把窄的放下面，哪种塔搭得又高又稳？",
+      "engine": "thinking-lab",
+      "difficulty": 2,
+      "labMode": "block-tower",
+      "config": {
+        "blocks": [
+          {
+            "id": "wide",
+            "label": "大宽块",
+            "width": 160,
+            "color": "#557fe0"
+          },
+          {
+            "id": "mid",
+            "label": "中号块",
+            "width": 115,
+            "color": "#5dbd8a"
+          },
+          {
+            "id": "narrow",
+            "label": "小窄块",
+            "width": 75,
+            "color": "#f3b74c"
+          },
+          {
+            "id": "roof",
+            "label": "小尖顶",
+            "width": 65,
+            "color": "#ef6f6c"
+          }
+        ]
+      },
+      "guidingQuestions": [
+        "为什么大宽块放在最下面更不容易摇晃？",
+        "如果先放小窄块再放大宽块，会发生什么？"
+      ],
+      "hint": "点下面的积木块就能一层一层往上搭，点“撤回一块”可以重新尝试不同顺序！",
+      "successMessage": "小小建筑师！你发现了“底座大更稳固”的工程秘密！",
+      "explanation": "通过自由搭建对比重心与支撑面，孩子能直观感受几何稳定性。"
+    },
+    {
+      "id": "LAB04",
+      "title": "只移动 1 块积木，改变图形的样子",
+      "prompt": "棋盘上用 5 块积木摆成了一个“十字/T字”图形。试着只点走 1 块积木放到新空位，你能变出多少种新图形（小船、楼梯、L字、小狗……）？",
+      "engine": "thinking-lab",
+      "difficulty": 3,
+      "labMode": "move-one-block",
+      "config": {
+        "rows": 4,
+        "cols": 5,
+        "initialBlocks": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "guidingQuestions": [
+        "你把哪一块积木移到了哪里？",
+        "变出来的新图形像生活中的什么东西？给它起个名字吧！"
+      ],
+      "hint": "先点一块彩色的积木把它拿起来，再点一个空格子放下去，看看变成了什么新图形！",
+      "successMessage": "好有想象力！只动一块积木就能变出这么多新造型！",
+      "explanation": "局部变化引发整体形态重组，这是图形变换与空间创造力的重要启蒙。"
+    },
+    {
+      "id": "LAB05",
+      "title": "设计一个别人不容易猜到的规律",
+      "prompt": "用彩色符号编一条你的秘密规律，考考小猫头鹰猜不猜得出来！然后大声讲出你的秘密规则。",
+      "engine": "thinking-lab",
+      "difficulty": 3,
+      "labMode": "secret-pattern",
+      "config": {
+        "tokens": [
+          "🔴",
+          "🔵",
+          "🟡",
+          "🟢",
+          "⭐",
+          "🌙"
+        ]
+      },
+      "guidingQuestions": [
+        "你的密码里藏着什么秘密规则？",
+        "小猫头鹰猜对了吗？如果没猜对，你能教教它吗？"
+      ],
+      "hint": "可以试试 3 个一组、照镜子对称，或者“越来越多”的递增规律！",
+      "successMessage": "太酷啦！能自己发明规律并讲清楚，是最棒的数学思维！",
+      "explanation": "当孩子自己设计规则并向家长解释时，逻辑表达与结构意识会迅速成长。"
+    },
+    {
+      "id": "LAB06",
+      "title": "10 元逛森林集市",
+      "prompt": "你有 10 元零花钱，想在森林集市买自己喜欢的东西，只要总价不超过 10 元怎么搭都行！试试两种不一样的购物清单吧。",
+      "engine": "thinking-lab",
+      "difficulty": 2,
+      "labMode": "market-budget",
+      "config": {
+        "budget": 10,
+        "items": [
+          {
+            "id": "apple",
+            "name": "大苹果",
+            "emoji": "🍎",
+            "price": 2
+          },
+          {
+            "id": "cookie",
+            "name": "曲奇",
+            "emoji": "🍪",
+            "price": 3
+          },
+          {
+            "id": "book",
+            "name": "绘本",
+            "emoji": "📘",
+            "price": 5
+          },
+          {
+            "id": "kite",
+            "name": "风筝",
+            "emoji": "🪁",
+            "price": 6
+          },
+          {
+            "id": "sticker",
+            "name": "贴纸",
+            "emoji": "⭐",
+            "price": 1
+          },
+          {
+            "id": "juice",
+            "name": "果汁",
+            "emoji": "🧃",
+            "price": 4
+          }
+        ]
+      },
+      "guidingQuestions": [
+        "你买了哪几样？一共花了多少元，还剩多少元？",
+        "怎样买可以刚好把 10 元花完不剩钱？怎样买能买到最多种东西？"
+      ],
+      "hint": "点商品加入购物篮，再点一次可以放回货架，注意看上方还剩几元哦！",
+      "successMessage": "小小理财家！你会根据预算做选择啦！",
+      "explanation": "10 元预算组合把加法、减法与优化决策自然融进生活里。"
+    },
+    {
+      "id": "LAB07",
+      "title": "自由七巧板创意拼画",
+      "prompt": "没有标准图案！选彩色三角形、方块和半圆，自由旋转角度，在画板上拼出你想象中的小动物、小船或机器人吧！",
+      "engine": "thinking-lab",
+      "difficulty": 2,
+      "labMode": "free-tangram",
+      "config": {
+        "shapes": [
+          {
+            "id": "t_red",
+            "shape": "triangle",
+            "color": "#ef6f6c",
+            "label": "红三角"
+          },
+          {
+            "id": "t_blue",
+            "shape": "triangle",
+            "color": "#557fe0",
+            "label": "蓝三角"
+          },
+          {
+            "id": "sq_yel",
+            "shape": "square",
+            "color": "#ffd166",
+            "label": "黄方块"
+          },
+          {
+            "id": "semi_grn",
+            "shape": "semicircle",
+            "color": "#5dbd8a",
+            "label": "绿半圆"
+          }
+        ]
+      },
+      "guidingQuestions": [
+        "你拼出来的作品是什么？给它起个好听的名字吧！",
+        "哪一块积木你用了旋转按钮？转完之后它变成了什么部位？"
+      ],
+      "hint": "选一块图形，点旋转调整方向，再点画板空格子就能放上去！",
+      "successMessage": "太有想象力啦！你是超级七巧板艺术家！",
+      "explanation": "自由旋转与组合能够极大激发孩子的空间创造力和几何直觉。"
+    },
+    {
+      "id": "LAB08",
+      "title": "20 元全家野餐预算方案",
+      "prompt": "你有 20 元全家野餐经费！自由搭配三明治、果汁、水果和风筝，只要总价不超过 20 元怎么买都行！试试两种不一样的方案。",
+      "engine": "thinking-lab",
+      "difficulty": 2,
+      "labMode": "market-budget",
+      "config": {
+        "budget": 20,
+        "items": [
+          {
+            "id": "sandwich",
+            "name": "三明治",
+            "emoji": "🥪",
+            "price": 5
+          },
+          {
+            "id": "juice",
+            "name": "果汁",
+            "emoji": "🧃",
+            "price": 3
+          },
+          {
+            "id": "berry",
+            "name": "草莓盒",
+            "emoji": "🍓",
+            "price": 4
+          },
+          {
+            "id": "cake",
+            "name": "大蛋糕",
+            "emoji": "🎂",
+            "price": 8
+          },
+          {
+            "id": "kite",
+            "name": "大风筝",
+            "emoji": "🪁",
+            "price": 7
+          },
+          {
+            "id": "cookie",
+            "name": "曲奇",
+            "emoji": "🍪",
+            "price": 2
+          }
+        ]
+      },
+      "guidingQuestions": [
+        "你的野餐方案一共花了多少元，还剩多少元？",
+        "怎样搭配既能买到吃的又能买到玩的，还刚好花完 20 元？"
+      ],
+      "hint": "点商品下的 + 和 - 自由搭配，看看能凑出多少种 20 元方案！",
+      "successMessage": "全家人都夸你会安排野餐预算！",
+      "explanation": "20 元开放预算训练孩子在真实约束下权衡组合、心算加法与找零。"
+    },
+    {
+      "id": "LAB09",
+      "title": "自由天平配平实验室",
+      "prompt": "天平左右两边空空的！自由往左盘和右盘放西瓜、菠萝、苹果和草莓，试试用**不一样的组合**让天平变平吧！",
+      "engine": "thinking-lab",
+      "difficulty": 3,
+      "labMode": "balance-lab",
+      "config": {
+        "items": [
+          {
+            "id": "watermelon",
+            "label": "西瓜",
+            "emoji": "🍉",
+            "weight": 6
+          },
+          {
+            "id": "pineapple",
+            "label": "菠萝",
+            "emoji": "🍍",
+            "weight": 3
+          },
+          {
+            "id": "apple",
+            "label": "苹果",
+            "emoji": "🍎",
+            "weight": 2
+          },
+          {
+            "id": "berry",
+            "label": "草莓",
+            "emoji": "🍓",
+            "weight": 1
+          }
+        ]
+      },
+      "guidingQuestions": [
+        "左边放 1 个西瓜（重 6），右边可以有哪些不同的水果组合让它平衡？",
+        "为什么一边放 1 个大西瓜，另一边要放好几个小水果才能一样重？"
+      ],
+      "hint": "先选“放入左盘”放 1 个西瓜，再切到“放入右盘”放菠萝或苹果试试让两边重量相等！",
+      "successMessage": "天平平啦！你已经像小小科学家一样在做等量实验啦！",
+      "explanation": "亲手配平不同重量组合，直观建立等式平衡与倍数替换思维。"
+    },
+    {
+      "id": "LAB10",
+      "title": "4×4 自由彩色数独工坊",
+      "prompt": "只固定了 2 颗初始彩球，剩下 14 格全由你来创造！只要让每一横排、每一竖排都不重复，就能创造出你独一无二的数独答案！",
+      "engine": "thinking-lab",
+      "difficulty": 3,
+      "labMode": "free-sudoku",
+      "config": {
+        "tokens": [
+          "🔴",
+          "🔵",
+          "🟡",
+          "🟢"
+        ],
+        "presets": [
+          {
+            "r": 0,
+            "c": 0,
+            "token": "🔴"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "token": "🟡"
+          }
+        ]
+      },
+      "guidingQuestions": [
+        "你填数独的时候有没有遇到卡住的地方？你是怎么调整的？",
+        "把第一行和第二行整排交换，是不是还是一个合法的数独？"
+      ],
+      "hint": "选一种颜色点格子填入，再点一次可以擦掉重填！每行每列 4 种颜色各 1 个即成功。",
+      "successMessage": "太厉害了！你亲手创造出了一张完整的 4×4 数独棋盘！",
+      "explanation": "开放填数独锻炼全局约束检查与回溯试错能力。"
+    },
+    {
+      "id": "LAB11",
+      "title": "一刀切开正方形实验室",
+      "prompt": "点选不同的直直切法，观察同样一张正方形纸，一刀切下去竟然能变出长方形、三角形、梯形甚至五边形！",
+      "engine": "thinking-lab",
+      "difficulty": 3,
+      "labMode": "shape-cut",
+      "config": {
+        "cuts": [
+          {
+            "id": "vertical",
+            "label": "竖着中线切",
+            "line": [
+              130,
+              18,
+              130,
+              182
+            ],
+            "resultText": "2 个一样大的长方形"
+          },
+          {
+            "id": "diagonal",
+            "label": "斜着对角切",
+            "line": [
+              50,
+              20,
+              210,
+              180
+            ],
+            "resultText": "2 个一样大的三角形"
+          },
+          {
+            "id": "corner",
+            "label": "切掉右上小角",
+            "line": [
+              148,
+              18,
+              212,
+              82
+            ],
+            "resultText": "1 个小三角形 + 1 个 5 个角的五边形！"
+          },
+          {
+            "id": "trapezoid",
+            "label": "斜着切出梯形",
+            "line": [
+              95,
+              18,
+              165,
+              182
+            ],
+            "resultText": "2 个一样的直角梯形"
+          }
+        ]
+      },
+      "guidingQuestions": [
+        "哪种切法切出来的两块图形一模一样？哪种切出来的两块不一样？",
+        "生活中切三明治或披萨时，你最喜欢怎么切？"
+      ],
+      "hint": "依次点下面的四种切法，看看红虚线切开后会变成哪两个图形，再收藏你的发现！",
+      "successMessage": "几何小魔术师！一刀竟然有这么多神奇变化！",
+      "explanation": "观察直线位置与顶点/边的关系，深化图形分解与几何直觉。"
+    },
+    {
+      "id": "LAB12",
+      "title": "小熊的周末探险计划表",
+      "prompt": "周末有早上、中午、下午、晚上 4 个时间段，请你帮小熊自由安排最开心又合理的周末计划，并讲讲为什么这样排！",
+      "engine": "thinking-lab",
+      "difficulty": 2,
+      "labMode": "week-planner",
+      "config": {
+        "slots": [
+          {
+            "id": "morning",
+            "label": "早上 9:00",
+            "emoji": "🌅"
+          },
+          {
+            "id": "noon",
+            "label": "中午 12:00",
+            "emoji": "☀️"
+          },
+          {
+            "id": "afternoon",
+            "label": "下午 3:30",
+            "emoji": "🌤️"
+          },
+          {
+            "id": "evening",
+            "label": "晚上 8:00",
+            "emoji": "🌙"
+          }
+        ],
+        "activities": [
+          {
+            "id": "park",
+            "label": "去公园玩",
+            "emoji": "🪁"
+          },
+          {
+            "id": "lunch",
+            "label": "吃午餐",
+            "emoji": "🍱"
+          },
+          {
+            "id": "read",
+            "label": "读绘本",
+            "emoji": "📘"
+          },
+          {
+            "id": "math",
+            "label": "玩数学岛",
+            "emoji": "🧭"
+          },
+          {
+            "id": "draw",
+            "label": "画画搭积木",
+            "emoji": "🎨"
+          },
+          {
+            "id": "sleep",
+            "label": "听故事睡觉",
+            "emoji": "🛏️"
+          }
+        ]
+      },
+      "guidingQuestions": [
+        "为什么你把吃午餐或睡觉排在那个时间段？",
+        "如果下午下雨去不了公园，你会怎么调整计划表？"
+      ],
+      "hint": "先点选一个时间段盒子，再点下面想安排的活动放进去！",
+      "successMessage": "好棒的时间小管家！你的周末安排既充实又合理！",
+      "explanation": "规划一天的时间表帮助孩子把钟点概念和真实生活节奏紧密连结。"
+    }
+  ]
+}

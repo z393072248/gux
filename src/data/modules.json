@@ -1,0 +1,72 @@
+[
+  {
+    "id": "number",
+    "name": "数字王国",
+    "englishName": "Number Kingdom",
+    "emoji": "🍎",
+    "mascot": "🐻",
+    "tagline": "数感、拆分与数量关系",
+    "color": "#e5f6ec",
+    "accent": "#4ca87a",
+    "position": {
+      "x": 16,
+      "y": 54
+    }
+  },
+  {
+    "id": "pattern",
+    "name": "规律森林",
+    "englishName": "Pattern Forest",
+    "emoji": "🌳",
+    "mascot": "🦉",
+    "tagline": "观察、分类与创造规律",
+    "color": "#eef7df",
+    "accent": "#6aa84f",
+    "position": {
+      "x": 38,
+      "y": 24
+    }
+  },
+  {
+    "id": "logic",
+    "name": "逻辑城堡",
+    "englishName": "Logic Castle",
+    "emoji": "🏰",
+    "mascot": "🦊",
+    "tagline": "条件分析、排除与推理",
+    "color": "#efeaff",
+    "accent": "#7b68d6",
+    "position": {
+      "x": 63,
+      "y": 26
+    }
+  },
+  {
+    "id": "space",
+    "name": "空间迷宫",
+    "englishName": "Space Maze",
+    "emoji": "🧩",
+    "mascot": "🐰",
+    "tagline": "方向、七巧板、对称与路线",
+    "color": "#fff2de",
+    "accent": "#e08d3c",
+    "position": {
+      "x": 82,
+      "y": 56
+    }
+  },
+  {
+    "id": "life",
+    "name": "智慧生活岛",
+    "englishName": "Smart Life Island",
+    "emoji": "🌈",
+    "mascot": "🐼",
+    "tagline": "长短轻重、分配、购物与时间",
+    "color": "#ffeef4",
+    "accent": "#dc6d91",
+    "position": {
+      "x": 50,
+      "y": 72
+    }
+  }
+]

@@ -1,0 +1,840 @@
+[
+  {
+    "id": "D06",
+    "code": "D06",
+    "moduleId": "number",
+    "stage": 2,
+    "week": 5,
+    "order": 1,
+    "title": "十格阵里的好朋友",
+    "subtitle": "凑十法与 10 的组成",
+    "story": "小熊买了一个神奇的十格盒子，正好能装 10 颗浆果！只要一眼看出空了几个格子，就知道还需要几颗才能凑成 10！",
+    "mascot": "🐻",
+    "learningGoal": "借助十格阵视觉建立“凑十伙伴”（1和9、2和8、3和7、4和6、5和5）的直觉，不靠逐个数手指。",
+    "reflectionPrompt": "看十格阵的时候，为什么不用从 1 开始一个一个数，就能很快知道还差几颗凑成 10？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_tenframe",
+      "name": "十格浆果盒",
+      "emoji": "🫐"
+    },
+    "tasks": [
+      {
+        "id": "D06-T1",
+        "title": "7 颗浆果，还差几颗满 10？",
+        "prompt": "十格阵里已经放了 7 颗红浆果，数一数还空着几个格子，再添几颗就刚好装满 10 颗？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "ten-frame",
+          "data": {
+            "first": 7,
+            "second": 0,
+            "frames": 1
+          }
+        },
+        "options": [
+          {
+            "id": "2",
+            "label": "2 颗",
+            "distractorPurpose": "空位少看1格"
+          },
+          {
+            "id": "3",
+            "label": "3 颗"
+          },
+          {
+            "id": "4",
+            "label": "4 颗",
+            "distractorPurpose": "空位多看1格"
+          }
+        ],
+        "validAnswers": [
+          "3"
+        ],
+        "hint": "不用数红浆果，直接看十格阵里还空着几个白格子！",
+        "concreteTip": "下面一排空着 3 个白格子，所以 7 和 3 是凑十好朋友。",
+        "successMessage": "一眼看空位太快啦！7 和 3 刚好凑成 10！",
+        "explanation": "十格阵一共 10 格，放了 7 颗，还空 3 格，所以 7 + 3 = 10。"
+      },
+      {
+        "id": "D06-T2",
+        "title": "动手把 6 颗苹果凑满 10 颗",
+        "prompt": "果盘里已经有 6 个苹果了，请点“+”继续添，让它刚好变成 10 个！",
+        "engine": "quantity",
+        "difficulty": 2,
+        "mode": "adjust-count",
+        "itemEmoji": "🍎",
+        "itemName": "苹果",
+        "totalItems": 10,
+        "initialCount": 6,
+        "targetTotal": 10,
+        "buckets": [
+          {
+            "id": "box10",
+            "label": "十格果盘 (目标 10 个)",
+            "emoji": "🧺",
+            "targetCount": 10
+          }
+        ],
+        "hint": "6 再添 4 个就是 10！每点一次“+”数一数。",
+        "concreteTip": "6 → 7 → 8 → 9 → 10，一共添了 4 个。",
+        "successMessage": "装满 10 个啦！6 和 4 也是凑十好朋友！",
+        "explanation": "6 个苹果再添上 4 个，刚好凑成 10 个（6 + 4 = 10）。"
+      },
+      {
+        "id": "D06-T3",
+        "title": "找出 3 种凑成 10 的组合",
+        "prompt": "把 10 颗蓝莓全部分进左右两个碗里（每个碗至少 1 颗），找出 3 种**不一样**的凑十好朋友！",
+        "engine": "quantity",
+        "difficulty": 2,
+        "mode": "decompose-discover",
+        "itemEmoji": "🫐",
+        "itemName": "蓝莓",
+        "totalItems": 10,
+        "requiredUniqueSolutions": 3,
+        "forbidZero": true,
+        "buckets": [
+          {
+            "id": "l",
+            "label": "左碗",
+            "emoji": "🥣"
+          },
+          {
+            "id": "r",
+            "label": "右碗",
+            "emoji": "🫙"
+          }
+        ],
+        "hint": "先试 5 和 5，再把 1 颗移到右边变成 4 和 6，再移 1 颗变成 3 和 7！",
+        "concreteTip": "只要两个碗加起来是 10 颗，每次换个数量都是新组合！",
+        "successMessage": "太棒了！你一口气发现了 3 对凑十好朋友！",
+        "explanation": "10 的凑十伙伴有 1和9、2和8、3和7、4和6、5和5。"
+      },
+      {
+        "id": "D06-T4",
+        "title": "迁移挑战：哪两张卡片能凑成 10 元？",
+        "prompt": "小熊要付 10 元买风筝，手里只有 2 元、4 元、6 元、8 元四张纸币。下面哪一组刚好凑成 10 元？（不止一种对哦！）",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "目标：刚好凑成 10 元",
+              "可选纸币：2元、4元、6元、8元"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "2_8",
+            "label": "2 元 + 8 元"
+          },
+          {
+            "id": "4_6",
+            "label": "4 元 + 6 元"
+          },
+          {
+            "id": "4_8",
+            "label": "4 元 + 8 元",
+            "distractorPurpose": "4+8=12元，超过了10元"
+          }
+        ],
+        "validAnswers": [
+          "2_8",
+          "4_6"
+        ],
+        "allowAnyValidNote": "2 + 8 = 10，4 + 6 = 10，这两种都能刚好付 10 元！",
+        "hint": "想一想十格阵里的好朋友：2 配几是 10？4 配几是 10？",
+        "concreteTip": "2 和 8 是 10，4 和 6 也是 10，4 和 8 变成 12 啦。",
+        "successMessage": "太会活学活用啦！凑十好朋友在付钱时特别管用！",
+        "explanation": "2 + 8 = 10 且 4 + 6 = 10，两者都能刚好凑成 10 元。"
+      }
+    ]
+  },
+  {
+    "id": "D07",
+    "code": "D07",
+    "moduleId": "number",
+    "stage": 2,
+    "week": 5,
+    "order": 2,
+    "title": "满十捆一捆",
+    "subtitle": "认识十位与个位",
+    "story": "森林木工坊堆了好多小木棒！小熊想出一个好办法：每数满 10 根就用绳子捆成 1 大捆，这样一眼就能看出十几根啦！",
+    "mascot": "🐻",
+    "learningGoal": "通过“10 根捆成 1 捆”直观理解 11–20 的位值意义：左边的 1 代表 1 个十，右边代表几个一。",
+    "reflectionPrompt": "数字 14 里面，左边的 1 和右边的 4 分别代表几根小棒？为什么 1 捆比 4 根还要多？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_wood",
+      "name": "小熊木棒捆",
+      "emoji": "🪵"
+    },
+    "tasks": [
+      {
+        "id": "D07-T1",
+        "title": "看捆数一数一共有几根？",
+        "prompt": "左边有 1 捆（10 根）小棒，右边有 3 根散着的小棒。合起来一共是多少根？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "ten-frame",
+          "data": {
+            "mode": "bundles",
+            "tens": 1,
+            "ones": 3
+          }
+        },
+        "options": [
+          {
+            "id": "4",
+            "label": "4 根",
+            "distractorPurpose": "误把1捆当成1根（1+3=4）"
+          },
+          {
+            "id": "13",
+            "label": "13 根"
+          },
+          {
+            "id": "31",
+            "label": "31 根",
+            "distractorPurpose": "十位与个位写反"
+          }
+        ],
+        "validAnswers": [
+          "13"
+        ],
+        "hint": "1 大捆里面藏着 10 根哦！10 根再添上 3 根是多少？",
+        "concreteTip": "1 个十和 3 个一合起来，写出来就是 13。",
+        "successMessage": "太棒了！你一眼看出了 1 捆就是 10 根！",
+        "explanation": "1 捆代表 10 根，加上 3 根散小棒，一共是 13 根。"
+      },
+      {
+        "id": "D07-T2",
+        "title": "看十格阵认 16",
+        "prompt": "左边装满了 1 整盒 10 颗，右边又放了 6 颗。这里一共是多少颗？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "ten-frame",
+          "data": {
+            "first": 10,
+            "second": 6,
+            "frames": 2
+          }
+        },
+        "options": [
+          {
+            "id": "15",
+            "label": "15 颗",
+            "distractorPurpose": "右边少看1颗"
+          },
+          {
+            "id": "16",
+            "label": "16 颗"
+          },
+          {
+            "id": "17",
+            "label": "17 颗",
+            "distractorPurpose": "右边多看1颗"
+          }
+        ],
+        "validAnswers": [
+          "16"
+        ],
+        "hint": "满的那个盒子不用数就是 10，只看右边盒子里的 6 颗！",
+        "concreteTip": "10 和 6 合起来就是 16。",
+        "successMessage": "看满盒加零头，数十几太轻松啦！",
+        "explanation": "满盒 10 颗加上 6 颗，一共是 16 颗。"
+      },
+      {
+        "id": "D07-T3",
+        "title": "按从小到大排一排十几的数字",
+        "prompt": "把 12、15、18、11 按从小到大的顺序排好队！",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "order-all",
+        "tokens": [
+          {
+            "id": "n15",
+            "label": "15",
+            "emoji": "🔢"
+          },
+          {
+            "id": "n11",
+            "label": "11",
+            "emoji": "🔢"
+          },
+          {
+            "id": "n18",
+            "label": "18",
+            "emoji": "🔢"
+          },
+          {
+            "id": "n12",
+            "label": "12",
+            "emoji": "🔢"
+          }
+        ],
+        "validOrders": [
+          [
+            "n11",
+            "n12",
+            "n15",
+            "n18"
+          ]
+        ],
+        "hint": "它们都是 1 个十多一点，所以直接比个位上的 1、2、5、8 谁小谁大就行！",
+        "concreteTip": "最小的是 11，接着是 12、15，最大是 18。",
+        "successMessage": "排得真整齐！比十几的大小只要先看十位再看个位！",
+        "explanation": "十位都是 1，按个位 1 < 2 < 5 < 8 排，顺序就是 11、12、15、18。"
+      },
+      {
+        "id": "D07-T4",
+        "title": "迁移挑战：2 捆小棒是多少根？",
+        "prompt": "小熊把散着的小棒全捆好了，现在有整整 2 大捆（每捆 10 根），散小棒是 0 根。一共有多少根？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "ten-frame",
+          "data": {
+            "mode": "bundles",
+            "tens": 2,
+            "ones": 0
+          }
+        },
+        "options": [
+          {
+            "id": "2",
+            "label": "2 根",
+            "distractorPurpose": "忽略每捆是10根"
+          },
+          {
+            "id": "12",
+            "label": "12 根",
+            "distractorPurpose": "误以为10+2"
+          },
+          {
+            "id": "20",
+            "label": "20 根"
+          }
+        ],
+        "validAnswers": [
+          "20"
+        ],
+        "hint": "1 捆是 10 根，那 2 捆就是 10 根再加 10 根！",
+        "concreteTip": "2 个十和 0 个一合起来，写出来就是 20！",
+        "successMessage": "哇！你已经真正明白 20 就是 2 个十啦！",
+        "explanation": "每捆 10 根，2 捆就是 10 + 10 = 20 根。"
+      }
+    ]
+  },
+  {
+    "id": "D08",
+    "code": "D08",
+    "moduleId": "number",
+    "stage": 2,
+    "week": 5,
+    "order": 3,
+    "title": "20以内进位加法",
+    "subtitle": "拆数凑十，看得见的加法",
+    "story": "果园大丰收！红苹果有 8 个，青苹果有 5 个。装进十格盒子时，先拿 2 个青苹果把第一盒装满 10 个，算起来一下子就变简单啦！",
+    "mascot": "🐻",
+    "learningGoal": "用十格阵直观体验“先凑满 10，再加剩下的”进位加法思想，理解 8+5=10+3=13。",
+    "reflectionPrompt": "算 9 + 4 时，如果从 4 里面借 1 个给 9，为什么一下子就能看出答案是 13？",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_harvest",
+      "name": "丰收大果篮",
+      "emoji": "🍎"
+    },
+    "tasks": [
+      {
+        "id": "D08-T1",
+        "title": "看十格阵算 8 + 5",
+        "prompt": "红色有 8 颗，蓝色有 5 颗。先用 2 颗蓝色把左边第一盒凑满 10 颗，右边还剩 3 颗。8 + 5 一共是多少？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "ten-frame",
+          "data": {
+            "first": 8,
+            "second": 5,
+            "frames": 2
+          }
+        },
+        "options": [
+          {
+            "id": "12",
+            "label": "12",
+            "distractorPurpose": "少算1"
+          },
+          {
+            "id": "13",
+            "label": "13"
+          },
+          {
+            "id": "14",
+            "label": "14",
+            "distractorPurpose": "多算1"
+          }
+        ],
+        "validAnswers": [
+          "13"
+        ],
+        "hint": "看图！左边满满一盒是 10，右边多出来 3 颗，10 加 3 是几？",
+        "concreteTip": "把 5 拆成 2 和 3：8 + 2 = 10，10 + 3 = 13。",
+        "successMessage": "凑十法真神奇！10 加 3 一眼看出是 13！",
+        "explanation": "把 5 分成 2 和 3，先用 8 + 2 凑成 10，再加剩下的 3 就是 13。"
+      },
+      {
+        "id": "D08-T2",
+        "title": "9 + 4 怎么凑成 10？",
+        "prompt": "9 离 10 只差 1！看十格阵，9 颗红点加 4 颗蓝点，一共是多少颗？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "ten-frame",
+          "data": {
+            "first": 9,
+            "second": 4,
+            "frames": 2
+          }
+        },
+        "options": [
+          {
+            "id": "12",
+            "label": "12",
+            "distractorPurpose": "拆错4"
+          },
+          {
+            "id": "13",
+            "label": "13"
+          },
+          {
+            "id": "14",
+            "label": "14",
+            "distractorPurpose": "未减去借走的1"
+          }
+        ],
+        "validAnswers": [
+          "13"
+        ],
+        "hint": "借 1 颗蓝点给 9 凑满 10，蓝点还剩 3 颗！",
+        "concreteTip": "9 + 1 = 10，10 + 3 = 13。",
+        "successMessage": "太快啦！看见 9 就借 1，立刻变成 10 加 3！",
+        "explanation": "从 4 里拿 1 个给 9 凑成 10，还剩 3 个，所以 9 + 4 = 13。"
+      },
+      {
+        "id": "D08-T3",
+        "title": "动手摆出 7 + 6",
+        "prompt": "篮子里原来有 7 颗草莓，小兔又摘了 6 颗。请点“+”添上 6 颗，看看一共变成多少颗？",
+        "engine": "quantity",
+        "difficulty": 2,
+        "mode": "adjust-count",
+        "itemEmoji": "🍓",
+        "itemName": "草莓",
+        "totalItems": 16,
+        "initialCount": 7,
+        "targetTotal": 13,
+        "buckets": [
+          {
+            "id": "b76",
+            "label": "大草莓篮 (7 + 6)",
+            "emoji": "🧺",
+            "targetCount": 13
+          }
+        ],
+        "hint": "先添 3 颗凑到 10，再添剩下的 3 颗！",
+        "concreteTip": "7 + 3 = 10，10 + 3 = 13，一共添 6 下“+”。",
+        "successMessage": "摆得又准又稳！7 + 6 刚好也是 13！",
+        "explanation": "把 6 拆成 3 和 3：7 + 3 = 10，10 + 3 = 13。"
+      },
+      {
+        "id": "D08-T4",
+        "title": "迁移挑战：同一个 14，不同好办法！",
+        "prompt": "果园要装满 14 个水果，下面哪种凑法刚好等于 14？（注意：可能有不止一种对哦！）",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "目标总数：14",
+              "试试用凑十法算一算每个选项！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "8_6",
+            "label": "8 + 6"
+          },
+          {
+            "id": "9_5",
+            "label": "9 + 5"
+          },
+          {
+            "id": "7_6",
+            "label": "7 + 6",
+            "distractorPurpose": "7+6=13，少1个"
+          }
+        ],
+        "validAnswers": [
+          "8_6",
+          "9_5"
+        ],
+        "allowAnyValidNote": "8 + 6 = 14，9 + 5 = 14，两种都能刚好装满 14 个！",
+        "hint": "8 + 6 先凑 8+2=10 再加 4；9 + 5 先凑 9+1=10 再加 4！",
+        "concreteTip": "8+6=14，9+5=14，只有 7+6=13。",
+        "successMessage": "你已经会用凑十法心算 20 以内加法啦！",
+        "explanation": "8 + 6 = 10 + 4 = 14，9 + 5 = 10 + 4 = 14，两种都正确。"
+      }
+    ]
+  },
+  {
+    "id": "D09",
+    "code": "D09",
+    "moduleId": "number",
+    "stage": 2,
+    "week": 5,
+    "order": 4,
+    "title": "20以内退位减法",
+    "subtitle": "数轴倒跳与拆数退位",
+    "story": "小青蛙站在 13 号荷叶上，要往左倒跳 5 步回家！先跳 3 步回到整 10 号荷叶休息一下，再跳 2 步，太清楚啦！",
+    "mascot": "🐻",
+    "learningGoal": "通过实物拿走、先退到 10 再减、以及“想加算减”三种直观途径理解 20 以内退位减法。",
+    "reflectionPrompt": "算 13 - 5 的时候，你更喜欢先减 3 到 10 再减 2，还是想“5 加几等于 13”？",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_lilypad",
+      "name": "跳跳荷花池",
+      "emoji": "🪷"
+    },
+    "tasks": [
+      {
+        "id": "D09-T1",
+        "title": "动手拿走：12 个橘子吃掉 4 个",
+        "prompt": "盘子里有 12 个橘子，小猴吃掉了 4 个。请点“-”拿走 4 个，看看还剩几个？",
+        "engine": "quantity",
+        "difficulty": 1,
+        "mode": "adjust-count",
+        "itemEmoji": "🍊",
+        "itemName": "橘子",
+        "totalItems": 15,
+        "initialCount": 12,
+        "targetTotal": 8,
+        "buckets": [
+          {
+            "id": "o12",
+            "label": "橘子盘 (12 - 4)",
+            "emoji": "🍽️",
+            "targetCount": 8
+          }
+        ],
+        "hint": "先拿走 2 个变成 10 个，再拿走 2 个就剩 8 个啦！",
+        "concreteTip": "点 4 下“-”：12 → 11 → 10 → 9 → 8。",
+        "successMessage": "没错！12 拿走 4 个还剩 8 个！",
+        "explanation": "把 4 拆成 2 和 2：12 - 2 = 10，10 - 2 = 8。"
+      },
+      {
+        "id": "D09-T2",
+        "title": "先退到 10：13 - 5 = ?",
+        "prompt": "小青蛙从 13 往左跳 5 格（先跳 3 格到 10，再跳 2 格），最后落在几号荷叶上？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "number-line",
+          "data": {
+            "min": 6,
+            "max": 15,
+            "highlight": 13,
+            "blanks": [
+              8
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "7",
+            "label": "7",
+            "distractorPurpose": "多减了1"
+          },
+          {
+            "id": "8",
+            "label": "8"
+          },
+          {
+            "id": "9",
+            "label": "9",
+            "distractorPurpose": "少减了1"
+          }
+        ],
+        "validAnswers": [
+          "8"
+        ],
+        "hint": "13 先减 3 回到 10，5 还剩 2 没减，10 再减 2 是几？",
+        "concreteTip": "也可以倒过来检查：8 + 5 = 13！",
+        "successMessage": "呱呱！稳稳跳在 8 号荷叶上！",
+        "explanation": "13 - 3 = 10，10 - 2 = 8，所以 13 - 5 = 8。"
+      },
+      {
+        "id": "D09-T3",
+        "title": "破十小妙招：15 - 8 = ?",
+        "prompt": "十格阵里有 15 颗点（10 颗红点 + 5 颗蓝点）。如果直接从 10 颗红点里拿走 8 颗，再把剩下的合起来，一共还剩几颗？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "ten-frame",
+          "data": {
+            "first": 10,
+            "second": 5,
+            "frames": 2
+          }
+        },
+        "options": [
+          {
+            "id": "6",
+            "label": "6 颗",
+            "distractorPurpose": "计算少1"
+          },
+          {
+            "id": "7",
+            "label": "7 颗"
+          },
+          {
+            "id": "8",
+            "label": "8 颗",
+            "distractorPurpose": "计算多1"
+          }
+        ],
+        "validAnswers": [
+          "7"
+        ],
+        "hint": "10 里面拿走 8 还剩 2，加上右边的 5 颗就是 2 + 5！",
+        "concreteTip": "10 - 8 = 2，2 + 5 = 7。",
+        "successMessage": "破十法真聪明！10 减 8 剩 2，2 加 5 就是 7！",
+        "explanation": "15 拆成 10 和 5，10 - 8 = 2，2 + 5 = 7，所以 15 - 8 = 7。"
+      },
+      {
+        "id": "D09-T4",
+        "title": "迁移挑战：小熊还差几块积木？",
+        "prompt": "小熊想搭一座需要 14 块积木的城堡，现在已经有了 6 块，还要再找几块才够？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "ten-frame",
+          "data": {
+            "first": 6,
+            "second": 0,
+            "frames": 2
+          }
+        },
+        "options": [
+          {
+            "id": "7",
+            "label": "7 块",
+            "distractorPurpose": "6+7=13不够"
+          },
+          {
+            "id": "8",
+            "label": "8 块"
+          },
+          {
+            "id": "9",
+            "label": "9 块",
+            "distractorPurpose": "6+9=15多了1块"
+          }
+        ],
+        "validAnswers": [
+          "8"
+        ],
+        "hint": "从 6 先凑 4 块到 10，再从 10 凑 4 块到 14，一共需要几块？",
+        "concreteTip": "4 + 4 = 8，检查：6 + 8 = 14！",
+        "successMessage": "用“凑到 10 再接着数”算还差多少，太灵活了！",
+        "explanation": "6 到 10 差 4，10 到 14 差 4，合起来差 8 块（14 - 6 = 8）。"
+      }
+    ]
+  },
+  {
+    "id": "D10",
+    "code": "D10",
+    "moduleId": "number",
+    "stage": 2,
+    "week": 5,
+    "order": 5,
+    "title": "数字大家庭",
+    "subtitle": "加减法互逆关系",
+    "story": "4、7 和 11 住在同一座快乐小屋里！只要知道 4 + 7 = 11，不用重新数，就能立刻变出 4 道好朋友算式！",
+    "mascot": "🐻",
+    "learningGoal": "理解部分与整体的关系，体会加法和减法是互逆的，能用加法检查减法。",
+    "reflectionPrompt": "为什么知道了 5 + 8 = 13，就不用扳手指也能立刻知道 13 - 5 = 8？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_family_house",
+      "name": "数字三口小屋",
+      "emoji": "🏡"
+    },
+    "tasks": [
+      {
+        "id": "D10-T1",
+        "title": "三口之家找算式",
+        "prompt": "果盘里有 4 个红苹果和 7 个青苹果，一共 11 个。如果拿走 4 个红苹果，还剩几个青苹果？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "apple-groups",
+          "data": {
+            "left": 4,
+            "right": 7,
+            "emoji": "🍎",
+            "rightEmoji": "🍏"
+          }
+        },
+        "options": [
+          {
+            "id": "4",
+            "label": "4 个",
+            "distractorPurpose": "混淆拿走的部分与剩余部分"
+          },
+          {
+            "id": "7",
+            "label": "7 个"
+          },
+          {
+            "id": "11",
+            "label": "11 个",
+            "distractorPurpose": "未做减法"
+          }
+        ],
+        "validAnswers": [
+          "7"
+        ],
+        "hint": "4 和 7 合起来是 11，拿走 4，剩下的当然是另一半啦！",
+        "concreteTip": "11 - 4 = 7，不用重新数！",
+        "successMessage": "秒懂！合起来是 11，拿走左边就剩右边 7 个！",
+        "explanation": "4 + 7 = 11，所以 11 - 4 = 7，11 - 7 = 4。"
+      },
+      {
+        "id": "D10-T2",
+        "title": "同一组数，哪两道算式都属于它？",
+        "prompt": "数字大家庭成员是：**5、8、13**。下面哪道算式是这个大家庭的好朋友？（不止一个对哦！）",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "大家庭成员：5、8、13",
+              "规律：部分 + 部分 = 整体；整体 - 部分 = 另一部分"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "13m5",
+            "label": "13 - 5 = 8"
+          },
+          {
+            "id": "13m8",
+            "label": "13 - 8 = 5"
+          },
+          {
+            "id": "8m5",
+            "label": "8 - 5 = 13",
+            "distractorPurpose": "小数减大数不可能变大"
+          }
+        ],
+        "validAnswers": [
+          "13m5",
+          "13m8"
+        ],
+        "allowAnyValidNote": "13 - 5 = 8 和 13 - 8 = 5 都是 5、8、13 大家庭的算式！",
+        "hint": "做减法时，最大的整体 13 要排在最前面哦！",
+        "concreteTip": "13 减 5 得 8，13 减 8 得 5，两个都对！",
+        "successMessage": "太棒了！你彻底看穿了加减法是一对双胞胎！",
+        "explanation": "因为 5 + 8 = 13，所以从整体 13 里去掉 5 剩 8，去掉 8 剩 5。"
+      },
+      {
+        "id": "D10-T3",
+        "title": "用加法帮小熊检查作业",
+        "prompt": "小熊算了“12 - 5 = 7”，它想知道算得对不对，应该用下面哪道加法来检查？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "小熊的算式：12 - 5 = 7",
+              "怎么用加法检查？把拿走的 5 和剩下的 7 合起来！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "5p7",
+            "label": "5 + 7 = 12"
+          },
+          {
+            "id": "12p5",
+            "label": "12 + 5 = 17",
+            "distractorPurpose": "把整体又加上了拿走的部分"
+          },
+          {
+            "id": "12p7",
+            "label": "12 + 7 = 19",
+            "distractorPurpose": "未把两部分相加"
+          }
+        ],
+        "validAnswers": [
+          "5p7"
+        ],
+        "hint": "拿走的 5 个，加上剩下的 7 个，合起来应该变回原来的 12 个！",
+        "concreteTip": "5 + 7 刚好等于 12，说明小熊算对啦！",
+        "successMessage": "你会自己当小老师验算啦，太厉害！",
+        "explanation": "验算减法时，把“减数 + 差”相加，看是否等于原来的总数（5 + 7 = 12）。"
+      },
+      {
+        "id": "D10-T4",
+        "title": "迁移挑战：把 12 颗星星拆出 2 种新大家庭",
+        "prompt": "请把 12 颗星星分进两个罐子，创造出 2 种不一样的 12 的数字大家庭！",
+        "engine": "quantity",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "decompose-discover",
+        "itemEmoji": "⭐",
+        "itemName": "星星",
+        "totalItems": 12,
+        "requiredUniqueSolutions": 2,
+        "forbidZero": true,
+        "buckets": [
+          {
+            "id": "a",
+            "label": "左罐子",
+            "emoji": "🫙"
+          },
+          {
+            "id": "b",
+            "label": "右罐子",
+            "emoji": "✨"
+          }
+        ],
+        "hint": "比如 6 和 6（6+6=12），或者 5 和 7（5+7=12）！",
+        "concreteTip": "放满 12 颗点记录，再移走几颗变成第二种大家庭！",
+        "successMessage": "恭喜！数字王国第二阶段全部通关啦！",
+        "explanation": "每一组把 12 拆成两份的方法，都能写出对应的加法和减法大家庭算式。"
+      }
+    ]
+  }
+]

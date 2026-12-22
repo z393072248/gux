@@ -1,0 +1,730 @@
+[
+  {
+    "id": "L06",
+    "code": "L06",
+    "moduleId": "logic",
+    "stage": 2,
+    "week": 7,
+    "order": 1,
+    "title": "谁养了哪只宠物",
+    "subtitle": "3×3 逻辑配对表",
+    "story": "逻辑城堡举行宠物派对！三位小朋友每人各养了一只不同的小宠物。用小表格把线索打勾和排除，谁养了谁一下子就清楚啦！",
+    "mascot": "🦊",
+    "learningGoal": "学会用一一对应关系解三对三逻辑配对题，每确定一对就划掉对应行和列。",
+    "reflectionPrompt": "做三对三配对题时，为什么确定了第一对之后，剩下两对就会立刻变简单？",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_pet_house",
+      "name": "宠物小乐园",
+      "emoji": "🐾"
+    },
+    "tasks": [
+      {
+        "id": "L06-T1",
+        "title": "三只动物爱吃什么？",
+        "prompt": "小猫、小兔、小熊分别只爱吃鱼、胡萝卜、蜂蜜中的一种（各不相同）。线索 1：小兔爱吃胡萝卜。线索 2：小熊不吃鱼。请问小猫爱吃什么？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "🐱 🐰 🐻 各吃 🐟 🥕 🍯 之一",
+              "🐰 吃 🥕",
+              "🐻 不吃 🐟"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "fish",
+            "label": "小鱼",
+            "emoji": "🐟"
+          },
+          {
+            "id": "carrot",
+            "label": "胡萝卜",
+            "emoji": "🥕",
+            "distractorPurpose": "胡萝卜已经是小兔的"
+          },
+          {
+            "id": "honey",
+            "label": "蜂蜜",
+            "emoji": "🍯",
+            "distractorPurpose": "蜂蜜是小熊的"
+          }
+        ],
+        "validAnswers": [
+          "fish"
+        ],
+        "hint": "小兔已经拿走胡萝卜了；剩下鱼和蜂蜜，小熊不吃鱼，那小熊吃蜂蜜，剩下的鱼是谁的？",
+        "concreteTip": "🐰→🥕，🐻→🍯，所以 🐱→🐟！",
+        "successMessage": "配对成功！小猫爱吃香喷喷的小鱼！",
+        "explanation": "小兔吃胡萝卜；小熊不吃鱼所以吃蜂蜜；唯一剩下的小鱼就是小猫的。"
+      },
+      {
+        "id": "L06-T2",
+        "title": "动手填完宠物配对表",
+        "prompt": "小米、乐乐、豆豆分别养了 🐱、🐶、🐢 各一只。线索 1：小米养的是小狗 🐶。线索 2：乐乐养的不是小猫 🐱。请把表格里每人养的宠物填好！",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "matrix-fill",
+        "gridRows": 1,
+        "gridCols": 3,
+        "colHeaders": [
+          "小米",
+          "乐乐",
+          "豆豆"
+        ],
+        "tokens": [
+          {
+            "id": "cat",
+            "label": "小猫",
+            "emoji": "🐱"
+          },
+          {
+            "id": "dog",
+            "label": "小狗",
+            "emoji": "🐶"
+          },
+          {
+            "id": "turtle",
+            "label": "乌龟",
+            "emoji": "🐢"
+          }
+        ],
+        "matrixCells": [
+          {
+            "r": 0,
+            "c": 0,
+            "fixedTokenId": "dog"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "expectedTokenIds": [
+              "turtle"
+            ]
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "expectedTokenIds": [
+              "cat"
+            ]
+          }
+        ],
+        "hint": "小米已经是小狗 🐶 了，剩下小猫和乌龟；乐乐养的不是小猫，那乐乐养的是谁？",
+        "concreteTip": "乐乐养乌龟 🐢，豆豆养小猫 🐱！",
+        "successMessage": "表格填得清清楚楚！每只小宠物都找到主人啦！",
+        "explanation": "小米养 🐶；乐乐不养 🐱 所以养 🐢；剩下的 🐱 是豆豆的。"
+      },
+      {
+        "id": "L06-T3",
+        "title": "迁移挑战：三位小伙伴穿什么颜色衣服？",
+        "prompt": "小红、小蓝、小黄分别穿着红、蓝、黄三件不同颜色的外套，且**每个人的衣服颜色都和自己名字不一样**！已知小红穿蓝外套，请问小蓝穿什么颜色？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "三人：小红、小蓝、小黄；三衣：🔴 🔵 🟡",
+              "每人衣服颜色都和自己名字不同",
+              "已知：小红穿 🔵 蓝外套"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "red",
+            "label": "红外套",
+            "emoji": "🔴",
+            "distractorPurpose": "若小蓝穿红，则小黄只能穿黄，与自己名字相同，违反条件"
+          },
+          {
+            "id": "blue",
+            "label": "蓝外套",
+            "emoji": "🔵",
+            "distractorPurpose": "蓝外套已被小红穿了，且与小蓝同名"
+          },
+          {
+            "id": "yellow",
+            "label": "黄外套",
+            "emoji": "🟡"
+          }
+        ],
+        "validAnswers": [
+          "yellow"
+        ],
+        "hint": "小红已经穿了蓝外套，剩下红和黄两件给小蓝和小黄。先看小黄：小黄不能穿黄外套，那小黄一定穿什么？",
+        "concreteTip": "小黄只能穿红外套，所以剩下的黄外套一定是小蓝穿的！",
+        "successMessage": "推理太神了！先定小黄穿红，立刻推出小蓝穿黄！",
+        "explanation": "小红穿蓝；剩下红、黄两件，小黄不能穿黄所以小黄穿红；因此小蓝一定穿黄外套。"
+      }
+    ]
+  },
+  {
+    "id": "L07",
+    "code": "L07",
+    "moduleId": "logic",
+    "stage": 2,
+    "week": 7,
+    "order": 2,
+    "title": "四只小动物大排队",
+    "subtitle": "三条件顺序推理",
+    "story": "城堡游乐园的旋转木马前排起了 4 只小动物！线索变成 3 条啦，我们一条一条把它们的位置钉在地图上吧！",
+    "mascot": "🦊",
+    "learningGoal": "学会在 4 个对象、3 条线索中先找“确定端点”，再结合相对位置推演完整顺序。",
+    "reflectionPrompt": "4 只动物排队时，你最喜欢先找“排第 1 或排最后”的线索，还是先找“谁在谁前面”的线索？",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_carousel",
+      "name": "城堡旋转木马",
+      "emoji": "🎠"
+    },
+    "tasks": [
+      {
+        "id": "L07-T1",
+        "title": "排好 4 只小动物的顺序",
+        "prompt": "从左到右排成一排（第 1 位在最左）。线索 1：小兔在第 1 位。线索 2：小熊在最后（第 4 位）。线索 3：小猫在小狗的左边。请排好队！",
+        "engine": "sort-order",
+        "difficulty": 1,
+        "mode": "order-all",
+        "tokens": [
+          {
+            "id": "dog",
+            "label": "小狗",
+            "emoji": "🐶"
+          },
+          {
+            "id": "bear",
+            "label": "小熊",
+            "emoji": "🐻"
+          },
+          {
+            "id": "cat",
+            "label": "小猫",
+            "emoji": "🐱"
+          },
+          {
+            "id": "rabbit",
+            "label": "小兔",
+            "emoji": "🐰"
+          }
+        ],
+        "validOrders": [
+          [
+            "rabbit",
+            "cat",
+            "dog",
+            "bear"
+          ]
+        ],
+        "hint": "先把两头固定住：最左第 1 位放小兔，最右第 4 位放小熊；中间两个位置小猫在小狗左边！",
+        "concreteTip": "顺序是：🐰、🐱、🐶、🐻。",
+        "successMessage": "四只小动物全部站对啦，两条端点线索真好用！",
+        "explanation": "第 1 位是小兔，第 4 位是小熊；中间小猫在小狗左边，所以是 🐰 🐱 🐶 🐻。"
+      },
+      {
+        "id": "L07-T2",
+        "title": "谁排在第 2 位？",
+        "prompt": "4 只动物从前到后排队：线索 1：大象排在最前面（第 1 位）。线索 2：熊猫排在最后面（第 4 位）。线索 3：小猴排在小狐狸前面。请问谁排在第 2 位？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "第 1 位：🐘 大象",
+              "第 4 位：🐼 熊猫",
+              "🐵 排在 🦊 前面"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "monkey",
+            "label": "小猴",
+            "emoji": "🐵"
+          },
+          {
+            "id": "fox",
+            "label": "小狐狸",
+            "emoji": "🦊",
+            "distractorPurpose": "小狐狸在小猴后面，是第3位"
+          },
+          {
+            "id": "panda",
+            "label": "熊猫",
+            "emoji": "🐼",
+            "distractorPurpose": "熊猫在第4位"
+          }
+        ],
+        "validAnswers": [
+          "monkey"
+        ],
+        "hint": "第 1 和第 4 已经占满了，第 2 和第 3 留给小猴和小狐狸，谁在前面？",
+        "concreteTip": "小猴在小狐狸前面，所以第 2 位是小猴，第 3 位是小狐狸。",
+        "successMessage": "答对啦！完整队列：大象 → 小猴 → 小狐狸 → 熊猫！",
+        "explanation": "第 2 和第 3 位中，小猴在小狐狸前面，所以小猴排第 2 位。"
+      },
+      {
+        "id": "L07-T3",
+        "title": "迁移挑战：四层森林公寓",
+        "prompt": "1 楼到 4 楼每层住 1 只动物：线索 1：乌龟住 1 楼。线索 2：小鸟住最高（4 楼）。线索 3：小兔住得比小猫高。请从 1 楼到 4 楼排好它们的住址！",
+        "engine": "sort-order",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "order-all",
+        "tokens": [
+          {
+            "id": "bird",
+            "label": "小鸟",
+            "emoji": "🐦"
+          },
+          {
+            "id": "rabbit",
+            "label": "小兔",
+            "emoji": "🐰"
+          },
+          {
+            "id": "turtle",
+            "label": "乌龟",
+            "emoji": "🐢"
+          },
+          {
+            "id": "cat",
+            "label": "小猫",
+            "emoji": "🐱"
+          }
+        ],
+        "validOrders": [
+          [
+            "turtle",
+            "cat",
+            "rabbit",
+            "bird"
+          ]
+        ],
+        "hint": "第 1 个格子代表 1 楼（乌龟），第 4 个格子代表 4 楼（小鸟）；2 楼和 3 楼谁住得更高？",
+        "concreteTip": "小兔比小猫高，所以小猫住 2 楼、小兔住 3 楼：🐢、🐱、🐰、🐦。",
+        "successMessage": "太棒了！四层公寓全部分配正确！",
+        "explanation": "1 楼乌龟、4 楼小鸟；小兔比小猫高，所以 2 楼小猫、3 楼小兔。"
+      }
+    ]
+  },
+  {
+    "id": "L08",
+    "code": "L08",
+    "moduleId": "logic",
+    "stage": 2,
+    "week": 7,
+    "order": 3,
+    "title": "谁的话互相矛盾",
+    "subtitle": "对立真假推理",
+    "story": "城堡花园有两位守卫喜欢唱反调！如果两句话正好完全相反，那它们一定是一个说真话、一个说假话。用这个秘密武器来破案吧！",
+    "mascot": "🦊",
+    "learningGoal": "识别互相矛盾的两句话，理解“对立两句必有一真一假”，并用它推出第三句话的真假。",
+    "reflectionPrompt": "如果一个人说“下雨了”，另一个人说“没下雨”，有没有可能两个人同时说真话？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_shield",
+      "name": "真假盾牌",
+      "emoji": "🛡️"
+    },
+    "tasks": [
+      {
+        "id": "L08-T1",
+        "title": "找出一对唱反调的话",
+        "prompt": "盒子里只有 1 颗糖。小猫说：“是草莓糖。”小狗说：“不是草莓糖。”请问这两句话里一定有几句是真的？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "🐱：“是草莓糖”",
+              "🐶：“不是草莓糖”"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "1",
+            "label": "一定正好有 1 句是真的"
+          },
+          {
+            "id": "2",
+            "label": "两句都是真的",
+            "distractorPurpose": "不可能既是又不是"
+          },
+          {
+            "id": "0",
+            "label": "两句都是假的",
+            "distractorPurpose": "要么是要么不是，必有一真"
+          }
+        ],
+        "validAnswers": [
+          "1"
+        ],
+        "hint": "要么是草莓糖（小猫对、小狗错），要么不是草莓糖（小狗对、小猫错）！",
+        "concreteTip": "两句正好相反，不管糖是什么味，都一定是 1 句真、1 句假！",
+        "successMessage": "抓住了最厉害的逻辑武器：唱反调的两句，必有一真一假！",
+        "explanation": "“是”与“不是”完全对立，必然恰好有 1 句真话和 1 句假话。"
+      },
+      {
+        "id": "L08-T2",
+        "title": "宝箱钥匙在哪个口袋？",
+        "prompt": "金钥匙只在红袋或蓝袋里。小熊说：“在红袋里。”小兔说：“不在红袋里。”已知**小兔说的是假话**，金钥匙在哪里？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "金钥匙只在 🔴 或 🔵 之一",
+              "🐻：“在红袋里”",
+              "🐰：“不在红袋里”（假话！）"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "red",
+            "label": "在红袋里",
+            "emoji": "🔴"
+          },
+          {
+            "id": "blue",
+            "label": "在蓝袋里",
+            "emoji": "🔵",
+            "distractorPurpose": "误把小兔的话当成真话"
+          },
+          {
+            "id": "both",
+            "label": "两个袋子都有",
+            "distractorPurpose": "违反只有1把钥匙的前提"
+          }
+        ],
+        "validAnswers": [
+          "red"
+        ],
+        "hint": "“不在红袋里”是假的，反过来就是——在红袋里！",
+        "concreteTip": "小熊和小兔唱反调，小兔是假的，那小熊就是真的：在红袋里！",
+        "successMessage": "破案太快啦！小兔假，唱反调的小熊就一定真！",
+        "explanation": "“不在红袋里”为假，说明钥匙就在红袋里。"
+      },
+      {
+        "id": "L08-T3",
+        "title": "迁移挑战：谁打破了花瓶？",
+        "prompt": "只有小猫、小狗、小兔三只动物在房间里，且只有 1 只碰倒了花瓶。已知三只里**只有 1 只说真话**：小猫说“是小兔碰的”，小兔说“不是我碰的”，小狗说“不是我碰的”。是谁碰倒的？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "只有 1 只碰倒，且只有 1 只说真话",
+              "🐱：“是小兔碰的”",
+              "🐰：“不是小兔碰的”（与🐱唱反调！）",
+              "🐶：“不是小狗碰的”"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "cat",
+            "label": "小猫",
+            "emoji": "🐱",
+            "distractorPurpose": "若小猫碰的，小兔和小狗两人都说真话，矛盾"
+          },
+          {
+            "id": "dog",
+            "label": "小狗",
+            "emoji": "🐶"
+          },
+          {
+            "id": "rabbit",
+            "label": "小兔",
+            "emoji": "🐰",
+            "distractorPurpose": "若小兔碰的，小猫和小狗两人都说真话，矛盾"
+          }
+        ],
+        "validAnswers": [
+          "dog"
+        ],
+        "hint": "小猫和小兔唱反调，那唯一的一句真话一定在它俩中间！所以小狗说“不是我碰的”一定是假话！",
+        "concreteTip": "小狗说“不是我碰的”是假话 → 所以就是小狗碰的！（验算：🐱假、🐰真、🐶假，正好 1 句真话！）",
+        "successMessage": "大侦探诞生！你用矛盾推理秒杀了一道经典逻辑题！",
+        "explanation": "小猫与小兔互相矛盾必有一真，唯一真话就在其中，故小狗说“不是我碰的”必为假，因此是小狗碰倒的。"
+      }
+    ]
+  },
+  {
+    "id": "L09",
+    "code": "L09",
+    "moduleId": "logic",
+    "stage": 2,
+    "week": 7,
+    "order": 4,
+    "title": "时光倒流找原本",
+    "subtitle": "简单逆向还原推理",
+    "story": "逻辑城堡有一只时光沙漏！如果知道“后来剩下几个”，把吃掉的放回去、把新加的拿出来，就能倒推出原来有几个！",
+    "mascot": "🦊",
+    "learningGoal": "学会用“逆向还原”倒推初始数量：原来拿走的要加回来，原来新添的要减回去。",
+    "reflectionPrompt": "如果最后剩 5 块饼干，刚才是“吃掉了 3 块”，为什么时光倒流要“加上 3 块”而不是减 3？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_hourglass",
+      "name": "时光沙漏",
+      "emoji": "⏳"
+    },
+    "tasks": [
+      {
+        "id": "L09-T1",
+        "title": "吃掉之前的饼干",
+        "prompt": "小兔吃掉了 3 块饼干，盘子里现在还剩 5 块。请问小兔吃之前，盘子里**原来**有几块饼干？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "原来 ? 块 → 吃掉 3 块 → 现在剩 5 块",
+              "时光倒流：把吃掉的 3 块放回盘子里！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "2",
+            "label": "2 块",
+            "distractorPurpose": "正向用5-3=2，忘记要倒推"
+          },
+          {
+            "id": "8",
+            "label": "8 块"
+          },
+          {
+            "id": "9",
+            "label": "9 块",
+            "distractorPurpose": "加法算错"
+          }
+        ],
+        "validAnswers": [
+          "8"
+        ],
+        "hint": "吃之前一定比剩下的 5 块更多！把吃掉的 3 块和剩下的 5 块合起来！",
+        "concreteTip": "5 + 3 = 8 块；正着检查：8 - 3 = 5 块，完全正确！",
+        "successMessage": "时光倒流成功！原来盘子里有 8 块饼干！",
+        "explanation": "把吃掉的 3 块加回剩下的 5 块：5 + 3 = 8 块。"
+      },
+      {
+        "id": "L09-T2",
+        "title": "收到礼物之前的贴纸",
+        "prompt": "妈妈又给了小猫 4 张贴纸后，小猫现在一共有 10 张贴纸。请问妈妈给之前，小猫**原来**有几张？",
+        "engine": "quantity",
+        "difficulty": 2,
+        "mode": "adjust-count",
+        "itemEmoji": "⭐",
+        "itemName": "贴纸",
+        "totalItems": 12,
+        "initialCount": 10,
+        "targetTotal": 6,
+        "buckets": [
+          {
+            "id": "s10",
+            "label": "时光倒流：退回妈妈给的 4 张",
+            "emoji": "⏳",
+            "targetCount": 6
+          }
+        ],
+        "hint": "现在有 10 张，点 4 下“-”把妈妈新给的 4 张拿出来，剩下的就是原来的！",
+        "concreteTip": "10 - 4 = 6 张；检查：6 + 4 = 10 张！",
+        "successMessage": "太准啦！原来小猫有 6 张贴纸！",
+        "explanation": "新添的 4 张在倒流时要减回去：10 - 4 = 6 张。"
+      },
+      {
+        "id": "L09-T3",
+        "title": "迁移挑战：两步时光倒流",
+        "prompt": "果篮里原来有一些苹果：先吃掉 2 个，后来小熊又放进去 3 个，现在果篮里有 8 个苹果。原来有几个苹果？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "原来 ? 个 → 吃掉 2 个 → 又放进 3 个 → 现在 8 个",
+              "从最后一步往前倒推！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "7",
+            "label": "7 个"
+          },
+          {
+            "id": "9",
+            "label": "9 个",
+            "distractorPurpose": "加减方向搞反"
+          },
+          {
+            "id": "13",
+            "label": "13 个",
+            "distractorPurpose": "全部相加8+3+2"
+          }
+        ],
+        "validAnswers": [
+          "7"
+        ],
+        "hint": "倒着走两步：先拿出新放进的 3 个（8 - 3 = 5），再把吃掉的 2 个放回来（5 + 2 = ?）！",
+        "concreteTip": "正着检验 7 个：7 - 2 = 5，5 + 3 = 8，分毫不差！",
+        "successMessage": "两步逆向倒推全对！你还学会正着验算了！",
+        "explanation": "倒推：8 - 3 = 5，5 + 2 = 7。验算：7 - 2 + 3 = 8。"
+      }
+    ]
+  },
+  {
+    "id": "L10",
+    "code": "L10",
+    "moduleId": "logic",
+    "stage": 2,
+    "week": 7,
+    "order": 5,
+    "title": "抢最后一颗豆子",
+    "subtitle": "简单博弈与必胜策略",
+    "story": "城堡游戏厅里有个超好玩的小游戏：轮流拿金豆，每次只能拿 1 颗或 2 颗，谁拿到**最后一颗**就赢啦！一起来发现必胜的小秘密吧！",
+    "mascot": "🦊",
+    "learningGoal": "从终局倒推必胜态：发现“把 3 颗留给对手时，无论对手拿 1 或 2 颗，自己都能拿走最后一颗”。",
+    "reflectionPrompt": "为什么桌上剩 4 颗豆子轮到你拿时，你应该拿 1 颗（留 3 颗给对手）而不是拿 2 颗？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_crown_bean",
+      "name": "策略金豆王冠",
+      "emoji": "👑"
+    },
+    "tasks": [
+      {
+        "id": "L10-T1",
+        "title": "一步定胜负！",
+        "prompt": "规则：每次只能拿 1 颗或 2 颗，拿到最后一颗就赢。现在桌上只剩 2 颗豆子，轮到你拿，你应该拿几颗直接赢？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": [
+              "🪙",
+              "🪙"
+            ],
+            "groupBy": 2
+          }
+        },
+        "options": [
+          {
+            "id": "1",
+            "label": "拿 1 颗",
+            "distractorPurpose": "留1颗给对手，对手直接拿走赢"
+          },
+          {
+            "id": "2",
+            "label": "拿 2 颗（全拿走！）"
+          }
+        ],
+        "validAnswers": [
+          "2"
+        ],
+        "hint": "最多可以拿 2 颗，现在刚好剩 2 颗，一次全拿走谁赢？",
+        "concreteTip": "全拿走就拿到了最后一颗，立刻获胜！",
+        "successMessage": "耶！一口气全拿走直接赢啦！",
+        "explanation": "剩 1 颗或 2 颗轮到自己时，一次拿完就能立刻获胜。"
+      },
+      {
+        "id": "L10-T2",
+        "title": "神奇的“3 颗陷阱”",
+        "prompt": "规则不变（每次拿 1 或 2 颗，拿最后一颗赢）。现在桌上剩 **4 颗**豆子轮到你拿，你想保证一定赢，应该拿几颗（留几颗给小狐狸）？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": [
+              "🪙",
+              "🪙",
+              "🪙",
+              "🪙"
+            ],
+            "groupBy": 4
+          }
+        },
+        "options": [
+          {
+            "id": "take1",
+            "label": "拿 1 颗（留 3 颗给对手）"
+          },
+          {
+            "id": "take2",
+            "label": "拿 2 颗（留 2 颗给对手）",
+            "distractorPurpose": "留2颗对手会一次拿光直接赢"
+          }
+        ],
+        "validAnswers": [
+          "take1"
+        ],
+        "hint": "想想如果你留 3 颗给小狐狸：它拿 1 颗就剩 2 颗给你全拿；它拿 2 颗就剩 1 颗给你全拿！",
+        "concreteTip": "如果留 2 颗，小狐狸一次拿走就赢了；所以必须留 3 颗！",
+        "successMessage": "太聪明了！你发现了“留 3 颗给对手必胜”的秘密！",
+        "explanation": "拿 1 颗后剩 3 颗：对手拿 1 颗你拿 2 颗，对手拿 2 颗你拿 1 颗，怎么都稳赢！"
+      },
+      {
+        "id": "L10-T3",
+        "title": "迁移挑战：剩 5 颗时怎么拿必胜？",
+        "prompt": "规则不变（每次拿 1 或 2 颗，拿最后一颗赢）。现在桌上剩 **5 颗**豆子轮到你拿，要怎样才能把神奇的“3 颗”留给小狐狸？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": [
+              "🪙",
+              "🪙",
+              "🪙",
+              "🪙",
+              "🪙"
+            ],
+            "groupBy": 5
+          }
+        },
+        "options": [
+          {
+            "id": "take1",
+            "label": "拿 1 颗（留 4 颗给对手）",
+            "distractorPurpose": "对手拿到4颗后会拿1颗把3颗陷阱留给你"
+          },
+          {
+            "id": "take2",
+            "label": "拿 2 颗（留 3 颗给对手）"
+          }
+        ],
+        "validAnswers": [
+          "take2"
+        ],
+        "hint": "5 颗里面拿走几颗，正好剩下 3 颗？",
+        "concreteTip": "5 - 2 = 3，拿走 2 颗就把 3 颗留给对手啦！",
+        "successMessage": "恭喜通关逻辑城堡第二阶段！快和爸爸妈妈拿 5 颗瓜子实战玩一局吧！",
+        "explanation": "从 5 颗拿走 2 颗剩下 3 颗，无论对手下一步怎么拿，你都能稳拿最后一颗。"
+      }
+    ]
+  }
+]

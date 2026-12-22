@@ -1,0 +1,31 @@
+{
+  "name": "数学探险岛：小小思维家",
+  "short_name": "数学探险岛",
+  "description": "面向6岁儿童的数学思维启蒙探险应用，支持离线使用与平板横屏体验。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#eef7ff",
+  "theme_color": "#e8f4ff",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,3921 @@
+{
+  "version": "v1.3-full-1",
+  "voice": {
+    "name": "小甜豆 Ana",
+    "shortName": "en-US-AnaNeural",
+    "engine": "edge-tts 7.4.2 (Microsoft Neural TTS)",
+    "params": {
+      "rate": "+0%",
+      "pitch": "+0Hz",
+      "volume": "+0%"
+    }
+  },
+  "shared": {
+    "lets_play": {
+      "text": "Let's play!",
+      "audio": "./audio/en/shared_lets_play.mp3"
+    },
+    "look": {
+      "text": "Look!",
+      "audio": "./audio/en/shared_look.mp3"
+    },
+    "listen": {
+      "text": "Listen!",
+      "audio": "./audio/en/shared_listen.mp3"
+    },
+    "lets_count": {
+      "text": "Let's count!",
+      "audio": "./audio/en/shared_lets_count.mp3"
+    },
+    "how_many": {
+      "text": "How many?",
+      "audio": "./audio/en/shared_how_many.mp3"
+    },
+    "one_more": {
+      "text": "One more!",
+      "audio": "./audio/en/shared_one_more.mp3"
+    },
+    "find_same": {
+      "text": "Find the same!",
+      "audio": "./audio/en/shared_find_same.mp3"
+    },
+    "which_different": {
+      "text": "Which one is different?",
+      "audio": "./audio/en/shared_which_different.mp3"
+    },
+    "what_comes_next": {
+      "text": "What comes next?",
+      "audio": "./audio/en/shared_what_comes_next.mp3"
+    },
+    "put_it_here": {
+      "text": "Put it here.",
+      "audio": "./audio/en/shared_put_it_here.mp3"
+    },
+    "move_it": {
+      "text": "Move it!",
+      "audio": "./audio/en/shared_move_it.mp3"
+    },
+    "turn_it_around": {
+      "text": "Turn it around.",
+      "audio": "./audio/en/shared_turn_it_around.mp3"
+    },
+    "try_again": {
+      "text": "Try again!",
+      "audio": "./audio/en/shared_try_again.mp3"
+    },
+    "well_done": {
+      "text": "Well done!",
+      "audio": "./audio/en/shared_well_done.mp3"
+    },
+    "you_did_it": {
+      "text": "You did it!",
+      "audio": "./audio/en/shared_you_did_it.mp3"
+    },
+    "amazing": {
+      "text": "Amazing!",
+      "audio": "./audio/en/shared_amazing.mp3"
+    },
+    "fantastic": {
+      "text": "Fantastic!",
+      "audio": "./audio/en/shared_fantastic.mp3"
+    },
+    "you_got_it": {
+      "text": "You got it!",
+      "audio": "./audio/en/shared_you_got_it.mp3"
+    },
+    "thats_right": {
+      "text": "That's right!",
+      "audio": "./audio/en/shared_thats_right.mp3"
+    },
+    "thats_clever": {
+      "text": "That's clever!",
+      "audio": "./audio/en/shared_thats_clever.mp3"
+    },
+    "great_job": {
+      "text": "Great job!",
+      "audio": "./audio/en/shared_great_job.mp3"
+    },
+    "wow": {
+      "text": "Wow!",
+      "audio": "./audio/en/shared_wow.mp3"
+    },
+    "keep_going": {
+      "text": "Keep going!",
+      "audio": "./audio/en/shared_keep_going.mp3"
+    },
+    "another_way": {
+      "text": "Wow! You found another way!",
+      "audio": "./audio/en/shared_another_way.mp3"
+    },
+    "oops_try_again": {
+      "text": "Oops! Let's try again!",
+      "audio": "./audio/en/shared_oops_try_again.mp3"
+    },
+    "look_carefully": {
+      "text": "Look carefully!",
+      "audio": "./audio/en/shared_look_carefully.mp3"
+    },
+    "tell_me_more": {
+      "text": "Can you tell me about it?",
+      "audio": "./audio/en/shared_tell_me_more.mp3"
+    }
+  },
+  "lessons": {
+    "D01": {
+      "story": {
+        "text": "Look! The apples are ripe! Little Bear wants to share them with friends. Let's count and share together!",
+        "audio": "./audio/en/D01_story.mp3"
+      },
+      "reflect": {
+        "text": "How did you make sure every friend got just the right number of apples?",
+        "audio": "./audio/en/D01_reflect.mp3"
+      },
+      "tasks": {
+        "D01-T1": {
+          "prompt": {
+            "text": "Look at the basket. Let's count! How many apples can you see?",
+            "audio": "./audio/en/D01-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Point and count, one by one. One, two, three...",
+            "audio": "./audio/en/D01-T1_hint.mp3"
+          },
+          "success": {
+            "text": "That's right! Six apples! Three on the left, and three on the right.",
+            "audio": "./audio/en/D01-T1_success.mp3"
+          }
+        },
+        "D01-T2": {
+          "prompt": {
+            "text": "Little Rabbit wants three apples. Little Cat wants two. Put the apples in the right baskets!",
+            "audio": "./audio/en/D01-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Tap the rabbit's basket. Put in three apples. Then tap the cat's basket. Put in two.",
+            "audio": "./audio/en/D01-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Well done! Three for the rabbit, two for the cat. Five apples all together!",
+            "audio": "./audio/en/D01-T2_success.mp3"
+          }
+        },
+        "D01-T3": {
+          "prompt": {
+            "text": "There are five apples on the plate. We need eight. Tap plus to add more. How many more do we need?",
+            "audio": "./audio/en/D01-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Start from five. Add one: six. Add one more: seven...",
+            "audio": "./audio/en/D01-T3_hint.mp3"
+          },
+          "success": {
+            "text": "You got it! Five and three more makes eight!",
+            "audio": "./audio/en/D01-T3_success.mp3"
+          }
+        },
+        "D01-T4": {
+          "prompt": {
+            "text": "Now let's share carrots! Big Rabbit wants four. Middle Rabbit wants two. Little Rabbit wants one.",
+            "audio": "./audio/en/D01-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Give Big Rabbit four first. Then give Middle Rabbit two. The rest are for Little Rabbit.",
+            "audio": "./audio/en/D01-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Amazing! You can share carrots just like apples! Four, two, and one make seven!",
+            "audio": "./audio/en/D01-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "D02": {
+      "story": {
+        "text": "Little Bear has seven apples and two picnic baskets. There are so many ways to split seven! Let's find them!",
+        "audio": "./audio/en/D02_story.mp3"
+      },
+      "reflect": {
+        "text": "When you move one apple from the red basket to the blue basket, why is the total still seven?",
+        "audio": "./audio/en/D02_reflect.mp3"
+      },
+      "tasks": {
+        "D02-T1": {
+          "prompt": {
+            "text": "Put all seven apples into the red basket and the blue basket. Each basket needs at least one. Try your first way!",
+            "audio": "./audio/en/D02-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Put three apples in the red basket. Put the rest in the blue basket.",
+            "audio": "./audio/en/D02-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Great! You found one way to make seven!",
+            "audio": "./audio/en/D02-T1_success.mp3"
+          }
+        },
+        "D02-T2": {
+          "prompt": {
+            "text": "Now find three different ways to make seven! Move one apple at a time and try a new way!",
+            "audio": "./audio/en/D02-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Take one apple from the red basket and move it to the blue basket. That makes a new way!",
+            "audio": "./audio/en/D02-T2_hint.mp3"
+          },
+          "success": {
+            "text": "What a discovery! One less here, one more there. The total is still seven!",
+            "audio": "./audio/en/D02-T2_success.mp3"
+          }
+        },
+        "D02-T3": {
+          "prompt": {
+            "text": "Little Bear has three apples and four apples. Is there another way to make seven?",
+            "audio": "./audio/en/D02-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Take one apple from the group of three. Put it with the four. What numbers do you see now?",
+            "audio": "./audio/en/D02-T3_hint.mp3"
+          },
+          "success": {
+            "text": "That's clever! Two and five also make seven!",
+            "audio": "./audio/en/D02-T3_success.mp3"
+          }
+        },
+        "D02-T4": {
+          "prompt": {
+            "text": "Now seven chicks need two houses! Find two different ways to split the chicks!",
+            "audio": "./audio/en/D02-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "It's just like sharing apples. One chick in each house at least. Then move some chicks to make a new way.",
+            "audio": "./audio/en/D02-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Fantastic! You can split seven chicks too!",
+            "audio": "./audio/en/D02-T4_success.mp3"
+          }
+        },
+        "D02-T5": {
+          "prompt": {
+            "text": "Now we have eight stars! Make two different ways to split the eight stars into two jars.",
+            "audio": "./audio/en/D02-T5_prompt.mp3"
+          },
+          "hint": {
+            "text": "You can make two equal groups, like four and four. Or two different groups, like three and five!",
+            "audio": "./audio/en/D02-T5_hint.mp3"
+          },
+          "success": {
+            "text": "Amazing! You found ways to make eight all by yourself!",
+            "audio": "./audio/en/D02-T5_success.mp3"
+          }
+        }
+      }
+    },
+    "D03": {
+      "story": {
+        "text": "Welcome to the block contest! Cat, Dog, and Rabbit have their blocks ready. Let's line them up and see who has more!",
+        "audio": "./audio/en/D03_story.mp3"
+      },
+      "reflect": {
+        "text": "Why did the red gems have more, even though the blue gems looked longer?",
+        "audio": "./audio/en/D03_reflect.mp3"
+      },
+      "tasks": {
+        "D03-T1": {
+          "prompt": {
+            "text": "Look at the blue blocks and the yellow blocks. They are lined up. Which one has more?",
+            "audio": "./audio/en/D03-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Look from the left. Which row has extra blocks on the right?",
+            "audio": "./audio/en/D03-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Yellow has seven, blue has five. Yellow has more!",
+            "audio": "./audio/en/D03-T1_success.mp3"
+          }
+        },
+        "D03-T2": {
+          "prompt": {
+            "text": "Red has eight blocks. Green has five blocks. How many more does red have?",
+            "audio": "./audio/en/D03-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "The first five are the same. Just count the extra red blocks!",
+            "audio": "./audio/en/D03-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Eight is three more than five!",
+            "audio": "./audio/en/D03-T2_success.mp3"
+          }
+        },
+        "D03-T3": {
+          "prompt": {
+            "text": "Rabbit has six blocks. Cat has four. Add blocks to Cat's side to make them the same!",
+            "audio": "./audio/en/D03-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Cat has four. Tap plus until Cat has six. Then they are the same!",
+            "audio": "./audio/en/D03-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Yay! Now they both have six blocks. They are the same!",
+            "audio": "./audio/en/D03-T3_success.mp3"
+          }
+        },
+        "D03-T4": {
+          "prompt": {
+            "text": "Look carefully! Blue gems are spread out. Red gems are close together. Which one has more?",
+            "audio": "./audio/en/D03-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Don't look at the length. Count each row, one by one!",
+            "audio": "./audio/en/D03-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Wow! You counted them! Six red gems are more than five blue gems!",
+            "audio": "./audio/en/D03-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "D04": {
+      "story": {
+        "text": "Oh no! The wind blew the number stones away! Little Frog needs your help to put the numbers back in order.",
+        "audio": "./audio/en/D04_story.mp3"
+      },
+      "reflect": {
+        "text": "On the number line, what happens when you go right? And what happens when you go left?",
+        "audio": "./audio/en/D04_reflect.mp3"
+      },
+      "tasks": {
+        "D04-T1": {
+          "prompt": {
+            "text": "The stones go from one to six. Put the missing numbers in the empty spots!",
+            "audio": "./audio/en/D04-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Count from one: one, two... four... six. Which two numbers are missing?",
+            "audio": "./audio/en/D04-T1_hint.mp3"
+          },
+          "success": {
+            "text": "You fixed the bridge! One, two, three, four, five, six!",
+            "audio": "./audio/en/D04-T1_success.mp3"
+          }
+        },
+        "D04-T2": {
+          "prompt": {
+            "text": "Look at the number line. Which two numbers are next to six? One on the left, one on the right.",
+            "audio": "./audio/en/D04-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "One less than six is on the left. One more than six is on the right.",
+            "audio": "./audio/en/D04-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Five and seven are six's neighbors!",
+            "audio": "./audio/en/D04-T2_success.mp3"
+          }
+        },
+        "D04-T3": {
+          "prompt": {
+            "text": "Ready for countdown! Put the numbers in order from biggest to smallest: eight, seven, six, five, four!",
+            "audio": "./audio/en/D04-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Start with eight. Then go down by one each time!",
+            "audio": "./audio/en/D04-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Eight, seven, six, five, four... Blast off!",
+            "audio": "./audio/en/D04-T3_success.mp3"
+          }
+        },
+        "D04-T4": {
+          "prompt": {
+            "text": "Red house is number seven. The blue house is two doors to the right. What number is the blue house?",
+            "audio": "./audio/en/D04-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Start at seven. Jump right one step to eight. Then one more step...",
+            "audio": "./audio/en/D04-T4_hint.mp3"
+          },
+          "success": {
+            "text": "That's right! Seven and two more makes nine!",
+            "audio": "./audio/en/D04-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "D05": {
+      "story": {
+        "text": "Ding-dong! Little Bear's fruit shop is open! Let's help customers buy and count fruit.",
+        "audio": "./audio/en/D05_story.mp3"
+      },
+      "reflect": {
+        "text": "Why do six plus two and two plus six give the same answer?",
+        "audio": "./audio/en/D05_reflect.mp3"
+      },
+      "tasks": {
+        "D05-T1": {
+          "prompt": {
+            "text": "Rabbit has four strawberries. Then Rabbit takes three more. Tap plus three times. How many strawberries now?",
+            "audio": "./audio/en/D05-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Start with four. Tap plus three times. Count them all!",
+            "audio": "./audio/en/D05-T1_hint.mp3"
+          },
+          "success": {
+            "text": "That's right! Four and three more makes seven!",
+            "audio": "./audio/en/D05-T1_success.mp3"
+          }
+        },
+        "D05-T2": {
+          "prompt": {
+            "text": "There are nine oranges. Monkey buys four. Tap minus four times. How many are left?",
+            "audio": "./audio/en/D05-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Start with nine. Tap minus four times. Let's see what is left.",
+            "audio": "./audio/en/D05-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Nine take away four is five!",
+            "audio": "./audio/en/D05-T2_success.mp3"
+          }
+        },
+        "D05-T3": {
+          "prompt": {
+            "text": "Look! Six red apples and two green apples. Which way can we find the total? Maybe more than one way is right!",
+            "audio": "./audio/en/D05-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "To find the total, put both groups together. Can we count red first, or green first?",
+            "audio": "./audio/en/D05-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Amazing! Six plus two is eight, and two plus six is eight too!",
+            "audio": "./audio/en/D05-T3_success.mp3"
+          }
+        },
+        "D05-T4": {
+          "prompt": {
+            "text": "A customer wants a gift box with eight fruits: apples and bananas. Make two different boxes!",
+            "audio": "./audio/en/D05-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Apples and bananas together should make eight. Try one way, then change the numbers for a new way!",
+            "audio": "./audio/en/D05-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Fantastic! The customer loves your fruit boxes!",
+            "audio": "./audio/en/D05-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "P01": {
+      "story": {
+        "text": "Choo-choo! The pattern train is coming! The cars follow a secret order. Can you guess what comes next?",
+        "audio": "./audio/en/P01_story.mp3"
+      },
+      "reflect": {
+        "text": "When you find a pattern, do you look for a small group that repeats? Can you clap a pattern for me?",
+        "audio": "./audio/en/P01_reflect.mp3"
+      },
+      "tasks": {
+        "P01-T1": {
+          "prompt": {
+            "text": "Look at the colors of the train. Red, blue, red, blue, red... What color comes next?",
+            "audio": "./audio/en/P01-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Say it with me: red, blue, red, blue, red... What comes next?",
+            "audio": "./audio/en/P01-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Choo-choo! Blue comes next!",
+            "audio": "./audio/en/P01-T1_success.mp3"
+          }
+        },
+        "P01-T2": {
+          "prompt": {
+            "text": "This pattern is longer! Red, blue, blue. Fill in the last two empty cars!",
+            "audio": "./audio/en/P01-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Say it in groups: red, blue, blue! The next group starts with red. What comes after red?",
+            "audio": "./audio/en/P01-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Red, blue, blue. You found the beat!",
+            "audio": "./audio/en/P01-T2_success.mp3"
+          }
+        },
+        "P01-T3": {
+          "prompt": {
+            "text": "Look at the parade! Cat, dog, rabbit, cat, dog... Who comes next?",
+            "audio": "./audio/en/P01-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "A group has three animals: cat, dog, rabbit. The second group needs the rabbit!",
+            "audio": "./audio/en/P01-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! The rabbit hops back in line!",
+            "audio": "./audio/en/P01-T3_success.mp3"
+          }
+        },
+        "P01-T4": {
+          "prompt": {
+            "text": "Now let's make music! Clap, drum, clap, drum, clap... What comes next?",
+            "audio": "./audio/en/P01-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Clap your hands and try it: clap, drum, clap, drum, clap...",
+            "audio": "./audio/en/P01-T4_hint.mp3"
+          },
+          "success": {
+            "text": "What a nice beat! Drum comes next!",
+            "audio": "./audio/en/P01-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "P02": {
+      "story": {
+        "text": "Welcome to the forest costume party! Everyone in each team looks the same... but someone is in the wrong team! Let's find out!",
+        "audio": "./audio/en/P02_story.mp3"
+      },
+      "reflect": {
+        "text": "If you put your toys into two groups, how would you sort them? By color, size, or the way you play?",
+        "audio": "./audio/en/P02_reflect.mp3"
+      },
+      "tasks": {
+        "P02-T1": {
+          "prompt": {
+            "text": "Look at the four animals in a line. Which one is different from the others?",
+            "audio": "./audio/en/P02-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Look at each animal. Three of them are the same. One is not!",
+            "audio": "./audio/en/P02-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Good eyes! The dog is different!",
+            "audio": "./audio/en/P02-T1_success.mp3"
+          }
+        },
+        "P02-T2": {
+          "prompt": {
+            "text": "Find the shape with no straight sides. Only a curvy side!",
+            "audio": "./audio/en/P02-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Triangle, square, rectangle... they all have straight sides. Which one is round and curvy?",
+            "audio": "./audio/en/P02-T2_hint.mp3"
+          },
+          "success": {
+            "text": "That's right! The circle has only a curvy side!",
+            "audio": "./audio/en/P02-T2_success.mp3"
+          }
+        },
+        "P02-T3": {
+          "prompt": {
+            "text": "Something in Bear's fruit basket is not fruit! Can you find it?",
+            "audio": "./audio/en/P02-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Think: what do we use each thing for?",
+            "audio": "./audio/en/P02-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Haha! Shoes do not go in a fruit basket!",
+            "audio": "./audio/en/P02-T3_success.mp3"
+          }
+        },
+        "P02-T4": {
+          "prompt": {
+            "text": "Which one of these friends cannot fly in the sky?",
+            "audio": "./audio/en/P02-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Look for the one with no wings. It walks slowly on the ground or swims in water.",
+            "audio": "./audio/en/P02-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Turtle cannot fly. Bird, butterfly, and bee can fly!",
+            "audio": "./audio/en/P02-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "P03": {
+      "story": {
+        "text": "The wind blew one block out of place in the garden wall! Can you find the wrong one and fix it?",
+        "audio": "./audio/en/P03_story.mp3"
+      },
+      "reflect": {
+        "text": "How did you find the wrong block so fast? Does it help to look at the pattern in groups?",
+        "audio": "./audio/en/P03_reflect.mp3"
+      },
+      "tasks": {
+        "P03-T1": {
+          "prompt": {
+            "text": "This wall goes yellow, green, yellow, green... One block is wrong. Tap the wrong block, then pick the right color!",
+            "audio": "./audio/en/P03-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Say it: yellow, green, yellow... wait! Which block looks strange?",
+            "audio": "./audio/en/P03-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Click! The wall is neat again!",
+            "audio": "./audio/en/P03-T1_success.mp3"
+          }
+        },
+        "P03-T2": {
+          "prompt": {
+            "text": "This fence goes star, star, moon, star, star, moon... Find the wrong one and fix it!",
+            "audio": "./audio/en/P03-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Look in groups of three: star, star, moon. What should the second group be?",
+            "audio": "./audio/en/P03-T2_hint.mp3"
+          },
+          "success": {
+            "text": "You fixed it! Star, star, moon!",
+            "audio": "./audio/en/P03-T2_success.mp3"
+          }
+        },
+        "P03-T3": {
+          "prompt": {
+            "text": "The flowers go tulip, sunflower, cherry blossom. One flower is wrong. Can you fix it?",
+            "audio": "./audio/en/P03-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "The first group is tulip, sunflower, cherry blossom. Check the last flower in the second group.",
+            "audio": "./audio/en/P03-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Beautiful! You are a careful little gardener!",
+            "audio": "./audio/en/P03-T3_success.mp3"
+          }
+        },
+        "P03-T4": {
+          "prompt": {
+            "text": "The dancing line goes bear, rabbit, fox, bear, rabbit, fox... Someone is standing in the wrong place! Fix it!",
+            "audio": "./audio/en/P03-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "The first group is bear, rabbit, fox. Who should start the second group?",
+            "audio": "./audio/en/P03-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Amazing! You can fix any pattern!",
+            "audio": "./audio/en/P03-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "P04": {
+      "story": {
+        "text": "Let's climb the number steps to the tree house! Each step is a little bigger... or a little smaller. Let's find the secret!",
+        "audio": "./audio/en/P04_story.mp3"
+      },
+      "reflect": {
+        "text": "Some steps go up, some go down. How did you find out how much it changes each time?",
+        "audio": "./audio/en/P04_reflect.mp3"
+      },
+      "tasks": {
+        "P04-T1": {
+          "prompt": {
+            "text": "Step one has one block. Step two has two. Step three has three. Step four has four. How many blocks on step five?",
+            "audio": "./audio/en/P04-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Each step has one more block than the one before. Four... and one more?",
+            "audio": "./audio/en/P04-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Five blocks! Each step adds one!",
+            "audio": "./audio/en/P04-T1_success.mp3"
+          }
+        },
+        "P04-T2": {
+          "prompt": {
+            "text": "Frog jumps two at a time: two, four, six... What number comes next?",
+            "audio": "./audio/en/P04-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "From two to four is plus two. From four to six is plus two. Six plus two is...?",
+            "audio": "./audio/en/P04-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Ribbit! Eight is next!",
+            "audio": "./audio/en/P04-T2_success.mp3"
+          }
+        },
+        "P04-T3": {
+          "prompt": {
+            "text": "Rabbit hops on odd numbers: one, three, five... nine. What number is missing?",
+            "audio": "./audio/en/P04-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "From one to three is plus two. From three to five is plus two. Five plus two is...?",
+            "audio": "./audio/en/P04-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Seven is missing. One, three, five, seven, nine!",
+            "audio": "./audio/en/P04-T3_success.mp3"
+          }
+        },
+        "P04-T4": {
+          "prompt": {
+            "text": "Now let's go down! Ten, eight, six, four... What comes next?",
+            "audio": "./audio/en/P04-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Ten to eight is minus two. Eight to six is minus two. Four minus two is...?",
+            "audio": "./audio/en/P04-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Wow! You can add two and take away two!",
+            "audio": "./audio/en/P04-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "P05": {
+      "story": {
+        "text": "Welcome to the secret base! Today, you are the teacher! Make a pattern with gems and let Owl guess it!",
+        "audio": "./audio/en/P05_story.mp3"
+      },
+      "reflect": {
+        "text": "Now you are the little teacher! What rule did you use for your secret code?",
+        "audio": "./audio/en/P05_reflect.mp3"
+      },
+      "tasks": {
+        "P05-T1": {
+          "prompt": {
+            "text": "Before we go in, finish this code: red, red, yellow, yellow, red... What comes next?",
+            "audio": "./audio/en/P05-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Two reds, two yellows, two reds, two yellows! What comes after the red?",
+            "audio": "./audio/en/P05-T1_hint.mp3"
+          },
+          "success": {
+            "text": "The secret door is open!",
+            "audio": "./audio/en/P05-T1_success.mp3"
+          }
+        },
+        "P05-T2": {
+          "prompt": {
+            "text": "Tap the gems to make a pattern with at least six gems. Then let Owl guess!",
+            "audio": "./audio/en/P05-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Try red, blue, red, blue, red, blue. Or red, red, yellow, red, red, yellow!",
+            "audio": "./audio/en/P05-T2_hint.mp3"
+          },
+          "success": {
+            "text": "How fun! You made your own pattern!",
+            "audio": "./audio/en/P05-T2_success.mp3"
+          }
+        },
+        "P05-T3": {
+          "prompt": {
+            "text": "Now use shapes! Make a pattern with at least six blocks. Can you trick Owl?",
+            "audio": "./audio/en/P05-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Try triangle, square, star, triangle, square, star. Or make a growing pattern!",
+            "audio": "./audio/en/P05-T3_hint.mp3"
+          },
+          "success": {
+            "text": "You are a pattern master! Tell your family your secret rule!",
+            "audio": "./audio/en/P05-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "L01": {
+      "story": {
+        "text": "Welcome to the Logic Castle sports day! Let's read the clues and find out who comes first, who is tallest, and who is last!",
+        "audio": "./audio/en/L01_story.mp3"
+      },
+      "reflect": {
+        "text": "If Panda is in front of Cat, why can we be sure Cat is not in front of Panda? What about Rabbit?",
+        "audio": "./audio/en/L01_reflect.mp3"
+      },
+      "tasks": {
+        "L01-T1": {
+          "prompt": {
+            "text": "Clue: Panda is in front of Cat. Who can never be in front of Panda?",
+            "audio": "./audio/en/L01-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "If Panda is in front of Cat, then Cat is behind Panda. So who can never be in front?",
+            "audio": "./audio/en/L01-T1_hint.mp3"
+          },
+          "success": {
+            "text": "That's right! Cat can never be in front of Panda!",
+            "audio": "./audio/en/L01-T1_success.mp3"
+          }
+        },
+        "L01-T2": {
+          "prompt": {
+            "text": "Clue one: Cat is taller than Dog. Clue two: Dog is taller than Rabbit. Who is the tallest?",
+            "audio": "./audio/en/L01-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Put the clues in a line: Cat, then Dog, then Rabbit.",
+            "audio": "./audio/en/L01-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Cat is the tallest!",
+            "audio": "./audio/en/L01-T2_success.mp3"
+          }
+        },
+        "L01-T3": {
+          "prompt": {
+            "text": "Three animals run a race. Clue one: Rabbit finishes first. Clue two: Bear is not last. Put them in order, first, second, third!",
+            "audio": "./audio/en/L01-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Rabbit is first. Bear is not last. So where does Bear go?",
+            "audio": "./audio/en/L01-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Rabbit first, Bear second, Turtle third!",
+            "audio": "./audio/en/L01-T3_success.mp3"
+          }
+        },
+        "L01-T4": {
+          "prompt": {
+            "text": "Fox runs faster than Monkey. Monkey runs faster than Pig. Who finishes last?",
+            "audio": "./audio/en/L01-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Put them in order from fastest to slowest. Who is the slowest?",
+            "audio": "./audio/en/L01-T4_hint.mp3"
+          },
+          "success": {
+            "text": "That's clever! Pig is the slowest, so Pig finishes last!",
+            "audio": "./audio/en/L01-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "L02": {
+      "story": {
+        "text": "Oh no! The cookies are missing! Let's be little detectives. Cross out what is impossible, and the answer will show up!",
+        "audio": "./audio/en/L02_story.mp3"
+      },
+      "reflect": {
+        "text": "When you solve a mystery by crossing things out, who did you cross out first? And who was left?",
+        "audio": "./audio/en/L02_reflect.mp3"
+      },
+      "tasks": {
+        "L02-T1": {
+          "prompt": {
+            "text": "The box has only red balls and blue balls. Rabbit takes one out. It is not red. What color is it?",
+            "audio": "./audio/en/L02-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Only red and blue. Cross out red. What is left?",
+            "audio": "./audio/en/L02-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Cross out what is impossible, and blue is left!",
+            "audio": "./audio/en/L02-T1_success.mp3"
+          }
+        },
+        "L02-T2": {
+          "prompt": {
+            "text": "Only Cat, Dog, and Rabbit went into the kitchen. One of them took the cookies. Clue one: not the animal with long ears. Clue two: Dog was playing outside and did not take them. Who took the cookies?",
+            "audio": "./audio/en/L02-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Who has long ears? Cross out Rabbit first. Then cross out Dog. Who is left?",
+            "audio": "./audio/en/L02-T2_hint.mp3"
+          },
+          "success": {
+            "text": "You found it! Cat took the cookies!",
+            "audio": "./audio/en/L02-T2_success.mp3"
+          }
+        },
+        "L02-T3": {
+          "prompt": {
+            "text": "Three hats: red, yellow, blue. Bear, Chick, and Duck are hiding under them. Clue one: Bear is not under red. Clue two: Chick is under yellow. Where is Bear?",
+            "audio": "./audio/en/L02-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Not red. Yellow has Chick. So where must Bear be?",
+            "audio": "./audio/en/L02-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Lift the blue hat! There is Bear!",
+            "audio": "./audio/en/L02-T3_success.mp3"
+          }
+        },
+        "L02-T4": {
+          "prompt": {
+            "text": "Three keys: big gold, small gold, small silver. The chest needs a key that is not gold. Which key?",
+            "audio": "./audio/en/L02-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Cross out both gold keys. What is left?",
+            "audio": "./audio/en/L02-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Click! The small silver key opens the chest!",
+            "audio": "./audio/en/L02-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "L03": {
+      "story": {
+        "text": "The animals are lining up for the train! Let's put two clues together and find their places!",
+        "audio": "./audio/en/L03_story.mp3"
+      },
+      "reflect": {
+        "text": "When there are two clues, which clue do you use first to find a place?",
+        "audio": "./audio/en/L03_reflect.mp3"
+      },
+      "tasks": {
+        "L03-T1": {
+          "prompt": {
+            "text": "Clue one: Monkey is first, on the far left. Clue two: Elephant is to the right of Panda. Line them up!",
+            "audio": "./audio/en/L03-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Monkey is first. Between Panda and Elephant, who is on the right?",
+            "audio": "./audio/en/L03-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Perfect! Monkey, Panda, Elephant!",
+            "audio": "./audio/en/L03-T1_success.mp3"
+          }
+        },
+        "L03-T2": {
+          "prompt": {
+            "text": "Cat, Rabbit, and Bear stand in a line. Clue one: Cat is not first and not last. Clue two: Rabbit is first. Who is in the middle?",
+            "audio": "./audio/en/L03-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Not first, not last. Where can Cat be?",
+            "audio": "./audio/en/L03-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Cat is in the middle!",
+            "audio": "./audio/en/L03-T2_success.mp3"
+          }
+        },
+        "L03-T3": {
+          "prompt": {
+            "text": "Duck, Chick, and Frog stand in a line. Clue one: Duck is last, on the right. Clue two: Chick is to the left of Frog. Line them up!",
+            "audio": "./audio/en/L03-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Duck is on the right. Who is on the left, Chick or Frog?",
+            "audio": "./audio/en/L03-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Chick, Frog, Duck!",
+            "audio": "./audio/en/L03-T3_success.mp3"
+          }
+        },
+        "L03-T4": {
+          "prompt": {
+            "text": "Fox, Cat, and Pig live on floors one, two, and three. Clue one: Pig lives on floor one. Clue two: Fox lives higher than Cat. What floor does Fox live on?",
+            "audio": "./audio/en/L03-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Floor one is Pig. Fox is higher than Cat. So Fox is on...?",
+            "audio": "./audio/en/L03-T4_hint.mp3"
+          },
+          "success": {
+            "text": "That's right! Fox lives on floor three!",
+            "audio": "./audio/en/L03-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "L04": {
+      "story": {
+        "text": "This is the Honest Mirror! Some animals tell the truth, and some say the opposite. Let's check who is telling the truth!",
+        "audio": "./audio/en/L04_story.mp3"
+      },
+      "reflect": {
+        "text": "If someone says something false, like the star is in the red cup, how can we turn it into a clue?",
+        "audio": "./audio/en/L04_reflect.mp3"
+      },
+      "tasks": {
+        "L04-T1": {
+          "prompt": {
+            "text": "Look! Four red apples and two yellow pears. Rabbit says: Apples are more than pears. Bear says: Pears are more than apples. Who is right?",
+            "audio": "./audio/en/L04-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Count the apples and the pears. Which sentence matches the picture?",
+            "audio": "./audio/en/L04-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Rabbit is right. Four apples are more than two pears!",
+            "audio": "./audio/en/L04-T1_success.mp3"
+          }
+        },
+        "L04-T2": {
+          "prompt": {
+            "text": "There is one gem in the red box or the blue box. Both notes say: The gem is in the red box. Both notes are false! Where is the gem?",
+            "audio": "./audio/en/L04-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "If in the red box is false, then the gem is not in the red box. Where is it?",
+            "audio": "./audio/en/L04-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Clever detective! The gem is in the blue box!",
+            "audio": "./audio/en/L04-T2_success.mp3"
+          }
+        },
+        "L04-T3": {
+          "prompt": {
+            "text": "One gold star is in a red, yellow, or blue cup. Cat says: It is in the red cup. That is false. Dog says: It is not in the blue cup. That is true. Where is the star?",
+            "audio": "./audio/en/L04-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Not red. Not blue. Which cup is left?",
+            "audio": "./audio/en/L04-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! The gold star is in the yellow cup!",
+            "audio": "./audio/en/L04-T3_success.mp3"
+          }
+        },
+        "L04-T4": {
+          "prompt": {
+            "text": "Look at the red balloon. Bear says: It is yellow. Rabbit says: It is not blue. Who is telling the truth?",
+            "audio": "./audio/en/L04-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "The balloon is red. Is it not blue? Think carefully!",
+            "audio": "./audio/en/L04-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Right! Rabbit is telling the truth!",
+            "audio": "./audio/en/L04-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "L05": {
+      "story": {
+        "text": "Welcome to the treasure hall! Every chest has two secret rules. Let's check every rule and open them all!",
+        "audio": "./audio/en/L05_story.mp3"
+      },
+      "reflect": {
+        "text": "Why can card four and card six both open the lock? How do you check two rules at once?",
+        "audio": "./audio/en/L05_reflect.mp3"
+      },
+      "tasks": {
+        "L05-T1": {
+          "prompt": {
+            "text": "Four gems: red triangle, red circle, blue triangle, blue circle. Find the gem that is blue and has three sides.",
+            "audio": "./audio/en/L05-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "First keep only blue gems. Then find the one with three sides.",
+            "audio": "./audio/en/L05-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Well done! The blue triangle is blue and has three sides!",
+            "audio": "./audio/en/L05-T1_success.mp3"
+          }
+        },
+        "L05-T2": {
+          "prompt": {
+            "text": "Three cards: two, four, six. The rule is: bigger than three. Pick a card that opens the lock. More than one answer can be right!",
+            "audio": "./audio/en/L05-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Which numbers are bigger than three?",
+            "audio": "./audio/en/L05-T2_hint.mp3"
+          },
+          "success": {
+            "text": "The chest is open! Both four and six are bigger than three!",
+            "audio": "./audio/en/L05-T2_success.mp3"
+          }
+        },
+        "L05-T3": {
+          "prompt": {
+            "text": "Three locks: red five, blue five, blue two. The rule is: not red, and bigger than three. Which lock opens?",
+            "audio": "./audio/en/L05-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Not red. Then find the blue lock with a number bigger than three.",
+            "audio": "./audio/en/L05-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Click! Blue lock number five is right!",
+            "audio": "./audio/en/L05-T3_success.mp3"
+          }
+        },
+        "L05-T4": {
+          "prompt": {
+            "text": "Three animals: Bird can fly and is small. Eagle can fly and is big. Dog cannot fly and is small. The messenger can fly and is small. Who is it?",
+            "audio": "./audio/en/L05-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "First find who can fly. Then find who is small.",
+            "audio": "./audio/en/L05-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Bird can fly and is small. You solved the Logic Castle!",
+            "audio": "./audio/en/L05-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "S01": {
+      "story": {
+        "text": "Little Rabbit is looking for carrots in the big maze! Let's use up, down, left, and right to help!",
+        "audio": "./audio/en/S01_story.mp3"
+      },
+      "reflect": {
+        "text": "When you get the basket first and then the carrot, how do you choose which way to go first?",
+        "audio": "./audio/en/S01_reflect.mp3"
+      },
+      "tasks": {
+        "S01-T1": {
+          "prompt": {
+            "text": "Use the arrows, or tap a neighbor square, to take Little Rabbit to the carrot!",
+            "audio": "./audio/en/S01-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "The carrot is on the right. Go right three times!",
+            "audio": "./audio/en/S01-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Crunch, crunch! Little Rabbit found the carrot!",
+            "audio": "./audio/en/S01-T1_success.mp3"
+          }
+        },
+        "S01-T2": {
+          "prompt": {
+            "text": "The carrot is up and to the right. A big rock is in the way! Go around the rock!",
+            "audio": "./audio/en/S01-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Don't step on the rock. Go up first, then right. Or right first, then up!",
+            "audio": "./audio/en/S01-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Little Rabbit went around the rock!",
+            "audio": "./audio/en/S01-T2_success.mp3"
+          }
+        },
+        "S01-T3": {
+          "prompt": {
+            "text": "Trees are blocking the way. Find a path to the golden carrot!",
+            "audio": "./audio/en/S01-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Go right from the start. Then look for a way up!",
+            "audio": "./audio/en/S01-T3_hint.mp3"
+          },
+          "success": {
+            "text": "You did it! Up, down, left, right, no problem!",
+            "audio": "./audio/en/S01-T3_success.mp3"
+          }
+        },
+        "S01-T4": {
+          "prompt": {
+            "text": "First get the little basket, then pick the carrot! Watch out for the water!",
+            "audio": "./audio/en/S01-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Go right to the basket in the corner. Then go down to the carrot!",
+            "audio": "./audio/en/S01-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Wow! First the basket, then the carrot. Great plan!",
+            "audio": "./audio/en/S01-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "S02": {
+      "story": {
+        "text": "Let's build with shapes! Triangles, squares, and rectangles can make a house, a boat, and even a rocket!",
+        "audio": "./audio/en/S02_story.mp3"
+      },
+      "reflect": {
+        "text": "Triangles look different in the house and in the boat. How are they different?",
+        "audio": "./audio/en/S02_reflect.mp3"
+      },
+      "tasks": {
+        "S02-T1": {
+          "prompt": {
+            "text": "Which shape has three straight sides and three corners?",
+            "audio": "./audio/en/S02-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Count the sides: one, two, three!",
+            "audio": "./audio/en/S02-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! A triangle has three sides and three corners!",
+            "audio": "./audio/en/S02-T1_success.mp3"
+          }
+        },
+        "S02-T2": {
+          "prompt": {
+            "text": "Tap a block below. Then tap the right empty spot above to build a little house!",
+            "audio": "./audio/en/S02-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Triangle on top for the roof. Big square in the middle. Long rectangle for the door.",
+            "audio": "./audio/en/S02-T2_hint.mp3"
+          },
+          "success": {
+            "text": "What a lovely house! Rabbit has a warm home!",
+            "audio": "./audio/en/S02-T2_success.mp3"
+          }
+        },
+        "S02-T3": {
+          "prompt": {
+            "text": "Use two triangles and one semicircle to build a little sailboat!",
+            "audio": "./audio/en/S02-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Look at the sails. Left sail, right sail. Semicircle at the bottom for the boat.",
+            "audio": "./audio/en/S02-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Sail away! Your boat looks great!",
+            "audio": "./audio/en/S02-T3_success.mp3"
+          }
+        },
+        "S02-T4": {
+          "prompt": {
+            "text": "Build a rocket with a triangle, a rectangle, a circle, and two small wings!",
+            "audio": "./audio/en/S02-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "First the rocket head and body. Then the round window and two wings.",
+            "audio": "./audio/en/S02-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Three, two, one, blast off! Super shape designer!",
+            "audio": "./audio/en/S02-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "S03": {
+      "story": {
+        "text": "Look at the magic mirror line! The right side is a mirror image of the left side. Let's paint the other half!",
+        "audio": "./audio/en/S03_story.mp3"
+      },
+      "reflect": {
+        "text": "When you draw the right side, where does a square close to the mirror line go?",
+        "audio": "./audio/en/S03_reflect.mp3"
+      },
+      "tasks": {
+        "S03-T1": {
+          "prompt": {
+            "text": "Fold the picture along the middle line. Which one matches on both sides?",
+            "audio": "./audio/en/S03-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Think of a butterfly. Are its left and right wings the same?",
+            "audio": "./audio/en/S03-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! A butterfly is symmetric!",
+            "audio": "./audio/en/S03-T1_success.mp3"
+          }
+        },
+        "S03-T2": {
+          "prompt": {
+            "text": "The dotted line is a magic mirror! Tap the right squares to copy the blue pattern from the left.",
+            "audio": "./audio/en/S03-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Close to the mirror line on the left? Then close to the mirror line on the right!",
+            "audio": "./audio/en/S03-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Perfect mirror image!",
+            "audio": "./audio/en/S03-T2_success.mp3"
+          }
+        },
+        "S03-T3": {
+          "prompt": {
+            "text": "The butterfly only has a left wing. Paint the same right wing!",
+            "audio": "./audio/en/S03-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Pick a color first. Then count squares from the mirror line, row by row.",
+            "audio": "./audio/en/S03-T3_hint.mp3"
+          },
+          "success": {
+            "text": "The butterfly is flying with two pretty wings!",
+            "audio": "./audio/en/S03-T3_success.mp3"
+          }
+        },
+        "S03-T4": {
+          "prompt": {
+            "text": "Last challenge! Copy the left half of the castle gate onto the right side!",
+            "audio": "./audio/en/S03-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "The yellow flag on the far left goes on the far right too. Check row by row.",
+            "audio": "./audio/en/S03-T4_hint.mp3"
+          },
+          "success": {
+            "text": "The symmetric castle gate is done! Great spatial thinking!",
+            "audio": "./audio/en/S03-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "S04": {
+      "story": {
+        "text": "It's getting dark. Little Rabbit wants the shortest way home! Let's find the path with the fewest steps.",
+        "audio": "./audio/en/S04_story.mp3"
+      },
+      "reflect": {
+        "text": "Different paths can all be four steps long. How is that possible?",
+        "audio": "./audio/en/S04_reflect.mp3"
+      },
+      "tasks": {
+        "S04-T1": {
+          "prompt": {
+            "text": "Don't go the long way! Use the fewest steps, four steps, to reach the house!",
+            "audio": "./audio/en/S04-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Don't go back. Only go up and right. Four steps!",
+            "audio": "./audio/en/S04-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Four steps, no wasted steps!",
+            "audio": "./audio/en/S04-T1_success.mp3"
+          }
+        },
+        "S04-T2": {
+          "prompt": {
+            "text": "Two rocks block the way. Find the shortest path around them!",
+            "audio": "./audio/en/S04-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Keep going up or right toward the house. Six steps is the shortest!",
+            "audio": "./audio/en/S04-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Smart planning! Six steps to the house!",
+            "audio": "./audio/en/S04-T2_success.mp3"
+          }
+        },
+        "S04-T3": {
+          "prompt": {
+            "text": "First get the golden key, then open the treasure chest. Use the shortest path!",
+            "audio": "./audio/en/S04-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Go up two and right one for the key. Then up one and right two to the chest.",
+            "audio": "./audio/en/S04-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Perfect! The key is on the way. Only six steps!",
+            "audio": "./audio/en/S04-T3_success.mp3"
+          }
+        },
+        "S04-T4": {
+          "prompt": {
+            "text": "There is more than one shortest path! Walk one shortest path of four steps. Then find a different shortest path!",
+            "audio": "./audio/en/S04-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Try right then up. Then try up then right. Or make stairs!",
+            "audio": "./audio/en/S04-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Amazing! You found two different shortest paths!",
+            "audio": "./audio/en/S04-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "X01": {
+      "story": {
+        "text": "You have visited Number Kingdom, Pattern Forest, Logic Castle, and Space Maze! Now let's open the five locks of Treasure Island!",
+        "audio": "./audio/en/X01_story.mp3"
+      },
+      "reflect": {
+        "text": "Which challenge did you like best today? How did you solve it?",
+        "audio": "./audio/en/X01_reflect.mp3"
+      },
+      "tasks": {
+        "X01-T1": {
+          "prompt": {
+            "text": "Three doors: red, green, purple. The treasure is not behind the red door. The green door leads to a garden. Which door has the treasure?",
+            "audio": "./audio/en/X01-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Cross out red and green. Which door is left?",
+            "audio": "./audio/en/X01-T1_hint.mp3"
+          },
+          "success": {
+            "text": "The purple door opens!",
+            "audio": "./audio/en/X01-T1_success.mp3"
+          }
+        },
+        "X01-T2": {
+          "prompt": {
+            "text": "The bridge goes wood, stone, stone. Fill in the two missing boards!",
+            "audio": "./audio/en/X01-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Look in groups of three: wood, stone, stone. What comes next?",
+            "audio": "./audio/en/X01-T2_hint.mp3"
+          },
+          "success": {
+            "text": "The bridge is fixed! Everyone can cross!",
+            "audio": "./audio/en/X01-T2_success.mp3"
+          }
+        },
+        "X01-T3": {
+          "prompt": {
+            "text": "Put ten golden beans on the two pans. Make both sides the same!",
+            "audio": "./audio/en/X01-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "One for the left, one for the right. Keep going until all ten are placed.",
+            "audio": "./audio/en/X01-T3_hint.mp3"
+          },
+          "success": {
+            "text": "The scale is balanced! Five and five!",
+            "audio": "./audio/en/X01-T3_success.mp3"
+          }
+        },
+        "X01-T4": {
+          "prompt": {
+            "text": "Avoid the lava rocks. Use the shortest path of six steps to reach the treasure!",
+            "audio": "./audio/en/X01-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Go right first. Then only go right or up. Don't go around!",
+            "audio": "./audio/en/X01-T4_hint.mp3"
+          },
+          "success": {
+            "text": "You got the crown! One last puzzle!",
+            "audio": "./audio/en/X01-T4_success.mp3"
+          }
+        },
+        "X01-T5": {
+          "prompt": {
+            "text": "Copy the glowing pattern from the left onto the right to light up your explorer badge!",
+            "audio": "./audio/en/X01-T5_prompt.mp3"
+          },
+          "hint": {
+            "text": "Yellow next to the mirror line. Red in the middle of the far side.",
+            "audio": "./audio/en/X01-T5_hint.mp3"
+          },
+          "success": {
+            "text": "Congratulations! You finished all five challenges!",
+            "audio": "./audio/en/X01-T5_success.mp3"
+          }
+        }
+      }
+    },
+    "W01": {
+      "story": {
+        "text": "Welcome to the Smart Life Island lab! Let's compare long and short, heavy and light!",
+        "audio": "./audio/en/W01_story.mp3"
+      },
+      "reflect": {
+        "text": "When two ribbons don't start at the same place, why can't we just look at which one goes farther? What should we do?",
+        "audio": "./audio/en/W01_reflect.mp3"
+      },
+      "tasks": {
+        "W01-T1": {
+          "prompt": {
+            "text": "Both pencils start at the same line. Look carefully. Which one is longer?",
+            "audio": "./audio/en/W01-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "They both start at zero. Which one goes farther to the right?",
+            "audio": "./audio/en/W01-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! The blue pencil is longer!",
+            "audio": "./audio/en/W01-T1_success.mp3"
+          }
+        },
+        "W01-T2": {
+          "prompt": {
+            "text": "Look! The green ribbon and the yellow ribbon do not start at the same place. Count the squares for each one. Which is longer?",
+            "audio": "./audio/en/W01-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Don't just look at the right end. Count the squares each ribbon covers!",
+            "audio": "./audio/en/W01-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Clever! Counting squares tells you the yellow ribbon is longer!",
+            "audio": "./audio/en/W01-T2_success.mp3"
+          }
+        },
+        "W01-T3": {
+          "prompt": {
+            "text": "Look at the seesaw. Watermelon is on the left. Apple is on the right. The left side goes down. Which one is heavier?",
+            "audio": "./audio/en/W01-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "On a seesaw, does the heavier side go down or up?",
+            "audio": "./audio/en/W01-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! The watermelon is heavier!",
+            "audio": "./audio/en/W01-T3_success.mp3"
+          }
+        },
+        "W01-T4": {
+          "prompt": {
+            "text": "The scale is balanced! One pineapple on the left weighs the same as four apples on the right. How many apples balance two pineapples?",
+            "audio": "./audio/en/W01-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "One pineapple needs four apples. Two pineapples need... four more apples!",
+            "audio": "./audio/en/W01-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Amazing! Two pineapples weigh the same as eight apples!",
+            "audio": "./audio/en/W01-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "W02": {
+      "story": {
+        "text": "It's party time on Smart Life Island! Let's share cookies, strawberries, and fruit fairly!",
+        "audio": "./audio/en/W02_story.mp3"
+      },
+      "reflect": {
+        "text": "When you share nine strawberries with three friends, how do you make sure everyone gets the same?",
+        "audio": "./audio/en/W02_reflect.mp3"
+      },
+      "tasks": {
+        "W02-T1": {
+          "prompt": {
+            "text": "Share eight cookies between the two rabbits. Give each rabbit the same number!",
+            "audio": "./audio/en/W02-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "One for you, one for you. Keep going until all eight are shared.",
+            "audio": "./audio/en/W02-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Four cookies each! So fair!",
+            "audio": "./audio/en/W02-T1_success.mp3"
+          }
+        },
+        "W02-T2": {
+          "prompt": {
+            "text": "Three friends are here! Share nine strawberries. Give each friend the same number!",
+            "audio": "./audio/en/W02-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Give one to each friend. Then one more each. Keep going until all nine are shared!",
+            "audio": "./audio/en/W02-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Three strawberries each! Nine is all shared!",
+            "audio": "./audio/en/W02-T2_success.mp3"
+          }
+        },
+        "W02-T3": {
+          "prompt": {
+            "text": "Look at the party fruit. Count each kind. Which fruit has the most?",
+            "audio": "./audio/en/W02-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Count the apples first. Then the bananas. Then the grapes.",
+            "audio": "./audio/en/W02-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Great counting! Four bunches of grapes are the most!",
+            "audio": "./audio/en/W02-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "W03": {
+      "story": {
+        "text": "Welcome to the little supermarket! Let's buy things with ten coins and count our money.",
+        "audio": "./audio/en/W03_story.mp3"
+      },
+      "reflect": {
+        "text": "You have eight yuan for two things. How do you know which two things you can buy?",
+        "audio": "./audio/en/W03_reflect.mp3"
+      },
+      "tasks": {
+        "W03-T1": {
+          "prompt": {
+            "text": "A pencil is two yuan. A picture book is five yuan. How much for both?",
+            "audio": "./audio/en/W03-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Start with five. Count on two more: six, seven.",
+            "audio": "./audio/en/W03-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Two and five make seven yuan!",
+            "audio": "./audio/en/W03-T1_success.mp3"
+          }
+        },
+        "W03-T2": {
+          "prompt": {
+            "text": "Panda has ten coins. A ball costs six yuan. Tap minus six times to pay. How many coins are left?",
+            "audio": "./audio/en/W03-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Start with ten. Tap minus six times. Count what is left.",
+            "audio": "./audio/en/W03-T2_hint.mp3"
+          },
+          "success": {
+            "text": "That's right! Ten take away six is four!",
+            "audio": "./audio/en/W03-T2_success.mp3"
+          }
+        },
+        "W03-T3": {
+          "prompt": {
+            "text": "Panda has eight yuan for two different things. Apple is three yuan. Milk is four yuan. Bread is five yuan. Which pair can Panda buy? More than one answer is right!",
+            "audio": "./audio/en/W03-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Add the two prices. Which pairs cost eight yuan or less?",
+            "audio": "./audio/en/W03-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Great shopping! Three plus four is seven, and three plus five is eight. Both are enough!",
+            "audio": "./audio/en/W03-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "W04": {
+      "story": {
+        "text": "Tick-tock! Let's learn about the clock, the day, and the days of the week with Little Bear!",
+        "audio": "./audio/en/W04_story.mp3"
+      },
+      "reflect": {
+        "text": "On a clock, what does the long hand show? And what does the short hand show?",
+        "audio": "./audio/en/W04_reflect.mp3"
+      },
+      "tasks": {
+        "W04-T1": {
+          "prompt": {
+            "text": "Put Little Bear's day in order, from morning to night!",
+            "audio": "./audio/en/W04-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Sunrise is morning. Sun high up is noon. Moon is night.",
+            "audio": "./audio/en/W04-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Morning, noon, night. A nice day!",
+            "audio": "./audio/en/W04-T1_success.mp3"
+          }
+        },
+        "W04-T2": {
+          "prompt": {
+            "text": "The clock rings! The long minute hand points to twelve. The short hour hand points to eight. What time is it?",
+            "audio": "./audio/en/W04-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "When the long hand points to twelve, look at the short hand. Which number does it point to?",
+            "audio": "./audio/en/W04-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Ding-ding! It is eight o'clock!",
+            "audio": "./audio/en/W04-T2_success.mp3"
+          }
+        },
+        "W04-T3": {
+          "prompt": {
+            "text": "Today is Wednesday. Tomorrow we go to the zoo. What day is tomorrow?",
+            "audio": "./audio/en/W04-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "What comes after Wednesday? Count: Monday, Tuesday, Wednesday...",
+            "audio": "./audio/en/W04-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Tomorrow is Thursday!",
+            "audio": "./audio/en/W04-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "D06": {
+      "story": {
+        "text": "Look! Little Bear has a magic ten-frame box. Just look at the empty squares, and you know how many more make ten!",
+        "audio": "./audio/en/D06_story.mp3"
+      },
+      "reflect": {
+        "text": "How can you see how many more make ten in a ten-frame without counting from one?",
+        "audio": "./audio/en/D06_reflect.mp3"
+      },
+      "tasks": {
+        "D06-T1": {
+          "prompt": {
+            "text": "There are seven red berries in the ten-frame. How many more make ten?",
+            "audio": "./audio/en/D06-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Just count the empty white squares!",
+            "audio": "./audio/en/D06-T1_hint.mp3"
+          },
+          "success": {
+            "text": "So fast! Seven and three make ten!",
+            "audio": "./audio/en/D06-T1_success.mp3"
+          }
+        },
+        "D06-T2": {
+          "prompt": {
+            "text": "There are six apples on the plate. Tap plus to make ten apples!",
+            "audio": "./audio/en/D06-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Start from six and add four more to reach ten!",
+            "audio": "./audio/en/D06-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Full box! Six and four make ten!",
+            "audio": "./audio/en/D06-T2_success.mp3"
+          }
+        },
+        "D06-T3": {
+          "prompt": {
+            "text": "Split ten blueberries into two bowls. Find three different ways to make ten!",
+            "audio": "./audio/en/D06-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Try five and five first. Then move one berry to make a new pair!",
+            "audio": "./audio/en/D06-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Awesome! You found three friends of ten!",
+            "audio": "./audio/en/D06-T3_success.mp3"
+          }
+        },
+        "D06-T4": {
+          "prompt": {
+            "text": "Little Bear needs ten yuan for a kite. Which two bills make ten? More than one pair is right!",
+            "audio": "./audio/en/D06-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Remember the friends of ten! What goes with two? What goes with four?",
+            "audio": "./audio/en/D06-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Clever shopper! Two and eight make ten, and four and six make ten too!",
+            "audio": "./audio/en/D06-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "D07": {
+      "story": {
+        "text": "So many wooden sticks! Little Bear ties every ten sticks into one big bundle. Now counting teen numbers is super easy!",
+        "audio": "./audio/en/D07_story.mp3"
+      },
+      "reflect": {
+        "text": "In the number fourteen, what does the one mean, and what does the four mean?",
+        "audio": "./audio/en/D07_reflect.mp3"
+      },
+      "tasks": {
+        "D07-T1": {
+          "prompt": {
+            "text": "One bundle of ten sticks on the left, and three single sticks on the right. How many sticks in all?",
+            "audio": "./audio/en/D07-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "One big bundle is ten! Ten and three more is...?",
+            "audio": "./audio/en/D07-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! One ten and three ones make thirteen!",
+            "audio": "./audio/en/D07-T1_success.mp3"
+          }
+        },
+        "D07-T2": {
+          "prompt": {
+            "text": "Look at the ten-frames! One full box of ten, plus six more. How many dots in all?",
+            "audio": "./audio/en/D07-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "The full box is ten. Just add the six on the right!",
+            "audio": "./audio/en/D07-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Ten and six make sixteen!",
+            "audio": "./audio/en/D07-T2_success.mp3"
+          }
+        },
+        "D07-T3": {
+          "prompt": {
+            "text": "Put these teen numbers in order, from smallest to biggest: twelve, fifteen, eighteen, eleven!",
+            "audio": "./audio/en/D07-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "They all have one ten. Just compare the ones: one, two, five, eight!",
+            "audio": "./audio/en/D07-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Perfect order! Eleven, twelve, fifteen, eighteen!",
+            "audio": "./audio/en/D07-T3_success.mp3"
+          }
+        },
+        "D07-T4": {
+          "prompt": {
+            "text": "Now there are two big bundles of ten sticks, and zero single sticks. How many sticks in all?",
+            "audio": "./audio/en/D07-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "One bundle is ten. Two bundles are ten plus ten!",
+            "audio": "./audio/en/D07-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Wow! Two tens make twenty!",
+            "audio": "./audio/en/D07-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "D08": {
+      "story": {
+        "text": "Harvest time! When we add two numbers over ten, fill the first ten-frame first! Watch how easy it gets!",
+        "audio": "./audio/en/D08_story.mp3"
+      },
+      "reflect": {
+        "text": "When you add nine plus four, why does moving one to make ten help so much?",
+        "audio": "./audio/en/D08_reflect.mp3"
+      },
+      "tasks": {
+        "D08-T1": {
+          "prompt": {
+            "text": "Eight red dots and five blue dots. Fill the first ten-frame to make ten, with three left over. What is eight plus five?",
+            "audio": "./audio/en/D08-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Ten on the left and three on the right! Ten plus three is...?",
+            "audio": "./audio/en/D08-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Eight plus five is ten plus three, which is thirteen!",
+            "audio": "./audio/en/D08-T1_success.mp3"
+          }
+        },
+        "D08-T2": {
+          "prompt": {
+            "text": "Nine needs just one more to make ten! Look at nine red dots and four blue dots. How many in all?",
+            "audio": "./audio/en/D08-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Give one blue dot to nine to make ten. Three are left!",
+            "audio": "./audio/en/D08-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Super fast! Nine plus four makes thirteen!",
+            "audio": "./audio/en/D08-T2_success.mp3"
+          }
+        },
+        "D08-T3": {
+          "prompt": {
+            "text": "There are seven strawberries. Rabbit picks six more. Tap plus six times to see the total!",
+            "audio": "./audio/en/D08-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Add three to reach ten, then add three more!",
+            "audio": "./audio/en/D08-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Great job! Seven plus six makes thirteen!",
+            "audio": "./audio/en/D08-T3_success.mp3"
+          }
+        },
+        "D08-T4": {
+          "prompt": {
+            "text": "We want fourteen fruits in all. Which sum equals fourteen? More than one answer is right!",
+            "audio": "./audio/en/D08-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Make ten first for each pair and see which ones equal fourteen!",
+            "audio": "./audio/en/D08-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Amazing! Eight plus six is fourteen, and nine plus five is fourteen too!",
+            "audio": "./audio/en/D08-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "D09": {
+      "story": {
+        "text": "Little Frog wants to jump back home! Jumping back to ten first makes taking away super clear!",
+        "audio": "./audio/en/D09_story.mp3"
+      },
+      "reflect": {
+        "text": "For thirteen minus five, do you like jumping back to ten first, or thinking what plus five equals thirteen?",
+        "audio": "./audio/en/D09_reflect.mp3"
+      },
+      "tasks": {
+        "D09-T1": {
+          "prompt": {
+            "text": "There are twelve oranges. Monkey eats four. Tap minus four times. How many are left?",
+            "audio": "./audio/en/D09-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Take away two to make ten, then take away two more!",
+            "audio": "./audio/en/D09-T1_hint.mp3"
+          },
+          "success": {
+            "text": "That's right! Twelve take away four is eight!",
+            "audio": "./audio/en/D09-T1_success.mp3"
+          }
+        },
+        "D09-T2": {
+          "prompt": {
+            "text": "Frog starts at thirteen and jumps back five steps. Jump back three to ten, then two more. Where does Frog land?",
+            "audio": "./audio/en/D09-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Thirteen minus three is ten. Ten minus two is...?",
+            "audio": "./audio/en/D09-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Ribbit! Right on number eight!",
+            "audio": "./audio/en/D09-T2_success.mp3"
+          }
+        },
+        "D09-T3": {
+          "prompt": {
+            "text": "Look at fifteen dots: ten red and five blue. Take eight away from the ten red dots, then add the five blue dots. How many are left?",
+            "audio": "./audio/en/D09-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Ten minus eight is two. Two plus five is...?",
+            "audio": "./audio/en/D09-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Clever trick! Fifteen minus eight is seven!",
+            "audio": "./audio/en/D09-T3_success.mp3"
+          }
+        },
+        "D09-T4": {
+          "prompt": {
+            "text": "Little Bear needs fourteen blocks for a castle. Bear has six blocks now. How many more blocks does Bear need?",
+            "audio": "./audio/en/D09-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Six needs four to reach ten, and ten needs four more to reach fourteen!",
+            "audio": "./audio/en/D09-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Fantastic! Four plus four is eight more blocks!",
+            "audio": "./audio/en/D09-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "D10": {
+      "story": {
+        "text": "Four, seven, and eleven live in one happy number house! If you know four plus seven is eleven, you know subtraction too!",
+        "audio": "./audio/en/D10_story.mp3"
+      },
+      "reflect": {
+        "text": "If you know five plus eight is thirteen, how does that help you know thirteen minus five right away?",
+        "audio": "./audio/en/D10_reflect.mp3"
+      },
+      "tasks": {
+        "D10-T1": {
+          "prompt": {
+            "text": "Four red apples and seven green apples make eleven. If we take away the four red apples, how many green apples are left?",
+            "audio": "./audio/en/D10-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Four and seven make eleven. Take away four, and the other part is left!",
+            "audio": "./audio/en/D10-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Eleven minus four is seven!",
+            "audio": "./audio/en/D10-T1_success.mp3"
+          }
+        },
+        "D10-T2": {
+          "prompt": {
+            "text": "This number family has five, eight, and thirteen. Which sentence belongs to this family? More than one is right!",
+            "audio": "./audio/en/D10-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "When we subtract, the biggest number thirteen starts first!",
+            "audio": "./audio/en/D10-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Thirteen minus five is eight, and thirteen minus eight is five!",
+            "audio": "./audio/en/D10-T2_success.mp3"
+          }
+        },
+        "D10-T3": {
+          "prompt": {
+            "text": "Little Bear wrote twelve minus five equals seven. Which addition sentence can check Bear's answer?",
+            "audio": "./audio/en/D10-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Put the five taken away and the seven left back together!",
+            "audio": "./audio/en/D10-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Five plus seven equals twelve. Little Bear is right!",
+            "audio": "./audio/en/D10-T3_success.mp3"
+          }
+        },
+        "D10-T4": {
+          "prompt": {
+            "text": "Split twelve stars into two jars to make two different number families for twelve!",
+            "audio": "./audio/en/D10-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Try six and six, or five and seven!",
+            "audio": "./audio/en/D10-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Awesome! You finished Stage Two of Number Kingdom!",
+            "audio": "./audio/en/D10-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "P06": {
+      "story": {
+        "text": "The magic train just upgraded! Now two things change at the same time. Watch carefully with both eyes!",
+        "audio": "./audio/en/P06_story.mp3"
+      },
+      "reflect": {
+        "text": "When colors and shapes change together, is it easier to check one rule at a time?",
+        "audio": "./audio/en/P06_reflect.mp3"
+      },
+      "tasks": {
+        "P06-T1": {
+          "prompt": {
+            "text": "Look at the pairs: cat, apple, dog, banana, cat, apple, dog... What comes next?",
+            "audio": "./audio/en/P06-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Cat goes with apple. Who goes with dog?",
+            "audio": "./audio/en/P06-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Banana comes right after dog!",
+            "audio": "./audio/en/P06-T1_success.mp3"
+          }
+        },
+        "P06-T2": {
+          "prompt": {
+            "text": "Look at the blocks: one red, two blues, one red, two blues! Fill in the last two spots!",
+            "audio": "./audio/en/P06-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Groups of three: red, blue, blue! Finish the second group, then start the third!",
+            "audio": "./audio/en/P06-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Great job! Blue finishes the group, and red starts the next!",
+            "audio": "./audio/en/P06-T2_success.mp3"
+          }
+        },
+        "P06-T3": {
+          "prompt": {
+            "text": "Look at color and number: red one, blue two, red three, blue four, red five... What comes next?",
+            "audio": "./audio/en/P06-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Check separately! Red, blue, red, blue, red... next is blue. One, two, three, four, five... next is six!",
+            "audio": "./audio/en/P06-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Clever! Blue six comes next!",
+            "audio": "./audio/en/P06-T3_success.mp3"
+          }
+        },
+        "P06-T4": {
+          "prompt": {
+            "text": "Now make your own pattern with colors, stars, and moons! Place at least six pieces and let Owl guess!",
+            "audio": "./audio/en/P06-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Try a group of three, like red, star, blue, and repeat it!",
+            "audio": "./audio/en/P06-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Fantastic pattern designer!",
+            "audio": "./audio/en/P06-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "P07": {
+      "story": {
+        "text": "Owl found a magic three-by-three grid! Every row and every column follows a neat rule. Let's complete it!",
+        "audio": "./audio/en/P07_story.mp3"
+      },
+      "reflect": {
+        "text": "When you fill a three-by-three grid, do you check both the row and the column?",
+        "audio": "./audio/en/P07_reflect.mp3"
+      },
+      "tasks": {
+        "P07-T1": {
+          "prompt": {
+            "text": "Every row has an apple, a banana, and grapes. What is missing in the bottom right corner?",
+            "audio": "./audio/en/P07-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "The bottom row already has grapes and apple. Check the last column too!",
+            "audio": "./audio/en/P07-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Banana is missing in both the row and the column!",
+            "audio": "./audio/en/P07-T1_success.mp3"
+          }
+        },
+        "P07-T2": {
+          "prompt": {
+            "text": "Make every row and every column have red, blue, and yellow! Tap the question marks to fill them in!",
+            "audio": "./audio/en/P07-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Each row is missing just one color. Start at the top row!",
+            "audio": "./audio/en/P07-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Wow! All three empty spots were yellow along the diagonal!",
+            "audio": "./audio/en/P07-T2_success.mp3"
+          }
+        },
+        "P07-T3": {
+          "prompt": {
+            "text": "Make every row and every column have Cat, Dog, and Rabbit! Fill in the three empty spots!",
+            "audio": "./audio/en/P07-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Check each row one by one to see which animal is missing!",
+            "audio": "./audio/en/P07-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Awesome! You are ready for four-by-four Sudoku!",
+            "audio": "./audio/en/P07-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "P08": {
+      "story": {
+        "text": "Look at the growing towers! Some add the same number each time, and some double every day!",
+        "audio": "./audio/en/P08_story.mp3"
+      },
+      "reflect": {
+        "text": "Which grows faster: adding two each time, or doubling each time?",
+        "audio": "./audio/en/P08_reflect.mp3"
+      },
+      "tasks": {
+        "P08-T1": {
+          "prompt": {
+            "text": "Day one has three blocks. Day two has six. Day three has nine. How many blocks on day four?",
+            "audio": "./audio/en/P08-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Each day adds three more blocks. Nine plus three is...?",
+            "audio": "./audio/en/P08-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Twelve blocks! Plus three every time!",
+            "audio": "./audio/en/P08-T1_success.mp3"
+          }
+        },
+        "P08-T2": {
+          "prompt": {
+            "text": "Magic beans double every day! One, two, four... How many beans on day four?",
+            "audio": "./audio/en/P08-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Double means add the number to itself! What is four plus four?",
+            "audio": "./audio/en/P08-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Wow! Four plus four makes eight magic beans!",
+            "audio": "./audio/en/P08-T2_success.mp3"
+          }
+        },
+        "P08-T3": {
+          "prompt": {
+            "text": "Look at the triangle pyramid: one, three, six. Next layer adds four more blocks. What is the new total?",
+            "audio": "./audio/en/P08-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "We already have six blocks. Add four more: six plus four!",
+            "audio": "./audio/en/P08-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Amazing! Ten blocks! One, three, six, ten!",
+            "audio": "./audio/en/P08-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "P09": {
+      "story": {
+        "text": "Welcome to the sorting station! Two colorful circles overlap in the middle. Things in the middle fit BOTH rules!",
+        "audio": "./audio/en/P09_story.mp3"
+      },
+      "reflect": {
+        "text": "Why is the overlapping middle part special? How many rules must things in the middle follow?",
+        "audio": "./audio/en/P09_reflect.mp3"
+      },
+      "tasks": {
+        "P09-T1": {
+          "prompt": {
+            "text": "Left circle is red things. Right circle is fruit. What belongs right in the middle?",
+            "audio": "./audio/en/P09-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "It must be red AND a fruit!",
+            "audio": "./audio/en/P09-T1_hint.mp3"
+          },
+          "success": {
+            "text": "That's right! A red strawberry goes right in the middle!",
+            "audio": "./audio/en/P09-T1_success.mp3"
+          }
+        },
+        "P09-T2": {
+          "prompt": {
+            "text": "Look carefully at the blue circle for round shapes! Two are on the left, and two more are in the middle. How many are inside the blue circle in all?",
+            "audio": "./audio/en/P09-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Trace the whole blue circle! Don't forget the two in the middle!",
+            "audio": "./audio/en/P09-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Good eyes! Two plus two makes four inside the blue circle!",
+            "audio": "./audio/en/P09-T2_success.mp3"
+          }
+        },
+        "P09-T3": {
+          "prompt": {
+            "text": "Left circle has wings. Right circle swims in water. Which animal belongs OUTSIDE both circles?",
+            "audio": "./audio/en/P09-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Find the animal that has no wings and does not live in water!",
+            "audio": "./audio/en/P09-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Cat goes outside both circles!",
+            "audio": "./audio/en/P09-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "P10": {
+      "story": {
+        "text": "Look at the magic number box! Put a number in on the left, and a new number pops out on the right. Can you crack its secret rule?",
+        "audio": "./audio/en/P10_story.mp3"
+      },
+      "reflect": {
+        "text": "How did you discover the magic box's secret rule? Is looking at just one pair enough?",
+        "audio": "./audio/en/P10_reflect.mp3"
+      },
+      "tasks": {
+        "P10-T1": {
+          "prompt": {
+            "text": "One goes in, three comes out. Two goes in, four comes out. Five goes in, seven comes out. If six goes in, what comes out?",
+            "audio": "./audio/en/P10-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "How much bigger does every number get? Plus two!",
+            "audio": "./audio/en/P10-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Cracked it! Six plus two makes eight!",
+            "audio": "./audio/en/P10-T1_success.mp3"
+          }
+        },
+        "P10-T2": {
+          "prompt": {
+            "text": "Ten goes in, seven comes out. Eight goes in, five comes out. Six goes in, three comes out. If nine goes in, what comes out?",
+            "audio": "./audio/en/P10-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Every number gets smaller by three! What is nine minus three?",
+            "audio": "./audio/en/P10-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Nine minus three is six!",
+            "audio": "./audio/en/P10-T2_success.mp3"
+          }
+        },
+        "P10-T3": {
+          "prompt": {
+            "text": "This box doubles numbers: one becomes two, three becomes six. Ten just popped out! What number went IN?",
+            "audio": "./audio/en/P10-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "What number added to itself equals ten?",
+            "audio": "./audio/en/P10-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Brilliant! Five doubled is ten! You finished Stage Two of Pattern Forest!",
+            "audio": "./audio/en/P10-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "L06": {
+      "story": {
+        "text": "It's pet party day at Logic Castle! Each friend has one different pet. Let's match every friend with the right pet!",
+        "audio": "./audio/en/L06_story.mp3"
+      },
+      "reflect": {
+        "text": "Why does finding the first match make the last two matches so much easier?",
+        "audio": "./audio/en/L06_reflect.mp3"
+      },
+      "tasks": {
+        "L06-T1": {
+          "prompt": {
+            "text": "Cat, Rabbit, and Bear each love fish, carrot, or honey. Clue one: Rabbit loves carrot. Clue two: Bear does not eat fish. What does Cat love?",
+            "audio": "./audio/en/L06-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Rabbit has carrot. Bear does not eat fish, so Bear eats honey. What is left for Cat?",
+            "audio": "./audio/en/L06-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Cat loves yummy fish!",
+            "audio": "./audio/en/L06-T1_success.mp3"
+          }
+        },
+        "L06-T2": {
+          "prompt": {
+            "text": "Mimi, Lele, and Doudou have Cat, Dog, and Turtle. Mimi has Dog. Lele does not have Cat. Fill in the pet table!",
+            "audio": "./audio/en/L06-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Mimi has Dog. Lele does not have Cat, so Lele has Turtle!",
+            "audio": "./audio/en/L06-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Every pet found its owner! Great matching!",
+            "audio": "./audio/en/L06-T2_success.mp3"
+          }
+        },
+        "L06-T3": {
+          "prompt": {
+            "text": "Three friends named Red, Blue, and Yellow wear red, blue, and yellow coats. Nobody wears the color of their own name! Red wears blue. What color does Blue wear?",
+            "audio": "./audio/en/L06-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Red and yellow coats are left. Yellow cannot wear yellow, so Yellow must wear red! What is left for Blue?",
+            "audio": "./audio/en/L06-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Super detective! Yellow wears red, so Blue wears yellow!",
+            "audio": "./audio/en/L06-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "L07": {
+      "story": {
+        "text": "Four animals are lining up for the carousel! Let's use three clues together to put everyone in the exact right spot!",
+        "audio": "./audio/en/L07_story.mp3"
+      },
+      "reflect": {
+        "text": "When four animals line up, do you place the first and last ones first?",
+        "audio": "./audio/en/L07_reflect.mp3"
+      },
+      "tasks": {
+        "L07-T1": {
+          "prompt": {
+            "text": "Line up from left to right. Clue one: Rabbit is first. Clue two: Bear is last. Clue three: Cat is to the left of Dog!",
+            "audio": "./audio/en/L07-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Put Rabbit first and Bear last. Then put Cat to the left of Dog!",
+            "audio": "./audio/en/L07-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Perfect line! Rabbit, Cat, Dog, Bear!",
+            "audio": "./audio/en/L07-T1_success.mp3"
+          }
+        },
+        "L07-T2": {
+          "prompt": {
+            "text": "Four animals in line. Elephant is first. Panda is last. Monkey is in front of Fox. Who is second?",
+            "audio": "./audio/en/L07-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Second and third are for Monkey and Fox. Who is in front?",
+            "audio": "./audio/en/L07-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Monkey is second!",
+            "audio": "./audio/en/L07-T2_success.mp3"
+          }
+        },
+        "L07-T3": {
+          "prompt": {
+            "text": "Four floors from floor one to floor four. Turtle lives on floor one. Bird lives on floor four. Rabbit lives higher than Cat. Put them in order from floor one to four!",
+            "audio": "./audio/en/L07-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Turtle on floor one, Bird on floor four. Between floors two and three, Rabbit is higher!",
+            "audio": "./audio/en/L07-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Floor one Turtle, two Cat, three Rabbit, four Bird!",
+            "audio": "./audio/en/L07-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "L08": {
+      "story": {
+        "text": "Two guards at the castle love to say the exact opposite! When two sentences are opposites, one MUST be true and one MUST be false!",
+        "audio": "./audio/en/L08_story.mp3"
+      },
+      "reflect": {
+        "text": "If one friend says it is raining and another says it is not raining, can both be telling the truth?",
+        "audio": "./audio/en/L08_reflect.mp3"
+      },
+      "tasks": {
+        "L08-T1": {
+          "prompt": {
+            "text": "One candy is in the box. Cat says: It is strawberry. Dog says: It is not strawberry. How many of these two sentences must be true?",
+            "audio": "./audio/en/L08-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Either it is strawberry, or it is not. One must be right and one must be wrong!",
+            "audio": "./audio/en/L08-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Opposite sentences always have exactly one true and one false!",
+            "audio": "./audio/en/L08-T1_success.mp3"
+          }
+        },
+        "L08-T2": {
+          "prompt": {
+            "text": "The key is in the red bag or the blue bag. Bear says: In the red bag. Rabbit says: Not in the red bag. We know Rabbit's sentence is FALSE. Where is the key?",
+            "audio": "./audio/en/L08-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "If not in the red bag is false, then it IS in the red bag!",
+            "audio": "./audio/en/L08-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Found it! The golden key is in the red bag!",
+            "audio": "./audio/en/L08-T2_success.mp3"
+          }
+        },
+        "L08-T3": {
+          "prompt": {
+            "text": "Only Cat, Dog, or Rabbit bumped the vase. Only ONE tells the truth! Cat says: Rabbit did it. Rabbit says: Not me. Dog says: Not me. Who bumped the vase?",
+            "audio": "./audio/en/L08-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Cat and Rabbit say opposites, so the one truth is between them! That means Dog's sentence must be false!",
+            "audio": "./audio/en/L08-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Master detective! Dog said not me, which is false, so Dog bumped it!",
+            "audio": "./audio/en/L08-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "L09": {
+      "story": {
+        "text": "Look at the magic hourglass! Let's rewind time to find out how many things we had at the very beginning!",
+        "audio": "./audio/en/L09_story.mp3"
+      },
+      "reflect": {
+        "text": "If you ate three cookies and have five left, why do we ADD three when rewinding time?",
+        "audio": "./audio/en/L09_reflect.mp3"
+      },
+      "tasks": {
+        "L09-T1": {
+          "prompt": {
+            "text": "Rabbit ate three cookies, and now five cookies are left. How many cookies were there at the start?",
+            "audio": "./audio/en/L09-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Rewind time! Put the three eaten cookies back with the five left!",
+            "audio": "./audio/en/L09-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Five plus three makes eight cookies at the start!",
+            "audio": "./audio/en/L09-T1_success.mp3"
+          }
+        },
+        "L09-T2": {
+          "prompt": {
+            "text": "Mom gave Cat four new stickers, and now Cat has ten. Tap minus four times to rewind and see how many Cat had before!",
+            "audio": "./audio/en/L09-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Take back the four new stickers from ten!",
+            "audio": "./audio/en/L09-T2_hint.mp3"
+          },
+          "success": {
+            "text": "That's right! Cat had six stickers before!",
+            "audio": "./audio/en/L09-T2_success.mp3"
+          }
+        },
+        "L09-T3": {
+          "prompt": {
+            "text": "First two apples were eaten. Then Bear added three more. Now there are eight apples. How many were there at the very start?",
+            "audio": "./audio/en/L09-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Go backwards step by step! Take away the three added: five. Put back the two eaten: seven!",
+            "audio": "./audio/en/L09-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Awesome backwards thinking! Seven apples at the start!",
+            "audio": "./audio/en/L09-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "L10": {
+      "story": {
+        "text": "Let's play a strategy game! Take one or two coins each turn. Whoever takes the LAST coin wins! Let's find the winning secret!",
+        "audio": "./audio/en/L10_story.mp3"
+      },
+      "reflect": {
+        "text": "When four coins are left on your turn, why is taking one coin smarter than taking two?",
+        "audio": "./audio/en/L10_reflect.mp3"
+      },
+      "tasks": {
+        "L10-T1": {
+          "prompt": {
+            "text": "Rule: take one or two coins. Last coin wins! Two coins are left on your turn. How many should you take to win right now?",
+            "audio": "./audio/en/L10-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "You can take two! Take them all!",
+            "audio": "./audio/en/L10-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yay! You took the last coin and won!",
+            "audio": "./audio/en/L10-T1_success.mp3"
+          }
+        },
+        "L10-T2": {
+          "prompt": {
+            "text": "Four coins are left on your turn. How many should you take so you are SURE to win?",
+            "audio": "./audio/en/L10-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Leave three coins for Fox! If Fox takes one, you take two. If Fox takes two, you take one!",
+            "audio": "./audio/en/L10-T2_hint.mp3"
+          },
+          "success": {
+            "text": "So clever! Leaving three coins is the winning trap!",
+            "audio": "./audio/en/L10-T2_success.mp3"
+          }
+        },
+        "L10-T3": {
+          "prompt": {
+            "text": "Five coins are left on your turn. How many should you take to leave the magic three coins for Fox?",
+            "audio": "./audio/en/L10-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Five minus how many leaves three?",
+            "audio": "./audio/en/L10-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Brilliant! Take two, leave three, and you always win! Stage Two of Logic Castle complete!",
+            "audio": "./audio/en/L10-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "S05": {
+      "story": {
+        "text": "Whoa! The wind spun our puzzle blocks sideways! Tap the rotate button to turn them the right way before placing them!",
+        "audio": "./audio/en/S05_story.mp3"
+      },
+      "reflect": {
+        "text": "If a triangle points down and you turn it clockwise once, which way does it point?",
+        "audio": "./audio/en/S05_reflect.mp3"
+      },
+      "tasks": {
+        "S05-T1": {
+          "prompt": {
+            "text": "The red triangle roof is sideways! Select it, tap rotate until it points up, then build the little house!",
+            "audio": "./audio/en/S05-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Keep tapping rotate until the pointy tip faces up, then tap the roof spot!",
+            "audio": "./audio/en/S05-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Click! You rotated the roof and built the house!",
+            "audio": "./audio/en/S05-T1_success.mp3"
+          }
+        },
+        "S05-T2": {
+          "prompt": {
+            "text": "Rotate both triangles so their tips point right, and build a swimming goldfish!",
+            "audio": "./audio/en/S05-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Turn both triangles to ninety degrees so they point to the right!",
+            "audio": "./audio/en/S05-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Splash! Your goldfish is swimming away!",
+            "audio": "./audio/en/S05-T2_success.mp3"
+          }
+        },
+        "S05-T3": {
+          "prompt": {
+            "text": "Rotate the three triangles to point up, right, and down to build a spinning pinwheel!",
+            "audio": "./audio/en/S05-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Top points up, right points right, bottom points down!",
+            "audio": "./audio/en/S05-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Whoosh! The pinwheel is spinning! Great spatial rotation!",
+            "audio": "./audio/en/S05-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "S06": {
+      "story": {
+        "text": "Little Rabbit built 3D block towers! Remember, blocks cannot float in the air—there is always a hidden block underneath!",
+        "audio": "./audio/en/S06_story.mp3"
+      },
+      "reflect": {
+        "text": "Why does counting layer by layer help you find hidden blocks underneath?",
+        "audio": "./audio/en/S06_reflect.mp3"
+      },
+      "tasks": {
+        "S06-T1": {
+          "prompt": {
+            "text": "Look at this block step: three blocks on the bottom layer, one on top. How many cubes in all?",
+            "audio": "./audio/en/S06-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Don't forget the block hiding right under the top block! Three plus one!",
+            "audio": "./audio/en/S06-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Four cubes in all!",
+            "audio": "./audio/en/S06-T1_success.mp3"
+          }
+        },
+        "S06-T2": {
+          "prompt": {
+            "text": "Look at the two-layer stairs: four blocks on the bottom, two blocks on the top. How many cubes in all?",
+            "audio": "./audio/en/S06-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Count by layers: bottom has four, top has two. Four plus two!",
+            "audio": "./audio/en/S06-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Great eyes! Six cubes, none missed!",
+            "audio": "./audio/en/S06-T2_success.mp3"
+          }
+        },
+        "S06-T3": {
+          "prompt": {
+            "text": "A three-layer tower! Bottom has four, middle has two, top has one. How many cubes in all?",
+            "audio": "./audio/en/S06-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Add all three layers: four plus two plus one!",
+            "audio": "./audio/en/S06-T3_hint.mp3"
+          },
+          "success": {
+            "text": "X-ray vision! Seven cubes in all!",
+            "audio": "./audio/en/S06-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "S07": {
+      "story": {
+        "text": "Click! Little Rabbit has a camera! A photo from the front looks different from a photo taken from straight above!",
+        "audio": "./audio/en/S07_story.mp3"
+      },
+      "reflect": {
+        "text": "If you look at a round cup from straight above, what shape do you see? What about from the side?",
+        "audio": "./audio/en/S07_reflect.mp3"
+      },
+      "tasks": {
+        "S07-T1": {
+          "prompt": {
+            "text": "Three blocks lie flat in a row on the floor. A bird flies straight ABOVE and takes a photo. What does it see?",
+            "audio": "./audio/en/S07-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Count the light yellow tops facing up!",
+            "audio": "./audio/en/S07-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Three squares in a row!",
+            "audio": "./audio/en/S07-T1_success.mp3"
+          }
+        },
+        "S07-T2": {
+          "prompt": {
+            "text": "Now the three blocks are stacked straight UP into a tall column! From straight ABOVE, how many squares can the bird see?",
+            "audio": "./audio/en/S07-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "The top block hides the two blocks underneath it!",
+            "audio": "./audio/en/S07-T2_hint.mp3"
+          },
+          "success": {
+            "text": "That's right! Only one square from straight above!",
+            "audio": "./audio/en/S07-T2_success.mp3"
+          }
+        },
+        "S07-T3": {
+          "prompt": {
+            "text": "A round pencil cup stands on the desk. If you look from straight ABOVE, what shape do you see?",
+            "audio": "./audio/en/S07-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Picture looking straight down into a drinking cup!",
+            "audio": "./audio/en/S07-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! A round circle from above!",
+            "audio": "./audio/en/S07-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "S08": {
+      "story": {
+        "text": "Fold paper in half, punch a hole or cut a shape—can you picture what it looks like when you unfold it?",
+        "audio": "./audio/en/S08_story.mp3"
+      },
+      "reflect": {
+        "text": "When you fold paper and cut half a heart on the fold line, why does it unfold into one whole heart?",
+        "audio": "./audio/en/S08_reflect.mp3"
+      },
+      "tasks": {
+        "S08-T1": {
+          "prompt": {
+            "text": "Fold a square paper in half once so there are two layers. Punch one hole in the middle. When you unfold it, how many holes are there?",
+            "audio": "./audio/en/S08-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "You punched through two layers at once!",
+            "audio": "./audio/en/S08-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Two matching holes!",
+            "audio": "./audio/en/S08-T1_success.mp3"
+          }
+        },
+        "S08-T2": {
+          "prompt": {
+            "text": "Fold paper in half and cut half a heart right along the fold line. When you unfold it, what do you get?",
+            "audio": "./audio/en/S08-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Both halves stay connected right along the middle fold!",
+            "audio": "./audio/en/S08-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Magic! One whole symmetric heart!",
+            "audio": "./audio/en/S08-T2_success.mp3"
+          }
+        },
+        "S08-T3": {
+          "prompt": {
+            "text": "Unfold the magic paper flower! Paint the right side to mirror the left side!",
+            "audio": "./audio/en/S08-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Pick red or blue first, and match the distance from the mirror line row by row!",
+            "audio": "./audio/en/S08-T3_hint.mp3"
+          },
+          "success": {
+            "text": "What a pretty symmetric paper flower!",
+            "audio": "./audio/en/S08-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "X02": {
+      "story": {
+        "text": "You explored all five islands in Stage Two! Let's use all your new skills to cross the Mystery Archipelago!",
+        "audio": "./audio/en/X02_story.mp3"
+      },
+      "reflect": {
+        "text": "Which challenge in Stage Two made you feel the proudest?",
+        "audio": "./audio/en/X02_reflect.mp3"
+      },
+      "tasks": {
+        "X02-T1": {
+          "prompt": {
+            "text": "Lock one! Look at the ten-frames: nine red dots plus six blue dots. How many in all?",
+            "audio": "./audio/en/X02-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Move one blue dot to make ten, with five left!",
+            "audio": "./audio/en/X02-T1_hint.mp3"
+          },
+          "success": {
+            "text": "The stone gate opens! Fifteen!",
+            "audio": "./audio/en/X02-T1_success.mp3"
+          }
+        },
+        "X02-T2": {
+          "prompt": {
+            "text": "Lock two! Count the 3D cubes: three on the bottom, two on top. How many cubes in all?",
+            "audio": "./audio/en/X02-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Three plus two makes five!",
+            "audio": "./audio/en/X02-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Five cubes! Great x-ray eyes!",
+            "audio": "./audio/en/X02-T2_success.mp3"
+          }
+        },
+        "X02-T3": {
+          "prompt": {
+            "text": "Lock three! Four gems were taken from the chest, and seven are left. How many gems were there at the start?",
+            "audio": "./audio/en/X02-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Rewind time! Seven plus four!",
+            "audio": "./audio/en/X02-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Eleven gems! You nailed it!",
+            "audio": "./audio/en/X02-T3_success.mp3"
+          }
+        },
+        "X02-T4": {
+          "prompt": {
+            "text": "Final lock! Rotate the golden roof to point up, and build the island lighthouse!",
+            "audio": "./audio/en/X02-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Tap rotate twice so the golden tip points straight up!",
+            "audio": "./audio/en/X02-T4_hint.mp3"
+          },
+          "success": {
+            "text": "The lighthouse shines bright! Stage Two complete!",
+            "audio": "./audio/en/X02-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "W05": {
+      "story": {
+        "text": "Tick-tock! Today Panda learns half-past on the clock, and how many hours pass during playtime!",
+        "audio": "./audio/en/W05_story.mp3"
+      },
+      "reflect": {
+        "text": "At eight-thirty, why is the short hour hand right between eight and nine?",
+        "audio": "./audio/en/W05_reflect.mp3"
+      },
+      "tasks": {
+        "W05-T1": {
+          "prompt": {
+            "text": "The long minute hand points to six. The short hour hand is halfway past eight. What time is it?",
+            "audio": "./audio/en/W05-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Long hand on six means thirty! Short hand just passed eight!",
+            "audio": "./audio/en/W05-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! It is eight-thirty!",
+            "audio": "./audio/en/W05-T1_success.mp3"
+          }
+        },
+        "W05-T2": {
+          "prompt": {
+            "text": "Snack time! Look at the clock hands. What time is it now?",
+            "audio": "./audio/en/W05-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Long hand on six means half-past. Short hand just passed three!",
+            "audio": "./audio/en/W05-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Right! Three-thirty!",
+            "audio": "./audio/en/W05-T2_success.mp3"
+          }
+        },
+        "W05-T3": {
+          "prompt": {
+            "text": "Panda arrives at the park at nine o'clock and goes home at eleven o'clock. How many hours did Panda play?",
+            "audio": "./audio/en/W05-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Jump from nine to ten, then ten to eleven!",
+            "audio": "./audio/en/W05-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Two happy hours at the park!",
+            "audio": "./audio/en/W05-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "W06": {
+      "story": {
+        "text": "Big sale at the forest supermarket! Panda has twenty yuan. Let's add prices and check our change!",
+        "audio": "./audio/en/W06_story.mp3"
+      },
+      "reflect": {
+        "text": "When you pay twenty yuan for twelve-yuan blocks, how do you figure out the change is eight yuan?",
+        "audio": "./audio/en/W06_reflect.mp3"
+      },
+      "tasks": {
+        "W06-T1": {
+          "prompt": {
+            "text": "A kite costs eight yuan. A picture book costs seven yuan. How much for both?",
+            "audio": "./audio/en/W06-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Make ten! Eight plus two is ten, plus five more!",
+            "audio": "./audio/en/W06-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Fifteen yuan! Great math!",
+            "audio": "./audio/en/W06-T1_success.mp3"
+          }
+        },
+        "W06-T2": {
+          "prompt": {
+            "text": "Panda pays twenty yuan for blocks that cost twelve yuan. How much change should Panda get back?",
+            "audio": "./audio/en/W06-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Twelve plus how many makes twenty?",
+            "audio": "./audio/en/W06-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Eight yuan change! Spot on!",
+            "audio": "./audio/en/W06-T2_success.mp3"
+          }
+        },
+        "W06-T3": {
+          "prompt": {
+            "text": "Panda has fifteen yuan for two items. Cake is six, book is eight, bear is nine. Which pair can Panda afford? More than one pair is right!",
+            "audio": "./audio/en/W06-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Add each pair and check if it is fifteen or less!",
+            "audio": "./audio/en/W06-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Smart shopper! Six plus eight is fourteen, and six plus nine is fifteen!",
+            "audio": "./audio/en/W06-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "W07": {
+      "story": {
+        "text": "Welcome to the super balance scale! Trade watermelons for pineapples, and pineapples for apples!",
+        "audio": "./audio/en/W07_story.mp3"
+      },
+      "reflect": {
+        "text": "If one watermelon equals two pineapples, and one pineapple equals three apples, how did you trade to find the answer?",
+        "audio": "./audio/en/W07_reflect.mp3"
+      },
+      "tasks": {
+        "W07-T1": {
+          "prompt": {
+            "text": "One apple balances three strawberries. How many strawberries balance two apples?",
+            "audio": "./audio/en/W07-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Three strawberries plus three strawberries!",
+            "audio": "./audio/en/W07-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Six strawberries!",
+            "audio": "./audio/en/W07-T1_success.mp3"
+          }
+        },
+        "W07-T2": {
+          "prompt": {
+            "text": "One watermelon equals two pineapples. One pineapple equals three apples. How many apples equal one watermelon?",
+            "audio": "./audio/en/W07-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Trade each of the two pineapples for three apples: three plus three!",
+            "audio": "./audio/en/W07-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Six apples! You did a two-step trade!",
+            "audio": "./audio/en/W07-T2_success.mp3"
+          }
+        },
+        "W07-T3": {
+          "prompt": {
+            "text": "One pineapple equals four strawberries. One apple equals two strawberries. How many strawberries equal one pineapple plus one apple?",
+            "audio": "./audio/en/W07-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Trade pineapple for four, apple for two, then add them!",
+            "audio": "./audio/en/W07-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Awesome! Four plus two makes six strawberries!",
+            "audio": "./audio/en/W07-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "W08": {
+      "story": {
+        "text": "Panda asked everyone their favorite fruit and made a neat picture chart! Let's read the chart together!",
+        "audio": "./audio/en/W08_story.mp3"
+      },
+      "reflect": {
+        "text": "Why does a neat picture chart make it so fast to see which fruit won?",
+        "audio": "./audio/en/W08_reflect.mp3"
+      },
+      "tasks": {
+        "W08-T1": {
+          "prompt": {
+            "text": "Look at the fruit chart. Which fruit got the most votes?",
+            "audio": "./audio/en/W08-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Look for the tallest column!",
+            "audio": "./audio/en/W08-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Strawberry is the winner with six votes!",
+            "audio": "./audio/en/W08-T1_success.mp3"
+          }
+        },
+        "W08-T2": {
+          "prompt": {
+            "text": "Strawberry has six votes. Banana has three votes. How many more votes does strawberry have?",
+            "audio": "./audio/en/W08-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Compare the heights: six minus three!",
+            "audio": "./audio/en/W08-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Three more votes! Well done!",
+            "audio": "./audio/en/W08-T2_success.mp3"
+          }
+        },
+        "W08-T3": {
+          "prompt": {
+            "text": "Apple has four, strawberry has six, banana has three. How many animals voted in all?",
+            "audio": "./audio/en/W08-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Four and six make ten! Then add three!",
+            "audio": "./audio/en/W08-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Thirteen animals voted! Great adding!",
+            "audio": "./audio/en/W08-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "D11": {
+      "story": {
+        "text": "Little Frog is skipping across the big hundred pond! Jump by fives and jump by tens to spot cool number patterns!",
+        "audio": "./audio/en/D11_story.mp3"
+      },
+      "reflect": {
+        "text": "When you add ten to fourteen, twenty-four, thirty-four, what stays the same?",
+        "audio": "./audio/en/D11_reflect.mp3"
+      },
+      "tasks": {
+        "D11-T1": {
+          "prompt": {
+            "text": "Frog jumps by five: five, ten, fifteen... What number comes next?",
+            "audio": "./audio/en/D11-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Add five to fifteen!",
+            "audio": "./audio/en/D11-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Ribbit! Twenty comes next!",
+            "audio": "./audio/en/D11-T1_success.mp3"
+          }
+        },
+        "D11-T2": {
+          "prompt": {
+            "text": "Frog jumps by ten: ten, twenty, thirty... fifty. Fill in the missing number!",
+            "audio": "./audio/en/D11-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Three tens, then four tens!",
+            "audio": "./audio/en/D11-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Forty! Ten, twenty, thirty, forty, fifty!",
+            "audio": "./audio/en/D11-T2_success.mp3"
+          }
+        },
+        "D11-T3": {
+          "prompt": {
+            "text": "Frog starts at fourteen and jumps by ten: fourteen, twenty-four, thirty-four... What comes next?",
+            "audio": "./audio/en/D11-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "The ones digit stays four! The tens digit goes up by one!",
+            "audio": "./audio/en/D11-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Forty-four! You mastered the plus-ten pattern!",
+            "audio": "./audio/en/D11-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "D12": {
+      "story": {
+        "text": "The equals sign is just like a balanced scale! Both sides must have the exact same total. Let's find the mystery number!",
+        "audio": "./audio/en/D12_story.mp3"
+      },
+      "reflect": {
+        "text": "When the left side is seven plus five and the right side is ten plus mystery, why is the mystery two and not twelve?",
+        "audio": "./audio/en/D12_reflect.mp3"
+      },
+      "tasks": {
+        "D12-T1": {
+          "prompt": {
+            "text": "Four plus mystery equals eleven. What is the mystery number?",
+            "audio": "./audio/en/D12-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Four needs six to make ten, and one more to make eleven!",
+            "audio": "./audio/en/D12-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Balanced! Four plus seven equals eleven!",
+            "audio": "./audio/en/D12-T1_success.mp3"
+          }
+        },
+        "D12-T2": {
+          "prompt": {
+            "text": "Mystery minus three equals six. What is the mystery number?",
+            "audio": "./audio/en/D12-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Rewind! Add three back to six!",
+            "audio": "./audio/en/D12-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Nine minus three equals six!",
+            "audio": "./audio/en/D12-T2_success.mp3"
+          }
+        },
+        "D12-T3": {
+          "prompt": {
+            "text": "Look at both sides of the scale! Seven plus five equals ten plus mystery. What is the mystery number?",
+            "audio": "./audio/en/D12-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Seven plus five is twelve. Ten plus what makes twelve?",
+            "audio": "./audio/en/D12-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Amazing! Both sides equal twelve, so the mystery number is two!",
+            "audio": "./audio/en/D12-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "P11": {
+      "story": {
+        "text": "These magic steps grow faster and faster! Watch how big each jump gets!",
+        "audio": "./audio/en/P11_story.mp3"
+      },
+      "reflect": {
+        "text": "Does writing down the jump between each pair of numbers make tricky patterns easier to see?",
+        "audio": "./audio/en/P11_reflect.mp3"
+      },
+      "tasks": {
+        "P11-T1": {
+          "prompt": {
+            "text": "Watch the jumps: one, two, four, seven. First plus one, then plus two, then plus three. Next add four! What is seven plus four?",
+            "audio": "./audio/en/P11-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Add four to seven!",
+            "audio": "./audio/en/P11-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Eleven! You spotted the growing jump!",
+            "audio": "./audio/en/P11-T1_success.mp3"
+          }
+        },
+        "P11-T2": {
+          "prompt": {
+            "text": "Find the jumps yourself: two, three, five, eight... What comes next?",
+            "audio": "./audio/en/P11-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Plus one, plus two, plus three... next is plus four!",
+            "audio": "./audio/en/P11-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Eight plus four makes twelve!",
+            "audio": "./audio/en/P11-T2_success.mp3"
+          }
+        },
+        "P11-T3": {
+          "prompt": {
+            "text": "In the rabbit pattern, add the last two numbers to get the next one! One, one, two, three, five... What is next?",
+            "audio": "./audio/en/P11-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Add three and five together!",
+            "audio": "./audio/en/P11-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Wow! Eight! That's the famous Fibonacci pattern!",
+            "audio": "./audio/en/P11-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "P12": {
+      "story": {
+        "text": "Welcome to the Sudoku Temple! Just one simple rule: every row and every column must have all four different shapes, with no repeats!",
+        "audio": "./audio/en/P12_story.mp3"
+      },
+      "reflect": {
+        "text": "In four-by-four Sudoku, why is it smart to fill rows with only one empty square first?",
+        "audio": "./audio/en/P12_reflect.mp3"
+      },
+      "tasks": {
+        "P12-T1": {
+          "prompt": {
+            "text": "Make every row and column have apple, banana, grape, and orange! Fill in the two empty spots!",
+            "audio": "./audio/en/P12-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Check which fruit is missing in the top row, and in the bottom row!",
+            "audio": "./audio/en/P12-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Nice! Your first four-by-four Sudoku is solved!",
+            "audio": "./audio/en/P12-T1_success.mp3"
+          }
+        },
+        "P12-T2": {
+          "prompt": {
+            "text": "Now fill four empty spots so every row and column has red, blue, yellow, and green!",
+            "audio": "./audio/en/P12-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Each row is missing just one color! Go row by row!",
+            "audio": "./audio/en/P12-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Awesome! No repeats anywhere!",
+            "audio": "./audio/en/P12-T2_success.mp3"
+          }
+        },
+        "P12-T3": {
+          "prompt": {
+            "text": "Master challenge! Six empty spots! Make every row and column have star, moon, sun, and cloud!",
+            "audio": "./audio/en/P12-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Start with rows that have only one empty spot, then check the columns!",
+            "audio": "./audio/en/P12-T3_hint.mp3"
+          },
+          "success": {
+            "text": "You are a Sudoku Master! Pattern Forest all three stages complete!",
+            "audio": "./audio/en/P12-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "L11": {
+      "story": {
+        "text": "The animals are lining up for ice cream! Count carefully—don't forget Rabbit, and don't count Rabbit twice!",
+        "audio": "./audio/en/L11_story.mp3"
+      },
+      "reflect": {
+        "text": "If Rabbit is third from the front and fourth from the back, why are there six animals instead of seven?",
+        "audio": "./audio/en/L11_reflect.mp3"
+      },
+      "tasks": {
+        "L11-T1": {
+          "prompt": {
+            "text": "Two animals stand in front of Rabbit. Three animals stand behind Rabbit. Including Rabbit, how many animals are in line?",
+            "audio": "./audio/en/L11-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Two in front, plus Rabbit, plus three behind!",
+            "audio": "./audio/en/L11-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Six animals in line!",
+            "audio": "./audio/en/L11-T1_success.mp3"
+          }
+        },
+        "L11-T2": {
+          "prompt": {
+            "text": "Rabbit is third from the front, and fourth from the back. Don't count Rabbit twice! How many animals in all?",
+            "audio": "./audio/en/L11-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Three plus four counts Rabbit twice, so take away one!",
+            "audio": "./audio/en/L11-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Clever! Three plus four minus one makes six!",
+            "audio": "./audio/en/L11-T2_success.mp3"
+          }
+        },
+        "L11-T3": {
+          "prompt": {
+            "text": "Cat is number two in line. Bear is number seven. How many animals are BETWEEN Cat and Bear?",
+            "audio": "./audio/en/L11-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Count the spots between two and seven: three, four, five, six!",
+            "audio": "./audio/en/L11-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Four animals between them! Super careful!",
+            "audio": "./audio/en/L11-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "L12": {
+      "story": {
+        "text": "Welcome to the final Logic Vault! Only ONE statement is true each time. Find the opposite pair, and crack the mystery!",
+        "audio": "./audio/en/L12_story.mp3"
+      },
+      "reflect": {
+        "text": "When only one of three statements is true, how do you test which one is right?",
+        "audio": "./audio/en/L12_reflect.mp3"
+      },
+      "tasks": {
+        "L12-T1": {
+          "prompt": {
+            "text": "One gem is in the red, blue, or yellow box. Only ONE sign is true! Red says: in red. Blue says: not in blue. Yellow says: not in red. Where is the gem?",
+            "audio": "./audio/en/L12-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Red and yellow are opposites, so the one truth is between them! That makes blue false!",
+            "audio": "./audio/en/L12-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Brilliant! Since not in blue is false, the gem is in the blue box!",
+            "audio": "./audio/en/L12-T1_success.mp3"
+          }
+        },
+        "L12-T2": {
+          "prompt": {
+            "text": "Cat, Dog, or Rabbit ate the cake. Only ONE tells the truth! Cat says: Dog did it. Dog says: Not me. Rabbit says: Not me. Who ate it?",
+            "audio": "./audio/en/L12-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Cat and Dog say opposites, so Rabbit must be lying!",
+            "audio": "./audio/en/L12-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Haha! Rabbit ate the yummy strawberry cake!",
+            "audio": "./audio/en/L12-T2_success.mp3"
+          }
+        },
+        "L12-T3": {
+          "prompt": {
+            "text": "One treasure is behind the gold, silver, or wood door. Only ONE sign is true! Gold: behind gold. Silver: not behind gold. Wood: not behind wood. Where is it?",
+            "audio": "./audio/en/L12-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Gold and silver are opposites, so wood must be false!",
+            "audio": "./audio/en/L12-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Behind the wood door! You mastered all of Logic Castle!",
+            "audio": "./audio/en/L12-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "S09": {
+      "story": {
+        "text": "Snip, snip! One straight cut across a square paper can make surprising new shapes! Let's picture them in our mind!",
+        "audio": "./audio/en/S09_story.mp3"
+      },
+      "reflect": {
+        "text": "What are two completely different ways to cut a square paper with one straight line?",
+        "audio": "./audio/en/S09_reflect.mp3"
+      },
+      "tasks": {
+        "S09-T1": {
+          "prompt": {
+            "text": "Cut a square diagonally from corner to corner in one straight line. What two shapes do you get?",
+            "audio": "./audio/en/S09-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Each half has three straight sides and three corners!",
+            "audio": "./audio/en/S09-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Yes! Two matching triangles!",
+            "audio": "./audio/en/S09-T1_success.mp3"
+          }
+        },
+        "S09-T2": {
+          "prompt": {
+            "text": "Cut a square with one straight line. Which result is possible? More than one answer is right!",
+            "audio": "./audio/en/S09-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "You can cut straight down the middle, or diagonally across!",
+            "audio": "./audio/en/S09-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Great! Two rectangles OR two triangles are both possible!",
+            "audio": "./audio/en/S09-T2_success.mp3"
+          }
+        },
+        "S09-T3": {
+          "prompt": {
+            "text": "A square has four corners. Snip off one tiny corner with a straight cut. How many corners does the big piece have now?",
+            "audio": "./audio/en/S09-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "You removed one corner, but the straight cut made TWO new corners!",
+            "audio": "./audio/en/S09-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Whoa! Five corners! Four minus one plus two equals five!",
+            "audio": "./audio/en/S09-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "S10": {
+      "story": {
+        "text": "Two treasures are hidden in the maze! Pick the smart order so Little Rabbit gets both in the fewest steps!",
+        "audio": "./audio/en/S10_story.mp3"
+      },
+      "reflect": {
+        "text": "When you need to pick up two things on the way home, how do you avoid walking backwards?",
+        "audio": "./audio/en/S10_reflect.mp3"
+      },
+      "tasks": {
+        "S10-T1": {
+          "prompt": {
+            "text": "Collect both the key and the map, then reach the gift in the fewest steps, six steps!",
+            "audio": "./audio/en/S10-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Pick up the closer item first, and only move up or right!",
+            "audio": "./audio/en/S10-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Six steps! Not a single step wasted!",
+            "audio": "./audio/en/S10-T1_success.mp3"
+          }
+        },
+        "S10-T2": {
+          "prompt": {
+            "text": "Collect the key and the basket, then go home in the shortest path!",
+            "audio": "./audio/en/S10-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Go straight up to the key first, then right past the basket to the house!",
+            "audio": "./audio/en/S10-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Smooth route! Six steps right to the door!",
+            "audio": "./audio/en/S10-T2_success.mp3"
+          }
+        },
+        "S10-T3": {
+          "prompt": {
+            "text": "Collect the key and reach the gift in six steps. Find TWO different shortest paths!",
+            "audio": "./audio/en/S10-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "You can turn different corners before or after the key!",
+            "audio": "./audio/en/S10-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Master route planner! Space Maze all three stages complete!",
+            "audio": "./audio/en/S10-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "W09": {
+      "story": {
+        "text": "Seven days in a week go round and round like a Ferris wheel! Every seven days brings you right back to the same weekday!",
+        "audio": "./audio/en/W09_story.mp3"
+      },
+      "reflect": {
+        "text": "If today is Wednesday, why is seven days later also Wednesday without counting one by one?",
+        "audio": "./audio/en/W09_reflect.mp3"
+      },
+      "tasks": {
+        "W09-T1": {
+          "prompt": {
+            "text": "Today is Tuesday. Panda's birthday party is in four days. What day is the party?",
+            "audio": "./audio/en/W09-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Count forward four days: Wednesday, Thursday, Friday...",
+            "audio": "./audio/en/W09-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Saturday! Happy birthday party!",
+            "audio": "./audio/en/W09-T1_success.mp3"
+          }
+        },
+        "W09-T2": {
+          "prompt": {
+            "text": "Today is Saturday. In three days we visit the aquarium! Remember Monday comes after Sunday. What day is it?",
+            "audio": "./audio/en/W09-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Sunday is one, Monday is two, and three is...?",
+            "audio": "./audio/en/W09-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Tuesday! Have fun at the aquarium!",
+            "audio": "./audio/en/W09-T2_success.mp3"
+          }
+        },
+        "W09-T3": {
+          "prompt": {
+            "text": "Today is Wednesday. Seven days makes one full week back to Wednesday. What day is EIGHT days from today?",
+            "audio": "./audio/en/W09-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Seven days is Wednesday, plus one extra day!",
+            "audio": "./audio/en/W09-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Thursday! You mastered the seven-day wheel!",
+            "audio": "./audio/en/W09-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "W10": {
+      "story": {
+        "text": "Sometimes candies don't split evenly and a few are left over! Let's discover fair sharing and leftovers!",
+        "audio": "./audio/en/W10_story.mp3"
+      },
+      "reflect": {
+        "text": "When you share eleven candies among three friends and two are left, why can't you share those two evenly?",
+        "audio": "./audio/en/W10_reflect.mp3"
+      },
+      "tasks": {
+        "W10-T1": {
+          "prompt": {
+            "text": "Share seven candies fairly between two rabbits. Each gets three candies. How many are left over?",
+            "audio": "./audio/en/W10-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Three plus three is six. How many left from seven?",
+            "audio": "./audio/en/W10-T1_hint.mp3"
+          },
+          "success": {
+            "text": "One candy left over! Good job!",
+            "audio": "./audio/en/W10-T1_success.mp3"
+          }
+        },
+        "W10-T2": {
+          "prompt": {
+            "text": "Share eleven candies fairly among three friends so each gets as many as possible. How many each, and how many left?",
+            "audio": "./audio/en/W10-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Three plus three plus three is nine. How many left from eleven?",
+            "audio": "./audio/en/W10-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Three candies each, and two left over!",
+            "audio": "./audio/en/W10-T2_success.mp3"
+          }
+        },
+        "W10-T3": {
+          "prompt": {
+            "text": "Ten animals want to cross the river. Each boat holds up to four animals. How many boats do they need so EVERYONE crosses?",
+            "audio": "./audio/en/W10-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Two boats hold eight, and two animals are still waiting on shore!",
+            "audio": "./audio/en/W10-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Three boats! Nobody gets left behind!",
+            "audio": "./audio/en/W10-T3_success.mp3"
+          }
+        }
+      }
+    },
+    "X03": {
+      "story": {
+        "text": "The Starry Archipelago is glowing! Use your balance equations, line counting, calendar wheel, and maze planning to light up four star gems!",
+        "audio": "./audio/en/X03_story.mp3"
+      },
+      "reflect": {
+        "text": "You solved all four starry puzzles! What do you think is your biggest superpower now?",
+        "audio": "./audio/en/X03_reflect.mp3"
+      },
+      "tasks": {
+        "X03-T1": {
+          "prompt": {
+            "text": "Star one! Eight plus six equals ten plus mystery. What is the mystery number?",
+            "audio": "./audio/en/X03-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Eight plus six is fourteen. Ten plus what makes fourteen?",
+            "audio": "./audio/en/X03-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Four! First star gem is glowing!",
+            "audio": "./audio/en/X03-T1_success.mp3"
+          }
+        },
+        "X03-T2": {
+          "prompt": {
+            "text": "Star two! Big Bear is fourth from the front and third from the back. How many bears in line?",
+            "audio": "./audio/en/X03-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Four plus three minus one!",
+            "audio": "./audio/en/X03-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Six bears! Second star gem is glowing!",
+            "audio": "./audio/en/X03-T2_success.mp3"
+          }
+        },
+        "X03-T3": {
+          "prompt": {
+            "text": "Star three! Today is Monday. The star concert is in nine days. What day is the concert?",
+            "audio": "./audio/en/X03-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Seven days brings you back to Monday, plus two more days!",
+            "audio": "./audio/en/X03-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Wednesday! Third star gem is glowing!",
+            "audio": "./audio/en/X03-T3_success.mp3"
+          }
+        },
+        "X03-T4": {
+          "prompt": {
+            "text": "Star four! Collect both the star and the moon, and reach the castle in six steps!",
+            "audio": "./audio/en/X03-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Go right to the star, then up to the moon, then to the castle!",
+            "audio": "./audio/en/X03-T4_hint.mp3"
+          },
+          "success": {
+            "text": "All four stars shine bright! Ready for the grand finale!",
+            "audio": "./audio/en/X03-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "X04": {
+      "story": {
+        "text": "All five animal friends are here for your Little Thinker Graduation Party! Solve the final four fun locks and win the Grand Trophy!",
+        "audio": "./audio/en/X04_story.mp3"
+      },
+      "reflect": {
+        "text": "Congratulations on finishing Math Adventure Island! Which island and animal friend did you love the most?",
+        "audio": "./audio/en/X04_reflect.mp3"
+      },
+      "tasks": {
+        "X04-T1": {
+          "prompt": {
+            "text": "Bear baked thirteen cupcakes. Each box holds four. How many boxes do we need for ALL thirteen cupcakes?",
+            "audio": "./audio/en/X04-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Three boxes hold twelve, and one cupcake still needs a box!",
+            "audio": "./audio/en/X04-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Four boxes! Bear gives you a big cheer!",
+            "audio": "./audio/en/X04-T1_success.mp3"
+          }
+        },
+        "X04-T2": {
+          "prompt": {
+            "text": "Owl's graduation Sudoku! Fill the three empty spots so every row and column has Bear, Owl, Fox, and Rabbit!",
+            "audio": "./audio/en/X04-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Each row is missing just one friend!",
+            "audio": "./audio/en/X04-T2_hint.mp3"
+          },
+          "success": {
+            "text": "All four friends are in every row and column!",
+            "audio": "./audio/en/X04-T2_success.mp3"
+          }
+        },
+        "X04-T3": {
+          "prompt": {
+            "text": "Who is holding the trophy? Only ONE tells the truth! Bear says: Rabbit has it. Rabbit says: Not me. Fox says: Not me.",
+            "audio": "./audio/en/X04-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Bear and Rabbit say opposites, so Fox must be joking!",
+            "audio": "./audio/en/X04-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Haha! Fox was holding the surprise trophy!",
+            "audio": "./audio/en/X04-T3_success.mp3"
+          }
+        },
+        "X04-T4": {
+          "prompt": {
+            "text": "Final touch! Rotate the rocket nose to point up, and launch the graduation fireworks!",
+            "audio": "./audio/en/X04-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Tap rotate once on the red nose cone so it points up!",
+            "audio": "./audio/en/X04-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Boom! Fireworks! Congratulations, Little Thinker! You graduated!",
+            "audio": "./audio/en/X04-T4_success.mp3"
+          }
+        }
+      }
+    }
+  },
+  "labs": {
+    "LAB01": {
+      "prompt": {
+        "text": "Nine apples for three animals! There is no single right answer. Share them and tell me why!",
+        "audio": "./audio/en/LAB01_prompt.mp3"
+      },
+      "guide": {
+        "text": "How many apples did each animal get? Can you try a different way?",
+        "audio": "./audio/en/LAB01_guide.mp3"
+      }
+    },
+    "LAB02": {
+      "prompt": {
+        "text": "Find different ways through the maze! Walk one way, then try a new way!",
+        "audio": "./audio/en/LAB02_prompt.mp3"
+      },
+      "guide": {
+        "text": "Which path is shorter? Can you find a third way?",
+        "audio": "./audio/en/LAB02_guide.mp3"
+      }
+    },
+    "LAB03": {
+      "prompt": {
+        "text": "Build a tall, strong block tower! Which block should go at the bottom?",
+        "audio": "./audio/en/LAB03_prompt.mp3"
+      },
+      "guide": {
+        "text": "Why is a wide block better at the bottom? What happens if you put a small block first?",
+        "audio": "./audio/en/LAB03_guide.mp3"
+      }
+    },
+    "LAB04": {
+      "prompt": {
+        "text": "Move just one block! What new shape can you make? A boat, stairs, or a little dog?",
+        "audio": "./audio/en/LAB04_prompt.mp3"
+      },
+      "guide": {
+        "text": "Which block did you move? What does your new shape look like?",
+        "audio": "./audio/en/LAB04_guide.mp3"
+      }
+    },
+    "LAB05": {
+      "prompt": {
+        "text": "Make your own secret pattern! Can you trick Owl? Then tell me your secret rule!",
+        "audio": "./audio/en/LAB05_prompt.mp3"
+      },
+      "guide": {
+        "text": "What is your secret rule? Can you teach it to Owl?",
+        "audio": "./audio/en/LAB05_guide.mp3"
+      }
+    },
+    "LAB06": {
+      "prompt": {
+        "text": "You have ten yuan at the forest market! Pick what you like. The total must be ten yuan or less. Try two different lists!",
+        "audio": "./audio/en/LAB06_prompt.mp3"
+      },
+      "guide": {
+        "text": "What did you buy? How much did it cost? How much is left?",
+        "audio": "./audio/en/LAB06_guide.mp3"
+      }
+    },
+    "LAB07": {
+      "prompt": {
+        "text": "Create your own shape art! Pick colors, rotate the blocks, and build an animal, a boat, or a robot!",
+        "audio": "./audio/en/LAB07_prompt.mp3"
+      },
+      "guide": {
+        "text": "What did you build? Which block did you rotate?",
+        "audio": "./audio/en/LAB07_guide.mp3"
+      }
+    },
+    "LAB08": {
+      "prompt": {
+        "text": "You have twenty yuan for a family picnic! Mix food and toys without going over twenty yuan!",
+        "audio": "./audio/en/LAB08_prompt.mp3"
+      },
+      "guide": {
+        "text": "How much did you spend? Can you make a plan that uses all twenty yuan?",
+        "audio": "./audio/en/LAB08_guide.mp3"
+      }
+    },
+    "LAB09": {
+      "prompt": {
+        "text": "Welcome to the balance lab! Put different fruits on both pans and find new ways to make the scale level!",
+        "audio": "./audio/en/LAB09_prompt.mp3"
+      },
+      "guide": {
+        "text": "How many different combinations can balance one watermelon?",
+        "audio": "./audio/en/LAB09_guide.mp3"
+      }
+    },
+    "LAB10": {
+      "prompt": {
+        "text": "Make your very own four-by-four color Sudoku! Fill all squares so no row or column repeats a color!",
+        "audio": "./audio/en/LAB10_prompt.mp3"
+      },
+      "guide": {
+        "text": "Did you ever get stuck? How did you fix it?",
+        "audio": "./audio/en/LAB10_guide.mp3"
+      }
+    },
+    "LAB11": {
+      "prompt": {
+        "text": "Explore different straight cuts on a square! Watch what shapes pop out with each single cut!",
+        "audio": "./audio/en/LAB11_prompt.mp3"
+      },
+      "guide": {
+        "text": "Which cuts make two identical pieces? Which cuts make two different shapes?",
+        "audio": "./audio/en/LAB11_guide.mp3"
+      }
+    },
+    "LAB12": {
+      "prompt": {
+        "text": "Plan Little Bear's fun weekend! Pick an activity for morning, noon, afternoon, and evening!",
+        "audio": "./audio/en/LAB12_prompt.mp3"
+      },
+      "guide": {
+        "text": "Why did you put each activity at that time of day?",
+        "audio": "./audio/en/LAB12_guide.mp3"
+      }
+    }
+  }
+}

@@ -1,0 +1,2295 @@
+[
+  {
+    "id": "D11",
+    "code": "D11",
+    "moduleId": "number",
+    "stage": 3,
+    "week": 9,
+    "order": 1,
+    "title": "百数表里的跳跳蛙",
+    "subtitle": "+2 / +5 / +10 规律跳数",
+    "story": "小青蛙来到宽阔的百数大池塘！每次跳 5 格或跳 10 格，数字个位和十位的变化藏着超整齐的规律，一起跳跳看！",
+    "mascot": "🐻",
+    "learningGoal": "掌握 5 个 5 个数、10 个 10 个数的跳数规律，理解“加 10 只变十位、个位不变”。",
+    "reflectionPrompt": "从 14 往后加 10 变成 24，再加 10 变成 34，你发现个位上的数字有什么变化吗？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_100board",
+      "name": "百数跳跳荷叶",
+      "emoji": "🐸"
+    },
+    "tasks": [
+      {
+        "id": "D11-T1",
+        "title": "5 个 5 个跳着数 (+5)",
+        "prompt": "小青蛙每次跳 5 格：5、10、15、❓ 下一片荷叶上是几？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "跳数节奏：5 → 10 → 15 → ?",
+              "每次增加 5"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "16",
+            "label": "16",
+            "distractorPurpose": "只加了1"
+          },
+          {
+            "id": "20",
+            "label": "20"
+          },
+          {
+            "id": "25",
+            "label": "25",
+            "distractorPurpose": "多跳了一次"
+          }
+        ],
+        "validAnswers": [
+          "20"
+        ],
+        "hint": "5、10、15……个位总是 5 和 0 轮流出现！15 再加 5 是几？",
+        "concreteTip": "5 + 5 = 10，所以 15 + 5 = 20！",
+        "successMessage": "呱呱！5、10、15、20，跳得又稳又快！",
+        "explanation": "每次加 5：5、10、15、20。"
+      },
+      {
+        "id": "D11-T2",
+        "title": "10 个 10 个大跨步 (+10)",
+        "prompt": "小青蛙按每次 +10 的顺序跳：10、20、30、__、50，请把缺少的数字放进空缺里！",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "fill-blanks",
+        "tokens": [
+          {
+            "id": "n10",
+            "label": "10",
+            "emoji": "🔟"
+          },
+          {
+            "id": "n20",
+            "label": "20",
+            "emoji": "2️⃣0️⃣"
+          },
+          {
+            "id": "n30",
+            "label": "30",
+            "emoji": "3️⃣0️⃣"
+          },
+          {
+            "id": "n35",
+            "label": "35",
+            "emoji": "3️⃣5️⃣"
+          },
+          {
+            "id": "n40",
+            "label": "40",
+            "emoji": "4️⃣0️⃣"
+          },
+          {
+            "id": "n50",
+            "label": "50",
+            "emoji": "5️⃣0️⃣"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "fixedTokenId": "n10"
+          },
+          {
+            "id": "s2",
+            "fixedTokenId": "n20"
+          },
+          {
+            "id": "s3",
+            "fixedTokenId": "n30"
+          },
+          {
+            "id": "s4",
+            "expectedTokenIds": [
+              "n40"
+            ]
+          },
+          {
+            "id": "s5",
+            "fixedTokenId": "n50"
+          }
+        ],
+        "hint": "1 个十、2 个十、3 个十，后面是几个十？",
+        "concreteTip": "4 个十就是 40！",
+        "successMessage": "整十跳数桥修好啦！",
+        "explanation": "按每次加 10 排列：10、20、30、40、50。"
+      },
+      {
+        "id": "D11-T3",
+        "title": "迁移挑战：加 10 的神奇秘密",
+        "prompt": "小青蛙从 14 号荷叶起跳，每次加 10：14 → 24 → 34 → ❓ 下一片是几号？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "14 → 24 → 34 → ?",
+              "秘密：每次加 10，十位加 1，个位不变！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "35",
+            "label": "35",
+            "distractorPurpose": "只把个位加了1"
+          },
+          {
+            "id": "44",
+            "label": "44"
+          },
+          {
+            "id": "45",
+            "label": "45",
+            "distractorPurpose": "十位和个位都加了1"
+          }
+        ],
+        "validAnswers": [
+          "44"
+        ],
+        "hint": "14、24、34，个位一直都是 4 哦！十位从 1、2、3 变成几？",
+        "concreteTip": "十位变 4、个位还是 4，就是 44！",
+        "successMessage": "太棒了！你抓住了百数表里上下加 10 的大秘密！",
+        "explanation": "每次加 10，十位多 1、个位保持 4 不变，34 + 10 = 44。"
+      }
+    ]
+  },
+  {
+    "id": "D12",
+    "code": "D12",
+    "moduleId": "number",
+    "stage": 3,
+    "week": 9,
+    "order": 2,
+    "title": "平衡等式与神秘问号",
+    "subtitle": "等号意义与未知数启蒙",
+    "story": "等号“=”就像一架平平的天平！只要左右两边合起来一样多，天平就平啦。快把躲在问号后面的神秘数字找出来吧！",
+    "mascot": "🐻",
+    "learningGoal": "真正理解等号“=”代表“左右两边相等”，能求解 `4 + ? = 11`、`7 + 5 = 10 + ?` 等早期方程问题。",
+    "reflectionPrompt": "如果天平左边是 7 + 5，右边是 10 + ?，为什么问号里不是填 12 而是填 2？",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_equation",
+      "name": "等式平衡徽章",
+      "emoji": "⚖️"
+    },
+    "tasks": [
+      {
+        "id": "D12-T1",
+        "title": "找问号：4 + ? = 11",
+        "prompt": "天平两边要一样多！左边是 4 加上神秘数字，右边是 11。神秘数字是几？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "balance-scale",
+          "data": {
+            "leftEmoji": "4 + ?",
+            "leftLabel": "左边",
+            "rightEmoji": "11",
+            "rightLabel": "右边",
+            "tilt": "level"
+          }
+        },
+        "options": [
+          {
+            "id": "6",
+            "label": "6",
+            "distractorPurpose": "4+6=10少1"
+          },
+          {
+            "id": "7",
+            "label": "7"
+          },
+          {
+            "id": "15",
+            "label": "15",
+            "distractorPurpose": "误把4和11直接相加"
+          }
+        ],
+        "validAnswers": [
+          "7"
+        ],
+        "hint": "4 先加 6 凑到 10，再加 1 到 11，一共加了几？",
+        "concreteTip": "6 + 1 = 7，检查：4 + 7 = 11！",
+        "successMessage": "天平稳稳平啦！4 + 7 = 11！",
+        "explanation": "因为 4 + 7 = 11，所以神秘数字是 7。"
+      },
+      {
+        "id": "D12-T2",
+        "title": "找问号：? - 3 = 6",
+        "prompt": "原来有神秘数字那么多苹果，拿走 3 个后还剩 6 个（? - 3 = 6）。神秘数字是几？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "? - 3 = 6",
+              "用时光倒流：把拿走的 3 加回 6！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "3",
+            "label": "3",
+            "distractorPurpose": "误算6-3=3"
+          },
+          {
+            "id": "9",
+            "label": "9"
+          },
+          {
+            "id": "10",
+            "label": "10",
+            "distractorPurpose": "加法多算1"
+          }
+        ],
+        "validAnswers": [
+          "9"
+        ],
+        "hint": "几拿走 3 以后还剩 6？把 6 和 3 合起来！",
+        "concreteTip": "6 + 3 = 9，验算：9 - 3 = 6！",
+        "successMessage": "算得太准了！神秘数字是 9！",
+        "explanation": "把拿走的 3 加回剩下的 6，得到 9（9 - 3 = 6）。"
+      },
+      {
+        "id": "D12-T3",
+        "title": "迁移挑战：等式天平 7 + 5 = 10 + ?",
+        "prompt": "看天平两边！左边是 **7 + 5**，右边是 **10 + ?**。问号里应该填几，天平才会平平的？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "balance-scale",
+          "data": {
+            "leftEmoji": "7 + 5",
+            "leftLabel": "左边",
+            "rightEmoji": "10 + ?",
+            "rightLabel": "右边",
+            "tilt": "level"
+          }
+        },
+        "options": [
+          {
+            "id": "2",
+            "label": "2"
+          },
+          {
+            "id": "12",
+            "label": "12",
+            "distractorPurpose": "把左边总和12直接当成了问号，忽略右边已有10"
+          },
+          {
+            "id": "5",
+            "label": "5",
+            "distractorPurpose": "直接照抄左边的5"
+          }
+        ],
+        "validAnswers": [
+          "2"
+        ],
+        "hint": "先算左边 7 + 5 = 12；右边已经有 10 了，10 再加几等于 12？",
+        "concreteTip": "10 + 2 = 12，两边都是 12，天平平啦！",
+        "successMessage": "哇！你真正懂了等号就是“两边一样多”，太了不起了！",
+        "explanation": "左边 7 + 5 = 12，右边 10 + 2 = 12，所以问号是 2。"
+      }
+    ]
+  },
+  {
+    "id": "P11",
+    "code": "P11",
+    "moduleId": "pattern",
+    "stage": 3,
+    "week": 9,
+    "order": 3,
+    "title": "越来越快的数字台阶",
+    "subtitle": "二级递增规律",
+    "story": "小兔发现了一座神奇的加速楼梯：第 1 步跳 1 格，第 2 步跳 2 格，第 3 步跳 3 格……每一步越跳越远！",
+    "mascot": "🦉",
+    "learningGoal": "学会观察相邻两数的“差值”本身也在按规律变化（+1、+2、+3、+4），提升归纳深度。",
+    "reflectionPrompt": "遇到 1、2、4、7、11 这样每次增加不一样的数列，把相邻两个数的差标出来是不是一下就看清规律了？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_rocket_step",
+      "name": "加速数字梯",
+      "emoji": "🚀"
+    },
+    "tasks": [
+      {
+        "id": "P11-T1",
+        "title": "差值每次多 1：1, 2, 4, 7, ?",
+        "prompt": "观察相邻数字每次增加了多少：1(+1)→2(+2)→4(+3)→7。接下来应该加 4，7 + 4 是几？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "compare-bars",
+          "data": {
+            "mode": "stairs",
+            "counts": [
+              1,
+              2,
+              4,
+              7
+            ],
+            "showNextQuestion": true
+          }
+        },
+        "options": [
+          {
+            "id": "10",
+            "label": "10",
+            "distractorPurpose": "只加了3而非加4"
+          },
+          {
+            "id": "11",
+            "label": "11"
+          },
+          {
+            "id": "12",
+            "label": "12",
+            "distractorPurpose": "多加了1"
+          }
+        ],
+        "validAnswers": [
+          "11"
+        ],
+        "hint": "前面依次加了 1、加了 2、加了 3，下一步轮到加 4！",
+        "concreteTip": "7 + 4：先 7 + 3 = 10，再加 1 是 11！",
+        "successMessage": "太酷了！你抓住了“步子越来越大”的二级规律！",
+        "explanation": "相邻差值为 +1、+2、+3、+4，所以 7 + 4 = 11。"
+      },
+      {
+        "id": "P11-T2",
+        "title": "自己找差值：2, 3, 5, 8, ?",
+        "prompt": "先算一算每一步多了几：2→3，3→5，5→8……下一个数字是几？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "compare-bars",
+          "data": {
+            "mode": "stairs",
+            "counts": [
+              2,
+              3,
+              5,
+              8
+            ],
+            "showNextQuestion": true
+          }
+        },
+        "options": [
+          {
+            "id": "11",
+            "label": "11",
+            "distractorPurpose": "沿用+3"
+          },
+          {
+            "id": "12",
+            "label": "12"
+          },
+          {
+            "id": "13",
+            "label": "13",
+            "distractorPurpose": "多加1"
+          }
+        ],
+        "validAnswers": [
+          "12"
+        ],
+        "hint": "2 到 3 多 1，3 到 5 多 2，5 到 8 多 3，那 8 后面应该多 4！",
+        "concreteTip": "8 + 4 = 12！",
+        "successMessage": "完全自己找出了差值规律！8 + 4 = 12！",
+        "explanation": "差值依次为 +1、+2、+3、+4，因此 8 + 4 = 12。"
+      },
+      {
+        "id": "P11-T3",
+        "title": "迁移挑战：兔子数列（前两个相加）",
+        "prompt": "超级好玩的“兔子数列”：从第 3 个数开始，每个数等于前面两个数加起来！1、1、2、3、5、❓ 下一个是几？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "1 + 1 = 2",
+              "1 + 2 = 3",
+              "2 + 3 = 5",
+              "3 + 5 = ?"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "7",
+            "label": "7",
+            "distractorPurpose": "按+2误猜"
+          },
+          {
+            "id": "8",
+            "label": "8"
+          },
+          {
+            "id": "9",
+            "label": "9",
+            "distractorPurpose": "加法多算1"
+          }
+        ],
+        "validAnswers": [
+          "8"
+        ],
+        "hint": "把最后两个数字 3 和 5 加起来！",
+        "concreteTip": "3 + 5 = 8！这就是大自然花瓣里藏着的斐波那契数列！",
+        "successMessage": "哇！你 6 岁就认识了著名的斐波那契兔子数列！",
+        "explanation": "每个数等于前两数之和：3 + 5 = 8。"
+      }
+    ]
+  },
+  {
+    "id": "P12",
+    "code": "P12",
+    "moduleId": "pattern",
+    "stage": 3,
+    "week": 10,
+    "order": 1,
+    "title": "4×4彩色图形数独",
+    "subtitle": "行列不重复的数独启蒙",
+    "story": "欢迎来到规律森林数独神殿！规则只有一句话：让每一横排、每一竖排都正好集齐 4 种不同的图案，一个都不能重复！",
+    "mascot": "🦉",
+    "learningGoal": "在 4×4 彩色图形数独中综合运用行列排除法，体会约束满足与系统检验。",
+    "reflectionPrompt": "填 4×4 数独时，先挑“只剩 1 个空格”的行或列去填，是不是最不容易出错？",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_sudoku",
+      "name": "彩虹数独宝石",
+      "emoji": "💎"
+    },
+    "tasks": [
+      {
+        "id": "P12-T1",
+        "title": "热身：补全 4×4 数独的 2 个空格",
+        "prompt": "让每一横排、每一竖排都有 🍎、🍌、🍇、🍊 各一个！请填好 2 个问号格子。",
+        "engine": "sort-order",
+        "difficulty": 1,
+        "mode": "matrix-fill",
+        "gridRows": 4,
+        "gridCols": 4,
+        "sudokuCheck": true,
+        "tokens": [
+          {
+            "id": "a",
+            "label": "苹果",
+            "emoji": "🍎"
+          },
+          {
+            "id": "b",
+            "label": "香蕉",
+            "emoji": "🍌"
+          },
+          {
+            "id": "g",
+            "label": "葡萄",
+            "emoji": "🍇"
+          },
+          {
+            "id": "o",
+            "label": "橘子",
+            "emoji": "🍊"
+          }
+        ],
+        "matrixCells": [
+          {
+            "r": 0,
+            "c": 0,
+            "fixedTokenId": "a"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "fixedTokenId": "b"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "fixedTokenId": "g"
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "expectedTokenIds": [
+              "o"
+            ]
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "fixedTokenId": "g"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "fixedTokenId": "o"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "fixedTokenId": "a"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "fixedTokenId": "b"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "fixedTokenId": "b"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "fixedTokenId": "a"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "fixedTokenId": "o"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "fixedTokenId": "g"
+          },
+          {
+            "r": 3,
+            "c": 0,
+            "fixedTokenId": "o"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "expectedTokenIds": [
+              "g"
+            ]
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "fixedTokenId": "b"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "fixedTokenId": "a"
+          }
+        ],
+        "hint": "第一行已有苹果、香蕉、葡萄，还缺橘子；第四行已有橘子、香蕉、苹果，还缺葡萄！",
+        "concreteTip": "右上角填 🍊，最下面填 🍇。",
+        "successMessage": "第一道 4×4 数独轻松拿下！",
+        "explanation": "每行每列 4 种水果各出现 1 次，右上角缺 🍊，底行第 2 格缺 🍇。"
+      },
+      {
+        "id": "P12-T2",
+        "title": "进阶：解开 4 个空格的彩球数独",
+        "prompt": "这次有 4 个问号！让每一横排、每一竖排都有 🔴、🔵、🟡、🟢 各一颗！",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "matrix-fill",
+        "gridRows": 4,
+        "gridCols": 4,
+        "sudokuCheck": true,
+        "tokens": [
+          {
+            "id": "r",
+            "label": "红",
+            "emoji": "🔴"
+          },
+          {
+            "id": "b",
+            "label": "蓝",
+            "emoji": "🔵"
+          },
+          {
+            "id": "y",
+            "label": "黄",
+            "emoji": "🟡"
+          },
+          {
+            "id": "g",
+            "label": "绿",
+            "emoji": "🟢"
+          }
+        ],
+        "matrixCells": [
+          {
+            "r": 0,
+            "c": 0,
+            "fixedTokenId": "r"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "fixedTokenId": "b"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "expectedTokenIds": [
+              "y"
+            ]
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "fixedTokenId": "g"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "expectedTokenIds": [
+              "y"
+            ]
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "fixedTokenId": "g"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "fixedTokenId": "r"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "fixedTokenId": "b"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "fixedTokenId": "b"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "expectedTokenIds": [
+              "r"
+            ]
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "fixedTokenId": "g"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "fixedTokenId": "y"
+          },
+          {
+            "r": 3,
+            "c": 0,
+            "fixedTokenId": "g"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "fixedTokenId": "y"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "fixedTokenId": "b"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "expectedTokenIds": [
+              "r"
+            ]
+          }
+        ],
+        "hint": "每一行刚好都只缺 1 颗彩球！一行一行数过去就能全填对！",
+        "concreteTip": "第 1 行缺 🟡，第 2 行缺 🟡，第 3 行缺 🔴，第 4 行缺 🔴。",
+        "successMessage": "哇，4×4 彩球数独全亮起来了！",
+        "explanation": "逐行补齐唯一缺失的颜色，同时竖列也完全不重复。"
+      },
+      {
+        "id": "P12-T3",
+        "title": "迁移挑战：6 空格星空数独大师",
+        "prompt": "挑战升级！这次有 6 个空格，有的行有 2 个空格，需要**横排和竖排一起看**才能确定哦！",
+        "engine": "sort-order",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "matrix-fill",
+        "gridRows": 4,
+        "gridCols": 4,
+        "sudokuCheck": true,
+        "tokens": [
+          {
+            "id": "s",
+            "label": "星星",
+            "emoji": "⭐"
+          },
+          {
+            "id": "m",
+            "label": "月亮",
+            "emoji": "🌙"
+          },
+          {
+            "id": "u",
+            "label": "太阳",
+            "emoji": "☀️"
+          },
+          {
+            "id": "c",
+            "label": "云朵",
+            "emoji": "☁️"
+          }
+        ],
+        "matrixCells": [
+          {
+            "r": 0,
+            "c": 0,
+            "fixedTokenId": "s"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "fixedTokenId": "m"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "expectedTokenIds": [
+              "u"
+            ]
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "expectedTokenIds": [
+              "c"
+            ]
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "fixedTokenId": "u"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "expectedTokenIds": [
+              "c"
+            ]
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "fixedTokenId": "s"
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "fixedTokenId": "m"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "expectedTokenIds": [
+              "m"
+            ]
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "fixedTokenId": "s"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "fixedTokenId": "c"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "fixedTokenId": "u"
+          },
+          {
+            "r": 3,
+            "c": 0,
+            "fixedTokenId": "c"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "expectedTokenIds": [
+              "u"
+            ]
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "expectedTokenIds": [
+              "m"
+            ]
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "fixedTokenId": "s"
+          }
+        ],
+        "hint": "先填只有 1 个空格的第 2 行（缺 ☁️）和第 3 行（缺 🌙），再看竖列就能轻松解开剩下 4 格！",
+        "concreteTip": "第 1 行第 3 列竖着已有 ☀️？没有，第 3 列已有 ⭐☁️，第 4 列已有 🌙☀️⭐，所以右上角一定是 ☁️！",
+        "successMessage": "恭喜！规律森林全部三阶段完美通关，你是小小图形数独大师！",
+        "explanation": "先解唯一空格，再利用竖列排除确定剩余格子，每行每列四种天空图案各出现一次。"
+      }
+    ]
+  },
+  {
+    "id": "L11",
+    "code": "L11",
+    "moduleId": "logic",
+    "stage": 3,
+    "week": 10,
+    "order": 2,
+    "title": "排队数人头",
+    "subtitle": "重叠计数与位置理解",
+    "story": "小动物们排成一队领冰淇淋！小兔说：“从前面数我排第 3，从后面数我排第 4。”这一队一共有几只小动物？千万别把小兔数两遍哦！",
+    "mascot": "🦊",
+    "learningGoal": "通过画图与排队图示，区分“第几个”与“前面有几个”，解决经典的重复计数/排队问题。",
+    "reflectionPrompt": "小兔从前面数第 3、从后面数第 4，为什么总人数是 3 + 4 - 1 = 6，而不是 3 + 4 = 7？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_icecream",
+      "name": "排队冰淇淋车",
+      "emoji": "🍦"
+    },
+    "tasks": [
+      {
+        "id": "L11-T1",
+        "title": "前面有 2 只，后面有 3 只",
+        "prompt": "小兔排队买冰淇淋：小兔**前面**有 2 只动物，**后面**有 3 只动物。算上小兔自己，这一队一共有几只动物？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "animal-line",
+          "data": {
+            "items": [
+              "🐱",
+              "🐶",
+              "🐰",
+              "🐻",
+              "🐼",
+              "🦊"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "5",
+            "label": "5 只",
+            "distractorPurpose": "漏算了小兔自己（2+3=5）"
+          },
+          {
+            "id": "6",
+            "label": "6 只"
+          },
+          {
+            "id": "7",
+            "label": "7 只",
+            "distractorPurpose": "多数了1只"
+          }
+        ],
+        "validAnswers": [
+          "6"
+        ],
+        "hint": "前面 2 只 + 小兔自己 1 只 + 后面 3 只！",
+        "concreteTip": "2 + 1 + 3 = 6 只！数一数图里的动物刚好 6 只。",
+        "successMessage": "没有漏掉小兔自己！2 + 1 + 3 = 6 只！",
+        "explanation": "前面 2 只 + 自己 1 只 + 后面 3 只 = 6 只。"
+      },
+      {
+        "id": "L11-T2",
+        "title": "别把小兔数两遍！",
+        "prompt": "从前往后数，小兔排**第 3**；从后往前数，小兔排**第 4**。这一队一共有几只动物？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "从前面数：🐱 🐶 [🐰]（第 3）",
+              "从后面数：[🐰] 🐻 🐼 🦊（第 4）",
+              "小兔被两边各数了 1 次！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "6",
+            "label": "6 只"
+          },
+          {
+            "id": "7",
+            "label": "7 只",
+            "distractorPurpose": "直接3+4=7，把小兔重复数了两遍"
+          },
+          {
+            "id": "5",
+            "label": "5 只",
+            "distractorPurpose": "多减了1只"
+          }
+        ],
+        "validAnswers": [
+          "6"
+        ],
+        "hint": "3 + 4 = 7 的时候，小兔被数了两次，要减掉重复的 1 次！",
+        "concreteTip": "小兔前面有 2 只，后面有 3 只，加上小兔自己：2 + 1 + 3 = 6 只（或者 3 + 4 - 1 = 6）。",
+        "successMessage": "太赞了！你一眼识破了小兔被数两遍的小陷阱！",
+        "explanation": "3 + 4 时小兔被重复计算了 1 次，所以总人数为 3 + 4 - 1 = 6 只。"
+      },
+      {
+        "id": "L11-T3",
+        "title": "迁移挑战：两人中间隔着几只小动物？",
+        "prompt": "一排小动物按顺序站着：小猫排第 2，小熊排第 7。请问小猫和小熊**中间**隔着几只小动物？（不算小猫和小熊自己哦！）",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "number-line",
+          "data": {
+            "min": 1,
+            "max": 8,
+            "highlight": 2,
+            "blanks": [
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "4",
+            "label": "4 只"
+          },
+          {
+            "id": "5",
+            "label": "5 只",
+            "distractorPurpose": "直接用7-2=5，把第7位的小熊也算进去了"
+          },
+          {
+            "id": "6",
+            "label": "6 只",
+            "distractorPurpose": "把两端都算进去了"
+          }
+        ],
+        "validAnswers": [
+          "4"
+        ],
+        "hint": "数一数数轴上第 2 和第 7 中间带问号的位置：第 3、第 4、第 5、第 6，一共有几个？",
+        "concreteTip": "中间只有 3、4、5、6 这 4 个位置（7 - 2 - 1 = 4）！",
+        "successMessage": "审题真严谨！你没有把两头的小猫和小熊算进去！",
+        "explanation": "第 2 和第 7 之间是第 3、4、5、6 位，共 4 只小动物（7 - 2 - 1 = 4）。"
+      }
+    ]
+  },
+  {
+    "id": "L12",
+    "code": "L12",
+    "moduleId": "logic",
+    "stage": 3,
+    "week": 10,
+    "order": 3,
+    "title": "三人只有一句真",
+    "subtitle": "综合假设验证推理",
+    "story": "逻辑城堡的终极密室！三扇门、三个盒子、三只动物，每次**只有 1 句话是真的**。学会“轮流假设验证”，任何侦探难题都能迎刃而解！",
+    "mascot": "🦊",
+    "learningGoal": "掌握“假设检验”与“找矛盾对”两种高阶逻辑推理方法，学会逐一验证每个假设是否恰好有 1 句真话。",
+    "reflectionPrompt": "面对三句话里只有 1 句真的难题，你喜欢先找互相矛盾的两句，还是假设答案逐个试？",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 4,
+    "rewardDecoration": {
+      "id": "deco_detective",
+      "name": "大侦探金徽章",
+      "emoji": "🕵️"
+    },
+    "tasks": [
+      {
+        "id": "L12-T1",
+        "title": "三个盒子里的真宝石",
+        "prompt": "红、蓝、黄三个盒子中只有 1 个装着宝石，且三个牌子里**只有 1 句是真话**。红牌：“在红盒里”；蓝牌：“不在蓝盒里”；黄牌：“不在红盒里”。宝石在哪个盒子里？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "只有 1 盒有宝石，且只有 1 句真话",
+              "🔴牌：“在红盒里”",
+              "🔵牌：“不在蓝盒里”",
+              "🟡牌：“不在红盒里”（与🔴牌唱反调！）"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "red",
+            "label": "红盒子",
+            "emoji": "🔴",
+            "distractorPurpose": "若在红盒，红牌和蓝牌两句都真，矛盾"
+          },
+          {
+            "id": "blue",
+            "label": "蓝盒子",
+            "emoji": "🔵"
+          },
+          {
+            "id": "yellow",
+            "label": "黄盒子",
+            "emoji": "🟡",
+            "distractorPurpose": "若在黄盒，蓝牌和黄牌两句都真，矛盾"
+          }
+        ],
+        "validAnswers": [
+          "blue"
+        ],
+        "hint": "红牌和黄牌正好唱反调，唯一的真话在它俩中间！所以蓝牌“不在蓝盒里”一定是假话！",
+        "concreteTip": "“不在蓝盒里”是假话 → 宝石就在蓝盒子里！（验算：红假、蓝假、黄真，正好 1 句真！）",
+        "successMessage": "完美推理！宝石就藏在蓝盒子里！",
+        "explanation": "红牌与黄牌互为矛盾必有一真，故蓝牌“不在蓝盒里”必为假，因此宝石在蓝盒里。"
+      },
+      {
+        "id": "L12-T2",
+        "title": "谁偷偷吃了草莓蛋糕？",
+        "prompt": "只有小猫、小狗、小兔 3 只动物在场，1 只吃了蛋糕，且**只有 1 只说真话**。小猫：“是小狗吃的”；小狗：“不是我吃的”；小兔：“不是我吃的”。是谁吃的？",
+        "engine": "choice",
+        "difficulty": 3,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "只有 1 只吃了蛋糕，且只有 1 只说真话",
+              "🐱：“是小狗吃的”",
+              "🐶：“不是小狗吃的”",
+              "🐰：“不是小兔吃的”"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "cat",
+            "label": "小猫",
+            "emoji": "🐱",
+            "distractorPurpose": "若小猫吃，小狗和小兔都说真话，矛盾"
+          },
+          {
+            "id": "dog",
+            "label": "小狗",
+            "emoji": "🐶",
+            "distractorPurpose": "若小狗吃，小猫和小兔都说真话，矛盾"
+          },
+          {
+            "id": "rabbit",
+            "label": "小兔",
+            "emoji": "🐰"
+          }
+        ],
+        "validAnswers": [
+          "rabbit"
+        ],
+        "hint": "小猫和小狗唱反调，唯一真话在它俩中间，所以小兔说“不是我吃的”一定是假话！",
+        "concreteTip": "验算小兔吃了：🐱假、🐶真、🐰假，正好 1 句真话！",
+        "successMessage": "哈哈，嘴角沾着奶油的小兔被你抓到啦！",
+        "explanation": "小猫和小狗的话完全对立必有一真，故小兔的话必为假，所以是小兔吃了蛋糕。"
+      },
+      {
+        "id": "L12-T3",
+        "title": "迁移挑战：终极密室三扇门",
+        "prompt": "金门、银门、木门中只有 1 扇门后有宝藏，且三块牌子里**只有 1 句真话**。金牌：“在金门后”；银牌：“不在金门后”；木牌：“不在木门后”。宝藏在哪扇门后？",
+        "engine": "choice",
+        "difficulty": 4,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "只有 1 扇门有宝藏，只有 1 句真话",
+              "🥇金牌：“在金门后”",
+              "🥈银牌：“不在金门后”",
+              "🪵木牌：“不在木门后”"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "gold",
+            "label": "金门",
+            "emoji": "🥇",
+            "distractorPurpose": "若在金门，金牌和木牌两句真，矛盾"
+          },
+          {
+            "id": "silver",
+            "label": "银门",
+            "emoji": "🥈",
+            "distractorPurpose": "若在银门，银牌和木牌两句真，矛盾"
+          },
+          {
+            "id": "wood",
+            "label": "木门",
+            "emoji": "🪵"
+          }
+        ],
+        "validAnswers": [
+          "wood"
+        ],
+        "hint": "金牌和银牌唱反调！那剩下的木牌“不在木门后”一定是真是假？",
+        "concreteTip": "木牌必为假 → 宝藏就在木门后！（验算：金假、银真、木假，正好 1 句真！）",
+        "successMessage": "逻辑城堡三阶段全通关！你的逻辑推理能力太惊人了！",
+        "explanation": "金牌与银牌互相矛盾必有一真，因此木牌“不在木门后”必为假，宝藏在木门后。"
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "code": "S09",
+    "moduleId": "space",
+    "stage": 3,
+    "week": 11,
+    "order": 1,
+    "title": "切一刀变成什么",
+    "subtitle": "图形分割与重组想象",
+    "story": "小兔拿起安全小剪刀，沿着笔直的线把正方形和长方形剪一刀！一刀下去，竟然可以变出好多不同的新图形，快来猜猜看！",
+    "mascot": "🐰",
+    "learningGoal": "在脑中模拟直线分割平面图形的过程，理解同一图形沿不同方向切一刀会产生不同几何组合。",
+    "reflectionPrompt": "把一张正方形纸沿直直的一条线剪一刀，你能说出至少 2 种完全不同的剪法吗？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_scissors",
+      "name": "几何魔法剪",
+      "emoji": "✂️"
+    },
+    "tasks": [
+      {
+        "id": "S09-T1",
+        "title": "正方形斜着对角切一刀",
+        "prompt": "把一个正方形从左上角到右下角**斜着对角切一刀**，会变成哪两个一样的图形？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "shapes-gallery",
+          "data": {
+            "shapes": [
+              "square",
+              "triangle"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "2_tri",
+            "label": "2 个一样的三角形",
+            "emoji": "🔺🔺"
+          },
+          {
+            "id": "2_cir",
+            "label": "2 个圆形",
+            "emoji": "⚪⚪",
+            "distractorPurpose": "直线切不出弯弯的圆"
+          },
+          {
+            "id": "2_sq",
+            "label": "2 个小正方形",
+            "emoji": "🟦🟦",
+            "distractorPurpose": "一刀切不出2个小正方形"
+          }
+        ],
+        "validAnswers": [
+          "2_tri"
+        ],
+        "hint": "把正方形纸对角折一下，看看折出来的两半各有几条边、几个尖角！",
+        "concreteTip": "每一半都有 3 条直边、3 个角，正好是 2 个一样的三角形！",
+        "successMessage": "没错！两个直角三角形拼起来也能变回正方形！",
+        "explanation": "沿正方形对角线切一刀，会分成 2 个完全一样的三角形。"
+      },
+      {
+        "id": "S09-T2",
+        "title": "正方形切一刀，还可以变成什么？（多解都对！）",
+        "prompt": "还是一个正方形，只沿着一条**直线**切一刀。下面哪种结果是**可能**切出来的？（不止一种对哦！）",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "正方形沿直线切 1 刀",
+              "可以竖着切，也可以斜着切！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "2_rect",
+            "label": "2 个长方形（竖着或横着切）"
+          },
+          {
+            "id": "2_tri",
+            "label": "2 个三角形（斜着对角切）"
+          },
+          {
+            "id": "2_cir",
+            "label": "2 个圆形",
+            "distractorPurpose": "直线不可能把直边正方形切成圆形"
+          }
+        ],
+        "validAnswers": [
+          "2_rect",
+          "2_tri"
+        ],
+        "allowAnyValidNote": "竖着/横着切得 2 个长方形，斜着对角切得 2 个三角形，两种切法都对哦！",
+        "hint": "直直的一刀既可以横着切，也可以斜着切，就是切不出弯弯的圆形！",
+        "concreteTip": "2 个长方形和 2 个三角形都能一刀切出来！",
+        "successMessage": "太灵活啦！你发现了不同的切法能变出不同的图形！",
+        "explanation": "沿中线直切得 2 个长方形，沿对角线斜切得 2 个三角形。"
+      },
+      {
+        "id": "S09-T3",
+        "title": "迁移挑战：正方形剪掉 1 个小角，剩几个角？",
+        "prompt": "认真想象哦！一张正方形纸原本有 4 个角，现在拿剪刀直直剪掉右上角**一小块三角形**（没碰到另外两个角）。剩下的大纸片一共有几个角？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "原来 4 个角：左上、左下、右下、右上",
+              "剪掉右上角一小块后，右上变成了一道斜边（2 个新角！）"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "3",
+            "label": "3 个角",
+            "distractorPurpose": "直觉用4-1=3，忽略新剪口产生2个新角"
+          },
+          {
+            "id": "4",
+            "label": "4 个角",
+            "distractorPurpose": "忽略剪掉一小块只减少1个角却新增2个角"
+          },
+          {
+            "id": "5",
+            "label": "5 个角"
+          }
+        ],
+        "validAnswers": [
+          "5"
+        ],
+        "hint": "剪掉 1 个旧角的同时，剪刀剪出的斜边两头新长出了 **2 个新角**！4 - 1 + 2 = ?",
+        "concreteTip": "左上 1、左下 2、右下 3，加上斜边两头的 2 个新角，一共 5 个角！快拿张便签纸剪一下验证吧！",
+        "successMessage": "哇！没被“4 减 1 等于 3”骗到，剪掉一角反而变成 5 个角！",
+        "explanation": "去掉 1 个旧角并产生 2 个新角，所以剩下的五边形共有 4 - 1 + 2 = 5 个角。"
+      }
+    ]
+  },
+  {
+    "id": "S10",
+    "code": "S10",
+    "moduleId": "space",
+    "stage": 3,
+    "week": 11,
+    "order": 2,
+    "title": "寻宝大管家",
+    "subtitle": "多收集点最短路线优化",
+    "story": "空间迷宫里藏着金钥匙 🔑 和藏宝图 📜 两件宝物！先拿哪一件、再拿哪一件，最后走到宝箱 🎁，走法不同步数可不一样哦！",
+    "mascot": "🐰",
+    "learningGoal": "在多目标网格中比较收集顺序的步数差异，规划全局最短路线。",
+    "reflectionPrompt": "路上要拿两样东西再回终点时，怎么决定先拿哪一样才不会走回头路？",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 4,
+    "rewardDecoration": {
+      "id": "deco_treasure_map",
+      "name": "寻宝全能图",
+      "emoji": "🗺️"
+    },
+    "tasks": [
+      {
+        "id": "S10-T1",
+        "title": "顺路拿 2 颗宝石再到终点",
+        "prompt": "带小兔用**最短路线**（6 步）顺路收集 🔑 和 📜 两样宝物，再到达宝箱 🎁！",
+        "engine": "grid-path",
+        "difficulty": 2,
+        "rows": 4,
+        "cols": 4,
+        "start": {
+          "r": 3,
+          "c": 0
+        },
+        "goal": {
+          "r": 0,
+          "c": 3
+        },
+        "moverEmoji": "🐰",
+        "goalEmoji": "🎁",
+        "mustCollect": [
+          {
+            "r": 2,
+            "c": 1,
+            "emoji": "🔑"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "emoji": "📜"
+          }
+        ],
+        "obstacles": [
+          {
+            "r": 3,
+            "c": 2,
+            "emoji": "🪨"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "emoji": "🌲"
+          }
+        ],
+        "requireShortest": true,
+        "hint": "先拿离起点近的 🔑，再往右上拿 📜，最后走到右上角 🎁，全程不回头刚好 6 步！",
+        "concreteTip": "每一步都只往右或往上走，顺路经过 (2,1) 和 (1,2)！",
+        "successMessage": "一步都不浪费！6 步顺路收齐两件宝物！",
+        "explanation": "两件宝物都在由左下向右上推进的顺路上，按由近到远顺序只需 6 步。"
+      },
+      {
+        "id": "S10-T2",
+        "title": "先拿哪一个更近？",
+        "prompt": "这次两样宝物在迷宫不同方向！请规划最短路线，拿齐 🔑 和 🧺 再回到小房子 🏠！",
+        "engine": "grid-path",
+        "difficulty": 3,
+        "rows": 4,
+        "cols": 4,
+        "start": {
+          "r": 3,
+          "c": 0
+        },
+        "goal": {
+          "r": 0,
+          "c": 3
+        },
+        "moverEmoji": "🐰",
+        "goalEmoji": "🏠",
+        "mustCollect": [
+          {
+            "r": 0,
+            "c": 0,
+            "emoji": "🔑"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "emoji": "🧺"
+          }
+        ],
+        "obstacles": [
+          {
+            "r": 2,
+            "c": 1,
+            "emoji": "🌊"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "emoji": "🌊"
+          }
+        ],
+        "requireShortest": true,
+        "hint": "直接沿着最左边往上拿到左上角 🔑，再一直向右顺路拿 🧺 到家，只要 6 步！",
+        "concreteTip": "上 3 步拿 🔑，右 3 步拿 🧺 到家，一共 6 步！",
+        "successMessage": "规划得太丝滑了，刚好 6 步直达！",
+        "explanation": "先向上到左上角拿钥匙，再向右依次经过篮子到达终点，总步数最少（6 步）。"
+      },
+      {
+        "id": "S10-T3",
+        "title": "迁移挑战：找出 2 条不一样的寻宝最短路",
+        "prompt": "这次要顺路拿 🔑 再到 🎁，且最短路不止 1 条！请走出 2 条**不一样**的最短路（每条都是 6 步）！",
+        "engine": "grid-path",
+        "difficulty": 4,
+        "isTransfer": true,
+        "rows": 4,
+        "cols": 4,
+        "start": {
+          "r": 3,
+          "c": 0
+        },
+        "goal": {
+          "r": 0,
+          "c": 3
+        },
+        "moverEmoji": "🐰",
+        "goalEmoji": "🎁",
+        "mustCollect": [
+          {
+            "r": 2,
+            "c": 1,
+            "emoji": "🔑"
+          }
+        ],
+        "obstacles": [
+          {
+            "r": 1,
+            "c": 2,
+            "emoji": "🪨"
+          }
+        ],
+        "requireShortest": true,
+        "requireDistinctPaths": 2,
+        "hint": "到达 🔑 就有两种走法（先右再上，或先上再右），拿到 🔑 后继续往右上走避开石头就行！",
+        "concreteTip": "两条路都经过 🔑，但在 🔑 前后拐不同的弯，都是 6 步最短路！",
+        "successMessage": "恭喜通关空间迷宫全三阶段！你已经是超级路径规划师啦！",
+        "explanation": "先拿到必经点 🔑，前后段选择不同拐弯方式且不走回头路，就能走出多条等长最短路。"
+      }
+    ]
+  },
+  {
+    "id": "W09",
+    "code": "W09",
+    "moduleId": "life",
+    "stage": 3,
+    "week": 11,
+    "order": 3,
+    "title": "小日历大周期",
+    "subtitle": "星期循环与周期推理",
+    "story": "一星期有 7 天，像摩天轮一样一圈一圈永远转下去！只要知道每过 7 天就会回到同一个星期几，就能算出好多天以后的日历！",
+    "mascot": "🐼",
+    "learningGoal": "体会 7 天一周期的星期循环规律，能计算“过几天是星期几”与“过 7 天 / 8 天是星期几”。",
+    "reflectionPrompt": "如果今天是星期三，为什么不用一天一天数，也能立刻知道过 7 天还是星期三？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_calendar",
+      "name": "循环小日历",
+      "emoji": "📅"
+    },
+    "tasks": [
+      {
+        "id": "W09-T1",
+        "title": "过 4 天是星期几？",
+        "prompt": "今天是**星期二**，再过 4 天是小熊猫的生日派对！派对是星期几？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "今天：星期二",
+              "往后数 4 天：三(1)、四(2)、五(3)、?(4)"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "fri",
+            "label": "星期五",
+            "distractorPurpose": "把今天也算作了第1天"
+          },
+          {
+            "id": "sat",
+            "label": "星期六"
+          },
+          {
+            "id": "sun",
+            "label": "星期日",
+            "distractorPurpose": "多数了1天"
+          }
+        ],
+        "validAnswers": [
+          "sat"
+        ],
+        "hint": "从星期二往后数 4 天：第 1 天星期三，第 2 天星期四，第 3 天星期五……",
+        "concreteTip": "2 + 4 = 6，所以是星期六！",
+        "successMessage": "星期六开派对啦，算得真准！",
+        "explanation": "星期二往后数 4 天依次是三、四、五、六，所以是星期六。"
+      },
+      {
+        "id": "W09-T2",
+        "title": "星期摩天轮：跨过星期日",
+        "prompt": "今天是**星期六**，过 3 天要去海洋馆！记住星期日后面又回到星期一哦，去海洋馆是星期几？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "今天：星期六",
+              "循环顺序：六 → 日 → 一 → 二 → 三"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "mon",
+            "label": "星期一",
+            "distractorPurpose": "只往后数了2天"
+          },
+          {
+            "id": "tue",
+            "label": "星期二"
+          },
+          {
+            "id": "wed",
+            "label": "星期三",
+            "distractorPurpose": "多数了1天"
+          }
+        ],
+        "validAnswers": [
+          "tue"
+        ],
+        "hint": "过 1 天是星期日，过 2 天是星期一，过 3 天是星期几？",
+        "concreteTip": "六 → 日(1) → 一(2) → 二(3)，是星期二！",
+        "successMessage": "星期摩天轮转得真顺！星期二去海洋馆！",
+        "explanation": "星期六往后数 3 天是日、一、二，所以是星期二。"
+      },
+      {
+        "id": "W09-T3",
+        "title": "迁移挑战：神奇的 7 天周期",
+        "prompt": "今天是**星期三**，小熊每过整整 7 天（一星期）就要浇一次花。请问过 **8 天**以后是星期几？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "今天：星期三",
+              "过 7 天 = 转满一整圈 → 还是星期三！",
+              "过 8 天 = 过 7 天再多 1 天"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "wed",
+            "label": "星期三",
+            "distractorPurpose": "那是过7天，忘记还有多出的1天"
+          },
+          {
+            "id": "thu",
+            "label": "星期四"
+          },
+          {
+            "id": "fri",
+            "label": "星期五",
+            "distractorPurpose": "多加了1天"
+          }
+        ],
+        "validAnswers": [
+          "thu"
+        ],
+        "hint": "先转满一圈 7 天回到星期三，8 比 7 多 1 天，再往后数 1 天！",
+        "concreteTip": "过 7 天是星期三，再多 1 天就是星期四！",
+        "successMessage": "你发现周期规律的大招啦，连过 8 天都一秒算出来！",
+        "explanation": "一星期 7 天为一周期，过 7 天仍是星期三，过 8 天就是星期四。"
+      }
+    ]
+  },
+  {
+    "id": "W10",
+    "code": "W10",
+    "moduleId": "life",
+    "stage": 3,
+    "week": 11,
+    "order": 4,
+    "title": "分不完的糖果",
+    "subtitle": "公平分组与余数初体验",
+    "story": "小熊猫有 11 颗彩色糖果想平均分给 3 只小动物。一人一颗轮流分，最后咦——竟然还多出 2 颗不够一人再分 1 颗！多出来的就是“余数”小尾巴！",
+    "mascot": "🐼",
+    "learningGoal": "在动手轮流分物中直观感受“不能正好分完时的剩余量（余数）”，理解余数一定比份数少。",
+    "reflectionPrompt": "把 11 颗糖分给 3 只小动物时，最后剩下 2 颗为什么不再分了？如果剩下 3 颗呢？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_candy_jar",
+      "name": "余数糖果罐",
+      "emoji": "🍬"
+    },
+    "tasks": [
+      {
+        "id": "W10-T1",
+        "title": "7 颗糖平均分给 2 只小兔，剩几颗？",
+        "prompt": "有 7 颗糖果，尽量平均分给 2 只小兔（每只一样多），每只最多分 3 颗，最后会剩下几颗分不完？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": [
+              "🍬",
+              "🍬",
+              "🍬",
+              "🍬",
+              "🍬",
+              "🍬",
+              "🍬"
+            ],
+            "groupBy": 4
+          }
+        },
+        "options": [
+          {
+            "id": "0",
+            "label": "正好分完（剩 0 颗）",
+            "distractorPurpose": "7是单数不能平均分成2份"
+          },
+          {
+            "id": "1",
+            "label": "剩 1 颗"
+          },
+          {
+            "id": "2",
+            "label": "剩 2 颗",
+            "distractorPurpose": "如果剩2颗还能每只再分1颗"
+          }
+        ],
+        "validAnswers": [
+          "1"
+        ],
+        "hint": "两只小兔各拿 3 颗，一共拿走了 3 + 3 = 6 颗，7 颗里还剩几颗？",
+        "concreteTip": "7 - 6 = 1 颗！只剩 1 颗不够两只平分啦。",
+        "successMessage": "对啦！每只 3 颗，还剩 1 颗小尾巴！",
+        "explanation": "3 + 3 = 6，7 - 6 = 1，所以每只分 3 颗，余下 1 颗。"
+      },
+      {
+        "id": "W10-T2",
+        "title": "11 颗糖分给 3 只小动物",
+        "prompt": "11 颗糖平均分给 3 只小动物（每只一样多且尽量多分），每只分几颗、剩下几颗？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": [
+              "🍬",
+              "🍬",
+              "🍬",
+              "🍬",
+              "🍬",
+              "🍬",
+              "🍬",
+              "🍬",
+              "🍬",
+              "🍬",
+              "🍬"
+            ],
+            "groupBy": 4
+          }
+        },
+        "options": [
+          {
+            "id": "3_rem2",
+            "label": "每只 3 颗，剩 2 颗"
+          },
+          {
+            "id": "2_rem5",
+            "label": "每只 2 颗，剩 5 颗",
+            "distractorPurpose": "剩下5颗还可以再每只分1颗，没分完"
+          },
+          {
+            "id": "4_rem0",
+            "label": "每只 4 颗，剩 0 颗",
+            "distractorPurpose": "4+4+4=12颗，超过11颗"
+          }
+        ],
+        "validAnswers": [
+          "3_rem2"
+        ],
+        "hint": "如果每只分 3 颗，3 只一共用掉 3 + 3 + 3 = 9 颗，11 颗还剩几颗？",
+        "concreteTip": "11 - 9 = 2 颗，2 颗不够给 3 只小动物每人再发 1 颗，正好分到头啦！",
+        "successMessage": "分得既公平又彻底！每只 3 颗，余 2 颗！",
+        "explanation": "3 + 3 + 3 = 9，11 - 9 = 2（余数 2 < 3），所以每只 3 颗、剩 2 颗。"
+      },
+      {
+        "id": "W10-T3",
+        "title": "迁移挑战：坐小船过河（进一法）",
+        "prompt": "有 **10 只**小动物要坐船过河，每条小船最多坐 **4 只**。要让所有小动物全都过河，**至少**需要几条小船？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "一共 10 只小动物，每条船最多坐 4 只",
+              "2 条船能坐 4 + 4 = 8 只，还剩 2 只在岸边！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "2",
+            "label": "2 条船",
+            "distractorPurpose": "2条船只坐8只，剩下2只没过河"
+          },
+          {
+            "id": "3",
+            "label": "3 条船"
+          },
+          {
+            "id": "4",
+            "label": "4 条船",
+            "distractorPurpose": "3条船能坐12只已经够了，不需要4条"
+          }
+        ],
+        "validAnswers": [
+          "3"
+        ],
+        "hint": "2 条船坐了 8 只，岸边剩下的 2 只小动物也需要 1 条船载它们过河哦！",
+        "concreteTip": "2 条船 + 再加 1 条船载剩下的 2 只 = 3 条船！",
+        "successMessage": "太有生活智慧啦！剩下的 2 只也要坐船，所以必须租 3 条船！",
+        "explanation": "10 只坐满 2 条船（8 只）后余 2 只，这 2 只还需 1 条船，共需 3 条船。"
+      }
+    ]
+  },
+  {
+    "id": "X03",
+    "code": "X03",
+    "moduleId": "space",
+    "stage": 3,
+    "week": 12,
+    "order": 1,
+    "title": "星空群岛综合挑战",
+    "subtitle": "第三阶段高阶思维大融合",
+    "story": "夜幕降临，星空群岛闪闪发光！用上你学到的百数跳数、排队重叠、4×4 数独和日历周期，一起点亮四颗星空宝石吧！",
+    "mascot": "🐰",
+    "learningGoal": "综合检验第三阶段的未知数平衡、排队重叠计数、日历周期与多收集点路径规划。",
+    "reflectionPrompt": "星空群岛的四道难题你全都闯过去了！你觉得自己相比刚上岛时最大的进步是什么？",
+    "estimatedMinutes": 15,
+    "recommendedLevel": 4,
+    "rewardDecoration": {
+      "id": "deco_star_island",
+      "name": "星空群岛水晶",
+      "emoji": "🔮"
+    },
+    "tasks": [
+      {
+        "id": "X03-T1",
+        "title": "第一关（平衡等式）：8 + 6 = 10 + ?",
+        "prompt": "星空天平左边是 8 + 6，右边是 10 + ?，问号里填几才能平衡？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "balance-scale",
+          "data": {
+            "leftEmoji": "8 + 6",
+            "leftLabel": "左边",
+            "rightEmoji": "10 + ?",
+            "rightLabel": "右边",
+            "tilt": "level"
+          }
+        },
+        "options": [
+          {
+            "id": "4",
+            "label": "4"
+          },
+          {
+            "id": "6",
+            "label": "6",
+            "distractorPurpose": "直接照抄左边的6"
+          },
+          {
+            "id": "14",
+            "label": "14",
+            "distractorPurpose": "忽略右边已有10"
+          }
+        ],
+        "validAnswers": [
+          "4"
+        ],
+        "hint": "8 + 6 = 14，右边 10 再加几等于 14？",
+        "concreteTip": "10 + 4 = 14！",
+        "successMessage": "第一颗星空宝石点亮！",
+        "explanation": "左边 8 + 6 = 14，右边 10 + 4 = 14，问号是 4。"
+      },
+      {
+        "id": "X03-T2",
+        "title": "第二关（排队重叠）：一共几只小熊？",
+        "prompt": "一队小熊看星星，大熊从前面数排第 4，从后面数排第 3。这一队一共有几只小熊？",
+        "engine": "choice",
+        "difficulty": 3,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "从前面数：第 4",
+              "从后面数：第 3",
+              "别把大熊数两遍哦！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "6",
+            "label": "6 只"
+          },
+          {
+            "id": "7",
+            "label": "7 只",
+            "distractorPurpose": "4+3=7重复数了大熊"
+          },
+          {
+            "id": "5",
+            "label": "5 只",
+            "distractorPurpose": "多减了1"
+          }
+        ],
+        "validAnswers": [
+          "6"
+        ],
+        "hint": "4 + 3 = 7，减掉被重复数的大熊 1 次！",
+        "concreteTip": "大熊前面 3 只 + 自己 1 只 + 后面 2 只 = 6 只！",
+        "successMessage": "第二颗星空宝石点亮！",
+        "explanation": "4 + 3 - 1 = 6 只。"
+      },
+      {
+        "id": "X03-T3",
+        "title": "第三关（日历周期）：过 9 天是星期几？",
+        "prompt": "今天是**星期一**，9 天以后要举办星空音乐会！音乐会是星期几？",
+        "engine": "choice",
+        "difficulty": 3,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "今天：星期一",
+              "过 7 天还是星期一，9 天比 7 天多 2 天！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "tue",
+            "label": "星期二",
+            "distractorPurpose": "只多加了1天"
+          },
+          {
+            "id": "wed",
+            "label": "星期三"
+          },
+          {
+            "id": "thu",
+            "label": "星期四",
+            "distractorPurpose": "多加了3天"
+          }
+        ],
+        "validAnswers": [
+          "wed"
+        ],
+        "hint": "过 7 天回到星期一，再多往后数 2 天：星期二、星期三！",
+        "concreteTip": "9 - 7 = 2，星期一往后数 2 天是星期三！",
+        "successMessage": "第三颗星空宝石点亮！",
+        "explanation": "7 天一周期回到星期一，再加余下的 2 天是星期三。"
+      },
+      {
+        "id": "X03-T4",
+        "title": "第四关（迁移寻宝）：最短路收齐双星",
+        "prompt": "避开陨石，用最短路线（6 步）拿齐 ⭐ 和 🌙，抵达星空神殿 🏰！",
+        "engine": "grid-path",
+        "difficulty": 4,
+        "isTransfer": true,
+        "rows": 4,
+        "cols": 4,
+        "start": {
+          "r": 3,
+          "c": 0
+        },
+        "goal": {
+          "r": 0,
+          "c": 3
+        },
+        "moverEmoji": "🚀",
+        "goalEmoji": "🏰",
+        "mustCollect": [
+          {
+            "r": 3,
+            "c": 2,
+            "emoji": "⭐"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "emoji": "🌙"
+          }
+        ],
+        "obstacles": [
+          {
+            "r": 2,
+            "c": 1,
+            "emoji": "☄️"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "emoji": "☄️"
+          }
+        ],
+        "requireShortest": true,
+        "hint": "先向右走 2 格拿 ⭐，再向上走 2 格拿 🌙，最后往右上走到神殿 🏰，正好 6 步！",
+        "concreteTip": "右、右、上、上、上、右（或右、上）都是 6 步最短路！",
+        "successMessage": "星空群岛全部点亮！准备迎接毕业大冒险吧！",
+        "explanation": "沿顺路依次收集 ⭐ 与 🌙 再到达终点，共 6 步最短路。"
+      }
+    ]
+  },
+  {
+    "id": "X04",
+    "code": "X04",
+    "moduleId": "space",
+    "stage": 3,
+    "week": 12,
+    "order": 2,
+    "title": "小小思维家毕业大冒险",
+    "subtitle": "全岛 60 课终极荣耀挑战",
+    "story": "小熊、猫头鹰、小狐狸、小兔和小熊猫五位好朋友全部到齐，为你举办盛大的“小小思维家”毕业嘉年华！闯过最后五重欢乐机关，捧起最高荣誉奖杯吧！",
+    "mascot": "🐰",
+    "learningGoal": "融会贯通数感、规律、逻辑、空间与生活五大思维，以自信与表达完成全套思维启蒙旅程。",
+    "reflectionPrompt": "恭喜你完成了数学探险岛的全部旅程！在这五座小岛里，你最喜欢哪一座岛、哪一位动物朋友？为什么？",
+    "estimatedMinutes": 15,
+    "recommendedLevel": 4,
+    "rewardDecoration": {
+      "id": "deco_grand_trophy",
+      "name": "小小思维家总奖杯",
+      "emoji": "🏆"
+    },
+    "tasks": [
+      {
+        "id": "X04-T1",
+        "title": "小熊的祝福（生活余数）：装蛋糕盒",
+        "prompt": "毕业派对烤了 13 块小蛋糕，每个礼盒最多装 4 块。要把 13 块蛋糕**全都装进礼盒**，至少需要几个礼盒？",
+        "engine": "choice",
+        "difficulty": 3,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "共 13 块蛋糕，每盒最多装 4 块",
+              "3 个礼盒能装 4 + 4 + 4 = 12 块，还剩 1 块！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "3",
+            "label": "3 个礼盒",
+            "distractorPurpose": "3盒只能装12块，剩下1块没装"
+          },
+          {
+            "id": "4",
+            "label": "4 个礼盒"
+          },
+          {
+            "id": "5",
+            "label": "5 个礼盒",
+            "distractorPurpose": "4盒能装16块已经够了"
+          }
+        ],
+        "validAnswers": [
+          "4"
+        ],
+        "hint": "3 盒装了 12 块，多出来的 1 块也要再拿 1 个礼盒装哦！",
+        "concreteTip": "3 + 1 = 4 个礼盒！",
+        "successMessage": "小熊鼓掌啦！蛋糕全都装得漂漂亮亮！",
+        "explanation": "4+4+4=12，余 1 块仍需 1 个礼盒，共需 4 个礼盒。"
+      },
+      {
+        "id": "X04-T2",
+        "title": "猫头鹰的祝福（4×4 毕业数独）",
+        "prompt": "补齐毕业花坛的 3 个问号格子，让每一横排、每一竖排都有 🐻、🦉、🦊、🐰 四位伙伴！",
+        "engine": "sort-order",
+        "difficulty": 3,
+        "mode": "matrix-fill",
+        "gridRows": 4,
+        "gridCols": 4,
+        "sudokuCheck": true,
+        "tokens": [
+          {
+            "id": "b",
+            "label": "小熊",
+            "emoji": "🐻"
+          },
+          {
+            "id": "o",
+            "label": "猫头鹰",
+            "emoji": "🦉"
+          },
+          {
+            "id": "f",
+            "label": "小狐狸",
+            "emoji": "🦊"
+          },
+          {
+            "id": "r",
+            "label": "小兔",
+            "emoji": "🐰"
+          }
+        ],
+        "matrixCells": [
+          {
+            "r": 0,
+            "c": 0,
+            "fixedTokenId": "b"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "fixedTokenId": "o"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "fixedTokenId": "f"
+          },
+          {
+            "r": 0,
+            "c": 3,
+            "expectedTokenIds": [
+              "r"
+            ]
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "fixedTokenId": "f"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "fixedTokenId": "r"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "expectedTokenIds": [
+              "b"
+            ]
+          },
+          {
+            "r": 1,
+            "c": 3,
+            "fixedTokenId": "o"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "fixedTokenId": "o"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "fixedTokenId": "b"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "fixedTokenId": "r"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "fixedTokenId": "f"
+          },
+          {
+            "r": 3,
+            "c": 0,
+            "expectedTokenIds": [
+              "r"
+            ]
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "fixedTokenId": "f"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "fixedTokenId": "o"
+          },
+          {
+            "r": 3,
+            "c": 3,
+            "fixedTokenId": "b"
+          }
+        ],
+        "hint": "每一行都只缺 1 位小伙伴，仔细看看哪位还没出场！",
+        "concreteTip": "第 1 行缺 🐰，第 2 行缺 🐻，第 4 行缺 🐰！",
+        "successMessage": "猫头鹰点赞！四位小伙伴齐聚花坛！",
+        "explanation": "逐行找出唯一缺失的伙伴，行列均无重复。"
+      },
+      {
+        "id": "X04-T3",
+        "title": "小狐狸的祝福（逻辑推理）：谁拿了毕业奖杯？",
+        "prompt": "奖杯只在 🐻、🦊、🐰 之一手里，且**只有 1 只说真话**。小熊：“在兔子手里”；小兔：“不在我手里”；小狐狸：“不在我手里”。奖杯在谁手里？",
+        "engine": "choice",
+        "difficulty": 4,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "只有 1 只拿着奖杯，只有 1 只说真话",
+              "🐻：“在兔子手里”",
+              "🐰：“不在兔子手里”",
+              "🦊：“不在狐狸手里”"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "bear",
+            "label": "小熊",
+            "emoji": "🐻",
+            "distractorPurpose": "若在小熊手里，小兔和小狐狸都说真话，矛盾"
+          },
+          {
+            "id": "fox",
+            "label": "小狐狸",
+            "emoji": "🦊"
+          },
+          {
+            "id": "rabbit",
+            "label": "小兔",
+            "emoji": "🐰",
+            "distractorPurpose": "若在小兔手里，小熊和小狐狸都说真话，矛盾"
+          }
+        ],
+        "validAnswers": [
+          "fox"
+        ],
+        "hint": "小熊和小兔唱反调，唯一的真话在它俩中间！所以小狐狸说“不在我手里”一定是假话！",
+        "concreteTip": "小狐狸在假装藏奖杯呢！验算：🐻假、🐰真、🦊假，正好 1 句真话！",
+        "successMessage": "哈哈，小狐狸笑着把毕业大礼拿出来啦！",
+        "explanation": "小熊与小兔互相矛盾必有一真，故小狐狸的话必为假，奖杯在小狐狸手里。"
+      },
+      {
+        "id": "X04-T4",
+        "title": "小兔与小熊猫的祝福（迁移终局）：旋转拼出荣耀火箭",
+        "prompt": "把转歪了的火箭头（旋转到 0° 朝上）和左尾翼（保持 0°）拼到火箭身上，点燃毕业礼花！",
+        "engine": "shape-puzzle",
+        "difficulty": 4,
+        "isTransfer": true,
+        "mode": "compose",
+        "boardWidth": 320,
+        "boardHeight": 270,
+        "pieces": [
+          {
+            "id": "nose",
+            "shape": "triangle-up",
+            "color": "#ef6f6c",
+            "label": "荣耀箭尖",
+            "rotatable": true,
+            "initialRotation": 270
+          },
+          {
+            "id": "body",
+            "shape": "rectangle",
+            "color": "#ffd166",
+            "label": "黄金箭身"
+          },
+          {
+            "id": "fin_l",
+            "shape": "triangle-left",
+            "color": "#557fe0",
+            "label": "蓝左翼"
+          },
+          {
+            "id": "fin_r",
+            "shape": "triangle-right",
+            "color": "#5dbd8a",
+            "label": "绿右翼"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s_nose",
+            "x": 120,
+            "y": 18,
+            "w": 80,
+            "h": 64,
+            "acceptsShapes": [
+              "triangle-up"
+            ],
+            "acceptedRotations": [
+              0
+            ],
+            "hintLabel": "朝上箭尖(0°)"
+          },
+          {
+            "id": "s_body",
+            "x": 120,
+            "y": 82,
+            "w": 80,
+            "h": 135,
+            "acceptsShapes": [
+              "rectangle"
+            ],
+            "hintLabel": "黄金箭身"
+          },
+          {
+            "id": "s_fl",
+            "x": 76,
+            "y": 162,
+            "w": 44,
+            "h": 55,
+            "acceptsShapes": [
+              "triangle-left"
+            ],
+            "hintLabel": "左翼"
+          },
+          {
+            "id": "s_fr",
+            "x": 200,
+            "y": 162,
+            "w": 44,
+            "h": 55,
+            "acceptsShapes": [
+              "triangle-right"
+            ],
+            "hintLabel": "右翼"
+          }
+        ],
+        "hint": "选中荣耀箭尖点 1 下「↻ 转一下」（270° → 0° 朝上），再把所有零件拼上去！",
+        "concreteTip": "箭尖 0° 朝上，中间黄金箭身，左右蓝色和绿色尾翼！",
+        "successMessage": "砰——漫天礼花绽放！恭喜你正式毕业，成为闪闪发光的小小思维家！",
+        "explanation": "你已经掌握了数感、规律、逻辑、空间和生活五大数学思维，继续在现实世界里保持好奇心吧！"
+      }
+    ]
+  }
+]

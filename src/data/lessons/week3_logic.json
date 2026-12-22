@@ -1,0 +1,949 @@
+[
+  {
+    "id": "L01",
+    "code": "L01",
+    "moduleId": "logic",
+    "week": 3,
+    "order": 1,
+    "title": "谁先到终点",
+    "subtitle": "顺序关系与传递推理",
+    "story": "逻辑城堡的草坪上正在举行森林运动会！小狐狸裁判请你根据线索，推理小动物们的先后顺序，注意每一句话都要看仔细哦。",
+    "mascot": "🦊",
+    "learningGoal": "理解“在前面/在后面”“比……更高/更快”的顺序传递性，严格区分“一定不可能”和“无法确定”。",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 1,
+    "rewardDecoration": {
+      "id": "deco_trophy",
+      "name": "小狐狸奖杯",
+      "emoji": "🏆"
+    },
+    "tasks": [
+      {
+        "id": "L01-T1",
+        "title": "谁不可能排在熊猫前面？（严谨推理）",
+        "prompt": "线索：熊猫排在小猫前面。请问：下面哪一只小动物**一定不可能**排在熊猫前面？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "🐼 排在 🐱 前面（兔子位置未知）"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "cat",
+            "label": "小猫",
+            "emoji": "🐱"
+          },
+          {
+            "id": "rabbit",
+            "label": "兔子",
+            "emoji": "🐰",
+            "distractorPurpose": "兔子位置未知，其实有可能排在熊猫前面"
+          },
+          {
+            "id": "unknown",
+            "label": "无法判断",
+            "distractorPurpose": "误把“谁最前面”和“谁不可能在熊猫前面”混淆"
+          }
+        ],
+        "validAnswers": [
+          "cat"
+        ],
+        "hint": "既然熊猫已经在小猫前面了，小猫一定在熊猫后面，所以谁绝对不可能跑到熊猫前面去？",
+        "concreteTip": "兔子在哪里没说，它可能在熊猫前面也可能在后面；但小猫肯定在熊猫后面！",
+        "successMessage": "推理太严谨啦！哪怕不知道兔子在哪，小猫也绝对不可能在熊猫前面！",
+        "explanation": "因为“熊猫排在小猫前面”，所以小猫一定在熊猫后面，不可能排在熊猫前面。（兔子则有可能在熊猫前面，也有可能在后面。）"
+      },
+      {
+        "id": "L01-T2",
+        "title": "谁是最高的？",
+        "prompt": "线索 1：小猫比小狗高。线索 2：小狗比小兔高。请问三只小动物里谁最高？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "🐱 比 🐶 高",
+              "🐶 比 🐰 高"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "cat",
+            "label": "小猫最高",
+            "emoji": "🐱"
+          },
+          {
+            "id": "dog",
+            "label": "小狗最高",
+            "emoji": "🐶",
+            "distractorPurpose": "只看了第二条线索"
+          },
+          {
+            "id": "rabbit",
+            "label": "小兔最高",
+            "emoji": "🐰",
+            "distractorPurpose": "把高矮弄反了"
+          }
+        ],
+        "validAnswers": [
+          "cat"
+        ],
+        "hint": "把两条线索连成一条队：小猫 > 小狗 > 小兔。",
+        "concreteTip": "小狗已经比小兔高了，小猫竟然还比小狗高！",
+        "successMessage": "连起来一想就清楚啦，小猫是最高的！",
+        "explanation": "因为小猫 > 小狗，且小狗 > 小兔，连起来就是 小猫 > 小狗 > 小兔，所以小猫最高。"
+      },
+      {
+        "id": "L01-T3",
+        "title": "动手排一排跑步名次",
+        "prompt": "三只小动物赛跑没有并列。线索 1：小兔第一个冲过终点。线索 2：小熊不是最后一个。请按第 1 名、第 2 名、第 3 名排好队！",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "order-all",
+        "tokens": [
+          {
+            "id": "bear",
+            "label": "小熊",
+            "emoji": "🐻"
+          },
+          {
+            "id": "turtle",
+            "label": "小乌龟",
+            "emoji": "🐢"
+          },
+          {
+            "id": "rabbit",
+            "label": "小兔",
+            "emoji": "🐰"
+          }
+        ],
+        "validOrders": [
+          [
+            "rabbit",
+            "bear",
+            "turtle"
+          ]
+        ],
+        "hint": "先放第 1 名（小兔），剩下第 2 和第 3 名，小熊不是最后一名，那小熊只能是第几名？",
+        "concreteTip": "第 1 名：🐰，第 2 名：🐻，第 3 名：🐢。",
+        "successMessage": "名次排得完全正确！每条线索都用上啦！",
+        "explanation": "小兔是第 1 名；小熊不是第 3 名，所以小熊是第 2 名；剩下的小乌龟就是第 3 名。"
+      },
+      {
+        "id": "L01-T4",
+        "title": "迁移挑战：谁最慢到终点？",
+        "prompt": "三只动物赛跑：线索 1：小狐狸比小猴快。线索 2：小猴比小猪快。请问谁最后到达终点？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "🦊 比 🐵 快",
+              "🐵 比 🐷 快"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "fox",
+            "label": "小狐狸",
+            "emoji": "🦊",
+            "distractorPurpose": "选了最快的而非最慢的"
+          },
+          {
+            "id": "monkey",
+            "label": "小猴",
+            "emoji": "🐵",
+            "distractorPurpose": "选了中间的"
+          },
+          {
+            "id": "pig",
+            "label": "小猪",
+            "emoji": "🐷"
+          }
+        ],
+        "validAnswers": [
+          "pig"
+        ],
+        "hint": "注意这次问的是“最后到达”（也就是最慢的），先把快慢顺序排出来！",
+        "concreteTip": "快到慢：小狐狸 → 小猴 → 小猪，排在最后的是小猪。",
+        "successMessage": "审题真仔细！你没被“最快/最慢”绕晕！",
+        "explanation": "小狐狸最快，小猴第二，小猪比小猴还慢，所以小猪最后到达终点。"
+      }
+    ],
+    "reflectionPrompt": "只知道“熊猫在小猫前面”，为什么能肯定小猫不可能在熊猫前面，却不能肯定兔子在哪里？",
+    "stage": 1
+  },
+  {
+    "id": "L02",
+    "code": "L02",
+    "moduleId": "logic",
+    "week": 3,
+    "order": 2,
+    "title": "谁拿走了饼干",
+    "subtitle": "排除法推理",
+    "story": "茶话会的香草饼干不见啦！别着急，小狐狸侦探收集了清清楚楚的线索，只要把不可能的划掉，答案就会自己跳出来！",
+    "mascot": "🦊",
+    "learningGoal": "掌握严谨的排除法：明确总范围，逐步划掉不符合条件的选项，推出唯一或全部符合条件的结论。",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 1,
+    "rewardDecoration": {
+      "id": "deco_cookie",
+      "name": "侦探曲奇罐",
+      "emoji": "🍪"
+    },
+    "tasks": [
+      {
+        "id": "L02-T1",
+        "title": "神秘盒子里的彩球",
+        "prompt": "盒子里**只有**红球和蓝球两种球。小兔伸手拿出一个，看到的不是红球，它拿出来的一定是什么颜色？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "📦 里只有 🔴 和 🔵",
+              "拿出的不是 🔴"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "red",
+            "label": "红球",
+            "emoji": "🔴",
+            "distractorPurpose": "忽略“不是”"
+          },
+          {
+            "id": "blue",
+            "label": "蓝球",
+            "emoji": "🔵"
+          },
+          {
+            "id": "green",
+            "label": "绿球",
+            "emoji": "🟢",
+            "distractorPurpose": "超出盒子原有范围"
+          }
+        ],
+        "validAnswers": [
+          "blue"
+        ],
+        "hint": "盒子里一共只有红和蓝两种，把红色划掉，还剩什么？",
+        "concreteTip": "只有两种可能，排除了红球，剩下的唯一可能就是蓝球。",
+        "successMessage": "排除法第一招学会啦！划掉不可能的，剩下的就是答案！",
+        "explanation": "因为盒子里只有红球和蓝球，拿出的不是红球，所以一定是蓝球。"
+      },
+      {
+        "id": "L02-T2",
+        "title": "谁拿走了桌上的饼干？",
+        "prompt": "只有小猫、小狗、小兔三只动物进过厨房，且只有 1 只拿走了饼干。线索 1：不是长耳朵的动物拿的。线索 2：小狗一直在院子里晒太阳没拿饼干。是谁拿的？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "嫌疑动物只有：🐱 🐶 🐰",
+              "不是长耳朵动物（排除 🐰）",
+              "🐶 没拿饼干"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "cat",
+            "label": "小猫",
+            "emoji": "🐱"
+          },
+          {
+            "id": "dog",
+            "label": "小狗",
+            "emoji": "🐶",
+            "distractorPurpose": "忽略线索2"
+          },
+          {
+            "id": "rabbit",
+            "label": "小兔",
+            "emoji": "🐰",
+            "distractorPurpose": "忽略线索1"
+          }
+        ],
+        "validAnswers": [
+          "cat"
+        ],
+        "hint": "先划掉长耳朵的小兔，再划掉没拿饼干的小狗，最后剩谁？",
+        "concreteTip": "三只动物排除掉小兔和小狗，只剩下小猫！",
+        "successMessage": "破案啦！原来是馋嘴的小猫悄悄拿去分享啦！",
+        "explanation": "排除长耳朵的小兔，再排除小狗，三只动物里唯一剩下的就是小猫。"
+      },
+      {
+        "id": "L02-T3",
+        "title": "找出藏在帽子下的小熊",
+        "prompt": "红帽、黄帽、蓝帽下面分别藏着小熊、小鸡、小鸭各一只。线索 1：小熊不在红帽下面。线索 2：黄帽下面是小鸡。小熊在哪个帽子下面？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "三个帽子：🔴 🟡 🔵",
+              "🐻 不在 🔴 下",
+              "🟡 下面是 🐥"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "red",
+            "label": "红帽子",
+            "emoji": "🔴",
+            "distractorPurpose": "忽略线索1"
+          },
+          {
+            "id": "yellow",
+            "label": "黄帽子",
+            "emoji": "🟡",
+            "distractorPurpose": "忽略黄帽已有小鸡"
+          },
+          {
+            "id": "blue",
+            "label": "蓝帽子",
+            "emoji": "🔵"
+          }
+        ],
+        "validAnswers": [
+          "blue"
+        ],
+        "hint": "红帽子下面不是小熊，黄帽子下面已经是小鸡了，小熊只能躲在哪里？",
+        "concreteTip": "排除红帽子和黄帽子，只剩下蓝帽子啦！",
+        "successMessage": "掀开蓝帽子——果然是小熊！",
+        "explanation": "红帽子排除了，黄帽子被小鸡占了，每个帽子一只动物，所以小熊一定在蓝帽子下面。"
+      },
+      {
+        "id": "L02-T4",
+        "title": "迁移挑战：找出城堡的银钥匙",
+        "prompt": "桌上只有 3 把钥匙：大金钥匙、小金钥匙、小银钥匙。宝箱需要一把“不是金色”的钥匙，应该是哪一把？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "只有 3 把钥匙：大金、小金、小银",
+              "条件：不是金色"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "big_gold",
+            "label": "大金钥匙",
+            "emoji": "🔑",
+            "distractorPurpose": "是金色"
+          },
+          {
+            "id": "small_gold",
+            "label": "小金钥匙",
+            "emoji": "🗝️",
+            "distractorPurpose": "是金色"
+          },
+          {
+            "id": "small_silver",
+            "label": "小银钥匙",
+            "emoji": "🩶"
+          }
+        ],
+        "validAnswers": [
+          "small_silver"
+        ],
+        "hint": "把带“金”字的钥匙全部划掉，剩下的就是银钥匙！",
+        "concreteTip": "大金钥匙和小金钥匙都是金色，都排除掉，只剩小银钥匙。",
+        "successMessage": "咔嚓！宝箱打开啦，排除法真好用！",
+        "explanation": "排除了两把金色钥匙，3 把钥匙里唯一剩下的就是小银钥匙。"
+      }
+    ],
+    "reflectionPrompt": "用“排除法”破案时，你是先划掉谁、再划掉谁，最后找到答案的？",
+    "stage": 1
+  },
+  {
+    "id": "L03",
+    "code": "L03",
+    "moduleId": "logic",
+    "week": 3,
+    "order": 3,
+    "title": "小动物排队",
+    "subtitle": "双条件组合推理",
+    "story": "小火车检票口排起了队！小动物们各说了自己的位置线索，请你把两条线索合起来看，帮大家排好正确的位置。",
+    "mascot": "🦊",
+    "learningGoal": "学会同时满足两个条件进行空间/顺序定位，验证排好的结果是否符合每一条线索。",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_flag",
+      "name": "城堡彩旗",
+      "emoji": "🚩"
+    },
+    "tasks": [
+      {
+        "id": "L03-T1",
+        "title": "三只小动物排队领门票",
+        "prompt": "从左到右排成一排（第 1 位在最左）。线索 1：小猴排在最左边（第 1 位）。线索 2：小象排在熊猫的右边。请把它们排好队！",
+        "engine": "sort-order",
+        "difficulty": 1,
+        "mode": "order-all",
+        "tokens": [
+          {
+            "id": "elephant",
+            "label": "小象",
+            "emoji": "🐘"
+          },
+          {
+            "id": "monkey",
+            "label": "小猴",
+            "emoji": "🐵"
+          },
+          {
+            "id": "panda",
+            "label": "熊猫",
+            "emoji": "🐼"
+          }
+        ],
+        "validOrders": [
+          [
+            "monkey",
+            "panda",
+            "elephant"
+          ]
+        ],
+        "hint": "先把小猴放在第 1 位，剩下的熊猫和小象，谁在谁的右边呢？",
+        "concreteTip": "小象在熊猫右边，所以熊猫在第 2 位，小象在第 3 位。",
+        "successMessage": "队列排得整整齐齐，两条线索全符合！",
+        "explanation": "第 1 位是小猴；小象在熊猫右边，所以顺序是：小猴 → 熊猫 → 小象。"
+      },
+      {
+        "id": "L03-T2",
+        "title": "谁站在最中间？",
+        "prompt": "小猫、小兔、小熊三只动物排成一排。线索 1：小猫不站在最左边，也不站在最右边。线索 2：小兔站在最左边。请问谁站在最中间？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "三只动物：🐱 🐰 🐻",
+              "🐱 不在最左，也不在最右",
+              "🐰 在最左边"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "cat",
+            "label": "小猫",
+            "emoji": "🐱"
+          },
+          {
+            "id": "rabbit",
+            "label": "小兔",
+            "emoji": "🐰",
+            "distractorPurpose": "小兔在最左"
+          },
+          {
+            "id": "bear",
+            "label": "小熊",
+            "emoji": "🐻",
+            "distractorPurpose": "小熊在最右"
+          }
+        ],
+        "validAnswers": [
+          "cat"
+        ],
+        "hint": "一共有左、中、右三个位置，既不在最左又不在最右，那就只能在哪里？",
+        "concreteTip": "三个位置里去掉最左和最右，只剩最中间啦！",
+        "successMessage": "答对啦！完整队伍是：小兔(左) — 小猫(中) — 小熊(右)！",
+        "explanation": "不在最左也不在最右的位置就是正中间，所以小猫一定在中间。"
+      },
+      {
+        "id": "L03-T3",
+        "title": "谁和谁紧挨着？",
+        "prompt": "小鸭、小鸡、小蛙排成一排（从左到右）。线索 1：小鸭排在最右边。线索 2：小鸡排在小蛙的左边。请排好它们的位置！",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "order-all",
+        "tokens": [
+          {
+            "id": "duck",
+            "label": "小鸭",
+            "emoji": "🦆"
+          },
+          {
+            "id": "frog",
+            "label": "小蛙",
+            "emoji": "🐸"
+          },
+          {
+            "id": "chick",
+            "label": "小鸡",
+            "emoji": "🐥"
+          }
+        ],
+        "validOrders": [
+          [
+            "chick",
+            "frog",
+            "duck"
+          ]
+        ],
+        "hint": "先确定最右边（第 3 位）是小鸭，再看左边两个位置谁在谁的左边。",
+        "concreteTip": "小鸡在小蛙左边，所以从左到右是：小鸡、小蛙、小鸭。",
+        "successMessage": "太棒了！你把两个线索完美拼到了一起！",
+        "explanation": "最右边是小鸭，剩下两个位置小鸡在小蛙左边，所以顺序为：小鸡、小蛙、小鸭。"
+      },
+      {
+        "id": "L03-T4",
+        "title": "迁移挑战：森林三层小楼",
+        "prompt": "小狐狸、小猫、小猪分别住在 1 楼、2 楼、3 楼。线索 1：小猪住在 1 楼。线索 2：小狐狸住得比小猫高。请问小狐狸住几楼？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "楼层：1楼、2楼、3楼（每层1只）",
+              "🐷 住 1 楼",
+              "🦊 住得比 🐱 高"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "f1",
+            "label": "1 楼",
+            "distractorPurpose": "1楼已有小猪"
+          },
+          {
+            "id": "f2",
+            "label": "2 楼",
+            "distractorPurpose": "把小狐狸和小猫搞反"
+          },
+          {
+            "id": "f3",
+            "label": "3 楼"
+          }
+        ],
+        "validAnswers": [
+          "f3"
+        ],
+        "hint": "1 楼已经被小猪住了，剩下 2 楼和 3 楼，小狐狸住得更高，那小狐狸住几楼？",
+        "concreteTip": "2 楼和 3 楼里更高的是 3 楼，所以小狐狸住 3 楼，小猫住 2 楼！",
+        "successMessage": "从左右排队变成上下楼层，你照样推理得清清楚楚！",
+        "explanation": "小猪住 1 楼，剩下 2 楼和 3 楼，因为小狐狸比小猫高，所以小狐狸住 3 楼，小猫住 2 楼。"
+      }
+    ],
+    "reflectionPrompt": "当题目给了两条排队线索时，你先看哪一条更容易确定位置？",
+    "stage": 1
+  },
+  {
+    "id": "L04",
+    "code": "L04",
+    "moduleId": "logic",
+    "week": 3,
+    "order": 4,
+    "title": "谁说的是真的",
+    "subtitle": "简单真假判断",
+    "story": "逻辑城堡里有一面“诚实镜子”。小动物们说了几句话，有的和事实一样是真的，有的说反了是假的。请你帮诚实镜子判断一下吧！",
+    "mascot": "🦊",
+    "learningGoal": "学会核对“说的话”与“看到的事实”是否一致，并理解互相对立的两句话里必有一真一假。",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_mirror",
+      "name": "诚实魔镜",
+      "emoji": "🪞"
+    },
+    "tasks": [
+      {
+        "id": "L04-T1",
+        "title": "看图判断谁说得对",
+        "prompt": "果盘里有 4 个红苹果和 2 个黄梨。小兔说：“苹果比梨多。”小熊说：“梨比苹果多。”谁说的是真的？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "apple-groups",
+          "data": {
+            "left": 4,
+            "right": 2,
+            "emoji": "🍎",
+            "rightEmoji": "🍐"
+          }
+        },
+        "options": [
+          {
+            "id": "rabbit",
+            "label": "小兔说的是真的",
+            "emoji": "🐰"
+          },
+          {
+            "id": "bear",
+            "label": "小熊说的是真的",
+            "emoji": "🐻",
+            "distractorPurpose": "与图中数量相反"
+          },
+          {
+            "id": "both",
+            "label": "两个都对",
+            "distractorPurpose": "忽略两句话互相矛盾"
+          }
+        ],
+        "validAnswers": [
+          "rabbit"
+        ],
+        "hint": "数一数图里有几个苹果、几个梨，看看谁的话和图一样。",
+        "concreteTip": "苹果有 4 个，梨有 2 个，4 比 2 多，所以小兔说得对。",
+        "successMessage": "诚实镜子亮起来啦！用事实去核对最可靠！",
+        "explanation": "图里有 4 个苹果、2 个梨，确实是苹果比梨多，所以小兔说的是真话。"
+      },
+      {
+        "id": "L04-T2",
+        "title": "真话盒与假话盒",
+        "prompt": "红盒和蓝盒里只有一个装着宝石。红盒上写着：“宝石在红盒里。”蓝盒上写着：“宝石在红盒里。”已知两句话**都是假的**，宝石在哪里？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "宝石只在 🔴 或 🔵 其中一个里",
+              "红盒牌子：“宝石在红盒里”（假的！）",
+              "蓝盒牌子：“宝石在红盒里”（假的！）"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "red",
+            "label": "在红盒里",
+            "distractorPurpose": "误信了假话"
+          },
+          {
+            "id": "blue",
+            "label": "在蓝盒里"
+          },
+          {
+            "id": "none",
+            "label": "都不在",
+            "distractorPurpose": "忽略“只有一个装着宝石”前提"
+          }
+        ],
+        "validAnswers": [
+          "blue"
+        ],
+        "hint": "“宝石在红盒里”是假的，意思就是宝石**不在**红盒里！那它只能在哪个盒子里？",
+        "concreteTip": "既然不在红盒里，又一定在两个盒子之一，就一定在蓝盒里！",
+        "successMessage": "聪明的小侦探！把假话反过来想就找到真相啦！",
+        "explanation": "“宝石在红盒里”是假话，说明宝石不在红盒里；而宝石必在两盒之一，所以一定在蓝盒里。"
+      },
+      {
+        "id": "L04-T3",
+        "title": "一真一假找星星",
+        "prompt": "红杯、黄杯、蓝杯里只有 1 个藏着金星星。线索 1：小猫说“星星在红杯里”（这是假话）。线索 2：小狗说“星星不在蓝杯里”（这是真话）。金星星在哪个杯子里？",
+        "engine": "choice",
+        "difficulty": 3,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "星星只在 🔴 🟡 🔵 其中 1 个杯子里",
+              "🐱：“星星在红杯里”（假话）",
+              "🐶：“星星不在蓝杯里”（真话）"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "red",
+            "label": "红杯子",
+            "emoji": "🔴",
+            "distractorPurpose": "忽略小猫说的是假话"
+          },
+          {
+            "id": "yellow",
+            "label": "黄杯子",
+            "emoji": "🟡"
+          },
+          {
+            "id": "blue",
+            "label": "蓝杯子",
+            "emoji": "🔵",
+            "distractorPurpose": "忽略小狗说的是真话"
+          }
+        ],
+        "validAnswers": [
+          "yellow"
+        ],
+        "hint": "小猫的话是假的，说明不在红杯里；小狗的话是真的，说明也不在蓝杯里！",
+        "concreteTip": "排除红杯和蓝杯，只剩下黄杯子啦！",
+        "successMessage": "太赞了！你会把真话和假话都变成有用线索啦！",
+        "explanation": "红杯被假话排除，蓝杯被真话排除，3 个杯子里唯一剩下的就是黄杯子。"
+      },
+      {
+        "id": "L04-T4",
+        "title": "迁移挑战：找出说真话的小守卫",
+        "prompt": "城堡门口有一只红色的气球（不是蓝色也不是黄色）。小熊说：“它是黄色的。”小兔说：“它不是蓝色的。”请问谁说的是真话？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "事实：门口有一只 🎈 红气球",
+              "🐻：“它是黄色的”",
+              "🐰：“它不是蓝色的”"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "bear",
+            "label": "小熊说的是真话",
+            "emoji": "🐻",
+            "distractorPurpose": "红色不是黄色"
+          },
+          {
+            "id": "rabbit",
+            "label": "小兔说的是真话",
+            "emoji": "🐰"
+          },
+          {
+            "id": "neither",
+            "label": "两个都说错了",
+            "distractorPurpose": "忽略“红色确实不是蓝色”"
+          }
+        ],
+        "validAnswers": [
+          "rabbit"
+        ],
+        "hint": "红色的气球是不是“不是蓝色的”？仔细想一想哦！",
+        "concreteTip": "红气球当然不是蓝色的，所以小兔说得完全正确！",
+        "successMessage": "推理太厉害了！红色确实“不是蓝色”，小兔说的是真话！",
+        "explanation": "气球是红色的：说“它是黄色的”不对；但说“它不是蓝色的”完全符合事实，所以小兔说的是真话。"
+      }
+    ],
+    "reflectionPrompt": "听到一句假话（比如“星星在红杯里”是假的），怎么把它变成有用的线索？",
+    "stage": 1
+  },
+  {
+    "id": "L05",
+    "code": "L05",
+    "moduleId": "logic",
+    "week": 3,
+    "order": 5,
+    "title": "神秘宝箱",
+    "subtitle": "综合条件与多解验证",
+    "story": "终于来到逻辑城堡的宝藏大厅！每个宝箱上都刻着两条以上的密码条件，有的宝箱只有一个正确答案，有的却有好几个都符合哦！",
+    "mascot": "🦊",
+    "learningGoal": "综合运用两个条件筛选目标，并理解当条件允许多个合理答案时，任意符合全部条件的答案都正确。",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_treasure",
+      "name": "逻辑神秘宝箱",
+      "emoji": "💎"
+    },
+    "tasks": [
+      {
+        "id": "L05-T1",
+        "title": "双条件找宝石",
+        "prompt": "桌面有 4 块宝石：红三角、红圆、蓝三角、蓝圆。请找出**同时满足**两个条件的宝石：1. 是蓝色的；2. 有 3 条边。",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "4 块宝石：🔺红三角、🔴红圆、🔷蓝三角、🔵蓝圆",
+              "条件 1：是蓝色的",
+              "条件 2：有 3 条边（三角形）"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "red_tri",
+            "label": "红三角",
+            "emoji": "🔺",
+            "distractorPurpose": "有3条边但不是蓝色（违反条件1）"
+          },
+          {
+            "id": "red_cir",
+            "label": "红圆形",
+            "emoji": "🔴",
+            "distractorPurpose": "既不是蓝色也没有3条边（两个条件都不满足）"
+          },
+          {
+            "id": "blue_cir",
+            "label": "蓝圆形",
+            "emoji": "🔵",
+            "distractorPurpose": "是蓝色但没有3条边（违反条件2）"
+          },
+          {
+            "id": "blue_tri",
+            "label": "蓝三角",
+            "emoji": "🔷"
+          }
+        ],
+        "validAnswers": [
+          "blue_tri"
+        ],
+        "hint": "第一步先只留蓝色的宝石（蓝三角和蓝圆），第二步再从里面挑出有 3 条边的那一块！",
+        "concreteTip": "红三角和红圆都不是蓝色先排除；蓝圆没有 3 条边再排除，剩下蓝三角！",
+        "successMessage": "两个条件一步一步全筛对了，真细心！",
+        "explanation": "4 块宝石先按“蓝色”筛掉红三角和红圆，再按“有 3 条边”筛掉蓝圆，唯一同时满足两个条件的是蓝三角。"
+      },
+      {
+        "id": "L05-T2",
+        "title": "多解宝箱：满足条件的数字都对！",
+        "prompt": "密码锁的卡片有 2、4、6 三张。条件是：**数字要比 3 大**。请你选出一张可以打开锁的卡片（符合条件的都算对哦！）。",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "候选卡片：2、4、6",
+              "开锁条件：比 3 大的数字都可以！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "2",
+            "label": "数字 2",
+            "emoji": "2️⃣",
+            "distractorPurpose": "2比3小"
+          },
+          {
+            "id": "4",
+            "label": "数字 4",
+            "emoji": "4️⃣"
+          },
+          {
+            "id": "6",
+            "label": "数字 6",
+            "emoji": "6️⃣"
+          }
+        ],
+        "validAnswers": [
+          "4",
+          "6"
+        ],
+        "allowAnyValidNote": "4 和 6 都比 3 大，所以选 4 或选 6 都能打开锁！",
+        "hint": "比 3 大的数在数轴上 3 的右边，看看 2、4、6 里哪些比 3 大？",
+        "concreteTip": "4 比 3 大，6 也比 3 大，它们两个都能开锁哦！",
+        "successMessage": "宝箱打开啦！你发现 4 和 6 两个答案都可以吗？",
+        "explanation": "条件只要求“比 3 大”，4 和 6 都满足条件，所以这道题有两个正确答案。"
+      },
+      {
+        "id": "L05-T3",
+        "title": "颜色与数字双条件密码",
+        "prompt": "宝箱前面摆着三把锁：红锁 5 号、蓝锁 5 号、蓝锁 2 号。提示牌写着：“不是红色，而且数字比 3 大。”请打开正确的锁！",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "条件 1：不是红色",
+              "条件 2：数字比 3 大"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "r5",
+            "label": "红锁 5 号",
+            "emoji": "🔴5️⃣",
+            "distractorPurpose": "违反“不是红色”"
+          },
+          {
+            "id": "b5",
+            "label": "蓝锁 5 号",
+            "emoji": "🔵5️⃣"
+          },
+          {
+            "id": "b2",
+            "label": "蓝锁 2 号",
+            "emoji": "🔵2️⃣",
+            "distractorPurpose": "违反“比3大”"
+          }
+        ],
+        "validAnswers": [
+          "b5"
+        ],
+        "hint": "先排除红色的锁，再从蓝色的锁里找数字比 3 大的。",
+        "concreteTip": "排掉红锁 5 号，剩下蓝锁 5 号和蓝锁 2 号；5 比 3 大，所以是蓝锁 5 号！",
+        "successMessage": "咔嚓！第二道神秘宝箱也打开啦！",
+        "explanation": "“不是红色”排除了红锁 5 号；“比 3 大”排除了蓝锁 2 号；唯一符合两个条件的是蓝锁 5 号。"
+      },
+      {
+        "id": "L05-T4",
+        "title": "迁移挑战：找出城堡的小小信使",
+        "prompt": "候选动物只有三只：小鸟（会飞、很小）、老鹰（会飞、很大）、小狗（不会飞、很小）。条件 1：会飞；条件 2：身体很小。谁是信使？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "条件 1：会飞",
+              "条件 2：身体很小"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "bird",
+            "label": "小鸟",
+            "emoji": "🐦"
+          },
+          {
+            "id": "eagle",
+            "label": "老鹰",
+            "emoji": "🦅",
+            "distractorPurpose": "会飞但很大"
+          },
+          {
+            "id": "dog",
+            "label": "小狗",
+            "emoji": "🐶",
+            "distractorPurpose": "很小但不会飞"
+          }
+        ],
+        "validAnswers": [
+          "bird"
+        ],
+        "hint": "先找出所有会飞的动物，再看看它们中间谁身体很小。",
+        "concreteTip": "小鸟和老鹰都会飞，其中身体很小的是小鸟！",
+        "successMessage": "逻辑城堡全部通关啦！你真是个严谨的小小侦探！",
+        "explanation": "小狗不会飞被排除，老鹰身体很大被排除，只有小鸟同时满足“会飞”和“很小”。"
+      }
+    ],
+    "reflectionPrompt": "为什么“比 3 大的卡片”选 4 和选 6 都能开锁？找双条件宝石时你是怎么检查的？",
+    "stage": 1
+  }
+]

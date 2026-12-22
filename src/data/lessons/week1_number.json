@@ -1,0 +1,902 @@
+[
+  {
+    "id": "D01",
+    "code": "D01",
+    "moduleId": "number",
+    "week": 1,
+    "order": 1,
+    "title": "给小动物分苹果",
+    "subtitle": "数量与数字对应",
+    "story": "阳光果园的苹果熟啦！小熊准备把红通通的苹果分给好朋友，请你一边动手放苹果，一边感受数字代表多少东西。",
+    "mascot": "🐻",
+    "learningGoal": "通过实物操作建立“数量—点数—数字”的一一对应，不靠猜，能按指定数量准确分配。",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 1,
+    "rewardDecoration": {
+      "id": "deco_apple_tree",
+      "name": "红苹果树",
+      "emoji": "🌳"
+    },
+    "tasks": [
+      {
+        "id": "D01-T1",
+        "title": "数一数果篮里有几个苹果",
+        "prompt": "果篮里摆着刚刚摘下来的苹果，请数一数一共有几个？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": [
+              "🍎",
+              "🍎",
+              "🍎",
+              "🍎",
+              "🍎",
+              "🍎"
+            ],
+            "groupBy": 3
+          }
+        },
+        "options": [
+          {
+            "id": "5",
+            "label": "5 个",
+            "distractorPurpose": "漏数一个"
+          },
+          {
+            "id": "6",
+            "label": "6 个"
+          },
+          {
+            "id": "7",
+            "label": "7 个",
+            "distractorPurpose": "重复数了一个"
+          }
+        ],
+        "validAnswers": [
+          "6"
+        ],
+        "hint": "可以用手指点着屏幕，从左往右一个一个慢慢数，每 3 个一组更好数哦！",
+        "concreteTip": "上面 3 个，下面 3 个，合起来数一数。",
+        "successMessage": "太棒了！你数得又清楚又准确！",
+        "explanation": "这里有 6 个苹果。左边 3 个、右边 3 个，合起来正好是 6 个。"
+      },
+      {
+        "id": "D01-T2",
+        "title": "把苹果分进两个篮子",
+        "prompt": "小兔想要 3 个苹果，小猫想要 2 个苹果。请点一点苹果，把它们放到对应的篮子里！",
+        "engine": "quantity",
+        "difficulty": 1,
+        "mode": "distribute-exact",
+        "itemEmoji": "🍎",
+        "itemName": "苹果",
+        "totalItems": 5,
+        "buckets": [
+          {
+            "id": "rabbit",
+            "label": "小兔的篮子 (要 3 个)",
+            "emoji": "🐰",
+            "targetCount": 3
+          },
+          {
+            "id": "cat",
+            "label": "小猫的篮子 (要 2 个)",
+            "emoji": "🐱",
+            "targetCount": 2
+          }
+        ],
+        "hint": "先点选小兔的篮子，放进去 3 个苹果；再点选小猫的篮子，放进去 2 个苹果。",
+        "concreteTip": "放一个数一个：1、2、3，看看篮子上的数字是不是刚好对了。",
+        "successMessage": "小兔和小猫都拿到想要的苹果啦！",
+        "explanation": "小兔拿到 3 个，小猫拿到 2 个，5 个苹果正好分完，3 和 2 合起来就是 5。"
+      },
+      {
+        "id": "D01-T3",
+        "title": "帮小熊凑够 8 个苹果",
+        "prompt": "盘子里现在只有 5 个苹果，客人一共要 8 个苹果。请点“+”按钮，再添几个就刚好是 8 个？",
+        "engine": "quantity",
+        "difficulty": 2,
+        "mode": "adjust-count",
+        "itemEmoji": "🍎",
+        "itemName": "苹果",
+        "totalItems": 10,
+        "initialCount": 5,
+        "targetTotal": 8,
+        "buckets": [
+          {
+            "id": "plate",
+            "label": "大果盘 (目标 8 个)",
+            "emoji": "🍽️",
+            "targetCount": 8
+          }
+        ],
+        "hint": "现在有 5 个，我们可以接着往下数：添 1 个是 6，再添 1 个是 7……",
+        "concreteTip": "从 5 接着数到 8，看看一共点了几下“+”。",
+        "successMessage": "真聪明！你从 5 接着数到了 8！",
+        "explanation": "原来有 5 个苹果，再添上 3 个，就变成 8 个啦（5 + 3 = 8）。"
+      },
+      {
+        "id": "D01-T4",
+        "title": "迁移挑战：给三只小兔分胡萝卜",
+        "prompt": "现在换成胡萝卜啦！大兔要 4 根，中兔要 2 根，小兔要 1 根，把 7 根胡萝卜分好吧！",
+        "engine": "quantity",
+        "difficulty": 2,
+        "isTransfer": true,
+        "mode": "distribute-exact",
+        "itemEmoji": "🥕",
+        "itemName": "胡萝卜",
+        "totalItems": 7,
+        "buckets": [
+          {
+            "id": "b1",
+            "label": "大兔 (要 4 根)",
+            "emoji": "🐰",
+            "targetCount": 4
+          },
+          {
+            "id": "b2",
+            "label": "中兔 (要 2 根)",
+            "emoji": "🐇",
+            "targetCount": 2
+          },
+          {
+            "id": "b3",
+            "label": "小兔 (要 1 根)",
+            "emoji": "🐹",
+            "targetCount": 1
+          }
+        ],
+        "hint": "先给大兔 4 根，再给中兔 2 根，最后剩下的刚好给小兔哦。",
+        "concreteTip": "每放进一根就数一次，4 + 2 + 1 正好是 7 根。",
+        "successMessage": "你把分苹果的本领用到分胡萝卜上啦，太厉害！",
+        "explanation": "不管分的是苹果还是胡萝卜，4 个、2 个和 1 个合起来都是 7 个。"
+      }
+    ],
+    "reflectionPrompt": "你是怎么确保每只小动物拿到的苹果数量刚刚好的？可以边指边讲给爸爸妈妈听吗？",
+    "stage": 1
+  },
+  {
+    "id": "D02",
+    "code": "D02",
+    "moduleId": "number",
+    "week": 1,
+    "order": 2,
+    "title": "7个苹果有几种分法",
+    "subtitle": "数字拆分与组合",
+    "story": "小熊摘了 7 个香甜的苹果，想装进红蓝两个野餐篮里。原来同一个数字 7，竟然有好多不同的分法！我们来动手发现它们吧。",
+    "mascot": "🐻",
+    "learningGoal": "通过反复动手分 7 个物品，理解“整体不变、部分互换”的拆分规律，而非死记硬背。",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 1,
+    "rewardDecoration": {
+      "id": "deco_picnic",
+      "name": "野餐红篮子",
+      "emoji": "🧺"
+    },
+    "tasks": [
+      {
+        "id": "D02-T1",
+        "title": "第一关：把 7 个苹果分进两个篮子",
+        "prompt": "把这 7 个苹果全部分到红篮子和蓝篮子里（每个篮子至少放 1 个），试试你的第一种分法！",
+        "engine": "quantity",
+        "difficulty": 1,
+        "mode": "decompose-discover",
+        "itemEmoji": "🍎",
+        "itemName": "苹果",
+        "totalItems": 7,
+        "requiredUniqueSolutions": 1,
+        "forbidZero": true,
+        "buckets": [
+          {
+            "id": "red",
+            "label": "红篮子",
+            "emoji": "🔴"
+          },
+          {
+            "id": "blue",
+            "label": "蓝篮子",
+            "emoji": "🔵"
+          }
+        ],
+        "hint": "先把 7 个苹果都放进篮子里，比如红篮子放 3 个，剩下的全放进蓝篮子。",
+        "concreteTip": "全部 7 个苹果都放完，再点“记录我的分法”。",
+        "successMessage": "太棒了！你发现了 7 的一种分法！",
+        "explanation": "无论你分成了几和几，只要两个篮子合起来是 7 个，都是 7 的好朋友组合。"
+      },
+      {
+        "id": "D02-T2",
+        "title": "第二关：找出 3 种不同的分法",
+        "prompt": "神奇的事情来啦！请把 7 个苹果分成两堆，找出 3 种**不一样**的分法（比如 2 和 5、3 和 4 是不一样的哦）。",
+        "engine": "quantity",
+        "difficulty": 2,
+        "mode": "decompose-discover",
+        "itemEmoji": "🍎",
+        "itemName": "苹果",
+        "totalItems": 7,
+        "requiredUniqueSolutions": 3,
+        "forbidZero": true,
+        "buckets": [
+          {
+            "id": "red",
+            "label": "红篮子",
+            "emoji": "🔴"
+          },
+          {
+            "id": "blue",
+            "label": "蓝篮子",
+            "emoji": "🔵"
+          }
+        ],
+        "hint": "记录完一种分法后，可以从红篮子里拿出 1 个苹果移到蓝篮子，马上就变成新分法啦！",
+        "concreteTip": "试着移动 1 个苹果到另一边：一边少 1，另一边就多 1，总数还是 7！",
+        "successMessage": "你发现了一个大秘密：一边移走 1 个，另一边多 1 个，总数还是 7！",
+        "explanation": "7 可以拆成 1和6、2和5、3和4、4和3、5和2、6和1。每次移 1 个就能按顺序找到新组合。"
+      },
+      {
+        "id": "D02-T3",
+        "title": "第三关：还有没有别的分法？",
+        "prompt": "小熊把 7 个苹果分成了“3 个和 4 个”。小熊问：除了 3 和 4，7 还有没有其他分法？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "apple-groups",
+          "data": {
+            "left": 3,
+            "right": 4,
+            "emoji": "🍎"
+          }
+        },
+        "options": [
+          {
+            "id": "yes_2_5",
+            "label": "有！比如 2 和 5"
+          },
+          {
+            "id": "no_only",
+            "label": "没有了，只有 3 和 4",
+            "distractorPurpose": "认为一种拆分是唯一答案"
+          },
+          {
+            "id": "yes_2_4",
+            "label": "有！比如 2 和 4",
+            "distractorPurpose": "忽略总数必须是7（2+4=6）"
+          }
+        ],
+        "validAnswers": [
+          "yes_2_5"
+        ],
+        "hint": "把左边的 3 个拿走 1 个放到右边，左边剩几个？右边变成几个？",
+        "concreteTip": "数一数：2 和 5 合起来是 7，2 和 4 合起来只有 6。",
+        "successMessage": "观察得真仔细！2 和 5 合起来也是 7！",
+        "explanation": "从 3 个里移 1 个到 4 个那边，就变成 2 个和 5 个，总数依然是 7。"
+      },
+      {
+        "id": "D02-T4",
+        "title": "第四关（迁移）：7 只小鸡住两座木屋",
+        "prompt": "换成小动物试试看！有 7 只小鸡要住进黄木屋和绿木屋，请帮它们想出 2 种不一样的安排方法！",
+        "engine": "quantity",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "decompose-discover",
+        "itemEmoji": "🐥",
+        "itemName": "小鸡",
+        "totalItems": 7,
+        "requiredUniqueSolutions": 2,
+        "forbidZero": true,
+        "buckets": [
+          {
+            "id": "yellow",
+            "label": "黄木屋",
+            "emoji": "🏠"
+          },
+          {
+            "id": "green",
+            "label": "绿木屋",
+            "emoji": "🏡"
+          }
+        ],
+        "hint": "分小鸡和分苹果是一样的道理，让每座木屋里至少住 1 只，然后移动几只小鸡换个住法！",
+        "concreteTip": "比如先试 5 只和 2 只，再试 1 只和 6 只。",
+        "successMessage": "太赞了！换成小鸡你也能马上想到怎么拆分 7！",
+        "explanation": "苹果变成小鸡，数量关系没有变：只要两座木屋里合起来是 7 只，每一种安排都成立。"
+      },
+      {
+        "id": "D02-T5",
+        "title": "第五关：自己创造一种 8 的分法",
+        "prompt": "现在多了一个星星，一共有 8 颗星星！请你自由创造 2 种把 8 颗星星分进两个罐子的方法。",
+        "engine": "quantity",
+        "difficulty": 3,
+        "mode": "decompose-discover",
+        "itemEmoji": "⭐",
+        "itemName": "星星",
+        "totalItems": 8,
+        "requiredUniqueSolutions": 2,
+        "forbidZero": true,
+        "buckets": [
+          {
+            "id": "jar1",
+            "label": "左罐子",
+            "emoji": "🫙"
+          },
+          {
+            "id": "jar2",
+            "label": "右罐子",
+            "emoji": "✨"
+          }
+        ],
+        "hint": "8 可以分成一样多的两份（4 和 4），也可以分成不一样多的两份（比如 3 和 5）！",
+        "concreteTip": "放完 8 颗星后点“记录”，再移几颗星创造第二种。",
+        "successMessage": "小小思维家！你连 8 的拆分规律也自己摸索出来啦！",
+        "explanation": "8 可以拆成 4和4、3和5、2和6、1和7 等，每种分法合起来都是 8。"
+      }
+    ],
+    "reflectionPrompt": "把 1 个苹果从红篮子移到蓝篮子时，为什么两个篮子合起来的总数还是 7 个没有变？",
+    "stage": 1
+  },
+  {
+    "id": "D03",
+    "code": "D03",
+    "moduleId": "number",
+    "week": 1,
+    "order": 3,
+    "title": "谁的积木更多",
+    "subtitle": "数量比较与一一对应",
+    "story": "积木广场正在举办搭积木比赛！小猫、小狗和小兔都拿出了自己的彩色积木，我们用“排排队、一对一”的方法来比一比吧。",
+    "mascot": "🐻",
+    "learningGoal": "掌握“一一对应”比较数量多少，理解“多几个、少几个、变一样多”的关系。",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 1,
+    "rewardDecoration": {
+      "id": "deco_blocks",
+      "name": "彩虹积木塔",
+      "emoji": "🧱"
+    },
+    "tasks": [
+      {
+        "id": "D03-T1",
+        "title": "排排队，比比谁更多",
+        "prompt": "看一看下面对齐排好的蓝积木和黄积木，哪一种更多？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "compare-bars",
+          "data": {
+            "mode": "blocks",
+            "items": [
+              {
+                "label": "蓝积木",
+                "count": 5,
+                "color": "#5b8def"
+              },
+              {
+                "label": "黄积木",
+                "count": 7,
+                "color": "#f3b74c"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "blue",
+            "label": "蓝积木更多",
+            "distractorPurpose": "未仔细观察长度差异"
+          },
+          {
+            "id": "yellow",
+            "label": "黄积木更多"
+          },
+          {
+            "id": "same",
+            "label": "一样多",
+            "distractorPurpose": "忽略末尾多出的块"
+          }
+        ],
+        "validAnswers": [
+          "yellow"
+        ],
+        "hint": "从左边对齐往右看，哪一排在右边多出来了几块？",
+        "concreteTip": "蓝积木有 5 块，黄积木有 7 块，黄积木多出 2 块。",
+        "successMessage": "一眼就看出来啦！对齐比较特别好用！",
+        "explanation": "黄积木有 7 块，蓝积木有 5 块，对齐后黄积木在右边多出 2 块，所以黄积木更多。"
+      },
+      {
+        "id": "D03-T2",
+        "title": "多出来了几块？",
+        "prompt": "红积木有 8 块，绿积木有 5 块。红积木比绿积木多几块？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "compare-bars",
+          "data": {
+            "mode": "blocks",
+            "items": [
+              {
+                "label": "红积木",
+                "count": 8,
+                "color": "#ec6f66"
+              },
+              {
+                "label": "绿积木",
+                "count": 5,
+                "color": "#5dbd8a"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "2",
+            "label": "多 2 块",
+            "distractorPurpose": "差值数错"
+          },
+          {
+            "id": "3",
+            "label": "多 3 块"
+          },
+          {
+            "id": "5",
+            "label": "多 5 块",
+            "distractorPurpose": "误把较小数当成差值"
+          }
+        ],
+        "validAnswers": [
+          "3"
+        ],
+        "hint": "前面 5 块是一样多的，只数红积木多出来的那几块就好！",
+        "concreteTip": "遮住前面相同的 5 块，数数红积木尾巴上有几块：1、2、3。",
+        "successMessage": "真棒！你学会只看“多出来的部分”啦！",
+        "explanation": "8 块比 5 块多 3 块（5 + 3 = 8）。"
+      },
+      {
+        "id": "D03-T3",
+        "title": "动手让它们变成一样多",
+        "prompt": "小兔有 6 块积木，小猫现在只有 4 块。请给小猫添上积木，让小猫和小兔变得一样多！",
+        "engine": "quantity",
+        "difficulty": 2,
+        "mode": "adjust-count",
+        "itemEmoji": "🟨",
+        "itemName": "积木",
+        "totalItems": 10,
+        "initialCount": 4,
+        "targetTotal": 6,
+        "buckets": [
+          {
+            "id": "cat_b",
+            "label": "小猫的积木 (要和小兔 6 块一样多)",
+            "emoji": "🐱",
+            "targetCount": 6
+          }
+        ],
+        "hint": "小猫现在有 4 块，点“+”添到 6 块就一样多啦！",
+        "concreteTip": "4 再添 1 是 5，再添 1 是 6。",
+        "successMessage": "耶！现在两只小动物都有 6 块积木，一样多啦！",
+        "explanation": "4 块再添上 2 块就变成 6 块，和小兔的 6 块一样多。"
+      },
+      {
+        "id": "D03-T4",
+        "title": "迁移挑战：散开放着也能比多少",
+        "prompt": "注意啦！上面一排 5 颗蓝宝石排得很松很长，下面一排 6 颗红宝石挤在一起。哪一种宝石数量更多？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "compare-bars",
+          "data": {
+            "mode": "spaced",
+            "top": {
+              "emoji": "💎",
+              "count": 5,
+              "gap": 38,
+              "label": "蓝宝石"
+            },
+            "bottom": {
+              "emoji": "♦️",
+              "count": 6,
+              "gap": 14,
+              "label": "红宝石"
+            }
+          }
+        },
+        "options": [
+          {
+            "id": "blue",
+            "label": "蓝宝石更多",
+            "distractorPurpose": "被排得更长产生视觉误导（守恒未建立）"
+          },
+          {
+            "id": "red",
+            "label": "红宝石更多"
+          },
+          {
+            "id": "same",
+            "label": "一样多",
+            "distractorPurpose": "猜测"
+          }
+        ],
+        "validAnswers": [
+          "red"
+        ],
+        "hint": "别被排得长短骗到哦！亲自数一数每一排各有几颗宝石。",
+        "concreteTip": "上面蓝宝石数一数有 5 颗，下面红宝石挤在一起其实有 6 颗！",
+        "successMessage": "哇！你没有被长短骗到，真正理解了数量守恒！",
+        "explanation": "排得松虽然看起来更长，但蓝宝石只有 5 颗，红宝石有 6 颗，所以红宝石数量更多。"
+      }
+    ],
+    "reflectionPrompt": "最后那题蓝宝石排得更长，为什么反而是挤在一起的红宝石更多？你是怎么发现的？",
+    "stage": 1
+  },
+  {
+    "id": "D04",
+    "code": "D04",
+    "moduleId": "number",
+    "week": 1,
+    "order": 4,
+    "title": "数字消失了",
+    "subtitle": "数序与数轴探险",
+    "story": "一阵海风吹过，海滩上的数字脚印被吹走啦！小青蛙要踩着按顺序排列的荷叶跳回家，快来帮它补上消失的数字。",
+    "mascot": "🐻",
+    "learningGoal": "熟悉 1–10 的正数、倒数顺序与相邻数关系，认识数轴上越往右数字越大。",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_frog",
+      "name": "荷叶小青蛙",
+      "emoji": "🐸"
+    },
+    "tasks": [
+      {
+        "id": "D04-T1",
+        "title": "补上消失的数字石头",
+        "prompt": "小青蛙过河的石头是按 1 到 6 排队的，请把缺少的数字放进空缺里！",
+        "engine": "sort-order",
+        "difficulty": 1,
+        "mode": "fill-blanks",
+        "tokens": [
+          {
+            "id": "n1",
+            "label": "1",
+            "emoji": "1️⃣"
+          },
+          {
+            "id": "n2",
+            "label": "2",
+            "emoji": "2️⃣"
+          },
+          {
+            "id": "n3",
+            "label": "3",
+            "emoji": "3️⃣"
+          },
+          {
+            "id": "n4",
+            "label": "4",
+            "emoji": "4️⃣"
+          },
+          {
+            "id": "n5",
+            "label": "5",
+            "emoji": "5️⃣"
+          },
+          {
+            "id": "n6",
+            "label": "6",
+            "emoji": "6️⃣"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "fixedTokenId": "n1"
+          },
+          {
+            "id": "s2",
+            "fixedTokenId": "n2"
+          },
+          {
+            "id": "s3",
+            "expectedTokenIds": [
+              "n3"
+            ]
+          },
+          {
+            "id": "s4",
+            "fixedTokenId": "n4"
+          },
+          {
+            "id": "s5",
+            "expectedTokenIds": [
+              "n5"
+            ]
+          },
+          {
+            "id": "s6",
+            "fixedTokenId": "n6"
+          }
+        ],
+        "hint": "从 1 开始顺着念：1、2、__、4、__、6，看看少了哪两个数字？",
+        "concreteTip": "2 的后面是 3，4 的后面是 5。",
+        "successMessage": "石头桥修好啦，小青蛙跳过去咯！",
+        "explanation": "按从小到大的数序是 1、2、3、4、5、6，所以空缺分别是 3 和 5。"
+      },
+      {
+        "id": "D04-T2",
+        "title": "找一找 6 的左右好邻居",
+        "prompt": "在数轴上，紧挨在 6 左边和右边的两个好邻居分别是谁？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "number-line",
+          "data": {
+            "min": 1,
+            "max": 10,
+            "highlight": 6,
+            "blanks": [
+              5,
+              7
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "4_8",
+            "label": "4 和 8",
+            "distractorPurpose": "跳格找邻居"
+          },
+          {
+            "id": "5_7",
+            "label": "5 和 7"
+          },
+          {
+            "id": "5_8",
+            "label": "5 和 8",
+            "distractorPurpose": "右邻居数多1"
+          }
+        ],
+        "validAnswers": [
+          "5_7"
+        ],
+        "hint": "比 6 少 1 的在左边，比 6 多 1 的在右边。",
+        "concreteTip": "顺着数 4、5、6、7，紧挨着 6 的就是 5 和 7。",
+        "successMessage": "找得又快又准！5 和 7 就是 6 的左右好邻居！",
+        "explanation": "在数轴上，往左 1 格减 1 是 5，往右 1 格加 1 是 7。"
+      },
+      {
+        "id": "D04-T3",
+        "title": "倒数发射：火箭倒计时",
+        "prompt": "小火箭要倒数起飞啦！请把数字按从大到小（8 → 7 → 6 → 5 → 4）排好队！",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "order-all",
+        "tokens": [
+          {
+            "id": "n6",
+            "label": "6",
+            "emoji": "6️⃣"
+          },
+          {
+            "id": "n8",
+            "label": "8",
+            "emoji": "8️⃣"
+          },
+          {
+            "id": "n4",
+            "label": "4",
+            "emoji": "4️⃣"
+          },
+          {
+            "id": "n7",
+            "label": "7",
+            "emoji": "7️⃣"
+          },
+          {
+            "id": "n5",
+            "label": "5",
+            "emoji": "5️⃣"
+          }
+        ],
+        "validOrders": [
+          [
+            "n8",
+            "n7",
+            "n6",
+            "n5",
+            "n4"
+          ]
+        ],
+        "hint": "最大的数字 8 排在最前面，每次往后少 1 哦！",
+        "concreteTip": "8 下来是 7，7 下来是 6，再接着 5、4。",
+        "successMessage": "8、7、6、5、4……火箭发射成功！",
+        "explanation": "倒着数就是每次少 1，所以从大到小排是 8、7、6、5、4。"
+      },
+      {
+        "id": "D04-T4",
+        "title": "迁移挑战：森林小屋门牌号",
+        "prompt": "森林路边的小木屋门牌号是按顺序排的：红房子是 7 号，蓝房子在它右边第 2 间，蓝房子是几号？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "number-line",
+          "data": {
+            "min": 5,
+            "max": 10,
+            "highlight": 7,
+            "jumpFrom": 7,
+            "jumpSteps": 2,
+            "hideTarget": true
+          }
+        },
+        "options": [
+          {
+            "id": "8",
+            "label": "8 号",
+            "distractorPurpose": "只往右跳了1格"
+          },
+          {
+            "id": "9",
+            "label": "9 号"
+          },
+          {
+            "id": "10",
+            "label": "10 号",
+            "distractorPurpose": "把起点7也算作了第一步"
+          }
+        ],
+        "validAnswers": [
+          "9"
+        ],
+        "hint": "从 7 号出发往右跳两步：第一步到 8 号，第二步到几号呢？",
+        "concreteTip": "跟着数轴上的弧线跳两次：7 → 8 → 9。",
+        "successMessage": "太棒了！你会用数轴跳步解决生活中的门牌问题啦！",
+        "explanation": "7 往右数第 1 间是 8 号，第 2 间就是 9 号（7 + 2 = 9）。"
+      }
+    ],
+    "reflectionPrompt": "在数轴上往右走和往左走，数字是怎么变化的？你是怎么算出蓝房子是 9 号的？",
+    "stage": 1
+  },
+  {
+    "id": "D05",
+    "code": "D05",
+    "moduleId": "number",
+    "week": 1,
+    "order": 5,
+    "title": "小熊的水果店",
+    "subtitle": "生活情境中的加减理解",
+    "story": "叮咚！小熊的水果店开张啦！小动物们来买水果、送水果，请你当小小店长，用动手摆水果和看图思考来算一算。",
+    "mascot": "🐻",
+    "learningGoal": "将 10 以内加减法与“合起来、拿走、还差多少”的真实生活意义相连，探索同一结果的不同做法。",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_fruit_shop",
+      "name": "小熊水果摊",
+      "emoji": "🏪"
+    },
+    "tasks": [
+      {
+        "id": "D05-T1",
+        "title": "买水果合起来",
+        "prompt": "小兔买了 4 个草莓，又拿了 3 个草莓。请点“+”把新拿的 3 个放进篮子，看看一共几个？",
+        "engine": "quantity",
+        "difficulty": 1,
+        "mode": "adjust-count",
+        "itemEmoji": "🍓",
+        "itemName": "草莓",
+        "totalItems": 10,
+        "initialCount": 4,
+        "targetTotal": 7,
+        "buckets": [
+          {
+            "id": "basket",
+            "label": "小兔的草莓篮",
+            "emoji": "🧺",
+            "targetCount": 7
+          }
+        ],
+        "hint": "篮子里本来有 4 个，再点 3 下“+”，数一数现在一共多少个。",
+        "concreteTip": "4 接着数 3 个：5、6、7。",
+        "successMessage": "小店长算得真清楚！4 个再加 3 个就是 7 个！",
+        "explanation": "把原来的 4 个和新拿的 3 个合起来，一共有 7 个草莓（4 + 3 = 7）。"
+      },
+      {
+        "id": "D05-T2",
+        "title": "卖掉一些还剩多少",
+        "prompt": "货架上有 9 个橘子，小猴买走了 4 个。请点“-”拿走 4 个橘子，看看货架上还剩几个？",
+        "engine": "quantity",
+        "difficulty": 2,
+        "mode": "adjust-count",
+        "itemEmoji": "🍊",
+        "itemName": "橘子",
+        "totalItems": 10,
+        "initialCount": 9,
+        "targetTotal": 5,
+        "buckets": [
+          {
+            "id": "shelf",
+            "label": "橘子货架",
+            "emoji": "📦",
+            "targetCount": 5
+          }
+        ],
+        "hint": "现在有 9 个橘子，点 4 下“-”代表卖掉 4 个，看看还剩几个！",
+        "concreteTip": "拿走 1 个剩 8，拿走 2 个剩 7，拿走 3 个剩 6，拿走 4 个剩 5。",
+        "successMessage": "没错！拿走 4 个以后，货架上还剩 5 个橘子！",
+        "explanation": "从 9 个里面拿走 4 个，剩下 5 个（9 - 4 = 5）。也可以反过来检查：5 + 4 = 9！"
+      },
+      {
+        "id": "D05-T3",
+        "title": "同一幅图，怎么想都对！",
+        "prompt": "果盘里有 6 个红苹果和 2 个青苹果。小熊想算一共有几个，下面哪种想法是对的？（注意：可能有不止一种好办法哦！）",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "apple-groups",
+          "data": {
+            "left": 6,
+            "right": 2,
+            "emoji": "🍎",
+            "rightEmoji": "🍏"
+          }
+        },
+        "options": [
+          {
+            "id": "6plus2",
+            "label": "6 + 2 = 8（先数红的再数青的）"
+          },
+          {
+            "id": "2plus6",
+            "label": "2 + 6 = 8（先数青的再数红的）"
+          },
+          {
+            "id": "6minus2",
+            "label": "6 - 2 = 4（用减法）",
+            "distractorPurpose": "求总数时误用减法"
+          }
+        ],
+        "validAnswers": [
+          "6plus2",
+          "2plus6"
+        ],
+        "allowAnyValidNote": "6 + 2 和 2 + 6 都能算出总数 8！换个顺序数，结果一样多！",
+        "hint": "求“一共有几个”要把两部分合起来，先数红苹果或先数青苹果都可以吗？",
+        "concreteTip": "无论是 6 加 2，还是 2 加 6，合起来都是 8 个苹果。",
+        "successMessage": "太棒了！你发现同一个问题可以有不同的好想法！",
+        "explanation": "求总数要把两部分合起来，6 + 2 = 8 和 2 + 6 = 8 都是正确的，这叫加法交换律的小秘密！"
+      },
+      {
+        "id": "D05-T4",
+        "title": "迁移挑战：搭配 8 个水果礼盒",
+        "prompt": "客人想买一个装满 8 个水果的礼盒，里面要有苹果和香蕉。请你帮客人搭配出 2 种不同的礼盒方案！",
+        "engine": "quantity",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "decompose-discover",
+        "itemEmoji": "🍇",
+        "itemName": "水果",
+        "totalItems": 8,
+        "requiredUniqueSolutions": 2,
+        "forbidZero": true,
+        "buckets": [
+          {
+            "id": "boxA",
+            "label": "苹果区 🍎",
+            "emoji": "🍎"
+          },
+          {
+            "id": "boxB",
+            "label": "香蕉区 🍌",
+            "emoji": "🍌"
+          }
+        ],
+        "hint": "让苹果区和香蕉区合起来刚好是 8 个水果，试完一种再调整数量创造第二种！",
+        "concreteTip": "比如 5 个苹果配 3 根香蕉，或者 4 个苹果配 4 根香蕉。",
+        "successMessage": "小店长真有创意！客人好喜欢你的水果礼盒！",
+        "explanation": "把拆分知识用到水果店搭配里，只要两种水果加起来等于 8，每一种搭配都是很棒的方案！"
+      }
+    ],
+    "reflectionPrompt": "为什么 6 + 2 和 2 + 6 算出来的结果一样？你最喜欢自己搭配的哪一种 8 个水果礼盒？",
+    "stage": 1
+  }
+]

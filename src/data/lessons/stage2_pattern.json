@@ -1,0 +1,933 @@
+[
+  {
+    "id": "P06",
+    "code": "P06",
+    "moduleId": "pattern",
+    "stage": 2,
+    "week": 6,
+    "order": 1,
+    "title": "双重变身小火车",
+    "subtitle": "颜色与形状复合规律",
+    "story": "规律森林的魔法列车升级啦！这次不仅颜色在按规律变，连车厢里的图案也在同时按规律变，需要两只眼睛一起观察哦！",
+    "mascot": "🦉",
+    "learningGoal": "学会把复合规律拆成两条线索分别看（先看颜色规律，再看形状/数量规律），然后合起来预测。",
+    "reflectionPrompt": "当颜色和形状同时在变化时，你是一起猜，还是先分开看颜色、再分开看形状？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_magic_train",
+      "name": "魔法双变火车",
+      "emoji": "🚄"
+    },
+    "tasks": [
+      {
+        "id": "P06-T1",
+        "title": "大小交替 + 动物交替",
+        "prompt": "观察火车里的动物和水果交替：🐱 🍎 🐶 🍌 🐱 🍎 🐶 ❓ 下一节是什么？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "train-pattern",
+          "data": {
+            "items": [
+              "🐱",
+              "🍎",
+              "🐶",
+              "🍌",
+              "🐱",
+              "🍎",
+              "🐶",
+              "❓"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "apple",
+            "label": "苹果",
+            "emoji": "🍎",
+            "distractorPurpose": "配错了动物伙伴"
+          },
+          {
+            "id": "banana",
+            "label": "香蕉",
+            "emoji": "🍌"
+          },
+          {
+            "id": "cat",
+            "label": "小猫",
+            "emoji": "🐱",
+            "distractorPurpose": "跳过了水果"
+          }
+        ],
+        "validAnswers": [
+          "banana"
+        ],
+        "hint": "看看每只小动物后面都跟着谁：小猫配苹果，小狗配什么？",
+        "concreteTip": "4 个为一组：🐱🍎🐶🍌，小狗后面跟着香蕉 🍌！",
+        "successMessage": "看得真准！小狗的搭档就是香蕉！",
+        "explanation": "规律是 4 个一组重复（🐱 🍎 🐶 🍌），所以 🐶 后面是 🍌。"
+      },
+      {
+        "id": "P06-T2",
+        "title": "数量和颜色一起变",
+        "prompt": "观察这排积木：1红、2蓝、1红、2蓝、1红、❓ 接下来应该补上什么？",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "fill-blanks",
+        "tokens": [
+          {
+            "id": "r",
+            "label": "红块",
+            "emoji": "🟥"
+          },
+          {
+            "id": "b",
+            "label": "蓝块",
+            "emoji": "🟦"
+          },
+          {
+            "id": "y",
+            "label": "黄块",
+            "emoji": "🟨"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "fixedTokenId": "r"
+          },
+          {
+            "id": "s2",
+            "fixedTokenId": "b"
+          },
+          {
+            "id": "s3",
+            "fixedTokenId": "b"
+          },
+          {
+            "id": "s4",
+            "fixedTokenId": "r"
+          },
+          {
+            "id": "s5",
+            "fixedTokenId": "b"
+          },
+          {
+            "id": "s6",
+            "expectedTokenIds": [
+              "b"
+            ]
+          },
+          {
+            "id": "s7",
+            "expectedTokenIds": [
+              "r"
+            ]
+          }
+        ],
+        "hint": "3 块一组：红、蓝、蓝！第二组已经有了红、蓝，还缺 1 块蓝，接着开始第三组的红！",
+        "concreteTip": "第 6 格放蓝块，第 7 格放红块。",
+        "successMessage": "太稳啦！跨组预测也完全难不倒你！",
+        "explanation": "按 🟥🟦🟦 循环，第 6 格补完第二组的 🟦，第 7 格开始新一组 🟥。"
+      },
+      {
+        "id": "P06-T3",
+        "title": "颜色与数字同步变",
+        "prompt": "看火车牌子：🔴1、🔵2、🔴3、🔵4、🔴5、❓ 下一节应该是什么颜色和数字？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "train-pattern",
+          "data": {
+            "items": [
+              "🔴1",
+              "🔵2",
+              "🔴3",
+              "🔵4",
+              "🔴5",
+              "❓"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "r6",
+            "label": "🔴 6",
+            "distractorPurpose": "数字对了但颜色没交替"
+          },
+          {
+            "id": "b6",
+            "label": "🔵 6"
+          },
+          {
+            "id": "b5",
+            "label": "🔵 5",
+            "distractorPurpose": "颜色对了但数字没加1"
+          }
+        ],
+        "validAnswers": [
+          "b6"
+        ],
+        "hint": "分开看！颜色是红、蓝、红、蓝、红→下一个是蓝；数字是 1、2、3、4、5→下一个是 6！",
+        "concreteTip": "蓝色配数字 6，合起来就是 🔵 6！",
+        "successMessage": "拆分两层规律再合起来，你太聪明了！",
+        "explanation": "颜色按红蓝交替得蓝色，数字按每次加 1 得 6，所以是 🔵 6。"
+      },
+      {
+        "id": "P06-T4",
+        "title": "迁移挑战：自己编一条双元素密码",
+        "prompt": "用颜色和星星月亮，至少摆出 6 颗有规律的秘密密码，让小猫头鹰来猜猜看！",
+        "engine": "sort-order",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "create-pattern",
+        "minPatternLength": 6,
+        "tokens": [
+          {
+            "id": "🔴",
+            "label": "红",
+            "emoji": "🔴"
+          },
+          {
+            "id": "🔵",
+            "label": "蓝",
+            "emoji": "🔵"
+          },
+          {
+            "id": "⭐",
+            "label": "星",
+            "emoji": "⭐"
+          },
+          {
+            "id": "🌙",
+            "label": "月",
+            "emoji": "🌙"
+          }
+        ],
+        "hint": "比如摆一个 3 个一组的节奏“🔴 ⭐ 🔵 🔴 ⭐ 🔵”，或者对称密码！",
+        "concreteTip": "摆满 6 个后点“让小猫头鹰猜规律”！",
+        "successMessage": "双重密码设计师真有创意！",
+        "explanation": "只要有清晰的规则并能讲给别人听，就是很棒的复合规律。"
+      }
+    ]
+  },
+  {
+    "id": "P07",
+    "code": "P07",
+    "moduleId": "pattern",
+    "stage": 2,
+    "week": 6,
+    "order": 2,
+    "title": "3×3魔法拼图阵",
+    "subtitle": "二维行列规律探索",
+    "story": "猫头鹰在树洞里发现了一块 3×3 魔法方阵！每一横排和每一竖排都藏着整齐的秘密，快来把缺少的格子补上吧！",
+    "mascot": "🦉",
+    "learningGoal": "从一维直线规律迈向二维方阵规律，学会同时检查“每一横排”和“每一竖排”。",
+    "reflectionPrompt": "填 3×3 魔法方阵的时候，你是先看横排还是先看竖排？两边核对是不是更放心？",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_matrix",
+      "name": "魔法九宫格",
+      "emoji": "💠"
+    },
+    "tasks": [
+      {
+        "id": "P07-T1",
+        "title": "看方阵找缺少的星星",
+        "prompt": "这个 3×3 方阵里，每一横排都有 🍎、🍌、🍇 各一个。右下角问号处缺了哪一种水果？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "matrix-grid",
+          "data": {
+            "rows": [
+              [
+                "🍎",
+                "🍌",
+                "🍇"
+              ],
+              [
+                "🍌",
+                "🍇",
+                "🍎"
+              ],
+              [
+                "🍇",
+                "🍎",
+                "❓"
+              ]
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "apple",
+            "label": "苹果",
+            "emoji": "🍎",
+            "distractorPurpose": "第三排已有苹果"
+          },
+          {
+            "id": "banana",
+            "label": "香蕉",
+            "emoji": "🍌"
+          },
+          {
+            "id": "grape",
+            "label": "葡萄",
+            "emoji": "🍇",
+            "distractorPurpose": "第三排已有葡萄"
+          }
+        ],
+        "validAnswers": [
+          "banana"
+        ],
+        "hint": "看最后一行已经有 🍇 和 🍎，还缺谁？再看最后一竖排也有 🍇 和 🍎！",
+        "concreteTip": "横着缺香蕉，竖着也缺香蕉！",
+        "successMessage": "横竖两边一核对，百分百就是香蕉！",
+        "explanation": "第三行已有 🍇 和 🍎，第三列也已有 🍇 和 🍎，唯一缺少的就是 🍌。"
+      },
+      {
+        "id": "P07-T2",
+        "title": "动手填完 3×3 彩色方阵",
+        "prompt": "让这个 3×3 方阵的每一横排、每一竖排都有 🔴、🔵、🟡 各一颗！请点问号格子填好。",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "matrix-fill",
+        "gridRows": 3,
+        "gridCols": 3,
+        "sudokuCheck": true,
+        "tokens": [
+          {
+            "id": "r",
+            "label": "红球",
+            "emoji": "🔴"
+          },
+          {
+            "id": "b",
+            "label": "蓝球",
+            "emoji": "🔵"
+          },
+          {
+            "id": "y",
+            "label": "黄球",
+            "emoji": "🟡"
+          }
+        ],
+        "matrixCells": [
+          {
+            "r": 0,
+            "c": 0,
+            "fixedTokenId": "r"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "fixedTokenId": "b"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "expectedTokenIds": [
+              "y"
+            ]
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "fixedTokenId": "b"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "expectedTokenIds": [
+              "y"
+            ]
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "fixedTokenId": "r"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "expectedTokenIds": [
+              "y"
+            ]
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "fixedTokenId": "r"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "fixedTokenId": "b"
+          }
+        ],
+        "hint": "先看第一行：已有红和蓝，缺黄色！每一行只缺 1 颗，很好填哦！",
+        "concreteTip": "三个问号刚好沿着斜线都是黄色 🟡！",
+        "successMessage": "哇，3×3 魔法阵发光啦，你发现斜线上的秘密了吗？",
+        "explanation": "每行每列都必须包含红、蓝、黄各一个，所以三个空位全是 🟡。"
+      },
+      {
+        "id": "P07-T3",
+        "title": "迁移挑战：两处空缺的动物方阵",
+        "prompt": "这次难度升级，有 3 个问号格子！让每一横排、每一竖排都有 🐱、🐶、🐰 各一只！",
+        "engine": "sort-order",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "matrix-fill",
+        "gridRows": 3,
+        "gridCols": 3,
+        "sudokuCheck": true,
+        "tokens": [
+          {
+            "id": "cat",
+            "label": "小猫",
+            "emoji": "🐱"
+          },
+          {
+            "id": "dog",
+            "label": "小狗",
+            "emoji": "🐶"
+          },
+          {
+            "id": "rab",
+            "label": "小兔",
+            "emoji": "🐰"
+          }
+        ],
+        "matrixCells": [
+          {
+            "r": 0,
+            "c": 0,
+            "fixedTokenId": "cat"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "fixedTokenId": "dog"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "expectedTokenIds": [
+              "rab"
+            ]
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "fixedTokenId": "rab"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "expectedTokenIds": [
+              "cat"
+            ]
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "fixedTokenId": "dog"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "fixedTokenId": "dog"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "fixedTokenId": "rab"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "expectedTokenIds": [
+              "cat"
+            ]
+          }
+        ],
+        "hint": "先找只缺 1 只动物的那一行填，填完再看下一行！",
+        "concreteTip": "第一行缺 🐰，第二行缺 🐱，第三行缺 🐱。",
+        "successMessage": "二维方阵全通关！你已经为 4×4 数独做好准备啦！",
+        "explanation": "逐行找出唯一缺少的小动物，再按竖列复查无重复，就能稳稳解开。"
+      }
+    ]
+  },
+  {
+    "id": "P08",
+    "code": "P08",
+    "moduleId": "pattern",
+    "stage": 2,
+    "week": 6,
+    "order": 3,
+    "title": "长大的积木金字塔",
+    "subtitle": "图形递增与倍增观察",
+    "story": "森林里的小树和积木塔每天都在长大！有的每次多 1 层，有的每次变成两倍，快来观察它们怎么变大吧！",
+    "mascot": "🦉",
+    "learningGoal": "观察图形数量的递增规律（等差递增与直观翻倍），通过视觉柱图预测下一步。",
+    "reflectionPrompt": "每次“多 2 块”和每次“变成两倍（1、2、4、8）”，哪一种长得更快？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_pyramid",
+      "name": "成长积木塔",
+      "emoji": "🔺"
+    },
+    "tasks": [
+      {
+        "id": "P08-T1",
+        "title": "每次多 3 块的城堡塔 (+3)",
+        "prompt": "积木塔第 1 天有 3 块，第 2 天有 6 块，第 3 天有 9 块……第 4 天会有几块？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "compare-bars",
+          "data": {
+            "mode": "stairs",
+            "counts": [
+              3,
+              6,
+              9
+            ],
+            "showNextQuestion": true
+          }
+        },
+        "options": [
+          {
+            "id": "10",
+            "label": "10 块",
+            "distractorPurpose": "按+1计算"
+          },
+          {
+            "id": "12",
+            "label": "12 块"
+          },
+          {
+            "id": "15",
+            "label": "15 块",
+            "distractorPurpose": "多加了3"
+          }
+        ],
+        "validAnswers": [
+          "12"
+        ],
+        "hint": "从 3 到 6 多了 3 块，从 6 到 9 多了 3 块，9 再多 3 块是几？",
+        "concreteTip": "9 接着数 3 个：10、11、12！",
+        "successMessage": "爬得好高！9 + 3 = 12 块！",
+        "explanation": "每天增加 3 块积木：3、6、9、12。"
+      },
+      {
+        "id": "P08-T2",
+        "title": "神奇翻倍魔法 (1, 2, 4, ?)",
+        "prompt": "魔法豆每天都会变成原来的两倍：第 1 天 1 颗，第 2 天 2 颗，第 3 天 4 颗……第 4 天会变成几颗？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "compare-bars",
+          "data": {
+            "mode": "stairs",
+            "counts": [
+              1,
+              2,
+              4
+            ],
+            "showNextQuestion": true
+          }
+        },
+        "options": [
+          {
+            "id": "5",
+            "label": "5 颗",
+            "distractorPurpose": "按+1计算"
+          },
+          {
+            "id": "6",
+            "label": "6 颗",
+            "distractorPurpose": "按+2计算"
+          },
+          {
+            "id": "8",
+            "label": "8 颗"
+          }
+        ],
+        "validAnswers": [
+          "8"
+        ],
+        "hint": "1+1=2，2+2=4，那 4 变成两倍（4+4）是多少？",
+        "concreteTip": "4 个再加 4 个，一共是 8 颗！",
+        "successMessage": "哇！翻倍魔法长得真快，一下子变成 8 颗啦！",
+        "explanation": "每次自己加自己（翻倍）：1 → 2 → 4 → 8。"
+      },
+      {
+        "id": "P08-T3",
+        "title": "迁移挑战：三角形积木金字塔 (1, 3, 6, ?)",
+        "prompt": "看金字塔的总块数：1 层有 1 块，2 层多加 2 块变成 3 块，3 层多加 3 块变成 6 块。第 4 层多加 4 块，一共变成几块？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "compare-bars",
+          "data": {
+            "mode": "stairs",
+            "counts": [
+              1,
+              3,
+              6
+            ],
+            "showNextQuestion": true
+          }
+        },
+        "options": [
+          {
+            "id": "9",
+            "label": "9 块",
+            "distractorPurpose": "只加了3而非加4"
+          },
+          {
+            "id": "10",
+            "label": "10 块"
+          },
+          {
+            "id": "12",
+            "label": "12 块",
+            "distractorPurpose": "翻倍误算"
+          }
+        ],
+        "validAnswers": [
+          "10"
+        ],
+        "hint": "已经有 6 块了，最下面再新垫 4 块：6 + 4 等于几？",
+        "concreteTip": "6 和 4 是凑十好朋友，6 + 4 = 10！",
+        "successMessage": "太惊人了！你发现了著名的三角形数 1、3、6、10！",
+        "explanation": "每次增加的数也在变大（+2、+3、+4），6 + 4 = 10 块。"
+      }
+    ]
+  },
+  {
+    "id": "P09",
+    "code": "P09",
+    "moduleId": "pattern",
+    "stage": 2,
+    "week": 6,
+    "order": 4,
+    "title": "双条件分拣站",
+    "subtitle": "交叉分类与韦恩圈",
+    "story": "森林邮局有两个彩色大圆圈：蓝圈放“会飞的”，黄圈放“红色的”，中间重叠的地方放“既会飞又是红色的”！快来帮小猫头鹰分一分吧。",
+    "mascot": "🦉",
+    "learningGoal": "认识双圈韦恩图，理解“只满足左边 / 只满足右边 / 两边都满足”的交叉分类思维。",
+    "reflectionPrompt": "为什么中间两个圆圈重叠的小格子最特别？里面放的东西要满足几个条件？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_venn",
+      "name": "彩虹分拣圈",
+      "emoji": "🫧"
+    },
+    "tasks": [
+      {
+        "id": "P09-T1",
+        "title": "谁住在两个圈的中间？",
+        "prompt": "左圈装“红色物品”，右圈装“水果”。中间重叠的地方应该放谁？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "venn-diagram",
+          "data": {
+            "leftTitle": "红色的",
+            "rightTitle": "水果",
+            "leftItems": [
+              "🚗",
+              "🎈"
+            ],
+            "bothItems": [
+              "❓"
+            ],
+            "rightItems": [
+              "🍌",
+              "🍐"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "strawberry",
+            "label": "红草莓",
+            "emoji": "🍓"
+          },
+          {
+            "id": "banana",
+            "label": "黄香蕉",
+            "emoji": "🍌",
+            "distractorPurpose": "是水果但不是红色"
+          },
+          {
+            "id": "balloon",
+            "label": "红气球",
+            "emoji": "🎈",
+            "distractorPurpose": "是红色但不是水果"
+          }
+        ],
+        "validAnswers": [
+          "strawberry"
+        ],
+        "hint": "中间的位置要同时满足两个条件：既是红色的，又是水果！",
+        "concreteTip": "红草莓既是红色又是水果，应该住正中间！",
+        "successMessage": "分得太清楚啦！红草莓稳稳住进正中间！",
+        "explanation": "重叠区域表示同时满足两个条件：红色 + 水果 = 红草莓。"
+      },
+      {
+        "id": "P09-T2",
+        "title": "蓝圈里一共有几个？",
+        "prompt": "注意看图！左边蓝圈（圆形）里有独有的 2 个，中间重叠区还有 2 个（红圆形）。蓝圈里**一共**有几个图形？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "venn-diagram",
+          "data": {
+            "leftTitle": "圆形",
+            "rightTitle": "红色的",
+            "leftItems": [
+              "🔵",
+              "🟡"
+            ],
+            "bothItems": [
+              "🔴",
+              "🛑"
+            ],
+            "rightItems": [
+              "🔺",
+              "🟥"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "2",
+            "label": "2 个",
+            "distractorPurpose": "漏算了中间重叠区的2个"
+          },
+          {
+            "id": "4",
+            "label": "4 个"
+          },
+          {
+            "id": "6",
+            "label": "6 个",
+            "distractorPurpose": "把右圈非圆形也算进去了"
+          }
+        ],
+        "validAnswers": [
+          "4"
+        ],
+        "hint": "用手指沿着蓝色大圆圈描一圈，数一数被蓝线围在里面的所有图案！",
+        "concreteTip": "左边 2 个加上中间 2 个（它们也在蓝圈里哦），2 + 2 = 4 个！",
+        "successMessage": "火眼金睛！中间那 2 个也在蓝圈里面，没有漏掉！",
+        "explanation": "蓝圈包围了左独有 2 个和中间重叠 2 个，合起来一共 4 个。"
+      },
+      {
+        "id": "P09-T3",
+        "title": "迁移挑战：谁应该放在两个圈外面？",
+        "prompt": "左圈装“长翅膀的动物”，右圈装“水里游的动物”。下面哪一只小动物**既没翅膀又不住水里**，要放在圈外？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "venn-diagram",
+          "data": {
+            "leftTitle": "长翅膀",
+            "rightTitle": "水里游",
+            "leftItems": [
+              "🦅"
+            ],
+            "bothItems": [
+              "🦆"
+            ],
+            "rightItems": [
+              "🐟"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "duck",
+            "label": "小鸭子",
+            "emoji": "🦆",
+            "distractorPurpose": "既长翅膀又会游泳，在中间"
+          },
+          {
+            "id": "fish",
+            "label": "小鱼",
+            "emoji": "🐟",
+            "distractorPurpose": "在水里游，在右圈"
+          },
+          {
+            "id": "cat",
+            "label": "小猫",
+            "emoji": "🐱"
+          }
+        ],
+        "validAnswers": [
+          "cat"
+        ],
+        "hint": "小鸭子会飞也会游在中间，小鱼在水里游在右圈，谁两边都不沾？",
+        "concreteTip": "小猫没有翅膀也不住水里，所以放在两个圈外面！",
+        "successMessage": "太棒了！你连“圈内、重叠、圈外”全都分得清清楚楚！",
+        "explanation": "鸭子在中间，鱼在右圈，只有小猫两个条件都不满足，属于圈外。"
+      }
+    ]
+  },
+  {
+    "id": "P10",
+    "code": "P10",
+    "moduleId": "pattern",
+    "stage": 2,
+    "week": 6,
+    "order": 5,
+    "title": "神奇数字魔盒",
+    "subtitle": "输入 → 规则 → 输出",
+    "story": "规律森林发明了一台数字魔法机！从左边放进一个数字，机器施展秘密魔法后，右边会吐出一个新数字。快来破解机器里的秘密规则吧！",
+    "mascot": "🦉",
+    "learningGoal": "通过多组输入/输出对比归纳隐藏运算规则（+2、-3、翻倍），建立早期函数关系感。",
+    "reflectionPrompt": "你是怎么猜出魔法机器里藏着“加 2”还是“变成两倍”的？只看 1 组数字够吗？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_magic_box",
+      "name": "神奇数字魔盒",
+      "emoji": "🎰"
+    },
+    "tasks": [
+      {
+        "id": "P10-T1",
+        "title": "破解一号魔盒 (+2)",
+        "prompt": "放进 1 出来 3；放进 2 出来 4；放进 5 出来 7。如果放进 6，会出来几？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "1 → 魔盒 → 3",
+              "2 → 魔盒 → 4",
+              "5 → 魔盒 → 7",
+              "6 → 魔盒 → ?"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "7",
+            "label": "7",
+            "distractorPurpose": "只加了1"
+          },
+          {
+            "id": "8",
+            "label": "8"
+          },
+          {
+            "id": "9",
+            "label": "9",
+            "distractorPurpose": "多加了1"
+          }
+        ],
+        "validAnswers": [
+          "8"
+        ],
+        "hint": "看看每个数字进魔盒以后都多了几？1 变 3 多了 2，2 变 4 多了 2……",
+        "concreteTip": "魔盒里的魔法是“每次加 2”！6 + 2 = 8。",
+        "successMessage": "魔盒密码破解成功！规则就是 +2！",
+        "explanation": "每组输出都比输入大 2，所以 6 进去后变成 6 + 2 = 8。"
+      },
+      {
+        "id": "P10-T2",
+        "title": "破解二号魔盒 (-3)",
+        "prompt": "放进 10 出来 7；放进 8 出来 5；放进 6 出来 3。如果放进 9，会出来几？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "10 → 魔盒 → 7",
+              "8 → 魔盒 → 5",
+              "6 → 魔盒 → 3",
+              "9 → 魔盒 → ?"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "5",
+            "label": "5",
+            "distractorPurpose": "减多了1"
+          },
+          {
+            "id": "6",
+            "label": "6"
+          },
+          {
+            "id": "7",
+            "label": "7",
+            "distractorPurpose": "减少1"
+          }
+        ],
+        "validAnswers": [
+          "6"
+        ],
+        "hint": "这次数字变小了！10 变 7 少了 3，8 变 5 也少了 3，那 9 少 3 是几？",
+        "concreteTip": "魔盒魔法是“减 3”，9 - 3 = 6！",
+        "successMessage": "太准啦！魔盒里的减法魔法也被你看穿了！",
+        "explanation": "每个输入都减去 3，所以 9 - 3 = 6。"
+      },
+      {
+        "id": "P10-T3",
+        "title": "迁移挑战：倒推谁进了魔盒？",
+        "prompt": "这台魔盒的魔法是“变成两倍”（1→2，3→6，4→8）。刚才右边吐出了 **10**，猜猜左边放进去的是几？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "魔法规则：变成两倍（自己加自己）",
+              "1→2，3→6，4→8",
+              "? → 魔盒 → 10"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "4",
+            "label": "4",
+            "distractorPurpose": "4+4=8不是10"
+          },
+          {
+            "id": "5",
+            "label": "5"
+          },
+          {
+            "id": "8",
+            "label": "8",
+            "distractorPurpose": "按减2误推"
+          }
+        ],
+        "validAnswers": [
+          "5"
+        ],
+        "hint": "哪一个数字自己加自己刚好等于 10？",
+        "concreteTip": "5 + 5 = 10，所以放进去的是 5！",
+        "successMessage": "恭喜通关规律森林第二阶段！你连倒推魔盒都会啦！",
+        "explanation": "5 变成两倍（5 + 5）正好是 10，所以输入的数字是 5。"
+      }
+    ]
+  }
+]

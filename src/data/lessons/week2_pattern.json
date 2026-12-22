@@ -1,0 +1,1005 @@
+[
+  {
+    "id": "P01",
+    "code": "P01",
+    "moduleId": "pattern",
+    "week": 2,
+    "order": 1,
+    "title": "小火车下一节车厢",
+    "subtitle": "重复规律观察与预测",
+    "story": "呜呜——规律森林的小火车开来啦！每节车厢都按秘密节奏排好队，小猫头鹰请你猜猜后面应该接哪一节车厢。",
+    "mascot": "🦉",
+    "learningGoal": "识别 AB、AAB、ABC 等重复周期，能找出最小重复单元并预测后续元素。",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 1,
+    "rewardDecoration": {
+      "id": "deco_train",
+      "name": "森林小火车",
+      "emoji": "🚂"
+    },
+    "tasks": [
+      {
+        "id": "P01-T1",
+        "title": "红蓝交替小火车 (AB)",
+        "prompt": "看一看小火车车厢的颜色规律，问号处应该接什么颜色？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "train-pattern",
+          "data": {
+            "items": [
+              "🔴",
+              "🔵",
+              "🔴",
+              "🔵",
+              "🔴",
+              "❓"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "red",
+            "label": "红色车厢",
+            "emoji": "🔴",
+            "distractorPurpose": "重复了前一项"
+          },
+          {
+            "id": "blue",
+            "label": "蓝色车厢",
+            "emoji": "🔵"
+          },
+          {
+            "id": "yellow",
+            "label": "黄色车厢",
+            "emoji": "🟡",
+            "distractorPurpose": "引入未出现过的颜色"
+          }
+        ],
+        "validAnswers": [
+          "blue"
+        ],
+        "hint": "用嘴巴小声念出来：红、蓝、红、蓝、红……下一个是谁？",
+        "concreteTip": "每两节“红、蓝”是一组，前面是红，后面就接蓝。",
+        "successMessage": "呜呜！蓝色车厢接上啦！",
+        "explanation": "规律是“红、蓝”交替重复，最后一个是红，所以接下来是蓝。"
+      },
+      {
+        "id": "P01-T2",
+        "title": "红蓝蓝节奏火车 (AAB)",
+        "prompt": "这次节奏变长啦！请把最后两节空车厢补完整！",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "fill-blanks",
+        "tokens": [
+          {
+            "id": "r",
+            "label": "红车厢",
+            "emoji": "🔴"
+          },
+          {
+            "id": "b",
+            "label": "蓝车厢",
+            "emoji": "🔵"
+          },
+          {
+            "id": "y",
+            "label": "黄车厢",
+            "emoji": "🟡"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "fixedTokenId": "r"
+          },
+          {
+            "id": "s2",
+            "fixedTokenId": "b"
+          },
+          {
+            "id": "s3",
+            "fixedTokenId": "b"
+          },
+          {
+            "id": "s4",
+            "fixedTokenId": "r"
+          },
+          {
+            "id": "s5",
+            "expectedTokenIds": [
+              "b"
+            ]
+          },
+          {
+            "id": "s6",
+            "expectedTokenIds": [
+              "b"
+            ]
+          }
+        ],
+        "hint": "把前三个圈成一组念一念：红、蓝、蓝！第二组已经有了“红”，后面还缺什么？",
+        "concreteTip": "每组都是 1 个红配 2 个蓝，所以后面要放两个蓝！",
+        "successMessage": "太棒了！你抓住了“红、蓝、蓝”的三拍子节奏！",
+        "explanation": "最小重复组是“红、蓝、蓝”，第二组有了红，接着补上蓝、蓝就完整啦。"
+      },
+      {
+        "id": "P01-T3",
+        "title": "小动物游行队 (ABC)",
+        "prompt": "森林游行开始啦：🐱 🐶 🐰 🐱 🐶 ❓ 接下来轮到哪只小动物？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "train-pattern",
+          "data": {
+            "items": [
+              "🐱",
+              "🐶",
+              "🐰",
+              "🐱",
+              "🐶",
+              "❓"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "cat",
+            "label": "小猫",
+            "emoji": "🐱",
+            "distractorPurpose": "忽略第三个元素"
+          },
+          {
+            "id": "dog",
+            "label": "小狗",
+            "emoji": "🐶",
+            "distractorPurpose": "重复前一项"
+          },
+          {
+            "id": "rabbit",
+            "label": "小兔",
+            "emoji": "🐰"
+          }
+        ],
+        "validAnswers": [
+          "rabbit"
+        ],
+        "hint": "三只小动物排成一队重复走：小猫、小狗、小兔。第二队还差谁？",
+        "concreteTip": "第一队：🐱🐶🐰，第二队：🐱🐶，还缺 🐰。",
+        "successMessage": "小兔蹦蹦跳跳归队啦！",
+        "explanation": "每三只小动物“小猫、小狗、小兔”是一组，第二组已有小猫和小狗，最后一只就是小兔。"
+      },
+      {
+        "id": "P01-T4",
+        "title": "迁移挑战：森林音乐节拍",
+        "prompt": "把颜色换成音乐动作！👏 🥁 👏 🥁 👏 ❓ 下一拍应该做什么动作？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "train-pattern",
+          "data": {
+            "items": [
+              "👏",
+              "🥁",
+              "👏",
+              "🥁",
+              "👏",
+              "❓"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "clap",
+            "label": "拍手",
+            "emoji": "👏",
+            "distractorPurpose": "打破交替"
+          },
+          {
+            "id": "drum",
+            "label": "敲鼓",
+            "emoji": "🥁"
+          },
+          {
+            "id": "star",
+            "label": "转圈",
+            "emoji": "🌟",
+            "distractorPurpose": "无关动作"
+          }
+        ],
+        "validAnswers": [
+          "drum"
+        ],
+        "hint": "自己用小手拍一拍试试：拍手、敲鼓、拍手、敲鼓、拍手……",
+        "concreteTip": "这和红、蓝、红、蓝是完全一样的节奏规律！",
+        "successMessage": "好听的节奏！规律不仅藏在颜色里，也藏在音乐里！",
+        "explanation": "拍手和敲鼓轮流出现，拍手后面就是敲鼓。不同事物可以拥有相同的 AB 规律。"
+      }
+    ],
+    "reflectionPrompt": "找小火车或音乐节拍规律时，你是先找出几个一组的？能拍着手表演一个规律吗？",
+    "stage": 1
+  },
+  {
+    "id": "P02",
+    "code": "P02",
+    "moduleId": "pattern",
+    "week": 2,
+    "order": 2,
+    "title": "找到队伍里的异类",
+    "subtitle": "分类、比较与归纳",
+    "story": "森林里举行化妆舞会，每个小队都有一个共同特点，可是总有一位调皮的小伙伴走错队啦！请你当火眼金睛小侦探把它找出来。",
+    "mascot": "🦉",
+    "learningGoal": "学会按种类、形状、用途和特征进行分类归纳，并用语言说出“为什么它不一样”。",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 1,
+    "rewardDecoration": {
+      "id": "deco_magnifier",
+      "name": "森林放大镜",
+      "emoji": "🔎"
+    },
+    "tasks": [
+      {
+        "id": "P02-T1",
+        "title": "谁走错动物队啦？",
+        "prompt": "下面 4 只小动物排成一队，点一点哪一只和其他三只不一样？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "animal-line",
+          "data": {
+            "items": [
+              "🐱",
+              "🐱",
+              "🐶",
+              "🐱"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "p1",
+            "label": "第 1 只",
+            "emoji": "🐱",
+            "distractorPurpose": "和多数相同（小猫）"
+          },
+          {
+            "id": "p2",
+            "label": "第 2 只",
+            "emoji": "🐱",
+            "distractorPurpose": "和多数相同（小猫）"
+          },
+          {
+            "id": "p3",
+            "label": "第 3 只",
+            "emoji": "🐶"
+          },
+          {
+            "id": "p4",
+            "label": "第 4 只",
+            "emoji": "🐱",
+            "distractorPurpose": "和多数相同（小猫）"
+          }
+        ],
+        "validAnswers": [
+          "p3"
+        ],
+        "hint": "一只一只看过去，有三只都是同一种小动物，只有一只不是哦。",
+        "concreteTip": "其他三只都是小猫，只有第 3 只是小狗！",
+        "successMessage": "火眼金睛！一下子就发现走错队的小狗啦！",
+        "explanation": "第 1、2、4 只都是小猫，只有第 3 只是小狗，所以小狗是这一队里的异类。"
+      },
+      {
+        "id": "P02-T2",
+        "title": "找出只有弯弯边的图形",
+        "prompt": "请找出没有直直的边、只有弯弯边的图形。",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "shapes-gallery",
+          "data": {
+            "shapes": [
+              "triangle",
+              "square",
+              "rectangle",
+              "circle"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "triangle",
+            "label": "三角形",
+            "emoji": "🔺",
+            "distractorPurpose": "三角形有3条直直的边"
+          },
+          {
+            "id": "square",
+            "label": "正方形",
+            "emoji": "🟦",
+            "distractorPurpose": "正方形有4条直直的边"
+          },
+          {
+            "id": "rectangle",
+            "label": "长方形",
+            "emoji": "🟩",
+            "distractorPurpose": "长方形有4条直直的边"
+          },
+          {
+            "id": "circle",
+            "label": "圆形",
+            "emoji": "⚪"
+          }
+        ],
+        "validAnswers": [
+          "circle"
+        ],
+        "hint": "三角形、正方形、长方形都有直直的边和尖尖的角，只有哪一个是圆滚滚、没有直边的？",
+        "concreteTip": "用手指沿着每个图形的边缘摸一摸：只有圆形全是弯弯的边，没有直边。",
+        "successMessage": "观察得太准了！圆形没有直直的边，只有弯弯的边！",
+        "explanation": "三角形、正方形和长方形都有直直的边和角，只有圆形没有直边，是弯弯的曲线围成的。"
+      },
+      {
+        "id": "P02-T3",
+        "title": "谁不是水果篮的朋友？",
+        "prompt": "小熊的果篮里混进了一样不能吃的东西，请把它找出来！",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": [
+              "🍎",
+              "🍌",
+              "🍇",
+              "👟"
+            ],
+            "groupBy": 4
+          }
+        },
+        "options": [
+          {
+            "id": "apple",
+            "label": "苹果",
+            "emoji": "🍎",
+            "distractorPurpose": "是水果"
+          },
+          {
+            "id": "banana",
+            "label": "香蕉",
+            "emoji": "🍌",
+            "distractorPurpose": "是水果"
+          },
+          {
+            "id": "grape",
+            "label": "葡萄",
+            "emoji": "🍇",
+            "distractorPurpose": "是水果"
+          },
+          {
+            "id": "shoe",
+            "label": "运动鞋",
+            "emoji": "👟"
+          }
+        ],
+        "validAnswers": [
+          "shoe"
+        ],
+        "hint": "想一想这些东西分别是用来干什么的？",
+        "concreteTip": "苹果、香蕉、葡萄都是水果，鞋子是穿在脚上的。",
+        "successMessage": "哈哈，运动鞋可不能放进水果篮里呀！",
+        "explanation": "按物品用途分类，苹果、香蕉和葡萄都是水果，只有运动鞋是衣物鞋帽。"
+      },
+      {
+        "id": "P02-T4",
+        "title": "迁移挑战：天空和陆地大分类",
+        "prompt": "下面四位小伙伴中，哪一位不能在天空中飞？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": [
+              "🐦",
+              "🦋",
+              "🐝",
+              "🐢"
+            ],
+            "groupBy": 4
+          }
+        },
+        "options": [
+          {
+            "id": "bird",
+            "label": "小鸟",
+            "emoji": "🐦",
+            "distractorPurpose": "会飞"
+          },
+          {
+            "id": "butterfly",
+            "label": "蝴蝶",
+            "emoji": "🦋",
+            "distractorPurpose": "会飞"
+          },
+          {
+            "id": "bee",
+            "label": "小蜜蜂",
+            "emoji": "🐝",
+            "distractorPurpose": "会飞"
+          },
+          {
+            "id": "turtle",
+            "label": "小乌龟",
+            "emoji": "🐢"
+          }
+        ],
+        "validAnswers": [
+          "turtle"
+        ],
+        "hint": "看看谁没有翅膀，只能在地上或水里慢慢走？",
+        "concreteTip": "小鸟、蝴蝶、蜜蜂都有翅膀会飞，小乌龟没有翅膀。",
+        "successMessage": "真棒！你会用“会不会飞”这个特点来分类啦！",
+        "explanation": "小鸟、蝴蝶和蜜蜂都能在天空飞翔，只有小乌龟不会飞。以后你还可以试着自己发明新的分类标准哦！"
+      }
+    ],
+    "reflectionPrompt": "如果让你把家里的玩具分成两堆，你会按什么标准来分（比如颜色、大小或玩法）？",
+    "stage": 1
+  },
+  {
+    "id": "P03",
+    "code": "P03",
+    "moduleId": "pattern",
+    "week": 2,
+    "order": 3,
+    "title": "修复错误的积木墙",
+    "subtitle": "发现规律被破坏并修复",
+    "story": "昨晚森林刮大风，把城堡花园的彩色积木墙吹乱了一块！请小建筑师找出放错颜色的那一块，把它换成正确的积木。",
+    "mascot": "🦉",
+    "learningGoal": "不仅能顺推规律，还能在完整序列中主动发现“哪里破坏了规律”并进行修复。",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_wall",
+      "name": "彩虹花园墙",
+      "emoji": "🧱"
+    },
+    "tasks": [
+      {
+        "id": "P03-T1",
+        "title": "修复黄绿交替砖墙",
+        "prompt": "这面墙原本是“黄、绿”轮流排的，有一块放错啦！请点出错误的那一块，再换上正确的颜色。",
+        "engine": "sort-order",
+        "difficulty": 1,
+        "mode": "fix-one",
+        "tokens": [
+          {
+            "id": "y",
+            "label": "黄砖",
+            "emoji": "🟨"
+          },
+          {
+            "id": "g",
+            "label": "绿砖",
+            "emoji": "🟩"
+          }
+        ],
+        "sequence": [
+          "y",
+          "g",
+          "y",
+          "y",
+          "y",
+          "g"
+        ],
+        "brokenIndex": 3,
+        "expectedReplacementIds": [
+          "g"
+        ],
+        "hint": "从左往右念一念：黄、绿、黄、黄、黄、绿……听出来哪一块怪怪的吗？",
+        "concreteTip": "第 4 块本应该是绿砖，却放成了黄砖！先点第 4 块，再点下面的绿砖替换它。",
+        "successMessage": "咔嗒！积木墙变得整整齐齐啦！",
+        "explanation": "按“黄、绿”交替排，第 4 块应该放绿砖，换好之后就是：黄、绿、黄、绿、黄、绿。"
+      },
+      {
+        "id": "P03-T2",
+        "title": "修复星星月亮围栏 (AAB)",
+        "prompt": "围栏规律是“⭐ ⭐ 🌙”重复出现，请找出坏掉的一块并修好它！",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "fix-one",
+        "tokens": [
+          {
+            "id": "star",
+            "label": "星星",
+            "emoji": "⭐"
+          },
+          {
+            "id": "moon",
+            "label": "月亮",
+            "emoji": "🌙"
+          }
+        ],
+        "sequence": [
+          "star",
+          "star",
+          "moon",
+          "star",
+          "moon",
+          "moon"
+        ],
+        "brokenIndex": 4,
+        "expectedReplacementIds": [
+          "star"
+        ],
+        "hint": "每 3 个分成一组看：第一组是“⭐ ⭐ 🌙”，第二组现在是“⭐ 🌙 🌙”，哪一块不对？",
+        "concreteTip": "第二组的中间那块（第 5 个）应该是星星 ⭐ 哦！",
+        "successMessage": "修得太准啦！星星月亮围栏又发光了！",
+        "explanation": "每组都是“2 颗星 + 1 个月亮”，第 5 个位置原本放错了月亮，换成星星就恢复规律啦。"
+      },
+      {
+        "id": "P03-T3",
+        "title": "修复三色花坛 (ABC)",
+        "prompt": "花园里的花按“🌷 🌻 🌸”一组重复种着，哪一朵种错了？帮小园丁换好吧！",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "fix-one",
+        "tokens": [
+          {
+            "id": "tulip",
+            "label": "郁金香",
+            "emoji": "🌷"
+          },
+          {
+            "id": "sun",
+            "label": "向日葵",
+            "emoji": "🌻"
+          },
+          {
+            "id": "sakura",
+            "label": "樱花",
+            "emoji": "🌸"
+          }
+        ],
+        "sequence": [
+          "tulip",
+          "sun",
+          "sakura",
+          "tulip",
+          "sun",
+          "tulip"
+        ],
+        "brokenIndex": 5,
+        "expectedReplacementIds": [
+          "sakura"
+        ],
+        "hint": "第一组是 🌷 🌻 🌸，看看第二组的最后一朵对不对？",
+        "concreteTip": "最后一朵应该是樱花 🌸！",
+        "successMessage": "花园又变漂亮啦！你真是个细心的小园丁！",
+        "explanation": "每三朵为一组：郁金香、向日葵、樱花。第 6 朵应该是樱花。"
+      },
+      {
+        "id": "P03-T4",
+        "title": "迁移挑战：修好小动物跳舞队",
+        "prompt": "森林舞会队列规律是“🐻 🐰 🦊”循环，可是有一只动物站错位置啦，请找出来并换回正确的小伙伴！",
+        "engine": "sort-order",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "fix-one",
+        "tokens": [
+          {
+            "id": "bear",
+            "label": "小熊",
+            "emoji": "🐻"
+          },
+          {
+            "id": "rabbit",
+            "label": "小兔",
+            "emoji": "🐰"
+          },
+          {
+            "id": "fox",
+            "label": "小狐狸",
+            "emoji": "🦊"
+          }
+        ],
+        "sequence": [
+          "bear",
+          "rabbit",
+          "fox",
+          "fox",
+          "rabbit",
+          "fox"
+        ],
+        "brokenIndex": 3,
+        "expectedReplacementIds": [
+          "bear"
+        ],
+        "hint": "第一组是 🐻 🐰 🦊，第二组应该从谁开始呢？",
+        "concreteTip": "第 4 个位置是第二组的开头，应该是小熊 🐻 站在这里！",
+        "successMessage": "太厉害了！不管换什么图案，你都能一眼找到破坏规律的地方！",
+        "explanation": "第二组开头（第 4 位）应该是小熊，放成了小狐狸，换回小熊就恢复 🐻🐰🦊 的循环啦。"
+      }
+    ],
+    "reflectionPrompt": "你是怎么一眼找出积木墙里放错的那一块的？把图案分成一组一组看是不是更容易？",
+    "stage": 1
+  },
+  {
+    "id": "P04",
+    "code": "P04",
+    "moduleId": "pattern",
+    "week": 2,
+    "order": 4,
+    "title": "数字台阶",
+    "subtitle": "简单递增与递减规律",
+    "story": "通往树屋的木头台阶越来越高，每一级都藏着数字越变越大（或越变越小）的秘密！我们一起来爬数字台阶吧。",
+    "mascot": "🦉",
+    "learningGoal": "从重复规律过渡到变化规律（每次 +1、每次 +2、每次 -1），结合图形高度理解增长。",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_treehouse",
+      "name": "森林树屋",
+      "emoji": "🌲"
+    },
+    "tasks": [
+      {
+        "id": "P04-T1",
+        "title": "越搭越高的积木楼梯 (+1)",
+        "prompt": "积木楼梯第一级 1 块，第二级 2 块，第三级 3 块，第四级 4 块……第五级应该有几块？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "compare-bars",
+          "data": {
+            "mode": "stairs",
+            "counts": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "showNextQuestion": true
+          }
+        },
+        "options": [
+          {
+            "id": "4",
+            "label": "4 块",
+            "distractorPurpose": "误以为不再增加"
+          },
+          {
+            "id": "5",
+            "label": "5 块"
+          },
+          {
+            "id": "6",
+            "label": "6 块",
+            "distractorPurpose": "多加了1块"
+          }
+        ],
+        "validAnswers": [
+          "5"
+        ],
+        "hint": "看看每一级都比前一级多长高了几块？",
+        "concreteTip": "1 → 2 → 3 → 4，每次多 1 块，4 再多 1 块就是 5 块！",
+        "successMessage": "爬上第五级啦！每次多 1 块就像小楼梯！",
+        "explanation": "每一级积木都比前一级多 1 块，所以 4 块后面是 5 块。"
+      },
+      {
+        "id": "P04-T2",
+        "title": "青蛙跳两格 (+2)",
+        "prompt": "小青蛙每次都跳过 1 片荷叶（每次加 2）：2、4、6、❓ 下一片荷叶上是几？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "number-line",
+          "data": {
+            "min": 1,
+            "max": 10,
+            "hops": [
+              2,
+              4,
+              6
+            ],
+            "hideTarget": true
+          }
+        },
+        "options": [
+          {
+            "id": "7",
+            "label": "7",
+            "distractorPurpose": "按+1规律作答"
+          },
+          {
+            "id": "8",
+            "label": "8"
+          },
+          {
+            "id": "9",
+            "label": "9",
+            "distractorPurpose": "多加了1"
+          }
+        ],
+        "validAnswers": [
+          "8"
+        ],
+        "hint": "从 2 到 4 多了 2，从 4 到 6 多了 2，那 6 再多 2 是多少？",
+        "concreteTip": "在数轴上从 6 往右跳 2 格：跳过 7，落在 8 上！",
+        "successMessage": "呱呱！小青蛙稳稳跳到了 8 号荷叶上！",
+        "explanation": "2、4、6、8 是每次加 2 的双数规律。"
+      },
+      {
+        "id": "P04-T3",
+        "title": "补全单数台阶 (+2)",
+        "prompt": "小兔跳着单数台阶：1、3、5、__、9，空着的台阶应该是几？",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "fill-blanks",
+        "tokens": [
+          {
+            "id": "n1",
+            "label": "1",
+            "emoji": "1️⃣"
+          },
+          {
+            "id": "n3",
+            "label": "3",
+            "emoji": "3️⃣"
+          },
+          {
+            "id": "n5",
+            "label": "5",
+            "emoji": "5️⃣"
+          },
+          {
+            "id": "n6",
+            "label": "6",
+            "emoji": "6️⃣"
+          },
+          {
+            "id": "n7",
+            "label": "7",
+            "emoji": "7️⃣"
+          },
+          {
+            "id": "n9",
+            "label": "9",
+            "emoji": "9️⃣"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "fixedTokenId": "n1"
+          },
+          {
+            "id": "s2",
+            "fixedTokenId": "n3"
+          },
+          {
+            "id": "s3",
+            "fixedTokenId": "n5"
+          },
+          {
+            "id": "s4",
+            "expectedTokenIds": [
+              "n7"
+            ]
+          },
+          {
+            "id": "s5",
+            "fixedTokenId": "n9"
+          }
+        ],
+        "hint": "看看 1 到 3 增加了几？3 到 5 增加了几？5 再增加同样多是多少？",
+        "concreteTip": "每次都多 2：5 加 2 等于 7，7 加 2 正好等于 9！",
+        "successMessage": "太棒了！你发现了单数台阶每次加 2 的秘密！",
+        "explanation": "1、3、5、7、9 每次增加 2，填 7 后，7 到 9 也刚好加 2。"
+      },
+      {
+        "id": "P04-T4",
+        "title": "迁移挑战：慢慢走下台阶 (-2)",
+        "prompt": "现在我们反过来下台阶！数字越来越小：10、8、6、4、❓ 最后一级是几？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "compare-bars",
+          "data": {
+            "mode": "stairs",
+            "counts": [
+              10,
+              8,
+              6,
+              4
+            ],
+            "showNextQuestion": true
+          }
+        },
+        "options": [
+          {
+            "id": "3",
+            "label": "3",
+            "distractorPurpose": "只减了1"
+          },
+          {
+            "id": "2",
+            "label": "2"
+          },
+          {
+            "id": "1",
+            "label": "1",
+            "distractorPurpose": "减了3"
+          }
+        ],
+        "validAnswers": [
+          "2"
+        ],
+        "hint": "10 变成 8 少了 2，8 变成 6 少了 2，4 再少 2 还剩几？",
+        "concreteTip": "伸出 4 根手指，弯下去 2 根，还剩 2 根！",
+        "successMessage": "哇！正着加 2、反着减 2 你全都会啦！",
+        "explanation": "规律也可以越来越小：10、8、6、4、2 每次减少 2。"
+      }
+    ],
+    "reflectionPrompt": "今天见到的数字台阶有的越变越大，有的越变越小，你是怎么发现每次变了多少的？",
+    "stage": 1
+  },
+  {
+    "id": "P05",
+    "code": "P05",
+    "moduleId": "pattern",
+    "week": 2,
+    "order": 5,
+    "title": "设计自己的密码",
+    "subtitle": "从答题者变成出题者",
+    "story": "欢迎来到规律森林秘密基地！今天轮到你当出题小老师啦！你来用彩色宝石摆出有规律的密码，让小猫头鹰来猜你的规律！",
+    "mascot": "🦉",
+    "learningGoal": "能够主动创造、表达并检验自己的规律，把被动的“找规律”升华为创造性的“编规律”。",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_owl_crown",
+      "name": "智慧猫头鹰徽章",
+      "emoji": "👑"
+    },
+    "tasks": [
+      {
+        "id": "P05-T1",
+        "title": "热身：补全树屋密码锁",
+        "prompt": "进入基地前，先补齐这道 AABB 密码：🔴 🔴 🟡 🟡 🔴 ❓ ❓",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "fill-blanks",
+        "tokens": [
+          {
+            "id": "r",
+            "label": "红宝石",
+            "emoji": "🔴"
+          },
+          {
+            "id": "y",
+            "label": "黄宝石",
+            "emoji": "🟡"
+          },
+          {
+            "id": "b",
+            "label": "蓝宝石",
+            "emoji": "🔵"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "fixedTokenId": "r"
+          },
+          {
+            "id": "s2",
+            "fixedTokenId": "r"
+          },
+          {
+            "id": "s3",
+            "fixedTokenId": "y"
+          },
+          {
+            "id": "s4",
+            "fixedTokenId": "y"
+          },
+          {
+            "id": "s5",
+            "fixedTokenId": "r"
+          },
+          {
+            "id": "s6",
+            "expectedTokenIds": [
+              "r"
+            ]
+          },
+          {
+            "id": "s7",
+            "expectedTokenIds": [
+              "y"
+            ]
+          }
+        ],
+        "hint": "两个红、两个黄轮流出现！第 5 个是红，后面还要一个红，然后再接黄。",
+        "concreteTip": "🔴🔴 🟡🟡 | 🔴🔴 🟡",
+        "successMessage": "秘密基地的大门打开啦！",
+        "explanation": "密码规律是“2 个红、2 个黄”，所以第 6 个是红宝石，第 7 个是黄宝石。"
+      },
+      {
+        "id": "P05-T2",
+        "title": "由你出题：设计一个简单规律让小猫头鹰猜！",
+        "prompt": "请点下面的宝石，至少摆出 6 颗有规律的宝石，然后点“让小猫头鹰猜规律”！",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "create-pattern",
+        "minPatternLength": 6,
+        "tokens": [
+          {
+            "id": "🔴",
+            "label": "红",
+            "emoji": "🔴"
+          },
+          {
+            "id": "🔵",
+            "label": "蓝",
+            "emoji": "🔵"
+          },
+          {
+            "id": "🟡",
+            "label": "黄",
+            "emoji": "🟡"
+          },
+          {
+            "id": "🟢",
+            "label": "绿",
+            "emoji": "🟢"
+          }
+        ],
+        "hint": "可以先试着把“🔴 🔵”重复摆 3 次，或者“🔴 🔴 🟡”重复摆 2 次，看看小猫头鹰猜得对不对！",
+        "concreteTip": "想好一小段（比如 2 个或 3 个），再重复摆一遍就能形成规律！",
+        "successMessage": "太有意思了！你已经能自己设计数学规律啦！",
+        "explanation": "当你自己编出规律并讲给别人听时，你就真正掌握了规律的秘密！"
+      },
+      {
+        "id": "P05-T3",
+        "title": "迁移挑战：设计超级密码考考小猫头鹰",
+        "prompt": "这次换成形状积木！至少摆出 6 块形状密码（可以试试 3 个一组、照镜子对称、或越来越长的规律），看看能不能考住小猫头鹰！",
+        "engine": "sort-order",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "create-pattern",
+        "minPatternLength": 6,
+        "tokens": [
+          {
+            "id": "🔺",
+            "label": "三角",
+            "emoji": "🔺"
+          },
+          {
+            "id": "🟦",
+            "label": "方块",
+            "emoji": "🟦"
+          },
+          {
+            "id": "⭐",
+            "label": "星星",
+            "emoji": "⭐"
+          },
+          {
+            "id": "🌙",
+            "label": "月亮",
+            "emoji": "🌙"
+          }
+        ],
+        "hint": "试试“🔺 🟦 ⭐ 🔺 🟦 ⭐”，或者试试“🔺 🟦 🔺 🟦 🟦 🔺”！",
+        "concreteTip": "不管小猫头鹰有没有猜中，只要你能说出自己的规则，你就成功啦！",
+        "successMessage": "小小规律大师诞生啦！快把你的密码讲给爸爸妈妈听吧！",
+        "explanation": "创造规律没有唯一答案，能清晰说出“我是怎么排的”，就是最棒的数学表达。"
+      }
+    ],
+    "reflectionPrompt": "快当小老师给爸爸妈妈讲讲：你刚才设计的密码是按什么规则排的？接下来应该放什么？",
+    "stage": 1
+  }
+]

@@ -1,0 +1,1650 @@
+[
+  {
+    "id": "S05",
+    "code": "S05",
+    "moduleId": "space",
+    "stage": 2,
+    "week": 8,
+    "order": 1,
+    "title": "旋转七巧板",
+    "subtitle": "旋转方向与空间拼接",
+    "story": "空间迷宫里的积木被风吹歪了方向！这次拼图前要先点「↻ 转一下」把积木转正，再放进虚线轮廓里哦！",
+    "mascot": "🐰",
+    "learningGoal": "体验平面图形顺时针 90° 旋转后的姿态变化，真正运用空间旋转思维完成图形拼接。",
+    "reflectionPrompt": "一个尖角朝下的三角形，顺时针转一下（90°）尖角会朝向哪边？再转一下呢？",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_windmill",
+      "name": "旋转七巧风车",
+      "emoji": "🎐"
+    },
+    "tasks": [
+      {
+        "id": "S05-T1",
+        "title": "转一转，拼好歪掉的小房子",
+        "prompt": "屋顶三角形被风吹倒啦！先选中红三角屋顶，点「↻ 转一下」把它转正（尖角朝上），再拼出小房子！",
+        "engine": "shape-puzzle",
+        "difficulty": 1,
+        "mode": "compose",
+        "boardWidth": 320,
+        "boardHeight": 260,
+        "pieces": [
+          {
+            "id": "p_roof",
+            "shape": "triangle-up",
+            "color": "#ef6f6c",
+            "label": "红三角屋顶",
+            "rotatable": true,
+            "initialRotation": 90
+          },
+          {
+            "id": "p_wall",
+            "shape": "square",
+            "color": "#ffd166",
+            "label": "黄方块墙体"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s_roof",
+            "x": 90,
+            "y": 24,
+            "w": 140,
+            "h": 90,
+            "acceptsShapes": [
+              "triangle-up"
+            ],
+            "acceptedRotations": [
+              0
+            ],
+            "hintLabel": "尖角朝上屋顶"
+          },
+          {
+            "id": "s_wall",
+            "x": 100,
+            "y": 116,
+            "w": 120,
+            "h": 116,
+            "acceptsShapes": [
+              "square"
+            ],
+            "hintLabel": "墙体"
+          }
+        ],
+        "hint": "点选中红三角后，连续点「↻ 转一下」直到尖角正对着上面（0°），再点屋顶虚线框！",
+        "concreteTip": "从 90° 转 3 下：90° → 180° → 270° → 0°（尖角朝上）！",
+        "successMessage": "咔嗒！你会用旋转按钮把图形转正再拼图啦！",
+        "explanation": "图形旋转 90° 会改变朝向，转到和轮廓完全一致的方向就能严丝合缝拼进去。"
+      },
+      {
+        "id": "S05-T2",
+        "title": "旋转拼出游动的小金鱼",
+        "prompt": "把两个转歪了方向的三角形旋转好，拼成一条向右游的小金鱼（尖头朝右、鱼尾在左）！",
+        "engine": "shape-puzzle",
+        "difficulty": 2,
+        "mode": "compose",
+        "boardWidth": 340,
+        "boardHeight": 240,
+        "pieces": [
+          {
+            "id": "tail",
+            "shape": "triangle-up",
+            "color": "#f3a655",
+            "label": "橙色鱼尾",
+            "rotatable": true,
+            "initialRotation": 0
+          },
+          {
+            "id": "body",
+            "shape": "square",
+            "color": "#557fe0",
+            "label": "蓝色鱼身"
+          },
+          {
+            "id": "head",
+            "shape": "triangle-up",
+            "color": "#5dbd8a",
+            "label": "绿色鱼头",
+            "rotatable": true,
+            "initialRotation": 180
+          }
+        ],
+        "slots": [
+          {
+            "id": "s_tail",
+            "x": 38,
+            "y": 78,
+            "w": 84,
+            "h": 84,
+            "acceptsShapes": [
+              "triangle-up"
+            ],
+            "acceptedRotations": [
+              90
+            ],
+            "hintLabel": "鱼尾(尖朝右)"
+          },
+          {
+            "id": "s_body",
+            "x": 126,
+            "y": 78,
+            "w": 84,
+            "h": 84,
+            "acceptsShapes": [
+              "square"
+            ],
+            "hintLabel": "鱼身"
+          },
+          {
+            "id": "s_head",
+            "x": 214,
+            "y": 78,
+            "w": 84,
+            "h": 84,
+            "acceptsShapes": [
+              "triangle-up"
+            ],
+            "acceptedRotations": [
+              90
+            ],
+            "hintLabel": "鱼头(尖朝右)"
+          }
+        ],
+        "hint": "鱼尾和鱼头的尖角都指向右边（90°）！转好方向再放进虚线框哦！",
+        "concreteTip": "把两个三角形都旋转到 90°（尖角朝右），正方形放中间。",
+        "successMessage": "咕噜咕噜！小金鱼摆着尾巴游走啦！",
+        "explanation": "原本尖角朝上或朝下的三角形，旋转到 90° 尖角就朝向右方，拼成了灵动的小金鱼。"
+      },
+      {
+        "id": "S05-T3",
+        "title": "迁移挑战：旋转拼出四叶小风车",
+        "prompt": "用 3 块旋转三角形（分别朝上 0°、朝右 90°、朝下 180°）拼出旋转小风车！",
+        "engine": "shape-puzzle",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "compose",
+        "boardWidth": 320,
+        "boardHeight": 270,
+        "pieces": [
+          {
+            "id": "w1",
+            "shape": "triangle-up",
+            "color": "#ef6f6c",
+            "label": "红叶片",
+            "rotatable": true,
+            "initialRotation": 270
+          },
+          {
+            "id": "w2",
+            "shape": "triangle-up",
+            "color": "#557fe0",
+            "label": "蓝叶片",
+            "rotatable": true,
+            "initialRotation": 0
+          },
+          {
+            "id": "w3",
+            "shape": "triangle-up",
+            "color": "#5dbd8a",
+            "label": "绿叶片",
+            "rotatable": true,
+            "initialRotation": 90
+          }
+        ],
+        "slots": [
+          {
+            "id": "sw1",
+            "x": 120,
+            "y": 24,
+            "w": 80,
+            "h": 80,
+            "acceptsShapes": [
+              "triangle-up"
+            ],
+            "acceptedRotations": [
+              0
+            ],
+            "hintLabel": "朝上(0°)"
+          },
+          {
+            "id": "sw2",
+            "x": 200,
+            "y": 95,
+            "w": 80,
+            "h": 80,
+            "acceptsShapes": [
+              "triangle-up"
+            ],
+            "acceptedRotations": [
+              90
+            ],
+            "hintLabel": "朝右(90°)"
+          },
+          {
+            "id": "sw3",
+            "x": 120,
+            "y": 168,
+            "w": 80,
+            "h": 80,
+            "acceptsShapes": [
+              "triangle-up"
+            ],
+            "acceptedRotations": [
+              180
+            ],
+            "hintLabel": "朝下(180°)"
+          }
+        ],
+        "hint": "每块叶片只需顺时针点 1 次「↻ 转一下」，就能对准对应的方向！",
+        "concreteTip": "上方要 0°、右方要 90°、下方要 180°。",
+        "successMessage": "呼呼呼——旋转小风车转起来啦！你的空间旋转感太强了！",
+        "explanation": "同一个三角形分别旋转 0°、90°、180°，就能组成旋转对称的风车。"
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "code": "S06",
+    "moduleId": "space",
+    "stage": 2,
+    "week": 8,
+    "order": 2,
+    "title": "藏起来的小方块",
+    "subtitle": "立体积木堆叠计数",
+    "story": "小兔子搭了几座立体积木塔！注意看哦，第二层积木不可能浮在空中，下面一定藏着一块支撑它的小方块，千万别漏数它！",
+    "mascot": "🐰",
+    "learningGoal": "建立三维立体空间意识，学会分层（第一层 + 第二层）数立体方块，不漏掉被遮挡的底层支撑块。",
+    "reflectionPrompt": "数立体小方块时，为什么要一层一层数，特别注意上面那块下面藏着的方块？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_cube3d",
+      "name": "立体魔方塔",
+      "emoji": "🧊"
+    },
+    "tasks": [
+      {
+        "id": "S06-T1",
+        "title": "数一数小台阶有几块方块",
+        "prompt": "看这座小积木台阶：最底层有 3 块，上面还叠着 1 块。一共用了几块小方块？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "cube-stack",
+          "data": {
+            "cubes": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "3",
+            "label": "3 块",
+            "distractorPurpose": "漏数了被第二层压住的底层支撑块"
+          },
+          {
+            "id": "4",
+            "label": "4 块"
+          },
+          {
+            "id": "5",
+            "label": "5 块",
+            "distractorPurpose": "重复数了顶层块"
+          }
+        ],
+        "validAnswers": [
+          "4"
+        ],
+        "hint": "上面那 1 块不会飞哦，它正下面藏着 1 块！所以底层有 3 块，顶层有 1 块。",
+        "concreteTip": "底层 3 块 + 顶层 1 块 = 4 块！",
+        "successMessage": "太棒了！你一眼就想到下面藏着一块支撑块！",
+        "explanation": "底层 3 块（含被压住的角落 1 块）+ 顶层 1 块 = 4 块。"
+      },
+      {
+        "id": "S06-T2",
+        "title": "两层小楼梯一共几块？",
+        "prompt": "这座两层楼梯：底层是 2×2 铺满（4 块），第二层后排叠了 2 块。一共几块小方块？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "cube-stack",
+          "data": {
+            "cubes": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "4",
+            "label": "4 块",
+            "distractorPurpose": "漏数了被遮挡的2块底层方块"
+          },
+          {
+            "id": "5",
+            "label": "5 块",
+            "distractorPurpose": "漏数了1块隐藏方块"
+          },
+          {
+            "id": "6",
+            "label": "6 块"
+          }
+        ],
+        "validAnswers": [
+          "6"
+        ],
+        "hint": "先数顶层看得见的 2 块；那它俩正下面各垫着 1 块，加上前面露出的 2 块，底层是 4 块！",
+        "concreteTip": "分层加最清楚：第一层 4 块 + 第二层 2 块 = 6 块。",
+        "successMessage": "分层数得太准啦！4 + 2 = 6 块！",
+        "explanation": "底层 4 块 + 顶层 2 块 = 6 块，藏在后面的 2 块一个都没漏掉。"
+      },
+      {
+        "id": "S06-T3",
+        "title": "迁移挑战：三层小金字塔一共几块？",
+        "prompt": "最高塔来啦！第一层 4 块，第二层 2 块，第三层最上面还有 1 块。一共用了几块小方块？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "cube-stack",
+          "data": {
+            "cubes": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "5",
+            "label": "5 块",
+            "distractorPurpose": "只数了表面看得见的块"
+          },
+          {
+            "id": "7",
+            "label": "7 块"
+          },
+          {
+            "id": "8",
+            "label": "8 块",
+            "distractorPurpose": "多算了1块"
+          }
+        ],
+        "validAnswers": [
+          "7"
+        ],
+        "hint": "把三层加起来：第一层 4 块 + 第二层 2 块 + 第三层 1 块！",
+        "concreteTip": "4 + 2 = 6，6 + 1 = 7 块！",
+        "successMessage": "你的脑子里好像装了透视小相机，藏起来的方块全都被你算出来了！",
+        "explanation": "从下往上逐层相加：4 + 2 + 1 = 7 块。"
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "code": "S07",
+    "moduleId": "space",
+    "stage": 2,
+    "week": 8,
+    "order": 3,
+    "title": "小相机拍积木",
+    "subtitle": "正面与上面的不同视角",
+    "story": "小兔拿着照相机给积木拍照！蹲在前面平着拍，和飞到正上方往下拍，同一个积木拍出来的照片竟然完全不一样！",
+    "mascot": "🐰",
+    "learningGoal": "初步建立立体物体的多视角观察能力（俯视图 vs 正视图），体会视角变化带来投影变化。",
+    "reflectionPrompt": "如果把一个圆圆的易拉罐放在桌上，从正上方往下看是什么形状？从正面平着看呢？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_camera",
+      "name": "视角小相机",
+      "emoji": "📷"
+    },
+    "tasks": [
+      {
+        "id": "S07-T1",
+        "title": "从正上方往下看积木条",
+        "prompt": "地上平放着 3 块排成一排的小方块（一字长条）。如果小鸟飞到**正上方**往下拍，会看到几块连在一起？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "cube-stack",
+          "data": {
+            "cubes": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "1",
+            "label": "1 个小正方形",
+            "distractorPurpose": "混淆叠高与平放"
+          },
+          {
+            "id": "3_row",
+            "label": "3 个排成一排的正方形"
+          },
+          {
+            "id": "circle",
+            "label": "1 个大圆形",
+            "distractorPurpose": "形状错误"
+          }
+        ],
+        "validAnswers": [
+          "3_row"
+        ],
+        "hint": "它们是平铺在地上的 3 块，从正上方往下看，3 块的顶面都能看到！",
+        "concreteTip": "数一数图中朝上的浅黄色顶面，正好有 3 块连成一排！",
+        "successMessage": "小鸟拍得太清楚啦！正是 3 个连成一排的正方形！",
+        "explanation": "3 块平铺的方块从正上方俯视能看到 3 个连成一排的正方形顶面。"
+      },
+      {
+        "id": "S07-T2",
+        "title": "叠起来的 3 块，从正上方看呢？",
+        "prompt": "这次把 3 块方块**垂直叠成一根柱子**！小鸟从正上方往下拍，只能看到几个正方形？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "cube-stack",
+          "data": {
+            "cubes": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "1",
+            "label": "只看到 1 个正方形"
+          },
+          {
+            "id": "2",
+            "label": "看到 2 个正方形",
+            "distractorPurpose": "忽略正上方完全遮挡"
+          },
+          {
+            "id": "3",
+            "label": "看到 3 个正方形",
+            "distractorPurpose": "混淆正面看与上面看"
+          }
+        ],
+        "validAnswers": [
+          "1"
+        ],
+        "hint": "最上面那 1 块把下面 2 块全挡住啦！从正上方往下看只能看到顶上的 1 个面！",
+        "concreteTip": "图中朝上的浅黄色顶面是不是只有 1 块？",
+        "successMessage": "观察太敏锐啦！从正上方看只能看到最顶上的 1 个正方形！",
+        "explanation": "垂直对齐叠放时，顶层方块完全遮挡下层，俯视只能看到 1 个正方形。"
+      },
+      {
+        "id": "S07-T3",
+        "title": "迁移挑战：生活里的圆柱体视角",
+        "prompt": "桌上竖放着一个圆圆的笔筒（圆柱体）。从**正上方**往下看它的杯口，看到的是什么形状？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "shapes-gallery",
+          "data": {
+            "shapes": [
+              "circle",
+              "rectangle",
+              "triangle"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "circle",
+            "label": "圆形",
+            "emoji": "⚪"
+          },
+          {
+            "id": "rectangle",
+            "label": "长方形",
+            "emoji": "🟩",
+            "distractorPurpose": "这是从侧面平视看到的轮廓"
+          },
+          {
+            "id": "triangle",
+            "label": "三角形",
+            "emoji": "🔺",
+            "distractorPurpose": "圆柱无三角形投影"
+          }
+        ],
+        "validAnswers": [
+          "circle"
+        ],
+        "hint": "想一想家里喝水的水杯，眼睛凑到杯子正上方往下看，杯口是什么形状？",
+        "concreteTip": "杯口是圆圆的，所以从正上方看是圆形！（从侧面平看才是长方形）",
+        "successMessage": "太棒了！你会把空间视角用到生活中的水杯和笔筒上啦！",
+        "explanation": "竖放的圆柱体，正上方俯视是圆形，正面平视是长方形。"
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "code": "S08",
+    "moduleId": "space",
+    "stage": 2,
+    "week": 8,
+    "order": 4,
+    "title": "魔法折纸展开",
+    "subtitle": "对折、对称与展开预测",
+    "story": "小兔把彩纸对折后，在纸上打孔或画一半图案！不用真的打开纸，你能用脑子里的对称小魔镜，猜出展开后是什么样子吗？",
+    "mascot": "🐰",
+    "learningGoal": "在脑中完成“对折 → 变化 → 展开”的心理折叠模拟，深化轴对称空间想象。",
+    "reflectionPrompt": "把一张纸对折后在折痕旁边剪出半颗爱心，展开后为什么会变成一整颗完整的爱心？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_origami",
+      "name": "魔法对称纸鹤",
+      "emoji": "🦢"
+    },
+    "tasks": [
+      {
+        "id": "S08-T1",
+        "title": "对折打 1 个孔，展开有几个孔？",
+        "prompt": "把一张正方形纸对折 1 次（变成两层），用打孔机在纸中间打 **1 个洞**（不碰折痕）。把纸展开后，一共有几个洞？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "正方形纸对折 1 次 → 叠成 2 层",
+              "穿过两层打 1 个洞",
+              "把纸打开铺平 → 有几个洞？"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "1",
+            "label": "1 个洞",
+            "distractorPurpose": "忘记对折有两层"
+          },
+          {
+            "id": "2",
+            "label": "2 个洞"
+          },
+          {
+            "id": "4",
+            "label": "4 个洞",
+            "distractorPurpose": "误以为对折了两次"
+          }
+        ],
+        "validAnswers": [
+          "2"
+        ],
+        "hint": "对折一次有两层纸叠在一起，打下去的时候把两层都打穿啦！",
+        "concreteTip": "左边一层 1 个洞，右边一层 1 个洞，展开一共 2 个对称的洞！",
+        "successMessage": "没错！两层纸同时打穿，展开正好 2 个对称的洞！",
+        "explanation": "对折 1 次有 2 层，打 1 个洞会穿透 2 层，展开后得到 2 个左右对称的洞。"
+      },
+      {
+        "id": "S08-T2",
+        "title": "在折痕上剪半颗爱心",
+        "prompt": "把彩纸对折，紧挨着**折痕线**剪出半颗爱心的形状。把纸轻轻展开后，会变成什么？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "彩纸沿中线对折",
+              "紧贴折痕剪出左半边 ❤️",
+              "把纸展开铺平！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "one_heart",
+            "label": "1 颗完整的爱心 ❤️"
+          },
+          {
+            "id": "two_hearts",
+            "label": "2 颗分开的爱心 ❤️ ❤️",
+            "distractorPurpose": "紧挨着折痕剪会连在一起，不会分开"
+          },
+          {
+            "id": "square",
+            "label": "1 个正方形 🟨",
+            "distractorPurpose": "形状不符"
+          }
+        ],
+        "validAnswers": [
+          "one_heart"
+        ],
+        "hint": "因为是紧挨着折痕剪的，左右两半在中间是连在一起的哦！",
+        "concreteTip": "左半颗爱心 + 右半颗爱心连在折痕上 = 1 颗完整的爱心！",
+        "successMessage": "哇！剪纸小魔术就是对称的大魔法！",
+        "explanation": "紧贴折痕剪出半个图形，展开后两半在中线处相连，形成 1 个完整的对称图形。"
+      },
+      {
+        "id": "S08-T3",
+        "title": "迁移挑战：展开对称魔法纸花",
+        "prompt": "左边是折纸展开后左半边的彩格图案，请用对称魔法把右半边完全展开涂出来！",
+        "engine": "shape-puzzle",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "mirror-symmetry",
+        "gridRows": 4,
+        "gridCols": 3,
+        "palette": [
+          "#ef6f6c",
+          "#4ea8de"
+        ],
+        "leftPattern": [
+          {
+            "r": 0,
+            "c": 2,
+            "color": "#ef6f6c"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "color": "#ef6f6c"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "color": "#4ea8de"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "color": "#ef6f6c"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "color": "#4ea8de"
+          },
+          {
+            "r": 3,
+            "c": 2,
+            "color": "#ef6f6c"
+          }
+        ],
+        "hint": "先选好红色或蓝色画笔，一行一行照着中间镜子线数格数涂出来！",
+        "concreteTip": "第 1 行和第 4 行都是紧贴镜子线的红色格哦。",
+        "successMessage": "魔法折纸完美展开啦！你的对称空间感太棒了！",
+        "explanation": "每行到中线距离相等、颜色相同，展开后形成漂亮的对称纸花。"
+      }
+    ]
+  },
+  {
+    "id": "X02",
+    "code": "X02",
+    "moduleId": "space",
+    "stage": 2,
+    "week": 8,
+    "order": 5,
+    "title": "神秘群岛综合挑战",
+    "subtitle": "第二阶段五大思维大融合",
+    "story": "小小思维家，第二阶段的五座岛屿你都探险过啦！现在一起出发，用凑十法、二维矩阵、逻辑排除、旋转拼图和立体计数闯过神秘群岛吧！",
+    "mascot": "🐰",
+    "learningGoal": "综合迁移第二阶段的 20 以内凑十、二维方阵、逆向推理、旋转拼接与立体方块计数。",
+    "reflectionPrompt": "第二阶段这五关里，哪一关让你最有成就感？下次还想挑战更难的第三阶段吗？",
+    "estimatedMinutes": 15,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_archipelago",
+      "name": "神秘群岛勋章",
+      "emoji": "🏅"
+    },
+    "tasks": [
+      {
+        "id": "X02-T1",
+        "title": "第一关（凑十开岛门）：9 + 6 = ?",
+        "prompt": "石门上亮起十格阵密码：9 颗红点加 6 颗蓝点，一共是多少颗？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "ten-frame",
+          "data": {
+            "first": 9,
+            "second": 6,
+            "frames": 2
+          }
+        },
+        "options": [
+          {
+            "id": "14",
+            "label": "14",
+            "distractorPurpose": "少算1"
+          },
+          {
+            "id": "15",
+            "label": "15"
+          },
+          {
+            "id": "16",
+            "label": "16",
+            "distractorPurpose": "多算1"
+          }
+        ],
+        "validAnswers": [
+          "15"
+        ],
+        "hint": "借 1 颗蓝点给 9 凑满 10，右边还剩 5 颗！",
+        "concreteTip": "10 + 5 = 15！",
+        "successMessage": "石门轰隆打开啦！",
+        "explanation": "9 + 1 = 10，10 + 5 = 15。"
+      },
+      {
+        "id": "X02-T2",
+        "title": "第二关（立体方块桥）：一共几块？",
+        "prompt": "数一数桥头的立体积木堆：第一层 3 块，第二层 2 块，一共几块小方块？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "cube-stack",
+          "data": {
+            "cubes": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "4",
+            "label": "4 块",
+            "distractorPurpose": "漏数1块底层支撑块"
+          },
+          {
+            "id": "5",
+            "label": "5 块"
+          },
+          {
+            "id": "6",
+            "label": "6 块",
+            "distractorPurpose": "多算1块"
+          }
+        ],
+        "validAnswers": [
+          "5"
+        ],
+        "hint": "第二层 2 块下面各压着 1 块，加上前面 1 块，第一层是 3 块！",
+        "concreteTip": "3 + 2 = 5 块！",
+        "successMessage": "透视眼太准啦！一共 5 块！",
+        "explanation": "第一层 3 块 + 第二层 2 块 = 5 块。"
+      },
+      {
+        "id": "X02-T3",
+        "title": "第三关（逻辑逆推）：宝箱原来有几颗宝石？",
+        "prompt": "神秘宝箱刚才被拿走了 4 颗宝石，现在里面还剩 7 颗。原来宝箱里有几颗宝石？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "原来 ? 颗 → 拿走 4 颗 → 现在剩 7 颗"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "3",
+            "label": "3 颗",
+            "distractorPurpose": "误用7-4=3"
+          },
+          {
+            "id": "11",
+            "label": "11 颗"
+          },
+          {
+            "id": "12",
+            "label": "12 颗",
+            "distractorPurpose": "加法多算1"
+          }
+        ],
+        "validAnswers": [
+          "11"
+        ],
+        "hint": "时光倒流！把拿走的 4 颗放回剩下的 7 颗里：7 + 4 = ?",
+        "concreteTip": "7 + 3 = 10，再加 1 就是 11 颗！",
+        "successMessage": "逆向还原 + 凑十法，一箭双雕！",
+        "explanation": "倒推：7 + 4 = 11 颗。"
+      },
+      {
+        "id": "X02-T4",
+        "title": "第四关（迁移融合）：旋转拼出灯塔信号箭头",
+        "prompt": "把转歪了的三角形旋转到朝上（0°），配上方块塔身，点亮神秘群岛灯塔！",
+        "engine": "shape-puzzle",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "compose",
+        "boardWidth": 320,
+        "boardHeight": 260,
+        "pieces": [
+          {
+            "id": "top",
+            "shape": "triangle-up",
+            "color": "#ffd166",
+            "label": "灯塔金顶",
+            "rotatable": true,
+            "initialRotation": 180
+          },
+          {
+            "id": "tower",
+            "shape": "rectangle",
+            "color": "#557fe0",
+            "label": "蓝色塔身"
+          }
+        ],
+        "slots": [
+          {
+            "id": "st1",
+            "x": 110,
+            "y": 24,
+            "w": 100,
+            "h": 76,
+            "acceptsShapes": [
+              "triangle-up"
+            ],
+            "acceptedRotations": [
+              0
+            ],
+            "hintLabel": "尖顶朝上(0°)"
+          },
+          {
+            "id": "st2",
+            "x": 124,
+            "y": 102,
+            "w": 72,
+            "h": 132,
+            "acceptsShapes": [
+              "rectangle"
+            ],
+            "hintLabel": "塔身"
+          }
+        ],
+        "hint": "选中金顶后点 2 下「↻ 转一下」（180° → 270° → 0°），再放到上方虚线框！",
+        "concreteTip": "金顶朝上 0°，蓝色长方形当塔身！",
+        "successMessage": "灯塔亮起来啦！第二阶段全部大冒险胜利通关！",
+        "explanation": "将三角形旋转 180° 回到正上方 0°，与长方形塔身组成灯塔。"
+      }
+    ]
+  },
+  {
+    "id": "W05",
+    "code": "W05",
+    "moduleId": "life",
+    "stage": 2,
+    "week": 5,
+    "order": 6,
+    "title": "半点钟面与经过了多久",
+    "subtitle": "认识半点与简单时间间隔",
+    "story": "嘀嗒嘀嗒！小熊猫今天要看半点闹钟，还要算算从出发到回家一共玩了几个小时，快来帮它看看表盘吧！",
+    "mascot": "🐼",
+    "learningGoal": "认识半点钟面（分针指 6，时针走在两数字正中间），并能在钟面/时间线上计算经过的整小时数。",
+    "reflectionPrompt": "8 点半的时候，为什么短短的时针不在 8 上，也不在 9 上，而是在 8 和 9 的正中间？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_watch",
+      "name": "森林小手表",
+      "emoji": "⌚"
+    },
+    "tasks": [
+      {
+        "id": "W05-T1",
+        "title": "看钟面认 8 点半",
+        "prompt": "长长的分针指着最下面的 6，短短的时针刚走过 8（在 8 和 9 中间）。现在是几点？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clock",
+          "data": {
+            "hour": 8,
+            "minute": 30
+          }
+        },
+        "options": [
+          {
+            "id": "8_00",
+            "label": "8 点整",
+            "distractorPurpose": "忽略分针指向6"
+          },
+          {
+            "id": "8_30",
+            "label": "8 点半 (8:30)"
+          },
+          {
+            "id": "9_30",
+            "label": "9 点半 (9:30)",
+            "distractorPurpose": "时针还没走到9"
+          }
+        ],
+        "validAnswers": [
+          "8_30"
+        ],
+        "hint": "分针指着 6 就是“半点”！时针刚走过 8、还没到 9，所以是 8 点半！",
+        "concreteTip": "短针在 8 和 9 之间看较小的那个数 8，长针指 6 就是半，合起来是 8 点半。",
+        "successMessage": "太准啦！分针指 6、时针刚过 8 就是 8 点半！",
+        "explanation": "分针指向 6 表示 30 分（半点），时针走过 8 在 8 与 9 中间，是 8 点半。"
+      },
+      {
+        "id": "W05-T2",
+        "title": "再认一个半点：3 点半",
+        "prompt": "下午点心时间到！看看这个钟面，现在是几点？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clock",
+          "data": {
+            "hour": 3,
+            "minute": 30
+          }
+        },
+        "options": [
+          {
+            "id": "3_30",
+            "label": "3 点半 (3:30)"
+          },
+          {
+            "id": "4_30",
+            "label": "4 点半 (4:30)",
+            "distractorPurpose": "时针未到4"
+          },
+          {
+            "id": "6_15",
+            "label": "6 点多",
+            "distractorPurpose": "混淆时针和分针"
+          }
+        ],
+        "validAnswers": [
+          "3_30"
+        ],
+        "hint": "先看长针指着 6 是半点，再看短针在 3 和 4 之间（刚过 3）！",
+        "concreteTip": "刚走过 3 还没到 4，所以是 3 点半！",
+        "successMessage": "答对啦！3 点半吃香甜小蛋糕！",
+        "explanation": "分针指 6、时针在 3 和 4 中间，现在是 3 点半。"
+      },
+      {
+        "id": "W05-T3",
+        "title": "迁移挑战：公园玩了几个小时？",
+        "prompt": "小熊猫上午 **9 点**到公园，上午 **11 点**回家。它在公园一共玩了几个小时？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "number-line",
+          "data": {
+            "min": 8,
+            "max": 12,
+            "highlight": 9,
+            "jumpFrom": 9,
+            "jumpSteps": 2
+          }
+        },
+        "options": [
+          {
+            "id": "1",
+            "label": "1 小时",
+            "distractorPurpose": "少算1小时"
+          },
+          {
+            "id": "2",
+            "label": "2 小时"
+          },
+          {
+            "id": "3",
+            "label": "3 小时",
+            "distractorPurpose": "把9点、10点、11点三个时刻当成了3小时"
+          }
+        ],
+        "validAnswers": [
+          "2"
+        ],
+        "hint": "从 9 点往后数经过了几格：9 点到 10 点是 1 小时，10 点到 11 点是第 2 小时！",
+        "concreteTip": "11 - 9 = 2 小时！看数轴上正好跳了 2 段弧线！",
+        "successMessage": "你会算经过了多久啦！正好玩了 2 小时！",
+        "explanation": "从 9:00 到 10:00 是 1 小时，到 11:00 共经过 2 小时（11 - 9 = 2）。"
+      }
+    ]
+  },
+  {
+    "id": "W06",
+    "code": "W06",
+    "moduleId": "life",
+    "stage": 2,
+    "week": 6,
+    "order": 6,
+    "title": "20元森林大超市",
+    "subtitle": "20以内预算组合与找零",
+    "story": "森林大超市大促销！小熊猫带了 20 元逛超市，既要算清楚买两样一共多少钱，还要检查收银员找回来的钱对不对哦！",
+    "mascot": "🐼",
+    "learningGoal": "将 20 以内进位加法、退位减法迁移到真实购物与找零场景中，体验预算多解方案。",
+    "reflectionPrompt": "拿 20 元买 12 元的积木，你是怎么算出要找回 8 元的？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_bag",
+      "name": "大超市购物袋",
+      "emoji": "🛍️"
+    },
+    "tasks": [
+      {
+        "id": "W06-T1",
+        "title": "买书包和绘本一共多少钱？",
+        "prompt": "小风筝 8 元，图画书 7 元。买这两样一共要付几元？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "coin-shop",
+          "data": {
+            "items": [
+              {
+                "emoji": "🪁",
+                "name": "小风筝",
+                "price": 8
+              },
+              {
+                "emoji": "📘",
+                "name": "图画书",
+                "price": 7
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "14",
+            "label": "14 元",
+            "distractorPurpose": "少算1元"
+          },
+          {
+            "id": "15",
+            "label": "15 元"
+          },
+          {
+            "id": "16",
+            "label": "16 元",
+            "distractorPurpose": "多算1元"
+          }
+        ],
+        "validAnswers": [
+          "15"
+        ],
+        "hint": "用凑十法算 8 + 7：从 7 借 2 给 8 凑成 10，还剩 5！",
+        "concreteTip": "8 + 2 = 10，10 + 5 = 15 元！",
+        "successMessage": "收银小高手！8 + 7 刚好是 15 元！",
+        "explanation": "8 元加 7 元等于 15 元。"
+      },
+      {
+        "id": "W06-T2",
+        "title": "付 20 元买 12 元积木，找回几元？",
+        "prompt": "小熊猫付给收银员 20 元，买了一盒 12 元的积木。应该找回多少元？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "coin-shop",
+          "data": {
+            "items": [
+              {
+                "emoji": "🧱",
+                "name": "彩色积木",
+                "price": 12
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "7",
+            "label": "7 元",
+            "distractorPurpose": "12+7=19不够20"
+          },
+          {
+            "id": "8",
+            "label": "8 元"
+          },
+          {
+            "id": "9",
+            "label": "9 元",
+            "distractorPurpose": "12+9=21超了"
+          }
+        ],
+        "validAnswers": [
+          "8"
+        ],
+        "hint": "想一想：12 元再添几元就能刚好凑回 20 元？",
+        "concreteTip": "2 和 8 凑成 10，所以 12 + 8 = 20！找回 8 元！",
+        "successMessage": "找零分毫不差！12 + 8 = 20 元！",
+        "explanation": "20 - 12 = 8 元，用加法验算：12 + 8 = 20。"
+      },
+      {
+        "id": "W06-T3",
+        "title": "迁移挑战：15 元买哪两样钱够？（多种买法都对！）",
+        "prompt": "小熊猫有 15 元，想买两样不同商品且**不超过 15 元**。商品：蛋糕 6 元、绘本 8 元、小熊 9 元。下面哪种买法钱够？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "coin-shop",
+          "data": {
+            "items": [
+              {
+                "emoji": "🎂",
+                "name": "蛋糕",
+                "price": 6
+              },
+              {
+                "emoji": "📘",
+                "name": "绘本",
+                "price": 8
+              },
+              {
+                "emoji": "🧸",
+                "name": "小熊",
+                "price": 9
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "cake_book",
+            "label": "蛋糕(6元) + 绘本(8元)"
+          },
+          {
+            "id": "cake_bear",
+            "label": "蛋糕(6元) + 小熊(9元)"
+          },
+          {
+            "id": "book_bear",
+            "label": "绘本(8元) + 小熊(9元)",
+            "distractorPurpose": "8+9=17元，超过15元"
+          }
+        ],
+        "validAnswers": [
+          "cake_book",
+          "cake_bear"
+        ],
+        "allowAnyValidNote": "6 + 8 = 14 元（够，剩1元），6 + 9 = 15 元（刚好花完），两种都对哦！",
+        "hint": "分别算出每组总价，和 15 元比一比！",
+        "concreteTip": "6+8=14（够）、6+9=15（够）、8+9=17（超预算）。",
+        "successMessage": "精打细算小小理财家！两种好方案你都看清啦！",
+        "explanation": "6+8=14 ≤ 15 且 6+9=15 ≤ 15，两种买法都成立。"
+      }
+    ]
+  },
+  {
+    "id": "W07",
+    "code": "W07",
+    "moduleId": "life",
+    "stage": 2,
+    "week": 7,
+    "order": 6,
+    "title": "超级天平代换",
+    "subtitle": "两步等量代换推理",
+    "story": "智慧生活岛的神奇水果天平升级啦！这次要把大西瓜换成菠萝、再把菠萝换成苹果，像搭积木一样一步一步换出答案！",
+    "mascot": "🐼",
+    "learningGoal": "通过天平图示掌握“等量代换”思想（A = 2B，B = 3C → A = 6C），建立代数替换直觉。",
+    "reflectionPrompt": "如果 1 个大西瓜换 2 个菠萝，每个菠萝又能换 3 个苹果，你是怎么算出 1 个西瓜换几个苹果的？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_gold_scale",
+      "name": "黄金等量天平",
+      "emoji": "⚖️"
+    },
+    "tasks": [
+      {
+        "id": "W07-T1",
+        "title": "1 串香蕉换几颗草莓？",
+        "prompt": "天平平平的！左边 1 个苹果和右边 3 颗草莓一样重。那 2 个苹果和几颗草莓一样重？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "balance-scale",
+          "data": {
+            "leftEmoji": "🍎",
+            "leftLabel": "1个苹果",
+            "rightEmoji": "🍓🍓🍓",
+            "rightLabel": "3颗草莓",
+            "tilt": "level"
+          }
+        },
+        "options": [
+          {
+            "id": "5",
+            "label": "5 颗草莓",
+            "distractorPurpose": "算错3+3"
+          },
+          {
+            "id": "6",
+            "label": "6 颗草莓"
+          },
+          {
+            "id": "4",
+            "label": "4 颗草莓",
+            "distractorPurpose": "只加1而非翻倍"
+          }
+        ],
+        "validAnswers": [
+          "6"
+        ],
+        "hint": "1 个苹果换 3 颗草莓，2 个苹果就换 3 颗再加 3 颗！",
+        "concreteTip": "3 + 3 = 6 颗草莓！",
+        "successMessage": "热身成功！3 + 3 = 6 颗草莓！",
+        "explanation": "每个苹果重 3 颗草莓，2 个苹果就是 3 + 3 = 6 颗草莓。"
+      },
+      {
+        "id": "W07-T2",
+        "title": "两步代换：1 个西瓜换几个苹果？",
+        "prompt": "线索 1：1 个西瓜 = 2 个菠萝重。线索 2：1 个菠萝 = 3 个苹果重。请问 1 个西瓜和几个苹果一样重？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "🍉 = 🍍🍍（1西瓜 = 2菠萝）",
+              "🍍 = 🍎🍎🍎（1菠萝 = 3苹果）",
+              "把 2 个菠萝全换成苹果！"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "5",
+            "label": "5 个苹果",
+            "distractorPurpose": "误把2和3相加（2+3=5）"
+          },
+          {
+            "id": "6",
+            "label": "6 个苹果"
+          },
+          {
+            "id": "4",
+            "label": "4 个苹果",
+            "distractorPurpose": "换算错误"
+          }
+        ],
+        "validAnswers": [
+          "6"
+        ],
+        "hint": "第一个菠萝换成 3 个苹果，第二个菠萝也换成 3 个苹果！",
+        "concreteTip": "3 个苹果 + 3 个苹果 = 6 个苹果！",
+        "successMessage": "太酷啦！你学会把中间的菠萝一步一步换成苹果了！",
+        "explanation": "1 西瓜 = 2 菠萝 = 3 苹果 + 3 苹果 = 6 个苹果。"
+      },
+      {
+        "id": "W07-T3",
+        "title": "迁移挑战：1 个菠萝和 1 个苹果合起来重几颗草莓？",
+        "prompt": "已知：1 个菠萝 = 4 颗草莓重；1 个苹果 = 2 颗草莓重。如果天平左边同时放 **1 个菠萝 + 1 个苹果**，右边要放几颗草莓才会平？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "🍍 = 4 颗 🍓",
+              "🍎 = 2 颗 🍓",
+              "🍍 + 🍎 = ? 颗 🍓"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "4",
+            "label": "4 颗草莓",
+            "distractorPurpose": "只算了菠萝"
+          },
+          {
+            "id": "6",
+            "label": "6 颗草莓"
+          },
+          {
+            "id": "8",
+            "label": "8 颗草莓",
+            "distractorPurpose": "误算4×2"
+          }
+        ],
+        "validAnswers": [
+          "6"
+        ],
+        "hint": "把菠萝换成 4 颗草莓，把苹果换成 2 颗草莓，再合起来！",
+        "concreteTip": "4 + 2 = 6 颗草莓！",
+        "successMessage": "等量代换大师！两样合起来换算也完全难不倒你！",
+        "explanation": "菠萝换 4 颗草莓、苹果换 2 颗草莓，合起来 4 + 2 = 6 颗草莓。"
+      }
+    ]
+  },
+  {
+    "id": "W08",
+    "code": "W08",
+    "moduleId": "life",
+    "stage": 2,
+    "week": 8,
+    "order": 6,
+    "title": "森林水果调查表",
+    "subtitle": "象形统计图与数据分析",
+    "story": "小熊猫调查了森林幼儿园里大家最爱吃的水果，把结果画成了高高低低的象形统计图！不用一个一个找，看图就能回答好多问题！",
+    "mascot": "🐼",
+    "learningGoal": "学会读懂象形统计图，能比较最多/最少、计算两类相差多少，以及统计总人数。",
+    "reflectionPrompt": "把调查结果画成整齐的柱子图后，为什么一眼就能看出哪种水果最受欢迎？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_chart",
+      "name": "小小统计板",
+      "emoji": "📊"
+    },
+    "tasks": [
+      {
+        "id": "W08-T1",
+        "title": "看图找出最受欢迎的水果",
+        "prompt": "看下面的水果调查图（每个图标代表 1 只小动物的投票），哪一种水果得票最多？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "bar-chart",
+          "data": {
+            "items": [
+              {
+                "label": "苹果",
+                "emoji": "🍎",
+                "count": 4,
+                "color": "#ef6f6c"
+              },
+              {
+                "label": "草莓",
+                "emoji": "🍓",
+                "count": 6,
+                "color": "#e06d94"
+              },
+              {
+                "label": "香蕉",
+                "emoji": "🍌",
+                "count": 3,
+                "color": "#f3b74c"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "apple",
+            "label": "苹果",
+            "emoji": "🍎",
+            "distractorPurpose": "苹果4票不是最高"
+          },
+          {
+            "id": "strawberry",
+            "label": "草莓",
+            "emoji": "🍓"
+          },
+          {
+            "id": "banana",
+            "label": "香蕉",
+            "emoji": "🍌",
+            "distractorPurpose": "香蕉3票最少"
+          }
+        ],
+        "validAnswers": [
+          "strawberry"
+        ],
+        "hint": "看看哪一列叠得最高！",
+        "concreteTip": "草莓有 6 票，柱子最高！",
+        "successMessage": "一眼就看出来啦，草莓是最受欢迎的冠军！",
+        "explanation": "草莓 6 票 > 苹果 4 票 > 香蕉 3 票，草莓最多。"
+      },
+      {
+        "id": "W08-T2",
+        "title": "草莓比香蕉多几票？",
+        "prompt": "还是看这张调查图：草莓有 6 票，香蕉有 3 票。喜欢草莓的比喜欢香蕉的多几只小动物？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "bar-chart",
+          "data": {
+            "items": [
+              {
+                "label": "苹果",
+                "emoji": "🍎",
+                "count": 4,
+                "color": "#ef6f6c"
+              },
+              {
+                "label": "草莓",
+                "emoji": "🍓",
+                "count": 6,
+                "color": "#e06d94"
+              },
+              {
+                "label": "香蕉",
+                "emoji": "🍌",
+                "count": 3,
+                "color": "#f3b74c"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "2",
+            "label": "多 2 只",
+            "distractorPurpose": "差值算错"
+          },
+          {
+            "id": "3",
+            "label": "多 3 只"
+          },
+          {
+            "id": "6",
+            "label": "多 6 只",
+            "distractorPurpose": "误把草莓总数当成差值"
+          }
+        ],
+        "validAnswers": [
+          "3"
+        ],
+        "hint": "对比草莓和香蕉的高度，数一数草莓上面多出了几个图标！",
+        "concreteTip": "6 - 3 = 3 只！",
+        "successMessage": "数高出来的部分真准，多 3 只！",
+        "explanation": "草莓 6 票减去香蕉 3 票，相差 3 票。"
+      },
+      {
+        "id": "W08-T3",
+        "title": "迁移挑战：一共有多少只小动物参加投票？",
+        "prompt": "苹果 4 票、草莓 6 票、香蕉 3 票（每只小动物只投 1 票）。一共有多少只小动物参加了调查？",
+        "engine": "choice",
+        "difficulty": 3,
+        "isTransfer": true,
+        "visual": {
+          "kind": "bar-chart",
+          "data": {
+            "items": [
+              {
+                "label": "苹果",
+                "emoji": "🍎",
+                "count": 4,
+                "color": "#ef6f6c"
+              },
+              {
+                "label": "草莓",
+                "emoji": "🍓",
+                "count": 6,
+                "color": "#e06d94"
+              },
+              {
+                "label": "香蕉",
+                "emoji": "🍌",
+                "count": 3,
+                "color": "#f3b74c"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "10",
+            "label": "10 只",
+            "distractorPurpose": "只加了4+6，漏加香蕉3票"
+          },
+          {
+            "id": "13",
+            "label": "13 只"
+          },
+          {
+            "id": "14",
+            "label": "14 只",
+            "distractorPurpose": "加法多算1"
+          }
+        ],
+        "validAnswers": [
+          "13"
+        ],
+        "hint": "巧算小窍门：先找凑十好朋友 4 和 6 加起来是 10，再加上 3！",
+        "concreteTip": "4 + 6 = 10，10 + 3 = 13 只！",
+        "successMessage": "哇！你用凑十法一口气把三列全算清啦！",
+        "explanation": "三类票数相加：4 + 6 + 3 = 10 + 3 = 13 只小动物。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,106 @@
+import React, { useState } from 'react';
+import { AppProgressData, CurriculumStage, Lesson, ModuleMeta } from '../../types/curriculum';
+import { LEVEL_LABELS } from '../../utils/adaptive';
+import { soundEngine } from '../../utils/sound';
+
+interface LessonListModalProps {
+  moduleMeta: ModuleMeta;
+  lessons: Lesson[];
+  progress: AppProgressData;
+  onClose: () => void;
+  onStartLesson: (lesson: Lesson) => void;
+}
+
+function getLessonStage(l: Lesson): CurriculumStage {
+  if (l.stage) return l.stage;
+  if (l.week <= 4) return 1;
+  if (l.week <= 8) return 2;
+  return 3;
+}
+
+const STAGE_TABS: Array<{ id: 0 | CurriculumStage; label: string }> = [
+  { id: 0, label: '全部课程' },
+  { id: 1, label: '第1阶段·启蒙' },
+  { id: 2, label: '第2阶段·进阶' },
+  { id: 3, label: '第3阶段·跃升' }
+];
+
+export const LessonListModal: React.FC<LessonListModalProps> = ({
+  moduleMeta,
+  lessons,
+  progress,
+  onClose,
+  onStartLesson
+}) => {
+  const modState = progress.moduleStates[moduleMeta.id];
+  const completedSet = new Set(modState.completedLessonIds);
+  const [stageFilter, setStageFilter] = useState<0 | CurriculumStage>(0);
+
+  const visibleLessons =
+    stageFilter === 0 ? lessons : lessons.filter((l) => getLessonStage(l) === stageFilter);
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-header">
+          <div className="modal-title-group">
+            <span className="modal-emoji">{moduleMeta.emoji}</span>
+            <div>
+              <h2>{moduleMeta.name}</h2>
+              <p>{moduleMeta.tagline} · 当前阶段：{LEVEL_LABELS[modState.level].name}</p>
+            </div>
+          </div>
+          <button className="btn-icon-pill" onClick={onClose}>✕ 关闭</button>
+        </div>
+
+        <div className="stage-filter-tabs">
+          {STAGE_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`stage-tab ${stageFilter === tab.id ? 'stage-tab-active' : ''}`}
+              onClick={() => {
+                soundEngine.playTap();
+                setStageFilter(tab.id);
+              }}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="lesson-path-list">
+          {visibleLessons.map((lesson, idx) => {
+            const done = completedSet.has(lesson.id);
+            const st = getLessonStage(lesson);
+            return (
+              <button
+                key={lesson.id}
+                className={`lesson-row ${done ? 'lesson-done' : ''}`}
+                onClick={() => {
+                  soundEngine.playPop();
+                  onStartLesson(lesson);
+                }}
+              >
+                <div className="lesson-code-badge" style={{ backgroundColor: moduleMeta.color, color: moduleMeta.accent }}>
+                  {lesson.code}
+                </div>
+                <div className="lesson-info">
+                  <strong>{idx + 1}. {lesson.title}</strong>
+                  <small>第{st}阶段 · {lesson.subtitle} · {lesson.tasks.length} 关 · 约 {lesson.estimatedMinutes} 分钟</small>
+                </div>
+                <div className="lesson-status">
+                  {done ? (
+                    <span className="done-pill">⭐ 已完成</span>
+                  ) : (
+                    <span className="go-pill">去探险 →</span>
+                  )}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};

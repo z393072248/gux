@@ -1,0 +1,1078 @@
+[
+  {
+    "id": "S01",
+    "code": "S01",
+    "moduleId": "space",
+    "week": 4,
+    "order": 1,
+    "title": "小兔子找萝卜",
+    "subtitle": "上下左右与方向移动",
+    "story": "空间迷宫的大草坪上藏着甜甜的胡萝卜！请你用上、下、左、右的方向指令，一步一步带小兔子走过去吧。",
+    "mascot": "🐰",
+    "learningGoal": "在俯视网格中准确区分上、下、左、右方向，能按步骤移动并绕开障碍物。",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 1,
+    "rewardDecoration": {
+      "id": "deco_carrot",
+      "name": "超级大萝卜",
+      "emoji": "🥕"
+    },
+    "tasks": [
+      {
+        "id": "S01-T1",
+        "title": "向右走，吃掉胡萝卜",
+        "prompt": "用方向键（或直接点相邻格子），带小兔子走到胡萝卜那里！",
+        "engine": "grid-path",
+        "difficulty": 1,
+        "rows": 3,
+        "cols": 4,
+        "start": {
+          "r": 1,
+          "c": 0
+        },
+        "goal": {
+          "r": 1,
+          "c": 3
+        },
+        "moverEmoji": "🐰",
+        "goalEmoji": "🥕",
+        "obstacles": [],
+        "hint": "胡萝卜在小兔子的右边，点 3 次向右按钮 ➡️（或者一格一格往右点）就可以吃到啦！",
+        "concreteTip": "往右走 3 格就能碰到胡萝卜。",
+        "successMessage": "咔哧咔哧！小兔子吃到胡萝卜啦！",
+        "explanation": "从左往右直走 3 格就到达胡萝卜所在的位置。"
+      },
+      {
+        "id": "S01-T2",
+        "title": "拐个弯，向上再向右",
+        "prompt": "这次胡萝卜在右上方，还有一块大石头挡在中间！请带小兔子绕过石头吃到胡萝卜。",
+        "engine": "grid-path",
+        "difficulty": 1,
+        "rows": 3,
+        "cols": 4,
+        "start": {
+          "r": 2,
+          "c": 0
+        },
+        "goal": {
+          "r": 0,
+          "c": 2
+        },
+        "moverEmoji": "🐰",
+        "goalEmoji": "🥕",
+        "obstacles": [
+          {
+            "r": 1,
+            "c": 1,
+            "emoji": "🪨"
+          }
+        ],
+        "hint": "石头不能踩上去哦！可以先一直往上走再往右，也可以先往右走再往上！",
+        "concreteTip": "不止一条路能走到，选一条不撞石头的路线吧。",
+        "successMessage": "哇，小兔子灵活地绕过石头啦！",
+        "explanation": "无论是先上再右，还是先右再上，只要绕开石头到达目标格子都是好路线！"
+      },
+      {
+        "id": "S01-T3",
+        "title": "穿过树林迷宫",
+        "prompt": "树林里有几棵大树挡路，请小心规划方向，带小兔子拿到金萝卜！",
+        "engine": "grid-path",
+        "difficulty": 2,
+        "rows": 4,
+        "cols": 4,
+        "start": {
+          "r": 3,
+          "c": 0
+        },
+        "goal": {
+          "r": 0,
+          "c": 3
+        },
+        "moverEmoji": "🐰",
+        "goalEmoji": "🥕",
+        "obstacles": [
+          {
+            "r": 2,
+            "c": 0,
+            "emoji": "🌲"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "emoji": "🌲"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "emoji": "🪨"
+          }
+        ],
+        "hint": "先向右走出起点，看看哪里有空路可以往上走！",
+        "concreteTip": "如果走错了一步，点“撤回一步”就能退回去重走哦。",
+        "successMessage": "太棒了！上下左右全都难不倒你！",
+        "explanation": "一步一步观察前面的空地再选择方向，就能顺利走出迷宫。"
+      },
+      {
+        "id": "S01-T4",
+        "title": "迁移挑战：先拿篮子再去摘萝卜",
+        "prompt": "先带小兔子去拿小篮子 🧺，再去摘胡萝卜 🥕！注意避开小水塘哦。",
+        "engine": "grid-path",
+        "difficulty": 3,
+        "isTransfer": true,
+        "rows": 4,
+        "cols": 4,
+        "start": {
+          "r": 0,
+          "c": 0
+        },
+        "goal": {
+          "r": 3,
+          "c": 3
+        },
+        "moverEmoji": "🐰",
+        "goalEmoji": "🥕",
+        "mustCollect": [
+          {
+            "r": 0,
+            "c": 3,
+            "emoji": "🧺"
+          }
+        ],
+        "obstacles": [
+          {
+            "r": 1,
+            "c": 1,
+            "emoji": "💧"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "emoji": "💧"
+          }
+        ],
+        "hint": "先一直向右拿到右上角的篮子 🧺，再向下走到右下角拿胡萝卜 🥕！",
+        "concreteTip": "分两段走：先到 🧺，再到 🥕。",
+        "successMessage": "满载而归！你已经会分段规划路线啦！",
+        "explanation": "把大目标分成“先拿篮子”和“再摘萝卜”两步，路线一下子就变简单啦。"
+      }
+    ],
+    "reflectionPrompt": "先拿篮子再摘萝卜的时候，你是怎么决定先往哪边走的？遇到水塘怎么办？",
+    "stage": 1
+  },
+  {
+    "id": "S02",
+    "code": "S02",
+    "moduleId": "space",
+    "week": 4,
+    "order": 2,
+    "title": "七巧板小房子",
+    "subtitle": "图形识别与组合拼接",
+    "story": "风把小兔的积木城堡吹散成了三角形、正方形和长方形！请你当小小设计师，把图形一块一块拼成可爱的小房子和帆船。",
+    "mascot": "🐰",
+    "learningGoal": "识别基本平面图形的特征，通过动手拼接体会“基本图形可以组合成复杂图案”。",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 1,
+    "rewardDecoration": {
+      "id": "deco_house",
+      "name": "七巧板小木屋",
+      "emoji": "🏠"
+    },
+    "tasks": [
+      {
+        "id": "S02-T1",
+        "title": "数一数图形的边",
+        "prompt": "哪一个图形正好有 3 条直直的边和 3 个尖尖的角？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "shapes-gallery",
+          "data": {
+            "shapes": [
+              "triangle",
+              "square",
+              "circle"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "tri",
+            "label": "三角形",
+            "emoji": "🔺"
+          },
+          {
+            "id": "sq",
+            "label": "正方形",
+            "emoji": "🟦",
+            "distractorPurpose": "正方形有4条边"
+          },
+          {
+            "id": "cir",
+            "label": "圆形",
+            "emoji": "⚪",
+            "distractorPurpose": "圆形没有直边"
+          }
+        ],
+        "validAnswers": [
+          "tri"
+        ],
+        "hint": "用手指沿着每个图形的边数一数：1、2、3！",
+        "concreteTip": "三条边、三个角，名字就叫三角形哦。",
+        "successMessage": "没错！三角形有 3 条边和 3 个角！",
+        "explanation": "三角形有 3 条边，正方形有 4 条相等的边，圆形没有直边。"
+      },
+      {
+        "id": "S02-T2",
+        "title": "拼一拼：小兔的小房子",
+        "prompt": "先点下面的一块积木，再点上面虚线框里的合适位置，拼出完整的小房子吧！",
+        "engine": "shape-puzzle",
+        "difficulty": 2,
+        "mode": "compose",
+        "boardWidth": 320,
+        "boardHeight": 260,
+        "pieces": [
+          {
+            "id": "p_roof",
+            "shape": "triangle-up",
+            "color": "#f17c67",
+            "label": "红三角屋顶"
+          },
+          {
+            "id": "p_wall",
+            "shape": "square",
+            "color": "#ffd166",
+            "label": "黄方块墙体"
+          },
+          {
+            "id": "p_door",
+            "shape": "rectangle",
+            "color": "#6c9df5",
+            "label": "蓝长方小门"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s_roof",
+            "x": 85,
+            "y": 24,
+            "w": 150,
+            "h": 90,
+            "acceptsShapes": [
+              "triangle-up"
+            ],
+            "hintLabel": "屋顶"
+          },
+          {
+            "id": "s_wall",
+            "x": 100,
+            "y": 114,
+            "w": 120,
+            "h": 120,
+            "acceptsShapes": [
+              "square"
+            ],
+            "hintLabel": "墙体"
+          },
+          {
+            "id": "s_door",
+            "x": 140,
+            "y": 168,
+            "w": 40,
+            "h": 66,
+            "acceptsShapes": [
+              "rectangle"
+            ],
+            "hintLabel": "小门"
+          }
+        ],
+        "hint": "三角形尖尖的放最上面当屋顶，大正方形放中间当墙，瘦瘦的长方形当小门！",
+        "concreteTip": "点一下下方积木选中它，再点上面对应的虚线区域就能放进去。",
+        "successMessage": "哇！漂亮的小房子拼好啦，小兔有温暖的家了！",
+        "explanation": "一个三角形、一个正方形和一个长方形组合起来，就变成了一座小房子！"
+      },
+      {
+        "id": "S02-T3",
+        "title": "拼一拼：出海的小帆船",
+        "prompt": "用两个三角形和一个半圆船身，拼出一艘乘风破浪的小帆船！",
+        "engine": "shape-puzzle",
+        "difficulty": 2,
+        "mode": "compose",
+        "boardWidth": 320,
+        "boardHeight": 260,
+        "pieces": [
+          {
+            "id": "sail_l",
+            "shape": "triangle-left",
+            "color": "#68bd9a",
+            "label": "绿三角左帆"
+          },
+          {
+            "id": "sail_r",
+            "shape": "triangle-right",
+            "color": "#f3a655",
+            "label": "橙三角右帆"
+          },
+          {
+            "id": "hull",
+            "shape": "semicircle",
+            "color": "#557fe0",
+            "label": "蓝半圆船身"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s_left",
+            "x": 78,
+            "y": 42,
+            "w": 76,
+            "h": 112,
+            "acceptsShapes": [
+              "triangle-left"
+            ],
+            "hintLabel": "左船帆"
+          },
+          {
+            "id": "s_right",
+            "x": 164,
+            "y": 62,
+            "w": 72,
+            "h": 92,
+            "acceptsShapes": [
+              "triangle-right"
+            ],
+            "hintLabel": "右船帆"
+          },
+          {
+            "id": "s_hull",
+            "x": 65,
+            "y": 162,
+            "w": 190,
+            "h": 68,
+            "acceptsShapes": [
+              "semicircle"
+            ],
+            "hintLabel": "船身"
+          }
+        ],
+        "hint": "看一看三角形斜边的方向，把左帆和右帆放对位置，半圆放最下面当船身！",
+        "concreteTip": "半圆平平的朝上、弯弯的朝下在水里。",
+        "successMessage": "扬帆起航！你的小帆船好神气！",
+        "explanation": "同样的三角形换个摆放方向，就能变成不一样的船帆造型。"
+      },
+      {
+        "id": "S02-T4",
+        "title": "迁移挑战：拼一架飞向太空的小火箭",
+        "prompt": "用三角形、长方形、圆形和小尾翼，拼出一架可以飞向星星的小火箭！",
+        "engine": "shape-puzzle",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "compose",
+        "boardWidth": 320,
+        "boardHeight": 270,
+        "pieces": [
+          {
+            "id": "nose",
+            "shape": "triangle-up",
+            "color": "#ef6f6c",
+            "label": "尖尖火箭头"
+          },
+          {
+            "id": "body",
+            "shape": "rectangle",
+            "color": "#e9f0ff",
+            "label": "长方箭身"
+          },
+          {
+            "id": "win",
+            "shape": "circle",
+            "color": "#4ea8de",
+            "label": "圆形舷窗"
+          },
+          {
+            "id": "fin_l",
+            "shape": "triangle-left",
+            "color": "#f6bd60",
+            "label": "左尾翼"
+          },
+          {
+            "id": "fin_r",
+            "shape": "triangle-right",
+            "color": "#f6bd60",
+            "label": "右尾翼"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s_nose",
+            "x": 120,
+            "y": 18,
+            "w": 80,
+            "h": 64,
+            "acceptsShapes": [
+              "triangle-up"
+            ],
+            "hintLabel": "火箭头"
+          },
+          {
+            "id": "s_body",
+            "x": 120,
+            "y": 82,
+            "w": 80,
+            "h": 135,
+            "acceptsShapes": [
+              "rectangle"
+            ],
+            "hintLabel": "箭身"
+          },
+          {
+            "id": "s_win",
+            "x": 140,
+            "y": 112,
+            "w": 40,
+            "h": 40,
+            "acceptsShapes": [
+              "circle"
+            ],
+            "hintLabel": "舷窗"
+          },
+          {
+            "id": "s_fl",
+            "x": 76,
+            "y": 162,
+            "w": 44,
+            "h": 55,
+            "acceptsShapes": [
+              "triangle-left"
+            ],
+            "hintLabel": "左尾翼"
+          },
+          {
+            "id": "s_fr",
+            "x": 200,
+            "y": 162,
+            "w": 44,
+            "h": 55,
+            "acceptsShapes": [
+              "triangle-right"
+            ],
+            "hintLabel": "右尾翼"
+          }
+        ],
+        "hint": "先搭出中间的火箭头和箭身，再装上圆形小窗户和左右两个小尾翼！",
+        "concreteTip": "注意左右两个尾翼斜边的方向是照镜子一样的哦！",
+        "successMessage": "3、2、1，小火箭升空啦！你是超级图形设计师！",
+        "explanation": "把基本图形组合起来，就能创造出房子、帆船、火箭等无数神奇图案！"
+      }
+    ],
+    "reflectionPrompt": "同样都是三角形，在拼小房子和拼小帆船时，它们的样子和摆法有什么不一样？",
+    "stage": 1
+  },
+  {
+    "id": "S03",
+    "code": "S03",
+    "moduleId": "space",
+    "week": 4,
+    "order": 3,
+    "title": "镜子里的图案",
+    "subtitle": "镜像与轴对称探索",
+    "story": "迷宫里有一条闪闪发光的魔镜线！左边的图案照在镜子里，右边会出现一模一样但方向相反的影子。快来把右边的镜像涂出来吧！",
+    "mascot": "🐰",
+    "learningGoal": "通过互动点阵涂色理解左右轴对称：离镜子线近的还是近，离镜子线远的还是远。",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_butterfly",
+      "name": "对称花蝴蝶",
+      "emoji": "🦋"
+    },
+    "tasks": [
+      {
+        "id": "S03-T1",
+        "title": "找一找，谁是对折后完全重合的？",
+        "prompt": "如果沿着中间竖线把图片对折，哪一个图案的左右两边能完全重合在一起？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": [
+              "🦋 蝴蝶",
+              "🚗 小汽车",
+              "👟 鞋子"
+            ],
+            "groupBy": 3
+          }
+        },
+        "options": [
+          {
+            "id": "butterfly",
+            "label": "蝴蝶",
+            "emoji": "🦋"
+          },
+          {
+            "id": "car",
+            "label": "侧面的小汽车",
+            "emoji": "🚗",
+            "distractorPurpose": "车头车尾不同不左右对称"
+          },
+          {
+            "id": "shoe",
+            "label": "侧面的鞋子",
+            "emoji": "👟",
+            "distractorPurpose": "鞋头鞋跟不同"
+          }
+        ],
+        "validAnswers": [
+          "butterfly"
+        ],
+        "hint": "想一想蝴蝶的两只翅膀，左右是不是长得一模一样？",
+        "concreteTip": "把蝴蝶沿中间对折，左翅膀和右翅膀会完美贴在一起！",
+        "successMessage": "太棒了！蝴蝶就是大自然里最漂亮的对称图形！",
+        "explanation": "蝴蝶左右翅膀大小形状完全对应，沿中线对折能完全重合，这就是轴对称。"
+      },
+      {
+        "id": "S03-T2",
+        "title": "镜子小实验：涂出对称笑脸",
+        "prompt": "中间的虚线是魔镜！请点右边对应的格子，画出和左边照镜子一样的蓝色图案。",
+        "engine": "shape-puzzle",
+        "difficulty": 1,
+        "mode": "mirror-symmetry",
+        "gridRows": 3,
+        "gridCols": 2,
+        "palette": [
+          "#557fe0"
+        ],
+        "leftPattern": [
+          {
+            "r": 0,
+            "c": 1,
+            "color": "#557fe0"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "color": "#557fe0"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "color": "#557fe0"
+          }
+        ],
+        "hint": "记住小口诀：紧挨着中间镜子线的，在右边也要紧挨着镜子线；离镜子远的，在右边也离镜子远！",
+        "concreteTip": "第 1 行和第 3 行紧贴中线，第 2 行在最外边。",
+        "successMessage": "哇，左右两边完美照镜子啦！",
+        "explanation": "轴对称就像对折印画：左边离中线几格，右边就在同一行离中线几格。"
+      },
+      {
+        "id": "S03-T3",
+        "title": "帮小蝴蝶画好右翅膀",
+        "prompt": "小蝴蝶只有左边的彩色翅膀，请你点右边的格子，帮它画出一模一样的对称右翅膀！",
+        "engine": "shape-puzzle",
+        "difficulty": 2,
+        "mode": "mirror-symmetry",
+        "gridRows": 4,
+        "gridCols": 3,
+        "palette": [
+          "#f39c6b",
+          "#7b68d6"
+        ],
+        "leftPattern": [
+          {
+            "r": 0,
+            "c": 1,
+            "color": "#f39c6b"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "color": "#f39c6b"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "color": "#7b68d6"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "color": "#f39c6b"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "color": "#7b68d6"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "color": "#f39c6b"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "color": "#f39c6b"
+          }
+        ],
+        "hint": "先选好颜料颜色（橙色或紫色），再一行一行对照着镜子线数格数去涂！",
+        "concreteTip": "第 2 行紫色在中间那格，涂错了再点一下可以擦掉或改色哦。",
+        "successMessage": "小蝴蝶拍着对称的彩色翅膀飞起来啦！",
+        "explanation": "每一行都保持到镜子线的距离相同、颜色相同，就能画出完美的对称图案。"
+      },
+      {
+        "id": "S03-T4",
+        "title": "迁移挑战：对称城堡大门",
+        "prompt": "最后一座挑战！请对照左半边城堡，把右半边完全对称地涂出来！",
+        "engine": "shape-puzzle",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "mirror-symmetry",
+        "gridRows": 4,
+        "gridCols": 3,
+        "palette": [
+          "#5dbd8a",
+          "#ffd166"
+        ],
+        "leftPattern": [
+          {
+            "r": 0,
+            "c": 0,
+            "color": "#ffd166"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "color": "#5dbd8a"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "color": "#5dbd8a"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "color": "#5dbd8a"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "color": "#5dbd8a"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "color": "#5dbd8a"
+          },
+          {
+            "r": 3,
+            "c": 0,
+            "color": "#5dbd8a"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "color": "#ffd166"
+          }
+        ],
+        "hint": "第一行最外边的黄色小旗，到了右边也在最外边哦！一行一行检查最稳妥。",
+        "concreteTip": "绿色的城墙围起来，黄色的小旗和小灯对称摆放。",
+        "successMessage": "对称城堡大门建好啦！你的空间想象力太强了！",
+        "explanation": "哪怕图案更复杂，只要记住“同一行、到镜子线距离相等”，就能轻松完成镜像对称。"
+      }
+    ],
+    "reflectionPrompt": "照镜子画右边图案时，离中间镜子线近的格子在右边应该画在哪里？",
+    "stage": 1
+  },
+  {
+    "id": "S04",
+    "code": "S04",
+    "moduleId": "space",
+    "week": 4,
+    "order": 4,
+    "title": "设计最短路线",
+    "subtitle": "路线规划与优化思考",
+    "story": "天快黑啦，小兔要赶紧走最近的路回家吃晚饭！路上有好几条不同的走法，请你比一比哪条路步数最少。",
+    "mascot": "🐰",
+    "learningGoal": "在网格中比较不同路线的步数，寻找最短路径，并发现“最短路往往不止一条”。",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_compass",
+      "name": "探险金罗盘",
+      "emoji": "🧭"
+    },
+    "tasks": [
+      {
+        "id": "S04-T1",
+        "title": "用最少的步数回家",
+        "prompt": "不要绕远路哦！请用**最少的步数**（4 步）带小兔走到小房子 🏠！",
+        "engine": "grid-path",
+        "difficulty": 1,
+        "rows": 3,
+        "cols": 3,
+        "start": {
+          "r": 2,
+          "c": 0
+        },
+        "goal": {
+          "r": 0,
+          "c": 2
+        },
+        "moverEmoji": "🐰",
+        "goalEmoji": "🏠",
+        "obstacles": [
+          {
+            "r": 1,
+            "c": 1,
+            "emoji": "🌊"
+          }
+        ],
+        "requireShortest": true,
+        "hint": "不要走回头路！只往上和往右走，绕开中间的小水塘，刚好 4 步就能到家。",
+        "concreteTip": "往右 2 步再往上 2 步，或者往上 2 步再往右 2 步，都是 4 步最短路！",
+        "successMessage": "太棒了！一步都没浪费，刚好 4 步到家！",
+        "explanation": "只要不往回走、不绕弯，从左下到右上绕开中心水塘的最短路都是 4 步（有两条不同路线哦）。"
+      },
+      {
+        "id": "S04-T2",
+        "title": "绕过小山丘的最短路",
+        "prompt": "中间有两块岩石挡住了直路，请帮小兔找出一条绕开岩石的**最短路线**！",
+        "engine": "grid-path",
+        "difficulty": 2,
+        "rows": 4,
+        "cols": 4,
+        "start": {
+          "r": 3,
+          "c": 0
+        },
+        "goal": {
+          "r": 0,
+          "c": 3
+        },
+        "moverEmoji": "🐰",
+        "goalEmoji": "🏠",
+        "obstacles": [
+          {
+            "r": 2,
+            "c": 1,
+            "emoji": "🪨"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "emoji": "🪨"
+          }
+        ],
+        "requireShortest": true,
+        "hint": "尽量一直朝着右上方的家前进（只往右或往上），就能走 6 步最短路！",
+        "concreteTip": "比如贴着最下面往右走，或者贴着最左边往上走，数一数是不是 6 步。",
+        "successMessage": "路线规划得太聪明啦！6 步直达！",
+        "explanation": "在网格里从左下角到右上角，只要每一步都往右或往上靠近目标，6 步就是最短距离。"
+      },
+      {
+        "id": "S04-T3",
+        "title": "先拿钥匙，再用最短路开宝箱",
+        "prompt": "先去拿金钥匙 🔑，再去开宝箱 🎁，尽量不绕远路哦！",
+        "engine": "grid-path",
+        "difficulty": 3,
+        "rows": 4,
+        "cols": 4,
+        "start": {
+          "r": 3,
+          "c": 0
+        },
+        "goal": {
+          "r": 0,
+          "c": 3
+        },
+        "moverEmoji": "🐰",
+        "goalEmoji": "🎁",
+        "mustCollect": [
+          {
+            "r": 1,
+            "c": 1,
+            "emoji": "🔑"
+          }
+        ],
+        "obstacles": [
+          {
+            "r": 2,
+            "c": 1,
+            "emoji": "🌲"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "emoji": "🌲"
+          }
+        ],
+        "requireShortest": true,
+        "hint": "起点先向上走 2 格再向右 1 格拿到钥匙，然后向上 1 格再向右 2 格到达宝箱！",
+        "concreteTip": "一共只需要 6 步就能顺路拿到钥匙再开宝箱！",
+        "successMessage": "完美顺路！一举两得，只用了最少步数！",
+        "explanation": "因为钥匙就在通往宝箱的顺路上，先上后右拿到钥匙再继续往右上走，只需 6 步。"
+      },
+      {
+        "id": "S04-T4",
+        "title": "迁移挑战：发现 2 条不一样的最短路",
+        "prompt": "原来最短路不止一条！请先走完 1 条最短路（4 步），小兔会自动回到起点，再走出第 2 条**不一样**的最短路！",
+        "engine": "grid-path",
+        "difficulty": 3,
+        "isTransfer": true,
+        "rows": 3,
+        "cols": 3,
+        "start": {
+          "r": 2,
+          "c": 0
+        },
+        "goal": {
+          "r": 0,
+          "c": 2
+        },
+        "moverEmoji": "🐰",
+        "goalEmoji": "🥕",
+        "obstacles": [],
+        "requireShortest": true,
+        "requireDistinctPaths": 2,
+        "hint": "第一条可以先往右再往上，第二条可以先往上再往右，或者走楼梯一样的折线！",
+        "concreteTip": "只要只走“上”和“右”，不管怎么拐弯，都是 4 步最短路！",
+        "successMessage": "太惊人了！你发现了“同一目标可以有多条一样短的好办法”！",
+        "explanation": "在这个 3×3 网格里其实有 6 条不一样的最短路，每条都正好走 2 次右、2 次上（共 4 步）。"
+      }
+    ],
+    "reflectionPrompt": "为什么从左下角到右上角，走不同的拐弯路线却能走出一样短的 4 步？",
+    "stage": 1
+  },
+  {
+    "id": "X01",
+    "code": "X01",
+    "moduleId": "space",
+    "week": 4,
+    "order": 5,
+    "title": "宝藏岛综合挑战",
+    "subtitle": "五大思维融合大冒险",
+    "story": "小小思维家，你已经走过数字王国、规律森林、逻辑城堡和空间迷宫！现在五位动物伙伴一起出发，解开宝藏岛的五重机关吧！",
+    "mascot": "🐰",
+    "learningGoal": "综合运用逻辑推理、规律识别、数字拆分、空间对称与路线规划解决连环探险问题。",
+    "estimatedMinutes": 15,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_island_star",
+      "name": "探险家金星奖章",
+      "emoji": "🌟"
+    },
+    "tasks": [
+      {
+        "id": "X01-T1",
+        "title": "第一关（逻辑开城门）：选对入口",
+        "prompt": "宝藏岛只有三扇门：红门、绿门、紫门。线索 1：宝藏不在红门后。线索 2：绿门后面是小花园（没有宝藏）。应该走哪扇门？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "只有 🔴 🟢 🟣 三扇门",
+              "宝藏不在 🔴 后",
+              "🟢 后是小花园"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "red",
+            "label": "红门",
+            "emoji": "🔴",
+            "distractorPurpose": "忽略线索1"
+          },
+          {
+            "id": "green",
+            "label": "绿门",
+            "emoji": "🟢",
+            "distractorPurpose": "忽略线索2"
+          },
+          {
+            "id": "purple",
+            "label": "紫门",
+            "emoji": "🟣"
+          }
+        ],
+        "validAnswers": [
+          "purple"
+        ],
+        "hint": "用逻辑城堡的排除法：排掉红门和绿门，只剩哪扇门？",
+        "concreteTip": "唯一剩下的就是紫门！",
+        "successMessage": "紫门缓缓打开啦！",
+        "explanation": "排除红门和绿门，三扇门里唯一通向宝藏的就是紫门。"
+      },
+      {
+        "id": "X01-T2",
+        "title": "第二关（规律密码桥）：修好吊桥木板",
+        "prompt": "吊桥木板是按“木、石、石”规律铺的，请把中间缺掉的两块补上去！",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "fill-blanks",
+        "tokens": [
+          {
+            "id": "wood",
+            "label": "木板",
+            "emoji": "🟫"
+          },
+          {
+            "id": "stone",
+            "label": "石板",
+            "emoji": "⬜"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "fixedTokenId": "wood"
+          },
+          {
+            "id": "s2",
+            "fixedTokenId": "stone"
+          },
+          {
+            "id": "s3",
+            "fixedTokenId": "stone"
+          },
+          {
+            "id": "s4",
+            "expectedTokenIds": [
+              "wood"
+            ]
+          },
+          {
+            "id": "s5",
+            "expectedTokenIds": [
+              "stone"
+            ]
+          },
+          {
+            "id": "s6",
+            "fixedTokenId": "stone"
+          }
+        ],
+        "hint": "每 3 块为一组：🟫 ⬜ ⬜，看看第二组前两块应该放什么？",
+        "concreteTip": "第二组也是先放 1 块木板，再放 1 块石板，加上原来最后一块石板正好一组！",
+        "successMessage": "吊桥修稳啦，大家安全过河！",
+        "explanation": "按“木、石、石”重复，第 4 块是木板，第 5 块是石板。"
+      },
+      {
+        "id": "X01-T3",
+        "title": "第三关（数字天平）：让两边一样重",
+        "prompt": "藏宝室的天平需要放满 10 颗金豆才能打开！请把 10 颗金豆**平均分**到左右两个秤盘里（两边一样多）。",
+        "engine": "quantity",
+        "difficulty": 2,
+        "mode": "distribute-exact",
+        "itemEmoji": "🪙",
+        "itemName": "金豆",
+        "totalItems": 10,
+        "buckets": [
+          {
+            "id": "left",
+            "label": "左秤盘 (一半)",
+            "emoji": "⚖️",
+            "targetCount": 5
+          },
+          {
+            "id": "right",
+            "label": "右秤盘 (一半)",
+            "emoji": "⚖️",
+            "targetCount": 5
+          }
+        ],
+        "hint": "左边放 1 颗、右边放 1 颗，轮流放完 10 颗看看每边有几颗！",
+        "concreteTip": "5 加 5 等于 10，每边放 5 颗就平衡啦！",
+        "successMessage": "天平稳稳平衡，密室大门打开啦！",
+        "explanation": "10 可以平均拆成 5 和 5，两个秤盘各放 5 颗就一样重。"
+      },
+      {
+        "id": "X01-T4",
+        "title": "第四关（迷宫寻宝）：最短路线拿宝藏",
+        "prompt": "躲开火山石，用最短路线（6 步）带小探险家拿到宝藏 👑！",
+        "engine": "grid-path",
+        "difficulty": 3,
+        "rows": 4,
+        "cols": 4,
+        "start": {
+          "r": 3,
+          "c": 0
+        },
+        "goal": {
+          "r": 0,
+          "c": 3
+        },
+        "moverEmoji": "🧭",
+        "goalEmoji": "👑",
+        "obstacles": [
+          {
+            "r": 2,
+            "c": 0,
+            "emoji": "🌋"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "emoji": "🌋"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "emoji": "🌋"
+          }
+        ],
+        "requireShortest": true,
+        "hint": "先往右走出起点，每一步都往右或往上走，不要绕远哦！",
+        "concreteTip": "沿着下方和中间空道往右上走，刚好 6 步！",
+        "successMessage": "拿到宝藏皇冠啦！只剩最后一块拼图！",
+        "explanation": "灵活避开障碍并一直朝终点方向前进，6 步就是最短路径。"
+      },
+      {
+        "id": "X01-T5",
+        "title": "第五关（迁移融合）：对称点亮探险徽章",
+        "prompt": "照着左半边的发光纹路，对称点亮右半边，激活小小思维家总徽章！",
+        "engine": "shape-puzzle",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "mirror-symmetry",
+        "gridRows": 3,
+        "gridCols": 2,
+        "palette": [
+          "#ffd166",
+          "#ef6f6c"
+        ],
+        "leftPattern": [
+          {
+            "r": 0,
+            "c": 1,
+            "color": "#ffd166"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "color": "#ef6f6c"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "color": "#ffd166"
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "color": "#ffd166"
+          }
+        ],
+        "hint": "中间镜子线旁边是黄色，最外面中间那一格是红色！",
+        "concreteTip": "左右对称涂完后，中间会拼出一颗闪亮的宝石哦！",
+        "successMessage": "恭喜你！小小思维家完成了第一阶段全部大冒险！",
+        "explanation": "综合运用了逻辑、规律、数感、路径和对称五种思维，你太棒了！"
+      }
+    ],
+    "reflectionPrompt": "今天闯了逻辑、规律、天平、迷宫和对称五道关，哪一关最有意思？你是怎么解开的？",
+    "stage": 1
+  }
+]
