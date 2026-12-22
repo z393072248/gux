@@ -3703,3 +3703,292 @@ button:disabled {
     animation: none;
   }
 }
+
+/* ============================================================
+   V2.2.1-Family：六世界原创动画角色 + 可交互主题场景
+   ============================================================ */
+.family-character {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+  line-height: 0;
+  pointer-events: none;
+  transform-origin: 50% 92%;
+  filter: drop-shadow(0 5px 6px rgba(46, 66, 98, 0.16));
+}
+.family-character svg,
+.family-character img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.family-character.is-animated.mood-idle { animation: fc-breathe 2.8s ease-in-out infinite; }
+.family-character.is-animated.mood-happy { animation: fc-hop 0.75s ease-in-out infinite; }
+.family-character.is-animated.mood-surprised { animation: fc-startle 1.4s ease-in-out infinite; }
+.family-character.is-animated.mood-celebrate { animation: fc-celebrate 0.95s ease-in-out infinite; }
+.family-character.is-animated.mood-think { animation: fc-think 2.4s ease-in-out infinite; }
+.family-character.mood-happy .char-wing,
+.family-character.mood-celebrate .char-wing { animation: fc-flap 0.55s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 80%; }
+
+@keyframes fc-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.02); }
+}
+@keyframes fc-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-9px) scale(1.03) rotate(-2deg); }
+  60% { transform: translateY(-3px) scale(1); }
+}
+@keyframes fc-startle {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  20% { transform: translateY(-10px) rotate(-4deg) scale(1.04); }
+  40% { transform: translateY(0) rotate(4deg); }
+}
+@keyframes fc-celebrate {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  25% { transform: translateY(-11px) rotate(-5deg) scale(1.05); }
+  50% { transform: translateY(0) rotate(4deg) scale(1); }
+  75% { transform: translateY(-7px) rotate(3deg) scale(1.03); }
+}
+@keyframes fc-think {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(3deg) translateY(-2px); }
+}
+@keyframes fc-flap {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-8deg); }
+}
+
+/* Hero card mascot -> animated character */
+.hero-mascot {
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Six-island SVG map mini characters */
+.island-character-fo { overflow: visible; }
+.island-mini-character {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* World Stage inside the lesson-list modal */
+.world-stage {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 168px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(80, 110, 150, 0.08), 0 8px 18px rgba(54, 76, 110, 0.08);
+  background: var(--stage-tint, #f4f8ff);
+}
+.world-stage-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.world-stage-copy {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.72) 68%, rgba(255, 255, 255, 0.08) 100%);
+}
+.world-stage-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.world-stage-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--stage-accent, #557fe0);
+}
+.world-stage-count {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #4c607f;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1.5px solid rgba(110, 140, 185, 0.22);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.world-stage-line {
+  margin: 0;
+  max-width: 410px;
+  min-height: 40px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #2f405b;
+  font-weight: 600;
+}
+.world-stage-line strong { color: #22324d; }
+.world-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.world-stage-action {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(90, 120, 170, 0.22);
+  color: #344966;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.world-stage-action:hover { transform: translateY(-1px); }
+.world-stage-action.is-active {
+  background: var(--stage-accent, #557fe0);
+  border-color: transparent;
+  color: #ffffff;
+}
+.world-stage-cast {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 2px;
+  padding-right: 2px;
+  flex-shrink: 0;
+}
+.world-stage-actor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  min-width: 68px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+.world-stage-actor:hover { transform: translateY(-3px); }
+.world-stage-actor.is-active { transform: translateY(-4px); }
+.world-stage-actor .family-character { filter: drop-shadow(0 5px 5px rgba(40, 58, 88, 0.2)); }
+.world-stage-actor-name {
+  position: relative;
+  z-index: 2;
+  margin-top: -3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #3a4d6b;
+  background: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(50, 70, 100, 0.12);
+}
+.world-stage-actor.is-active .world-stage-actor-name {
+  color: #ffffff;
+  background: var(--stage-accent, #557fe0);
+}
+
+/* Story / reflect / celebrate companions & themed accents */
+.story-mascot-character {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 6px;
+  font-size: inherit;
+}
+.story-world-chip,
+.world-story-chip {
+  display: inline-block;
+  margin: 4px 4px 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1.5px solid rgba(100, 130, 175, 0.2);
+  color: #455d7f;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.lesson-card.world-theme-number { --world-soft: #fff2f6; }
+.lesson-card.world-theme-pattern { --world-soft: #f2f9e7; }
+.lesson-card.world-theme-logic { --world-soft: #f1edff; }
+.lesson-card.world-theme-space { --world-soft: #fff3e3; }
+.lesson-card.world-theme-life { --world-soft: #fff7e3; }
+.lesson-card.world-theme-shanhai { --world-soft: #eaf8f4; }
+.lesson-card.world-theme-number,
+.lesson-card.world-theme-pattern,
+.lesson-card.world-theme-logic,
+.lesson-card.world-theme-space,
+.lesson-card.world-theme-life,
+.lesson-card.world-theme-shanhai {
+  background: linear-gradient(180deg, var(--world-soft) 0, #ffffff 170px);
+}
+.mascot-avatar .family-character { filter: drop-shadow(0 3px 4px rgba(46, 66, 98, 0.16)); }
+
+@media (max-width: 640px) {
+  .world-stage {
+    flex-direction: column;
+    min-height: 0;
+    padding: 10px;
+    gap: 4px;
+  }
+  .world-stage-copy {
+    background: rgba(255, 255, 255, 0.88);
+    padding: 8px 10px;
+  }
+  .world-stage-line { font-size: 12.5px; min-height: 0; }
+  .world-stage-cast {
+    justify-content: center;
+    padding-top: 2px;
+  }
+  .world-stage-actor { min-width: 62px; }
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .world-stage {
+    min-height: 148px;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+  }
+  .world-stage-actor .family-character { width: 76px !important; height: 76px !important; }
+  .world-stage-line { font-size: 12.5px; min-height: 34px; }
+  .modal-sheet { max-height: 90vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-character.is-animated,
+  .family-character .char-wing {
+    animation: none !important;
+  }
+}

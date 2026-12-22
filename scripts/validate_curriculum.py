@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2
+Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2.1-Family
 Covers:
-  - All 60 core lessons (incl. W01-W10) + 6 TJ01-TJ06 Tom & Jerry World lessons across Stage 1-3 + 12 Thinking Lab challenges
+  - All 72 formal lessons (60 core incl. W01-W10 + TJ01-TJ06 Tom & Jerry World + SH01-SH06 World Bestiary) across Stage 1-3 + 12 Thinking Lab challenges
+  - Family world character system (6 worlds, original SVG multi-mood characters, local family-assets override hook, WorldStage scenes, copyright-safe repo)
   - Chase-Maze (chase-maze) exhaustive BFS proof: at least one valid box/bait placement yields a full cheese-collect + goal solution, with zero entity conflicts
   - Schema v3 old-v2 backup compatibility marker check
   - Unique IDs & unique rewardDecoration IDs
@@ -13,7 +14,7 @@ Covers:
   - Multi-answer shopping & equation checks (D06-T4, D08-T4, D10-T2, W03-T3, W06-T3, S09-T2)
   - BFS shortest-path & multi-waypoint reachability for ALL grid-path tasks
   - Shape-puzzle rotation & 1-to-1 matching checks
-  - 100% English Voice script (enVoice.json) coverage across all 60 lessons + 12 labs
+  - 100% English Voice script (enVoice.json) coverage across all 72 lessons + 12 labs
   - Audio MP3 presence check (warnings by default if audio/en/ only has README.txt; fail on --strict-audio)
   - Static TS/TSX import/export & JSX syntax checks (NOT a substitute for `tsc`!)
 """
@@ -56,6 +57,7 @@ def load_all():
     life_lab = json.loads((DATA_DIR / "lessons" / "life_and_lab.json").read_text(encoding="utf-8"))
     lessons.extend(life_lab["lifeLessons"])
     lessons.extend(json.loads((DATA_DIR / "lessons" / "tj_world.json").read_text(encoding="utf-8")))
+    lessons.extend(json.loads((DATA_DIR / "lessons" / "shanhai_world.json").read_text(encoding="utf-8")))
     en_voice = json.loads((DATA_DIR / "voice" / "enVoice.json").read_text(encoding="utf-8"))
     return lessons, life_lab["thinkingLab"], en_voice
 
@@ -351,10 +353,11 @@ def main():
     else:
         core_missing = [lid for lid in ["W01", "W02", "W03", "W04", "W05", "W06", "W07", "W08", "W09", "W10"] if lid not in {l['id'] for l in lessons}]
         tj_missing = [lid for lid in ["TJ01", "TJ02", "TJ03", "TJ04", "TJ05", "TJ06"] if lid not in {l['id'] for l in lessons}]
-        if core_missing or tj_missing:
-            fail(f"Missing required lessons: core={core_missing}, tj={tj_missing}")
+        sh_missing = [lid for lid in ["SH01", "SH02", "SH03", "SH04", "SH05", "SH06"] if lid not in {l['id'] for l in lessons}]
+        if core_missing or tj_missing or sh_missing:
+            fail(f"Missing required lessons: core={core_missing}, tj={tj_missing}, sh={sh_missing}")
         else:
-            ok(f"All {len(lessons)} lessons present (60 core incl. W01-W10 + TJ01-TJ06)")
+            ok(f"All {len(lessons)} lessons present (60 core incl. W01-W10 + TJ01-TJ06 + SH01-SH06)")
 
     if len(labs) != 12:
         fail(f"Expected 12 Thinking Lab challenges, found {len(labs)}")
@@ -563,6 +566,60 @@ def main():
     else:
         ok("PWA audio cache bucket isolation verified")
 
+    # V2.2.1-Family: six-world character resource system, original SVG + local skin hook, copyright safety
+    required_family_files = [
+        "src/data/familyWorlds.ts",
+        "src/components/common/FamilyCharacter.tsx",
+        "src/components/common/WorldStage.tsx",
+        "src/data/lessons/shanhai_world.json",
+    ]
+    missing_family_files = [f for f in required_family_files if not (ROOT / f).exists()]
+    if missing_family_files:
+        fail(f"Missing V2.2.1 family files: {missing_family_files}")
+    else:
+        fw_txt = (ROOT / "src/data/familyWorlds.ts").read_text(encoding="utf-8")
+        fc_txt = (ROOT / "src/components/common/FamilyCharacter.tsx").read_text(encoding="utf-8")
+        ws_txt = (ROOT / "src/components/common/WorldStage.tsx").read_text(encoding="utf-8")
+        llm_txt = (ROOT / "src/components/home/LessonListModal.tsx").read_text(encoding="utf-8")
+        im_txt = (ROOT / "src/components/home/IslandMap.tsx").read_text(encoding="utf-8")
+        tr_txt = (ROOT / "src/components/engines/TaskRunner.tsx").read_text(encoding="utf-8")
+        gi_txt = (ROOT / ".gitignore").read_text(encoding="utf-8")
+        missing_worlds = [m for m in ["number", "pattern", "logic", "space", "life", "shanhai"] if f"id: '{m}'" not in fw_txt]
+        if missing_worlds or "customSkinDir" not in fw_txt or "familySkinsEnabled" not in fw_txt:
+            fail(f"familyWorlds.ts missing six worlds or local skin hook: {missing_worlds}")
+        elif "onError" not in fc_txt or "customFailed" not in fc_txt:
+            fail("FamilyCharacter.tsx missing image onError fallback to original SVG")
+        elif "data-testid={`world-stage-" not in ws_txt and "world-stage-" not in ws_txt:
+            fail("WorldStage.tsx missing world-stage test hook")
+        elif "WorldStage" not in llm_txt or "FamilyCharacter" not in im_txt or "FamilyCharacter" not in tr_txt:
+            fail("FamilyCharacter/WorldStage not wired into LessonListModal, IslandMap or TaskRunner")
+        elif "public/family-assets/" not in gi_txt or "public/custom-skins/" not in gi_txt:
+            fail(".gitignore must ignore public/family-assets/ and public/custom-skins/")
+        else:
+            ok("Family character system verified: 6 worlds, SVG moods, local override hook, scenes wired")
+
+        sh_lessons = [l for l in lessons if l["moduleId"] == "shanhai"]
+        sh_tasks = [t for l in sh_lessons for t in l["tasks"]]
+        sh_transfer = sum(1 for t in sh_tasks if t.get("isTransfer"))
+        sh_engines = sorted({t["engine"] for t in sh_tasks})
+        if len(sh_lessons) != 6 or len(sh_tasks) != 24 or sh_transfer != 6 or sh_engines == ["choice"]:
+            fail(f"World Bestiary incomplete: lessons={len(sh_lessons)}, tasks={len(sh_tasks)}, transfers={sh_transfer}, engines={sh_engines}")
+        else:
+            ok(f"World Bestiary verified: {len(sh_lessons)} lessons / {len(sh_tasks)} tasks / {sh_transfer} transfer tasks / engines={','.join(sh_engines)}")
+
+        # Copyright safety: no third-party images committed under public (icons/manifest only are allowed).
+        forbidden_asset = []
+        for pub in PUBLIC_DIR.rglob("*"):
+            if pub.is_file() and pub.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".mp3", ".wav"}:
+                rel = pub.relative_to(PUBLIC_DIR).as_posix()
+                if rel.startswith("icons/") or rel.startswith("audio/"):
+                    continue
+                forbidden_asset.append(rel)
+        if forbidden_asset:
+            fail(f"Unexpected media assets under public/ (only icons/ and audio/ allowed): {forbidden_asset[:5]}")
+        else:
+            ok("Copyright-safe public assets verified (no third-party images/family-assets committed)")
+
     # Static TS/TSX import check
     src_dir = ROOT / "src"
     ts_files = list(src_dir.rglob("*.ts")) + list(src_dir.rglob("*.tsx"))
@@ -585,7 +642,7 @@ def main():
         for e in errors:
             print("ERROR:", e)
         sys.exit(1)
-    print("ALL V2.2 CURRICULUM, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, AND SOURCE CHECKS PASSED!")
+    print("ALL V2.2.1-FAMILY CURRICULUM, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, AND SOURCE CHECKS PASSED!")
 
 if __name__ == "__main__":
     main()

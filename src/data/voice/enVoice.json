@@ -4202,6 +4202,414 @@
           }
         }
       }
+    },
+    "SH01": {
+      "story": {
+        "text": "Welcome to the World Bestiary! A golden griffin is standing on the misty mountain pass. It has the body of a lion and the wings of an eagle. Let's observe it closely and sort some amazing animals together!",
+        "audio": "./audio/en/SH01_story.mp3"
+      },
+      "reflect": {
+        "text": "What features helped you recognize the lion's body and the eagle's wings? What other rule could you use to sort these animals?",
+        "audio": "./audio/en/SH01_reflect.mp3"
+      },
+      "tasks": {
+        "SH01-T1": {
+          "prompt": {
+            "text": "A griffin has the body of a lion and the wings of an eagle. Which part comes from the lion?",
+            "audio": "./audio/en/SH01-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Read the clues: who has four legs and a long tail? Who has wings and a beak?",
+            "audio": "./audio/en/SH01-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Great observation! You found the lion's long tail!",
+            "audio": "./audio/en/SH01-T1_success.mp3"
+          }
+        },
+        "SH01-T2": {
+          "prompt": {
+            "text": "Look at the four animals: eagle, lion, butterfly, and elephant. Which animals have wings?",
+            "audio": "./audio/en/SH01-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Look at each animal and check whether it has wings on its body.",
+            "audio": "./audio/en/SH01-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Great sorting! You found the eagle and the butterfly, who both have wings!",
+            "audio": "./audio/en/SH01-T2_success.mp3"
+          }
+        },
+        "SH01-T3": {
+          "prompt": {
+            "text": "Put these four animals in order from smallest to largest: butterfly, fox, lion, elephant. Tap two cards to swap them, or drag them into order.",
+            "audio": "./audio/en/SH01-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Start with the smallest butterfly, then compare the fox, lion, and elephant.",
+            "audio": "./audio/en/SH01-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Perfect line-up! You ordered them from smallest to largest!",
+            "audio": "./audio/en/SH01-T3_success.mp3"
+          }
+        },
+        "SH01-T4": {
+          "prompt": {
+            "text": "Use three shapes to build a griffin! Drag the triangle wing, the round head, and the square body into the matching outline boxes.",
+            "audio": "./audio/en/SH01-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "A wing is a triangle, a head is a circle, and a body is a square. Match each shape to its box.",
+            "audio": "./audio/en/SH01-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Puzzle complete! A mighty griffin appears!",
+            "audio": "./audio/en/SH01-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "SH02": {
+      "story": {
+        "text": "The nine-tailed fox has sparkling gems hanging from its nine tails. It has a little challenge for you: find the repeating pattern, fix a misplaced gem, and create a secret gem pattern of your own!",
+        "audio": "./audio/en/SH02_story.mp3"
+      },
+      "reflect": {
+        "text": "How did you spot the repeating pattern? If we started with a different color, would it still be a pattern?",
+        "audio": "./audio/en/SH02_reflect.mp3"
+      },
+      "tasks": {
+        "SH02-T1": {
+          "prompt": {
+            "text": "The fox's gem necklace goes red, blue, red, blue, and so on. Fill in the missing gem.",
+            "audio": "./audio/en/SH02-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Say it aloud: red, blue, red, blue. After red comes which color?",
+            "audio": "./audio/en/SH02-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Necklace complete! You found the red and blue repeating pattern!",
+            "audio": "./audio/en/SH02-T1_success.mp3"
+          }
+        },
+        "SH02-T2": {
+          "prompt": {
+            "text": "Oh no! One gem in the necklace is in the wrong place. Tap the wrong gem, then tap the correct gem to replace it.",
+            "audio": "./audio/en/SH02-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Read it in pairs: red, blue, red, blue, and red, blue. Which color should the fourth gem be?",
+            "audio": "./audio/en/SH02-T2_hint.mp3"
+          },
+          "success": {
+            "text": "All fixed! The red and blue pattern is back!",
+            "audio": "./audio/en/SH02-T2_success.mp3"
+          }
+        },
+        "SH02-T3": {
+          "prompt": {
+            "text": "The nine-tailed fox found eight gems and wants to share them between two treasure boxes. Each box needs at least one gem. Find two different ways to split them!",
+            "audio": "./audio/en/SH02-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "First put all eight gems into the boxes, like four and four. Then move one gem to the other box to make a new split.",
+            "audio": "./audio/en/SH02-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Wonderful! You found two different ways to split the gems!",
+            "audio": "./audio/en/SH02-T3_success.mp3"
+          }
+        },
+        "SH02-T4": {
+          "prompt": {
+            "text": "Be a jewelry designer! Use ruby, sapphire, and amber to make a secret repeating necklace with at least six gems. Then ask the owl to guess your pattern!",
+            "audio": "./audio/en/SH02-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Pick a repeating group, like red, blue, red, blue, or red, blue, amber, and place at least six gems.",
+            "audio": "./audio/en/SH02-T4_hint.mp3"
+          },
+          "success": {
+            "text": "What a designer! You created your own gem pattern!",
+            "audio": "./audio/en/SH02-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "SH03": {
+      "story": {
+        "text": "A great wind sweeps across the sky! The legendary Kunpeng spreads its huge wings to fly over the cloud sea to the beast gathering. Help it avoid the clouds, collect a flying feather, and finish the symmetrical pattern on its wings!",
+        "audio": "./audio/en/SH03_story.mp3"
+      },
+      "reflect": {
+        "text": "When Kunpeng turns, how do you know which way is up, down, left, or right? What is the same on both sides of a symmetrical wing?",
+        "audio": "./audio/en/SH03_reflect.mp3"
+      },
+      "tasks": {
+        "SH03-T1": {
+          "prompt": {
+            "text": "Kunpeng starts at the bottom left and wants to reach the cloud at the top right. Collect the feather on the way, avoid the two clouds, and fly to the goal!",
+            "audio": "./audio/en/SH03-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Fly up to the feather's row, collect it, then fly right along the top row to the cloud goal.",
+            "audio": "./audio/en/SH03-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Great route! Kunpeng collected the feather and reached the cloud!",
+            "audio": "./audio/en/SH03-T1_success.mp3"
+          }
+        },
+        "SH03-T2": {
+          "prompt": {
+            "text": "Kunpeng is facing up. After it turns right once, which direction will it face?",
+            "audio": "./audio/en/SH03-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Point your right hand up, then turn your thumb to the right. That is the new direction after turning right.",
+            "audio": "./audio/en/SH03-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Correct! After turning right, Kunpeng faces right!",
+            "audio": "./audio/en/SH03-T2_success.mp3"
+          }
+        },
+        "SH03-T3": {
+          "prompt": {
+            "text": "One half of Kunpeng's wing has a blue and gold cloud pattern. Paint the matching mirror pattern on the right side to make both wings symmetrical!",
+            "audio": "./audio/en/SH03-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "In a mirror, the column nearest the mirror on the left matches the column nearest the mirror on the right. Start with blue.",
+            "audio": "./audio/en/SH03-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Symmetrical wings complete! Kunpeng can fly even more steadily!",
+            "audio": "./audio/en/SH03-T3_success.mp3"
+          }
+        },
+        "SH03-T4": {
+          "prompt": {
+            "text": "Kunpeng has a wider cloud sea to cross: four rows and five columns. Collect the feather near the top, then the gem near the bottom, and finally reach the mountain at the bottom right. Avoid the cloud and rocks!",
+            "audio": "./audio/en/SH03-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Fly right first to get the feather, then go down around the rocks to the gem, and finally fly right along the bottom row to the mountain.",
+            "audio": "./audio/en/SH03-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Amazing! You collected the feather and gem and brought Kunpeng safely to the mountain!",
+            "audio": "./audio/en/SH03-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "SH04": {
+      "story": {
+        "text": "The harvest festival is here! The auspicious beast Dangkang pushes open the golden barn, full of grain and harvest fruit. Help count, add, and share the gifts fairly so every friend gets the same amount!",
+        "audio": "./audio/en/SH04_story.mp3"
+      },
+      "reflect": {
+        "text": "When you shared the grain, how did you know everyone got the same amount? If there were one more grain, could you still share it equally?",
+        "audio": "./audio/en/SH04_reflect.mp3"
+      },
+      "tasks": {
+        "SH04-T1": {
+          "prompt": {
+            "text": "Dangkang's basket holds a row of golden grain stalks. Count from left to right. How many stalks are there?",
+            "audio": "./audio/en/SH04-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Point to each stalk and count slowly from left to right. Remember the first five, then keep counting.",
+            "audio": "./audio/en/SH04-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Great counting! There are nine grain stalks!",
+            "audio": "./audio/en/SH04-T1_success.mp3"
+          }
+        },
+        "SH04-T2": {
+          "prompt": {
+            "text": "There are five grain stalks on the festival table. Dangkang wants nine. Use the plus and minus buttons to make the number of stalks nine.",
+            "audio": "./audio/en/SH04-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Start from five and add one at a time: six, seven, eight, nine. That is four more.",
+            "audio": "./audio/en/SH04-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Exactly nine! The festival table looks perfect!",
+            "audio": "./audio/en/SH04-T2_success.mp3"
+          }
+        },
+        "SH04-T3": {
+          "prompt": {
+            "text": "Dangkang harvested ten fruits. Put six in the big barn and four in the small barn. Tap or drag the fruits to share them.",
+            "audio": "./audio/en/SH04-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Put six fruits in the big barn, counting one to six, then put the remaining four in the small barn.",
+            "audio": "./audio/en/SH04-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Shared perfectly! Six in the big barn and four in the small barn make ten!",
+            "audio": "./audio/en/SH04-T3_success.mp3"
+          }
+        },
+        "SH04-T4": {
+          "prompt": {
+            "text": "Dangkang wants to share nine golden grains between two small bags. Each bag needs at least one grain. Find two different ways to split them!",
+            "audio": "./audio/en/SH04-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Put all nine grains into the bags, like four and five. Then move one grain from one bag to the other for a second way.",
+            "audio": "./audio/en/SH04-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Fantastic! You found two ways to share the nine grains!",
+            "audio": "./audio/en/SH04-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "SH05": {
+      "story": {
+        "text": "Bifang, the guardian of the gem array, leaves several clue cards. Read each clue about who is or is not guarding a gem, find out who guards the red gem, and line up the beasts in the right order!",
+        "audio": "./audio/en/SH05_story.mp3"
+      },
+      "reflect": {
+        "text": "How did you use clues like not this one and not that one to narrow down the answer? Can you explain why no row or column in the matrix can repeat?",
+        "audio": "./audio/en/SH05_reflect.mp3"
+      },
+      "tasks": {
+        "SH05-T1": {
+          "prompt": {
+            "text": "Three beasts each guard one gem: red, blue, or yellow. Bifang does not guard red. The nine-tailed fox guards blue. Dangkang guards neither blue nor yellow. Who guards the red gem?",
+            "audio": "./audio/en/SH05-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "First, the nine-tailed fox has blue. If Dangkang has neither blue nor yellow, which color can Dangkang guard?",
+            "audio": "./audio/en/SH05-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Excellent reasoning! Dangkang guards the red gem!",
+            "audio": "./audio/en/SH05-T1_success.mp3"
+          }
+        },
+        "SH05-T2": {
+          "prompt": {
+            "text": "This three-by-three gem array needs Bifang, the nine-tailed fox, and Dangkang in every row and every column, with no repeats. Fill in the missing cells.",
+            "audio": "./audio/en/SH05-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "The first row already has Bifang and the fox, so who is missing? Check the column too before you place each one.",
+            "audio": "./audio/en/SH05-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Array complete! Every row and column has all three guardians!",
+            "audio": "./audio/en/SH05-T2_success.mp3"
+          }
+        },
+        "SH05-T3": {
+          "prompt": {
+            "text": "Look at the gem track: red, blue, red, missing, red, blue. Which gem goes in the missing spot?",
+            "audio": "./audio/en/SH05-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Read the gems in pairs: red, blue, red, what, red, blue. The missing gem should match the second gem in each pair.",
+            "audio": "./audio/en/SH05-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Pattern spotted! The blue gem keeps the red-blue pattern going!",
+            "audio": "./audio/en/SH05-T3_success.mp3"
+          }
+        },
+        "SH05-T4": {
+          "prompt": {
+            "text": "Three beasts are lining up for the bestiary. Bifang is not first. The nine-tailed fox stands right in front of Dangkang. Tap two cards to put them in the correct order.",
+            "audio": "./audio/en/SH05-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "Treat the fox and Dangkang as a pair with the fox right before Dangkang. Since Bifang is not first, the pair goes first and Bifang goes last.",
+            "audio": "./audio/en/SH05-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Line-up complete! All the clues are satisfied!",
+            "audio": "./audio/en/SH05-T4_success.mp3"
+          }
+        }
+      }
+    },
+    "SH06": {
+      "story": {
+        "text": "This is the final page of our world bestiary! Kunpeng flies far and the nine-tailed fox walks steadily. The little dragon guide also needs to share twelve guardian badges among three friends and finish the symmetrical gem wings on the cover. Complete this lesson and your World Bestiary will shine!",
+        "audio": "./audio/en/SH06_story.mp3"
+      },
+      "reflect": {
+        "text": "How can you tell who has more at a glance? Why does each friend get the same number when twelve badges are shared equally among three friends?",
+        "audio": "./audio/en/SH06_reflect.mp3"
+      },
+      "tasks": {
+        "SH06-T1": {
+          "prompt": {
+            "text": "Kunpeng flies over nine mountains in one day, and the nine-tailed fox walks over five. How many more mountains does Kunpeng cross than the fox?",
+            "audio": "./audio/en/SH06-T1_prompt.mp3"
+          },
+          "hint": {
+            "text": "Compare the two bars and see how many blocks longer the blue bar is. You can also subtract nine minus five.",
+            "audio": "./audio/en/SH06-T1_hint.mp3"
+          },
+          "success": {
+            "text": "Great comparison! Kunpeng crosses four more mountains!",
+            "audio": "./audio/en/SH06-T1_success.mp3"
+          }
+        },
+        "SH06-T2": {
+          "prompt": {
+            "text": "The little dragon guide has twelve guardian badges to share equally among three friends: the dragon, the griffin, and the nine-tailed fox. Put the same number in each badge bag.",
+            "audio": "./audio/en/SH06-T2_prompt.mp3"
+          },
+          "hint": {
+            "text": "Give the dragon four, then the griffin four, and put the remaining four in the fox's bag. Each bag has four.",
+            "audio": "./audio/en/SH06-T2_hint.mp3"
+          },
+          "success": {
+            "text": "Shared fairly! Each friend gets four badges!",
+            "audio": "./audio/en/SH06-T2_success.mp3"
+          }
+        },
+        "SH06-T3": {
+          "prompt": {
+            "text": "A three-color gem pattern is hiding on the cover: red, blue, yellow, red, blue, yellow. Fill in both missing gems.",
+            "audio": "./audio/en/SH06-T3_prompt.mp3"
+          },
+          "hint": {
+            "text": "Read it in groups of three: red, blue, yellow, then red, blue, what? Each group follows the same order.",
+            "audio": "./audio/en/SH06-T3_hint.mp3"
+          },
+          "success": {
+            "text": "Three-color pattern complete! Red, blue, yellow, all in neat groups!",
+            "audio": "./audio/en/SH06-T3_success.mp3"
+          }
+        },
+        "SH06-T4": {
+          "prompt": {
+            "text": "Paint the symmetrical gem pattern on the bestiary wing. The left side has gold and green gems. Paint the right side to match like a mirror!",
+            "audio": "./audio/en/SH06-T4_prompt.mp3"
+          },
+          "hint": {
+            "text": "In a mirror, the column closest to the mirror on the left matches the column closest to the mirror on the right. Start with gold on the top left of the right board.",
+            "audio": "./audio/en/SH06-T4_hint.mp3"
+          },
+          "success": {
+            "text": "Symmetrical wings complete! The World Bestiary cover is shining!",
+            "audio": "./audio/en/SH06-T4_success.mp3"
+          }
+        }
+      }
     }
   },
   "labs": {

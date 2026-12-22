@@ -21,6 +21,8 @@ import { GridPathEngine } from './GridPathEngine';
 import { ChaseMazeEngine } from './ChaseMazeEngine';
 import { soundEngine } from '../../utils/sound';
 import { speechEngine } from '../../utils/speech';
+import { getFamilyWorld, getLessonCompanion } from '../../data/familyWorlds';
+import { FamilyCharacter } from '../common/FamilyCharacter';
 
 interface TaskRunnerProps {
   lesson: Lesson;
@@ -86,6 +88,17 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
 
   const currentTask = activeTasks[taskIdx];
   const taskVoice = lessonVoice?.tasks[currentTask.id] ?? null;
+  const familyWorld = getFamilyWorld(lesson.moduleId);
+  const companion = getLessonCompanion(lesson.moduleId, lesson.id);
+  const companionMood = (() => {
+    if (stage === 'celebrate') return 'celebrate' as const;
+    if (stage === 'reflect') return 'think' as const;
+    if (stage === 'story') return 'idle' as const;
+    if (solved || speechTone === 'success') return 'happy' as const;
+    if (speechTone === 'nudge') return 'surprised' as const;
+    if (speechTone === 'hint') return 'think' as const;
+    return 'idle' as const;
+  })();
   const progressPct = useMemo(
     () => Math.round(((taskIdx + (solved ? 1 : 0)) / activeTasks.length) * 100),
     [taskIdx, solved, activeTasks.length]
@@ -308,9 +321,15 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
 
   if (stage === 'story') {
     return (
-      <section className="lesson-card story-card">
-        <div className="story-mascot" aria-hidden="true">{lesson.mascot}</div>
+      <section
+        className={`lesson-card story-card world-theme-${lesson.moduleId}`}
+        data-testid={`story-scene-${lesson.moduleId}`}
+      >
+        <div className="story-mascot story-mascot-character" data-testid="story-companion">
+          <FamilyCharacter character={companion} mood="idle" size={96} animated />
+        </div>
         <span className="lesson-pill">{lesson.code} · {lesson.subtitle}</span>
+        <span className="story-world-chip">{familyWorld.themeName}</span>
         {isEnglishVoice && (
           <div className="en-voice-badge">🎧 English Voice · 英文语音陪伴</div>
         )}
@@ -368,8 +387,10 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
     const promptQ =
       lesson.reflectionPrompt || '刚才这几关里，你最喜欢哪一道题？能给爸爸妈妈讲讲你是怎么想出来的吗？';
     return (
-      <section className="lesson-card reflect-card">
-        <div className="story-mascot" aria-hidden="true">💬</div>
+      <section className={`lesson-card reflect-card world-theme-${lesson.moduleId}`}>
+        <div className="story-mascot story-mascot-character" data-testid="reflect-companion">
+          <FamilyCharacter character={companion} mood="think" size={88} animated />
+        </div>
         <span className="lesson-pill">第 4 步：语言表达与回顾</span>
         {isEnglishVoice && (
           <div className="en-voice-badge">🎧 English Voice · 英文语音陪伴</div>
@@ -437,9 +458,12 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
 
   if (stage === 'celebrate') {
     return (
-      <section className="lesson-card celebrate-card">
+      <section className={`lesson-card celebrate-card world-theme-${lesson.moduleId}`}>
         <ConfettiBurst active />
-        <div className="celebrate-icon">🎉</div>
+        <div className="celebrate-icon" data-testid="celebrate-companion">
+          <FamilyCharacter character={companion} mood="celebrate" size={104} animated />
+        </div>
+        <div className="world-story-chip">{familyWorld.themeName} · 通关庆祝</div>
         <h2>太棒了！《{lesson.title}》探险完成！</h2>
         <p className="story-text">你认真观察、积极动手尝试，真是一位闪闪发光的小小思维家！</p>
         <div className="reward-showcase">
@@ -459,7 +483,7 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
     !solved && Boolean(currentTask.concreteTip) && (adaptivePlan.autoConcreteScaffold || attempts >= 3);
 
   return (
-    <section className="lesson-card play-card">
+    <section className={`lesson-card play-card world-theme-${lesson.moduleId}`}>
       <ConfettiBurst active={solved} />
       <div className="play-top">
         <div className="play-meta">
@@ -623,6 +647,7 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
 
       <MascotSpeech
         mascot={lesson.mascot}
+        avatar={<FamilyCharacter character={companion} mood={companionMood} size={44} animated />}
         message={speechText}
         tone={speechTone}
         speechEnabled={speechEnabled}

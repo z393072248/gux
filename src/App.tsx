@@ -214,7 +214,7 @@ export const App: React.FC = () => {
       )}
 
       <footer className="app-footer">
-        数学探险岛 · 小小思维家 V2.2.0 完整版（English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
+        数学探险岛 · 小小思维家 V2.2.1 完整版（English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
       </footer>
     </div>
   );

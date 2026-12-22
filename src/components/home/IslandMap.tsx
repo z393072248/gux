@@ -2,6 +2,8 @@ import React from 'react';
 import { AppProgressData, Lesson, ModuleId, ModuleMeta, ThinkingLabTask } from '../../types/curriculum';
 import { LEVEL_LABELS, RecommendationResult } from '../../utils/adaptive';
 import { soundEngine } from '../../utils/sound';
+import { getWorldLeadCharacter } from '../../data/familyWorlds';
+import { FamilyCharacter } from '../common/FamilyCharacter';
 
 interface IslandMapProps {
   modules: ModuleMeta[];
@@ -110,6 +112,7 @@ export const IslandMap: React.FC<IslandMapProps> = ({
     .map((id) => modules.find((m) => m.id === id))
     .filter((m): m is ModuleMeta => Boolean(m));
   const routePath = smoothOpenPath(routeNodes.map((m) => islandCenter(m)));
+  const heroCharacter = getWorldLeadCharacter(recommendation.lesson.moduleId);
 
   return (
     <main className="home-layout">
@@ -131,7 +134,7 @@ export const IslandMap: React.FC<IslandMapProps> = ({
             </button>
           </div>
           <div className="hero-mascot" aria-hidden="true">
-            {recommendation.lesson.mascot}
+            <FamilyCharacter character={heroCharacter} mood="happy" size={78} animated />
           </div>
         </div>
 
@@ -274,6 +277,7 @@ export const IslandMap: React.FC<IslandMapProps> = ({
               const decoNames = modDecos.map((d) => d.name).join('、');
               const pillText = comingSoon ? '筹备中' : levelName;
               const pillWidth = comingSoon ? 58 : 60;
+              const islandLead = getWorldLeadCharacter(mod.id);
 
               return (
                 <g
@@ -332,17 +336,19 @@ export const IslandMap: React.FC<IslandMapProps> = ({
                     opacity="0.5"
                   />
 
-                  {/* module emoji + name + progress */}
-                  <text
-                    x={center.x}
-                    y={center.y - 17}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    fontSize="26"
-                    aria-hidden="true"
+                  {/* original animated family character on the island */}
+                  <foreignObject
+                    x={center.x - 21}
+                    y={center.y - 43}
+                    width="42"
+                    height="42"
+                    className="island-character-fo"
+                    pointerEvents="none"
                   >
-                    {mod.emoji}
-                  </text>
+                    <div className="island-mini-character" aria-hidden="true">
+                      <FamilyCharacter character={islandLead} mood="idle" size={42} animated />
+                    </div>
+                  </foreignObject>
                   <text
                     x={center.x}
                     y={center.y + 12}

@@ -1,0 +1,1171 @@
+[
+  {
+    "id": "SH01",
+    "code": "SH01",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "week": 12,
+    "order": 7,
+    "title": "狮鹫的神奇身体",
+    "subtitle": "观察奇兽与分类",
+    "story": "欢迎来到万国山海经！小龙向导翻开第一页图鉴，一只金色狮鹫正站在云雾山口：它有狮子的身体、四条有力的腿，还有一对能乘风的大翅膀。让我们一起观察它的身体，再把神奇动物们分分类吧！",
+    "mascot": "🦅",
+    "learningGoal": "观察奇兽的身体部位与特征，能按“有没有翅膀”“体型大小”等标准进行分类、排序和拼图组合。",
+    "reflectionPrompt": "你是根据什么特征认出狮子的身体、鹰的翅膀的？还能用哪个标准给这些动物分类？",
+    "estimatedMinutes": 10,
+    "recommendedLevel": 1,
+    "rewardDecoration": {
+      "id": "deco_sh01_griffin_badge",
+      "name": "狮鹫守护徽章",
+      "emoji": "🦅"
+    },
+    "tasks": [
+      {
+        "id": "SH01-T1",
+        "title": "找出狮子的身体",
+        "prompt": "狮鹫有狮子的身体和鹰的翅膀。下面哪个部分来自狮子？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "狮鹫的身体像狮子，有四条腿。",
+              "它的尾巴细长，末端有一撮毛。",
+              "它还有一对带羽毛的大翅膀。"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "tail",
+            "label": "狮子的尾巴"
+          },
+          {
+            "id": "wing",
+            "label": "鹰的翅膀",
+            "distractorPurpose": "这是鹰的特征，不是狮子的身体部分"
+          },
+          {
+            "id": "beak",
+            "label": "鹰的嘴巴",
+            "distractorPurpose": "这是鹰的头部特征，不是狮子的身体部分"
+          }
+        ],
+        "validAnswers": [
+          "tail"
+        ],
+        "hint": "读一读线索：谁有四条腿和长尾巴？翅膀和鸟嘴属于谁？",
+        "concreteTip": "狮子是四脚动物，有长尾巴；鹰有翅膀和尖嘴巴。图中长尾巴是狮子的部分。",
+        "successMessage": "观察得真仔细！你找到了狮子的长尾巴！",
+        "explanation": "狮鹫是神话传说中的奇兽，传说是由狮子的身体和鹰的头、翅膀组合而成；长尾巴和四条腿来自狮子。"
+      },
+      {
+        "id": "SH01-T2",
+        "title": "给神奇动物分类",
+        "prompt": "小龙向导指着四只神奇动物：🦅 鹰、🦁 狮子、🦋 蝴蝶、🐘 大象。哪些动物有翅膀？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": [
+              "🦅",
+              "🦁",
+              "🦋",
+              "🐘"
+            ],
+            "groupBy": 4
+          }
+        },
+        "options": [
+          {
+            "id": "winged",
+            "label": "鹰和蝴蝶"
+          },
+          {
+            "id": "fourlegs",
+            "label": "狮子和大象",
+            "distractorPurpose": "它们有四条腿，但没有翅膀"
+          },
+          {
+            "id": "all",
+            "label": "全部动物",
+            "distractorPurpose": "狮子和大象并没有翅膀"
+          }
+        ],
+        "validAnswers": [
+          "winged"
+        ],
+        "hint": "先看每种动物身体两边有没有能扇动的翅膀。",
+        "concreteTip": "鹰是鸟，有羽毛翅膀；蝴蝶是昆虫，有彩色翅膀。狮子和大象都没有翅膀。",
+        "successMessage": "分类成功！你找到了有翅膀的鹰和蝴蝶！",
+        "explanation": "按“有没有翅膀”这个标准，可以把鹰和蝴蝶分为一类，狮子和大象分为另一类；同一个标准能帮我们清楚地分类。"
+      },
+      {
+        "id": "SH01-T3",
+        "title": "奇兽体型排排队",
+        "prompt": "请把四只奇兽按体型从小到大排成一队：蝴蝶、狐狸、狮子、大象。点击两张卡片交换位置，或拖动卡片排序。",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "order-all",
+        "tokens": [
+          {
+            "id": "lion",
+            "label": "狮子",
+            "emoji": "🦁"
+          },
+          {
+            "id": "butterfly",
+            "label": "蝴蝶",
+            "emoji": "🦋"
+          },
+          {
+            "id": "elephant",
+            "label": "大象",
+            "emoji": "🐘"
+          },
+          {
+            "id": "fox",
+            "label": "狐狸",
+            "emoji": "🦊"
+          }
+        ],
+        "validOrders": [
+          [
+            "butterfly",
+            "fox",
+            "lion",
+            "elephant"
+          ]
+        ],
+        "hint": "先找最小的蝴蝶，再想想狐狸和狮子谁更大，最后是大象。",
+        "concreteTip": "从小到大：蝴蝶最小，接着是狐狸、狮子，大象最大。",
+        "successMessage": "排队成功！你按体型从小到大排好啦！",
+        "explanation": "比较体型可以用“从小到大”排序：蝴蝶 → 狐狸 → 狮子 → 大象，顺序清楚就不会乱。"
+      },
+      {
+        "id": "SH01-T4",
+        "title": "迁移挑战：拼出一只狮鹫",
+        "prompt": "用三个图形拼出一只狮鹫！把三角形翅膀、圆形脑袋和方块身体拖到对应的虚线框里。",
+        "engine": "shape-puzzle",
+        "difficulty": 2,
+        "isTransfer": true,
+        "mode": "compose",
+        "boardWidth": 320,
+        "boardHeight": 250,
+        "pieces": [
+          {
+            "id": "p_wing",
+            "shape": "triangle-up",
+            "color": "#7fb7f5",
+            "label": "鹰的翅膀"
+          },
+          {
+            "id": "p_head",
+            "shape": "circle",
+            "color": "#f7e2b8",
+            "label": "鹰的脑袋"
+          },
+          {
+            "id": "p_body",
+            "shape": "square",
+            "color": "#e9b45b",
+            "label": "狮子的身体"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s_wing",
+            "x": 34,
+            "y": 30,
+            "w": 110,
+            "h": 80,
+            "acceptsShapes": [
+              "triangle-up"
+            ],
+            "hintLabel": "鹰的翅膀"
+          },
+          {
+            "id": "s_head",
+            "x": 196,
+            "y": 30,
+            "w": 80,
+            "h": 80,
+            "acceptsShapes": [
+              "circle"
+            ],
+            "hintLabel": "鹰的脑袋"
+          },
+          {
+            "id": "s_body",
+            "x": 100,
+            "y": 118,
+            "w": 120,
+            "h": 110,
+            "acceptsShapes": [
+              "square"
+            ],
+            "hintLabel": "狮子的身体"
+          }
+        ],
+        "hint": "翅膀是三角形，脑袋是圆形，身体是方方的——按形状找虚线框！",
+        "concreteTip": "先把三角形翅膀放进上方左边的框，再把圆脑袋放进右边，最后放方块身体。",
+        "successMessage": "拼图成功！一只神气的狮鹫出现啦！",
+        "explanation": "把不同形状的特征部件拼在一起，就能组合出奇兽的整体形象；这也是观察与组合的练习。"
+      }
+    ]
+  },
+  {
+    "id": "SH02",
+    "code": "SH02",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "week": 12,
+    "order": 8,
+    "title": "九尾狐的宝石项链",
+    "subtitle": "发现规律与创造规律",
+    "story": "九尾狐的九条尾巴上挂满了闪亮的宝石，它想考考你：宝石排队的顺序里藏着规律，你能补上缺失的宝石、修好排错的位置，再用自己的方式创造一条新的宝石规律吗？",
+    "mascot": "🦊",
+    "learningGoal": "在宝石规律情境中发现并延续重复规律、修正错误位置，用多种方式分解 8 颗宝石，并创造至少 6 颗的重复规律。",
+    "reflectionPrompt": "你是怎么看出一组一组重复的规律的？如果换一种颜色开头，规律还成立吗？",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_sh02_ninefox_gem",
+      "name": "九尾狐宝石挂饰",
+      "emoji": "💎"
+    },
+    "tasks": [
+      {
+        "id": "SH02-T1",
+        "title": "补全宝石项链",
+        "prompt": "九尾狐的宝石项链按“红、蓝、红、蓝……”排列。请把问号格里的宝石补完整。",
+        "engine": "sort-order",
+        "difficulty": 1,
+        "mode": "fill-blanks",
+        "tokens": [
+          {
+            "id": "r",
+            "label": "红宝石",
+            "emoji": "🔴"
+          },
+          {
+            "id": "b",
+            "label": "蓝宝石",
+            "emoji": "🔵"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "fixedTokenId": "r"
+          },
+          {
+            "id": "s2",
+            "fixedTokenId": "b"
+          },
+          {
+            "id": "s3",
+            "fixedTokenId": "r"
+          },
+          {
+            "id": "s4",
+            "expectedTokenIds": [
+              "b"
+            ]
+          },
+          {
+            "id": "s5",
+            "fixedTokenId": "r"
+          },
+          {
+            "id": "s6",
+            "fixedTokenId": "b"
+          }
+        ],
+        "hint": "先念一念：红、蓝、红、蓝……问号前面是红，那后面应该接什么颜色？",
+        "concreteTip": "把“红、蓝”看成一组，两个一组重复：红蓝｜红蓝｜红蓝。问号处应该是蓝宝石。",
+        "successMessage": "项链补好啦！你发现了红蓝重复的规律！",
+        "explanation": "当颜色按“红、蓝”两个一组不断重复时，下一颗只要看它前面一颗就能推出来：红后面接蓝。"
+      },
+      {
+        "id": "SH02-T2",
+        "title": "修好坏掉的项链",
+        "prompt": "哎呀，项链里有一颗宝石放错了位置！先点出放错的那一颗，再点正确的宝石替换它。",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "fix-one",
+        "tokens": [
+          {
+            "id": "r",
+            "label": "红宝石",
+            "emoji": "🔴"
+          },
+          {
+            "id": "b",
+            "label": "蓝宝石",
+            "emoji": "🔵"
+          }
+        ],
+        "sequence": [
+          "r",
+          "b",
+          "r",
+          "r",
+          "r",
+          "b"
+        ],
+        "brokenIndex": 3,
+        "expectedReplacementIds": [
+          "b"
+        ],
+        "hint": "从左到右两个一组念：红蓝｜红蓝｜？｜红蓝。第 4 颗应该是什么颜色？",
+        "concreteTip": "前两颗是红、蓝，接着又是红、蓝，所以第 4 颗也应该是蓝宝石。",
+        "successMessage": "修好啦！项链又恢复成红蓝相间的规律！",
+        "explanation": "找到重复的一组“红、蓝”，再逐一对照，就能发现第 4 颗放错了，换成蓝宝石后规律重新连起来。"
+      },
+      {
+        "id": "SH02-T3",
+        "title": "8 颗宝石分进两个宝盒",
+        "prompt": "九尾狐找到 8 颗宝石，想把它们分到两个宝盒里，每个宝盒至少 1 颗。请找出 2 种不同的分法！",
+        "engine": "quantity",
+        "difficulty": 2,
+        "mode": "decompose-discover",
+        "itemEmoji": "💎",
+        "itemName": "宝石",
+        "totalItems": 8,
+        "requiredUniqueSolutions": 2,
+        "forbidZero": true,
+        "buckets": [
+          {
+            "id": "red_box",
+            "label": "红宝盒",
+            "emoji": "🟥"
+          },
+          {
+            "id": "blue_box",
+            "label": "蓝宝盒",
+            "emoji": "🟦"
+          }
+        ],
+        "hint": "先把 8 颗全部分完，比如红盒 4 颗、蓝盒 4 颗；再点宝盒里的宝石拿出来，挪 1 颗到另一个盒子，就变成新分法啦。",
+        "concreteTip": "8 可以分成 4 和 4；从红盒拿 1 颗放到蓝盒，又变成 3 和 5（或 5 和 3）。",
+        "successMessage": "太棒了！你找到了两种不同的分法！",
+        "explanation": "把 8 颗宝石分成两堆可以有很多种方法，例如 4 和 4、3 和 5；总数不变，只是两堆的数量在变化。"
+      },
+      {
+        "id": "SH02-T4",
+        "title": "迁移挑战：创造你的秘密宝石规律",
+        "prompt": "请你当小小设计师，用红宝石、蓝宝石、琥珀摆出一条至少 6 颗、有重复规律的秘密项链，然后请猫头鹰猜一猜！",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "isTransfer": true,
+        "mode": "create-pattern",
+        "minPatternLength": 6,
+        "tokens": [
+          {
+            "id": "r",
+            "label": "红宝石",
+            "emoji": "🔴"
+          },
+          {
+            "id": "b",
+            "label": "蓝宝石",
+            "emoji": "🔵"
+          },
+          {
+            "id": "y",
+            "label": "琥珀",
+            "emoji": "🟡"
+          }
+        ],
+        "hint": "先决定一组规律，比如“红、蓝、红、蓝”或“红、蓝、黄、红、蓝、黄”，再一颗一颗摆满 6 颗。",
+        "concreteTip": "最简单的办法：选两种宝石交替摆放 6 颗，像红、蓝、红、蓝、红、蓝。",
+        "successMessage": "设计师真厉害！你创造出了自己的宝石规律！",
+        "explanation": "只要同一组图案不断重复，就是有规律；你可以用两种或三种宝石，创造属于自己的排列。"
+      }
+    ]
+  },
+  {
+    "id": "SH03",
+    "code": "SH03",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "week": 12,
+    "order": 9,
+    "title": "鲲鹏的飞行路线",
+    "subtitle": "方向、路线与对称",
+    "story": "天空传来一阵大风——传说中的鲲鹏展开巨大的翅膀，正要飞过云海去参加奇兽集会！帮它绕过云朵障碍、收集飞行羽毛，找到安全的路线，再补全它翅膀上的对称花纹吧。",
+    "mascot": "🦅",
+    "learningGoal": "在网格地图中辨认上下左右，规划并执行经过指定收集点的路线；理解向右转的方向变化，并完成左右对称图案。",
+    "reflectionPrompt": "鲲鹏转弯的时候，你是怎么判断“向上、向下、向左、向右”的？对称的翅膀两边有什么一样的地方？",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_sh03_kunpeng_feather",
+      "name": "鲲鹏云羽",
+      "emoji": "🪶"
+    },
+    "tasks": [
+      {
+        "id": "SH03-T1",
+        "title": "鲲鹏飞过云海",
+        "prompt": "鲲鹏要从左下角的起点飞到右上角的云朵终点，先顺路收集羽毛 🪶，再到达 🌤️。请绕开两朵云 ☁️，点方向按钮帮它飞过去。",
+        "engine": "grid-path",
+        "difficulty": 1,
+        "rows": 4,
+        "cols": 4,
+        "start": {
+          "r": 3,
+          "c": 0
+        },
+        "goal": {
+          "r": 0,
+          "c": 3
+        },
+        "goalEmoji": "🌤️",
+        "moverEmoji": "🐟",
+        "obstacles": [
+          {
+            "r": 2,
+            "c": 1,
+            "emoji": "☁️"
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "emoji": "☁️"
+          }
+        ],
+        "mustCollect": [
+          {
+            "r": 1,
+            "c": 1,
+            "emoji": "🪶"
+          }
+        ],
+        "hint": "先向上飞到羽毛那一行，收集羽毛后再沿着最上面一行向右飞到云朵终点。",
+        "concreteTip": "路线可以是：上、上、右（拿到羽毛）、上、右、右。",
+        "successMessage": "飞行路线成功！鲲鹏收好羽毛到达云朵终点啦！",
+        "explanation": "在方格地图中，每走一步都先看清目标在哪个方向；绕开障碍并顺路拿到羽毛，就能安全到达终点。"
+      },
+      {
+        "id": "SH03-T2",
+        "title": "向右转后朝哪里",
+        "prompt": "鲲鹏一开始面朝上方飞。它向右转一次后，会朝向哪个方向？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "鲲鹏现在面朝上方（北）。",
+              "向右转 90° 就是往右手边的方向。",
+              "地图上右边是“东”，左边是“西”。"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "right",
+            "label": "向右（东）"
+          },
+          {
+            "id": "left",
+            "label": "向左（西）",
+            "distractorPurpose": "这是向左转，不是向右转"
+          },
+          {
+            "id": "up",
+            "label": "仍然向上（北）",
+            "distractorPurpose": "转方向之后不会保持原来的朝向"
+          }
+        ],
+        "validAnswers": [
+          "right"
+        ],
+        "hint": "伸出右手，四指指向上方，大拇指朝右——那就是向右转后的方向。",
+        "concreteTip": "面朝上时，右手边就是右边；向右转一次，方向从“上”变成“右”。",
+        "successMessage": "方向判断正确！向右转后面朝右边（东）！",
+        "explanation": "方向会随着转身而改变：面朝上时向右转 90°，就从“上”变成了“右”。"
+      },
+      {
+        "id": "SH03-T3",
+        "title": "补全鲲鹏的对称翅膀",
+        "prompt": "鲲鹏的一边翅膀已经画好了金、蓝云纹，请你在右边画出一模一样的对称花纹，让两只翅膀左右对称！",
+        "engine": "shape-puzzle",
+        "difficulty": 2,
+        "mode": "mirror-symmetry",
+        "gridRows": 3,
+        "gridCols": 2,
+        "palette": [
+          "#f2b65a",
+          "#5f9fe0"
+        ],
+        "leftPattern": [
+          {
+            "r": 0,
+            "c": 1,
+            "color": "#5f9fe0"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "color": "#5f9fe0"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "color": "#f2b65a"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "color": "#f2b65a"
+          }
+        ],
+        "hint": "照镜子时，左边靠右的一列会映到右边靠左的一列。先选蓝色：左边第 1 行靠右是蓝，右边第 1 行靠左也涂蓝。",
+        "concreteTip": "右边应涂：第 1 行第 1 格蓝色；第 2 行第 1 格金色、第 2 格蓝色；第 3 行第 2 格金色，其余留白。",
+        "successMessage": "对称翅膀补好啦！鲲鹏飞得更稳了！",
+        "explanation": "左右对称就像照镜子：每一行左右两边的位置相反、颜色相同，离镜子线一样远。"
+      },
+      {
+        "id": "SH03-T4",
+        "title": "迁移挑战：鲲鹏的长途飞行",
+        "prompt": "鲲鹏要飞过更宽的云海（4 行 5 列），先去上方拿到羽毛 🪶，再绕到下方收集宝石 💎，最后飞到右下方的山峰 🏔️。避开云朵和山石，找一条安全路线！",
+        "engine": "grid-path",
+        "difficulty": 3,
+        "isTransfer": true,
+        "rows": 4,
+        "cols": 5,
+        "start": {
+          "r": 0,
+          "c": 0
+        },
+        "goal": {
+          "r": 3,
+          "c": 4
+        },
+        "goalEmoji": "🏔️",
+        "moverEmoji": "🦅",
+        "obstacles": [
+          {
+            "r": 1,
+            "c": 1,
+            "emoji": "☁️"
+          },
+          {
+            "r": 2,
+            "c": 3,
+            "emoji": "⛰️"
+          }
+        ],
+        "mustCollect": [
+          {
+            "r": 0,
+            "c": 3,
+            "emoji": "🪶"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "emoji": "💎"
+          }
+        ],
+        "hint": "从左上出发先向右拿羽毛，再向下绕过中间障碍，绕到左下拿宝石，最后沿最下面一行向右飞到山峰。",
+        "concreteTip": "可以走：右、右、右（拿羽毛）、下、左、下、下（拿宝石）、右、右、右，共 11 步。",
+        "successMessage": "太厉害了！你带着鲲鹏收集完羽毛和宝石，顺利飞到山峰！",
+        "explanation": "长路线也可以拆成一小段一小段：先朝一个方向拿到目标，再转向下一个目标，最后到达终点。"
+      }
+    ]
+  },
+  {
+    "id": "SH04",
+    "code": "SH04",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "week": 12,
+    "order": 10,
+    "title": "当康的丰收祭",
+    "subtitle": "点数、添补与公平分配",
+    "story": "丰收祭到了！瑞兽当康用鼻子拱开金黄的谷仓，里面堆满了谷穗和丰收果。它想请你帮忙数一数、添一添、分一分，让每位小伙伴都拿到一样多的礼物！",
+    "mascot": "🐗",
+    "learningGoal": "在丰收情境中练习点数、按目标数量添补、精确分配与找出多种分解方法，理解总数与部分的关系。",
+    "reflectionPrompt": "分谷穗的时候，你是怎么知道每个人分到的一样多的？如果总数多了 1 个，还能平均分吗？",
+    "estimatedMinutes": 12,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco_sh04_harvest_bell",
+      "name": "当康丰收铃",
+      "emoji": "🌾"
+    },
+    "tasks": [
+      {
+        "id": "SH04-T1",
+        "title": "数一数丰收谷穗",
+        "prompt": "当康背上的竹筐里装着一排金黄谷穗，请从左往右数一数，一共有几根？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "emoji-row",
+          "data": {
+            "items": [
+              "🌾",
+              "🌾",
+              "🌾",
+              "🌾",
+              "🌾",
+              "🌾",
+              "🌾",
+              "🌾",
+              "🌾"
+            ],
+            "groupBy": 5
+          }
+        },
+        "options": [
+          {
+            "id": "8",
+            "label": "8 根",
+            "distractorPurpose": "漏数了最后 1 根"
+          },
+          {
+            "id": "9",
+            "label": "9 根"
+          },
+          {
+            "id": "10",
+            "label": "10 根",
+            "distractorPurpose": "多算了 1 根"
+          }
+        ],
+        "validAnswers": [
+          "9"
+        ],
+        "hint": "用小手指着屏幕，从左往右一根一根数；前面 5 根可以用眼睛先记住，再接着数后面的。",
+        "concreteTip": "前面一排 5 根，后面还有 4 根，5 和 4 合起来是 9 根。",
+        "successMessage": "数得真准！一共 9 根谷穗！",
+        "explanation": "一排 5 根，再接 4 根，5 + 4 = 9，所以一共有 9 根谷穗。"
+      },
+      {
+        "id": "SH04-T2",
+        "title": "把供桌谷穗添到 9 根",
+        "prompt": "丰收祭的供桌上现在摆着 5 根谷穗，当康希望摆满 9 根。请点「＋ 添上 1 个」或「－ 拿走 1 个」，把谷穗数量调整到 9 根。",
+        "engine": "quantity",
+        "difficulty": 1,
+        "mode": "adjust-count",
+        "itemEmoji": "🌾",
+        "itemName": "谷穗",
+        "totalItems": 10,
+        "initialCount": 5,
+        "targetTotal": 9,
+        "buckets": [
+          {
+            "id": "altar",
+            "label": "丰收供桌（目标 9 根）",
+            "emoji": "🧺",
+            "targetCount": 9
+          }
+        ],
+        "hint": "从 5 开始一根一根添：6、7、8、9，一共添 4 根。",
+        "concreteTip": "现在有 5 根，目标 9 根，5 + 4 = 9，所以要点 4 次「添上 1 个」。",
+        "successMessage": "刚刚好 9 根！供桌摆得整整齐齐！",
+        "explanation": "从 5 添到 9，需要添 4 根；5 + 4 = 9，添补的过程就是加法的意思。"
+      },
+      {
+        "id": "SH04-T3",
+        "title": "10 个丰收果分进两个谷仓",
+        "prompt": "当康收获了 10 个丰收果，要送进大谷仓和小谷仓：大谷仓放 6 个，小谷仓放 4 个。请点一点或拖一拖，把果实分好。",
+        "engine": "quantity",
+        "difficulty": 2,
+        "mode": "distribute-exact",
+        "itemEmoji": "🍎",
+        "itemName": "丰收果",
+        "totalItems": 10,
+        "buckets": [
+          {
+            "id": "big",
+            "label": "大谷仓（要 6 个）",
+            "emoji": "🏠",
+            "targetCount": 6
+          },
+          {
+            "id": "small",
+            "label": "小谷仓（要 4 个）",
+            "emoji": "🏚️",
+            "targetCount": 4
+          }
+        ],
+        "hint": "先往大谷仓放 6 个，一边放一边数 1、2、3、4、5、6；剩下 4 个全部放进小谷仓。",
+        "concreteTip": "6 个和 4 个合起来正好 10 个，两个谷仓都达到目标数量就成功。",
+        "successMessage": "分配成功！大谷仓 6 个、小谷仓 4 个，正好 10 个！",
+        "explanation": "按目标数量把总数分开：6 + 4 = 10，每一部分都数清楚，总量就不会多也不会少。"
+      },
+      {
+        "id": "SH04-T4",
+        "title": "迁移挑战：9 颗金谷粒分进两个布袋",
+        "prompt": "当康想把 9 颗金谷粒分给两个小布袋，每个布袋至少 1 颗。请找出 2 种不同的分法！",
+        "engine": "quantity",
+        "difficulty": 2,
+        "isTransfer": true,
+        "mode": "decompose-discover",
+        "itemEmoji": "🟡",
+        "itemName": "金谷粒",
+        "totalItems": 9,
+        "requiredUniqueSolutions": 2,
+        "forbidZero": true,
+        "buckets": [
+          {
+            "id": "bag_a",
+            "label": "布袋 A",
+            "emoji": "👝"
+          },
+          {
+            "id": "bag_b",
+            "label": "布袋 B",
+            "emoji": "🎒"
+          }
+        ],
+        "hint": "先把 9 颗全部分完，例如 A 袋 4 颗、B 袋 5 颗；再从 A 袋拿 1 颗放进 B 袋，就得到第二种分法。",
+        "concreteTip": "9 可以分成 4 和 5，也可以分成 3 和 6；只要两袋都至少 1 颗，总数还是 9。",
+        "successMessage": "太棒了！你找到了两种分法，当康开心地摇起了丰收铃！",
+        "explanation": "同一个总数可以分成不同的两部分，例如 9 = 4 + 5，也可以 9 = 3 + 6；总数保持不变。"
+      }
+    ]
+  },
+  {
+    "id": "SH05",
+    "code": "SH05",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "week": 12,
+    "order": 11,
+    "title": "毕方与宝石阵",
+    "subtitle": "线索排除与逻辑推理",
+    "story": "宝石阵的守护者毕方站在彩色宝石中央，它留下了几张线索卡。只有认真读懂“是 / 不是 / 在……前面”这些线索，才能找出谁守着哪颗宝石，并把奇兽们排成正确的队伍哦！",
+    "mascot": "🔥",
+    "learningGoal": "根据多条线索逐步排除不可能的情况，确定奇兽与宝石的对应关系及排列顺序，并用矩阵拉丁方完成三行三列不重复的宝石阵。",
+    "reflectionPrompt": "你是怎么用“不是这个、也不是那个”的线索一步步缩小范围的？能指着矩阵讲讲为什么每一列都不能重复吗？",
+    "estimatedMinutes": 13,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_sh05_bifang_flame",
+      "name": "毕方火焰羽",
+      "emoji": "🔥"
+    },
+    "tasks": [
+      {
+        "id": "SH05-T1",
+        "title": "谁守着红宝石",
+        "prompt": "三只奇兽分别守着红、蓝、黄三颗宝石，每只只守一颗。根据线索，谁守着红宝石？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "clue-cards",
+          "data": {
+            "clues": [
+              "毕方说：我不守红宝石。",
+              "九尾狐说：我守蓝宝石。",
+              "当康说：我既不守蓝宝石，也不守黄宝石。"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "bifang",
+            "label": "毕方",
+            "distractorPurpose": "毕方不守红宝石，也不守蓝宝石，只能守黄宝石"
+          },
+          {
+            "id": "ninefox",
+            "label": "九尾狐",
+            "distractorPurpose": "九尾狐已经明确守蓝宝石"
+          },
+          {
+            "id": "dangkang",
+            "label": "当康"
+          }
+        ],
+        "validAnswers": [
+          "dangkang"
+        ],
+        "hint": "先确定九尾狐守蓝宝石；再看当康既不是蓝也不是黄，那当康只能守什么颜色？",
+        "concreteTip": "九尾狐 = 蓝；当康既不是蓝也不是黄，所以当康 = 红；剩下毕方 = 黄。",
+        "successMessage": "推理正确！当康守着红宝石！",
+        "explanation": "先利用最确定的线索“九尾狐守蓝宝石”，再排除当康不可能是蓝、黄，就得到当康守红宝石，剩下毕方守黄宝石。"
+      },
+      {
+        "id": "SH05-T2",
+        "title": "填完整 3×3 宝石阵",
+        "prompt": "宝石阵是一个 3×3 的方阵，每一横行和每一竖列都必须有毕方 🔥、九尾狐 🦊、当康 🐗 各一只，不能重复。请把问号格填完整。",
+        "engine": "sort-order",
+        "difficulty": 3,
+        "mode": "matrix-fill",
+        "gridRows": 3,
+        "gridCols": 3,
+        "sudokuCheck": true,
+        "tokens": [
+          {
+            "id": "fire",
+            "label": "毕方",
+            "emoji": "🔥"
+          },
+          {
+            "id": "fox",
+            "label": "九尾狐",
+            "emoji": "🦊"
+          },
+          {
+            "id": "boar",
+            "label": "当康",
+            "emoji": "🐗"
+          }
+        ],
+        "matrixCells": [
+          {
+            "r": 0,
+            "c": 0,
+            "fixedTokenId": "fire"
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "fixedTokenId": "fox"
+          },
+          {
+            "r": 0,
+            "c": 2,
+            "expectedTokenIds": [
+              "boar"
+            ]
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "fixedTokenId": "fox"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "expectedTokenIds": [
+              "boar"
+            ]
+          },
+          {
+            "r": 1,
+            "c": 2,
+            "fixedTokenId": "fire"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "expectedTokenIds": [
+              "boar"
+            ]
+          },
+          {
+            "r": 2,
+            "c": 1,
+            "fixedTokenId": "fire"
+          },
+          {
+            "r": 2,
+            "c": 2,
+            "fixedTokenId": "fox"
+          }
+        ],
+        "hint": "先看第一行已经有毕方和九尾狐，缺谁就填谁；每填一个再检查它所在的列有没有重复。",
+        "concreteTip": "第一行缺当康；第二行已有九尾狐和毕方，也缺当康；第三行第一个格对照第一列，缺当康。",
+        "successMessage": "宝石阵填完整啦！每一行每一列都不重复！",
+        "explanation": "3×3 方阵里每行每列都有三种角色各一个；用“这一行缺谁、这一列缺谁”同时检查，就能找到唯一答案。"
+      },
+      {
+        "id": "SH05-T3",
+        "title": "宝石轨道缺了哪一颗",
+        "prompt": "宝石阵中央有一条宝石轨道：💎、🔷、💎、❓、💎、🔷。问号处应该放哪一颗宝石？",
+        "engine": "choice",
+        "difficulty": 1,
+        "visual": {
+          "kind": "train-pattern",
+          "data": {
+            "items": [
+              "💎",
+              "🔷",
+              "💎",
+              "❓",
+              "💎",
+              "🔷"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "ruby",
+            "label": "红宝石 💎",
+            "distractorPurpose": "放红宝石会变成红红相连，破坏红蓝交替规律"
+          },
+          {
+            "id": "sapphire",
+            "label": "蓝宝石 🔷"
+          },
+          {
+            "id": "amber",
+            "label": "黄宝石 🟡",
+            "distractorPurpose": "轨道里没有出现黄宝石，且放入后不构成重复规律"
+          }
+        ],
+        "validAnswers": [
+          "sapphire"
+        ],
+        "hint": "把宝石两个一组念：红、蓝｜红、？｜红、蓝。问号处应该和每组第二颗一样。",
+        "concreteTip": "轨道是红、蓝交替重复：红蓝｜红蓝｜红蓝，所以问号处是蓝宝石 🔷。",
+        "successMessage": "规律识别正确！蓝宝石让轨道继续交替！",
+        "explanation": "宝石按红、蓝两个一组重复，问号处在“红”后面，应填蓝宝石，整条轨道就变成红蓝红蓝红蓝。"
+      },
+      {
+        "id": "SH05-T4",
+        "title": "迁移挑战：奇兽入场排队",
+        "prompt": "三只奇兽要排队进入图鉴。请根据线索排好顺序：① 毕方不站第一个；② 九尾狐刚好站在当康的前面（紧挨着）。点击两张卡片交换位置。",
+        "engine": "sort-order",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "order-all",
+        "tokens": [
+          {
+            "id": "bifang",
+            "label": "毕方",
+            "emoji": "🔥"
+          },
+          {
+            "id": "dangkang",
+            "label": "当康",
+            "emoji": "🐗"
+          },
+          {
+            "id": "ninefox",
+            "label": "九尾狐",
+            "emoji": "🦊"
+          }
+        ],
+        "validOrders": [
+          [
+            "ninefox",
+            "dangkang",
+            "bifang"
+          ]
+        ],
+        "hint": "九尾狐要紧挨着站在当康前面，所以它们俩可以看成一组“九尾狐、当康”；毕方不能站第一个，那一组只能站在最前面，毕方在最后。",
+        "concreteTip": "正确队伍：九尾狐 🦊 → 当康 🐗 → 毕方 🔥。九尾狐紧挨在当康前面，毕方站在最后不是第一个。",
+        "successMessage": "队伍排好啦！线索全部满足！",
+        "explanation": "把“九尾狐紧挨着在当康前面”当成一个整体，再加上“毕方不站第一个”，就能确定唯一顺序：九尾狐、当康、毕方。"
+      }
+    ]
+  },
+  {
+    "id": "SH06",
+    "code": "SH06",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "week": 12,
+    "order": 12,
+    "title": "世界奇兽图鉴",
+    "subtitle": "综合比较、平均分与对称",
+    "story": "最后一页图鉴要记录世界各地的奇兽：鲲鹏飞得远，九尾狐跑得稳；小龙向导还要把 12 枚守护徽章分给三位伙伴，并补全图鉴封面上的对称宝石翅膀。完成这一课，你的万国山海经图鉴就全部点亮啦！",
+    "mascot": "🐉",
+    "learningGoal": "综合运用比较与求差、平均分配、ABC 重复规律与镜像对称，完成世界奇兽图鉴的综合挑战。",
+    "reflectionPrompt": "你是怎么一眼看出谁多谁少的？12 枚徽章平均分给 3 位伙伴，为什么每人得到的一样多？",
+    "estimatedMinutes": 14,
+    "recommendedLevel": 3,
+    "rewardDecoration": {
+      "id": "deco_sh06_bestiary_crown",
+      "name": "世界奇兽图鉴冠",
+      "emoji": "📖"
+    },
+    "tasks": [
+      {
+        "id": "SH06-T1",
+        "title": "鲲鹏比九尾狐多飞几座山",
+        "prompt": "鲲鹏一天飞过 9 座山，九尾狐一天走过 5 座山。鲲鹏比九尾狐多走过几座山？",
+        "engine": "choice",
+        "difficulty": 2,
+        "visual": {
+          "kind": "compare-bars",
+          "data": {
+            "mode": "blocks",
+            "items": [
+              {
+                "label": "鲲鹏",
+                "count": 9,
+                "color": "#6c9df5"
+              },
+              {
+                "label": "九尾狐",
+                "count": 5,
+                "color": "#f3a655"
+              }
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "3",
+            "label": "3 座",
+            "distractorPurpose": "差算少了 1"
+          },
+          {
+            "id": "4",
+            "label": "4 座"
+          },
+          {
+            "id": "14",
+            "label": "14 座",
+            "distractorPurpose": "把 9 和 5 相加，不是求相差多少"
+          }
+        ],
+        "validAnswers": [
+          "4"
+        ],
+        "hint": "先看两根条形图哪根长、长出几格；也可以用 9 往回数 5 次，或者算 9 − 5。",
+        "concreteTip": "9 座和 5 座相差：9 − 5 = 4，所以鲲鹏多飞过 4 座山。",
+        "successMessage": "比较正确！鲲鹏比九尾狐多走过 4 座山！",
+        "explanation": "求“多多少”要用减法：9 − 5 = 4；在条形图上就是两根长条相差的格数。"
+      },
+      {
+        "id": "SH06-T2",
+        "title": "12 枚守护徽章平均分",
+        "prompt": "小龙向导有 12 枚守护徽章，要平均分给小龙、狮鹫、九尾狐 3 位伙伴，每位伙伴分到一样多。请把徽章分进三个徽章袋。",
+        "engine": "quantity",
+        "difficulty": 2,
+        "mode": "distribute-exact",
+        "itemEmoji": "🏅",
+        "itemName": "守护徽章",
+        "totalItems": 12,
+        "buckets": [
+          {
+            "id": "dragon",
+            "label": "小龙的徽章袋（要 4 枚）",
+            "emoji": "🐉",
+            "targetCount": 4
+          },
+          {
+            "id": "griffin",
+            "label": "狮鹫的徽章袋（要 4 枚）",
+            "emoji": "🦅",
+            "targetCount": 4
+          },
+          {
+            "id": "ninefox",
+            "label": "九尾狐的徽章袋（要 4 枚）",
+            "emoji": "🦊",
+            "targetCount": 4
+          }
+        ],
+        "hint": "先给小龙数 4 枚，再给狮鹫数 4 枚，剩下的 4 枚全部给九尾狐；每袋都是 4 枚。",
+        "concreteTip": "12 平均分成 3 份，每份 4 枚：4 + 4 + 4 = 12。",
+        "successMessage": "平均分成功！每位伙伴都拿到 4 枚徽章！",
+        "explanation": "把 12 平均分成 3 份，每份同样多，都是 4 枚；4 + 4 + 4 = 12。"
+      },
+      {
+        "id": "SH06-T3",
+        "title": "图鉴封面的三色宝石规律",
+        "prompt": "图鉴封面藏着一串三色宝石规律：红、蓝、黄、红、蓝、黄……请把两个问号格补完整。",
+        "engine": "sort-order",
+        "difficulty": 2,
+        "mode": "fill-blanks",
+        "tokens": [
+          {
+            "id": "r",
+            "label": "红宝石",
+            "emoji": "🔴"
+          },
+          {
+            "id": "b",
+            "label": "蓝宝石",
+            "emoji": "🔵"
+          },
+          {
+            "id": "y",
+            "label": "黄宝石",
+            "emoji": "🟡"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "fixedTokenId": "r"
+          },
+          {
+            "id": "s2",
+            "fixedTokenId": "b"
+          },
+          {
+            "id": "s3",
+            "expectedTokenIds": [
+              "y"
+            ]
+          },
+          {
+            "id": "s4",
+            "fixedTokenId": "r"
+          },
+          {
+            "id": "s5",
+            "fixedTokenId": "b"
+          },
+          {
+            "id": "s6",
+            "expectedTokenIds": [
+              "y"
+            ]
+          }
+        ],
+        "hint": "三个一组念：红、蓝、黄｜红、蓝、？。每一组都是同样三颗，按红→蓝→黄的顺序。",
+        "concreteTip": "规律是红、蓝、黄三个一组重复，所以第一个问号在红蓝后面填黄，第二个问号也在红蓝后面填黄。",
+        "successMessage": "三色宝石规律补全啦！红、蓝、黄，一组一组真整齐！",
+        "explanation": "当红、蓝、黄三颗一组重复出现时，每组顺序保持不变；只要找到完整的一组，就能补出后面的宝石。"
+      },
+      {
+        "id": "SH06-T4",
+        "title": "迁移挑战：画对称宝石翅膀",
+        "prompt": "请给图鉴封面上的奇兽翅膀画对称宝石花纹。左边已经画好金、绿宝石，请在右边画出照镜子一样的图案！",
+        "engine": "shape-puzzle",
+        "difficulty": 3,
+        "isTransfer": true,
+        "mode": "mirror-symmetry",
+        "gridRows": 3,
+        "gridCols": 2,
+        "palette": [
+          "#f2b65a",
+          "#69c4ad"
+        ],
+        "leftPattern": [
+          {
+            "r": 0,
+            "c": 1,
+            "color": "#f2b65a"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "color": "#f2b65a"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "color": "#69c4ad"
+          },
+          {
+            "r": 2,
+            "c": 0,
+            "color": "#69c4ad"
+          }
+        ],
+        "hint": "照镜子时，左边靠右的一列会映到右边靠左的一列。先选金色：左边第 1 行靠右是金色，右边第 1 行靠左也涂金色。",
+        "concreteTip": "最终右边格子：第 1 行第 1 格金色；第 2 行第 1 格绿色、第 2 格金色；第 3 行第 2 格绿色，其余留白。",
+        "successMessage": "翅膀对称啦！世界奇兽图鉴封面闪闪发光！",
+        "explanation": "左右对称就是照镜子：每一行左右两边的颜色位置相反、离镜子线远近相同；逐行对照就能画出完全对称的宝石翅膀。"
+      }
+    ]
+  }
+]

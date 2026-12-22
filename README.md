@@ -1,83 +1,97 @@
-# 数学探险岛：小小思维家（Math Adventure Island）V2.2.0
+# 数学探险岛：小小思维家（Math Adventure Island）V2.2.1-Family
 
-面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在游戏图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
+面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在主题角色、图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
 
 - 🌐 **在线体验（GitHub Pages 自动部署）**：<https://z393072248.github.io/gux/>
-- 🏷️ **当前版本**：`2.2.0` / V2.2.0
+- 🏷️ **当前版本**：`2.2.1` / V2.2.1-Family
 - 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`）。
 
 ---
 
-## 🎉 V2.2-Family 六大世界动画主题版（基于 V2.1.1 增量开发）
+## 🎉 V2.2.1-Family 六世界动画角色版（基于 V2.2.0 增量补全）
 
-1. **六大世界主题升级**
-   - `number` 数字王国 → 小粉猪家庭主题（数感 / 拆分 / 购物 / 凑十）
-   - `pattern` 规律森林 → 节奏精灵音乐主题（规律 / 数独）
-   - `logic` 逻辑城堡 → 救援小队主题（线索 / 排除 / 推理）
-   - `space` 空间迷宫 → 奇妙道具主题（方向 / 七巧板 / 立体 / 对称）
-   - `life` 智慧生活岛 → **猫和老鼠欢乐世界**：保留 `W01–W10`，新增 `TJ01–TJ06` 六节原创关卡与成长档案共享
-   - `shanhai` **万国山海经** → 新增第 6 模块（世界奇兽探索世界）；首批 `SH01–SH06` 关卡与其余四岛深度角色换肤按计划留在后续 Phase 4 增量开放，本期以「筹备中」岛屿 + 主题文案/配色呈现
-2. **底层升级 & 旧存档零痛迁移**
-   - `ModuleId` 增加 `'shanhai'`，`TaskEngineType` 增加 `'chase-maze'`；`CURRENT_SCHEMA_VERSION = 3`。
-   - 旧版 v2（仅 5 模块）JSON 备份导入时自动为缺失的 `shanhai` 补齐默认空状态，保留星星、装饰与五模块进度，绝不拒绝导入。
-3. **全新通用引擎 `ChaseMazeEngine`（「杰瑞的奶酪迷宫」）**
-   - 支持固定墙体、奶酪收集、老鼠洞、汤姆动态视线警戒区、纸箱挡板（挡路+截断视线）与香奶酪诱饵（同行/同列吸引转头）。
-   - 双模触控：Pointer Events 跟手拖拽（幽灵偏移、7px 阈值、`touch-action: none`、80ms click 去重）+ 点选放置 + 方向键按钮 / 键盘方向键；拖拽时下方棋盘不跳动。
-   - 3 级渐进提示：黄色视线观察 → 文本线索 → BFS 实时绿点安全路线 + 道具建议；支持多解、`换种方法再玩` 与温和幽默碰撞（无失败/扣星）。
-   - 所有角色均为 **原创手绘风 SVG + CSS 状态动画**，不含任何第三方官方卡通图片、截图或原声音频；`public/custom-skins/` 已写入 `.gitignore` 仅作本地覆盖钩子。
-4. **智慧生活岛首批 6 关 `TJ01–TJ06`**
-   - `TJ01` 奶酪大收集（点数与数量对应） / `TJ02` 汤姆追杰瑞（chase-maze） / `TJ03` 奶酪分一分（公平分配）
-   - `TJ04` 厨房大混乱（分类与排除） / `TJ05` 陷阱设计师（5×5 多奶酪进阶） / `TJ06` 杰瑞的秘密图案（规律）
-   - 新增 84 条英文语音（888 条 MP3 全量入库），**`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 原样不变**，iPad 已缓存语音零重下。
-5. **验证与构建**
-   - `npm run validate:strict`：42 项校验 0 error / 0 warning（含 Chase-Maze Python BFS 多解校验、旧 v2 迁移标记、`AUDIO_CACHE_NAME` 红线）。
-   - `npm run build` / `npm run build:single` 通过；Playwright V2.2 验收 **60/60**（三视口六岛不重叠、旧 v2 迁移、ChaseMaze 全交互与多解重玩），V2.1 基线回归 **73/73**（含 V2.1.1 三项精修），V2.0 回归 **48/48**。
+针对 V2.2.0 评审指出的「前四岛只有 Emoji/文案、万国山海经 0 课、角色系统与场景不足」问题，本版不推翻 V2.2.0，增量补齐以下交付：
+
+1. **统一六世界角色资源系统（`src/data/familyWorlds.ts`）**
+   - 每个世界定义主题名、原创 SVG 角色阵容、角色体型/配色/配饰、默认台词、3 个互动按钮与场景配置。
+   - 角色类型扩展为 **13 种原创手绘风 SVG 形象**：小猪家庭、节奏精灵、救援小队、奇妙道具猫/兔、汤姆猫/杰瑞鼠、小龙向导、狮鹫、九尾狐、鲲鹏、当康、毕方。
+   - 支持 `idle / happy / surprised / celebrate / think` 五种状态与 CSS 动画（呼吸、蹦跳、受惊、庆祝、思考、扇翼），并遵循 `prefers-reduced-motion`。
+   - **版权安全红线**：公开仓库不提交任何第三方官方卡通图片、截图或原声音频。默认始终渲染原创 SVG；家长自备合法素材可通过本地覆盖钩子使用（见下文「家庭素材本地钩子」）。
+
+2. **统一角色组件与主题场景（`FamilyCharacter.tsx` / `WorldStage.tsx`）**
+   - `FamilyCharacter`：全站统一的角色渲染组件，支持 `mood`、`size`、`animated`；图片加载失败自动回退原创 SVG，不出现破图。
+   - `WorldStage`：每个岛屿弹窗顶部都有独立的 640×180 矢量主题场景、当前角色台词、3 个互动按钮（切换心情/台词）与角色阵容切换。
+   - 首页六岛中心与推荐位角色全部替换为原创 SVG 角色（不再是 Emoji）；故事页、答题页、反思页、庆祝页均接入对应世界陪伴角色。
+
+3. **万国山海经真正开放：`SH01–SH06` 共 6 课 24 题**
+   - `SH01 狮鹫的神奇身体`：观察分类（choice）+ 体型排序（sort-order）+ 三形状拼狮鹫（shape-puzzle compose）
+   - `SH02 九尾狐的宝石项链`：补规律（fill-blanks）+ 修规律（fix-one）+ 8 颗宝石 2 种分解（quantity decompose-discover）+ 自由创造规律（create-pattern）
+   - `SH03 鲲鹏的飞行路线`：4×4 路径规划（grid-path）+ 转向方向判断（choice）+ 镜像翅膀对称（mirror-symmetry）+ 4×5 长途路线迁移（grid-path）
+   - `SH04 当康的丰收祭`：点数 9 根谷穗（choice）+ 5→9 添补（adjust-count）+ 10 分 6/4（distribute-exact）+ 9 颗 2 种分解迁移（decompose-discover）
+   - `SH05 毕方与宝石阵`：三条线索排除（choice）+ 3×3 行列不重复矩阵（matrix-fill sudokuCheck）+ 三色宝石轨道（choice）+ 双线索排队迁移（order-all）
+   - `SH06 世界奇兽图鉴`：9 与 5 求差（compare-bars）+ 12 枚徽章平均分 4/4/4（distribute-exact）+ 红蓝黄规律（fill-blanks）+ 金绿宝石翅膀对称迁移（mirror-symmetry）
+   - 每课 4 题，第 4 题均为迁移挑战，均配独立海岛装饰与统一成长档案/星星/自适应进度。
+
+4. **智慧生活岛升级**
+   - 保留 `W01–W10` 与 `TJ01–TJ06`（共 16 课），新增汤姆/杰瑞情绪陪伴角色与厨房/洞口主题场景、互动台词与通关庆祝；`ChaseMazeEngine` 的纸箱挡视线、诱饵转头、BFS 绿点提示与多解重玩保持不变。
+
+5. **英文语音完整随仓库交付**
+   - 新增 SH01–SH06 84 条英文语音（每课 story/reflect + 4 题×3 句），`public/audio/en/` 共计 **972 条 MP3**，全部入库、离线可用。
+   - **`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 原样不变**；壳缓存升级为 `math-adventure-island-v2.2.1-<hash>`，iPad 已缓存语音更新后零重下。
+
+6. **验证与构建**
+   - `npm run validate:strict`：**48 项校验 0 error / 0 warning**（含 72 课、972 MP3、Chase-Maze Python BFS、矩阵/路径/对称校验、旧 v2 迁移标记、六世界角色系统、版权安全检查、`AUDIO_CACHE_NAME` 红线）。
+   - `npm run build` / `npm run build:single` 通过；单文件 `math-adventure-island-v2.2.1.html` + `audio/`（972 MP3）。
+   - Playwright 验收：`smoke_v221_family.mjs` **52/52**（三视口六岛、六世界场景与角色互动、SH01–SH06 实测、缺图回退）、`smoke_v22.mjs` **60/60**（ChaseMaze 全交互 + 旧 v2 迁移回归）、`smoke_v21.mjs` **73/73**、`review_v20.mjs` **48/48**。
+
+### 家庭素材本地钩子（可选，仅本地使用，不入库）
+
+如果家长希望用自备的合法家庭素材覆盖默认原创 SVG：
+
+1. 将图片按以下路径放入本机（均已写入 `.gitignore`，不会进入 Git 仓库）：
+   - 目录：`public/family-assets/<worldId>/` 或 `public/custom-skins/`
+   - 文件名：`<characterId>.webp`、`<characterId>-idle.webp`、`<characterId>-happy.webp`、`<characterId>-surprised.webp`、`<characterId>-celebrate.webp`
+   - 角色 ID 可在 `src/data/familyWorlds.ts` 查看（如 `number/pig-dad`、`life/tom`、`shanhai/griffin`）。
+2. 在应用地址后加 `?familySkins=1`，或在本机浏览器控制台设置 `localStorage.setItem('math_adventure_island_family_skins_v1', '1')` 后刷新。
+3. 任意图片缺失或加载失败时，`FamilyCharacter` 会自动回退到原创 SVG，不会出现破图或白块。
 
 ---
 
-## 🔧 历史版本：V2.1.1 极简精修（基于 V2.1，不动题库 / 804 条 MP3 / 架构）
+## 🔧 历史版本：V2.2.0 六大世界主题版
 
-1. **七巧板浮空积木与落点对齐**：`.shape-ghost` 改为 `translate(-50%, -100%) translateY(-16px) rotate(-2deg)`（视觉中心约 `clientY - 52`）；拖拽命中优先视觉中心、未命中回退指针原坐标。
-2. **连续答错第 4 / 5 次语音修正**：第 3 次及以上答错轮换改为 `['keep_going', 'look_carefully', 'try_again']`。
-3. **拖拽苹果时篮子不再纵向跳动**：`QuantityEngine` 的 `.drag-tip` 移到 `.buckets-grid` 下方渲染，所有 `.bucket-box` 的 `top` 保持完全一致。
-4. **版本与缓存**：`2.1.1` / `V2.1.1` 历史版本；`AUDIO_CACHE_NAME` 保持不变。
+- 新增第 6 模块 `shanhai`、`schemaVersion = 3`、旧 v2（5 模块）备份自动补齐 `shanhai`、700×560 六岛错落海图。
+- 新增通用引擎 `ChaseMazeEngine.tsx`（纸箱/诱饵/动态视线/3 级提示/BFS/多解重玩）与 `TJ01–TJ06` 6 课 24 题、84 条英文语音。
+- V2.2.0 的不足（万国山海经 0 课、前四岛只有 Emoji/文案）已在 **V2.2.1-Family** 中补全；历史验收见 `docs/V2.2_REVIEW_REPORT.md`。
 
----
+## 🔧 历史版本：V2.1.1 极简精修
 
-## ✨ V2.1 体验升级（基于 V2.0）
+1. 七巧板浮空积木视觉中心对齐槽位（`translate(-50%, -100%) translateY(-16px) rotate(-2deg)`，命中优先 `clientY - 52` 后回退指针原坐标）。
+2. 连续答错第 4 / 5 次语音轮换改为 `['keep_going', 'look_carefully', 'try_again']`。
+3. 拖拽苹果时 `.drag-tip` 移到 `.buckets-grid` 下方，篮子 `top` 差值保持 0。
+4. `AUDIO_CACHE_NAME` 保持不变。
 
-1. **iPad 触控跟手拖拽（Pointer Events，点击/拖拽双模）**
-   - `QuantityEngine`：`distribute-exact` / `decompose-discover` 模式支持按住待分配物品（苹果、胡萝卜、小鸡…）拖进任意篮子，也支持篮子间互拖或拖回桌面；浮空幽灵元素 + 目标篮子高亮，原有单击操作与键盘可访问性完整保留。
-   - `ShapePuzzleEngine`：`compose` 模式支持按住积木拖到上方 SVG 虚线槽位松手拼接，拖动时保持当前旋转角度；命中槽位高亮边框（绿色=可放，暖色=形状/角度不匹配），不匹配自动弹回并给出温和提示。
-2. **3 级渐进式提示系统（绝不直接公布答案）**
-   - 第 1 次答错：温和鼓励继续观察（`oops_try_again` / `look_carefully` / `try_again` 英文短句轮换），不立刻剧透思路。
-   - 第 2 次答错：自动展示并播放本题 `hint` 线索卡片与英文 `taskVoice.hint` 音频。
-   - 第 3 次及以上答错：展开「🧱 具象操作小帮手」卡片展示 `concreteTip` 具体操作示范（逻辑题、数感题均生效）。
-   - 保留孩子主动点击「💡 给我一点提示」按钮。
-3. **盘活 27 条英文短句库 + 新增「🐢 慢一点」0.85× 重听（零新增 MP3）**
-   - `speech.playEnglish(audioUrl, caption, onError, playbackRate = 1)` 支持 1.0 正常语速与 0.85 慢速清晰重听（保持音调、不改动 MP3 原文件）。
-   - `TaskRunner` 与 `ThinkingLabEngine` 在「🔊 听题目」旁新增大号易点按钮「🐢 慢一点」。
-   - 答错 / 多步探索里程碑 / 旋转积木（及拖拽开始）时轮换轻触 `shared` 英文短句；**仅在没有主语音播放时提示，绝不打断题干朗读**。
-4. **iPad 11 寸横屏「一屏免滚动」布局**
-   - 新增 `@media (min-width: 900px) and (orientation: landscape)`：在 1194×834 与 1024×768 下，Choice / Quantity / SortOrder（含 4×4 数独）/ ShapePuzzle（含旋转工具条）/ GridPath 的核心操作区与底部按钮均一屏可见。
-   - 所有儿童可见操作按钮最小触控热区 ≥ 48×48px。
-5. **家长面板「🌱 近期思维观察小结」**
-   - 「📊 模块进度与推荐」页新增温和观察卡片：最近最活跃模块、独立完成比例、迁移任务进展、思考实验室尝试方法总数与孩子表达摘录（纯观察描述，不打分、不评级）。
-6. **版本与缓存**
-   - 版本号同步 `2.1.0` / `V2.1`；壳缓存名 `math-adventure-island-v2.1-<hash>`。
-   - **`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 保持不变**：从 V2.0 更新到 V2.1 时，iPad 上已缓存的 804 条英文语音零重下。
+## ✨ 历史版本：V2.1 体验升级
+
+- Pointer Events 跟手拖拽与点击双模；3 级渐进提示；27 条英文短句库 + 0.85× 慢速重听；iPad 横屏一屏布局；家长面板观察小结。
+- 详细历史见 `docs/V2.1_REVIEW_REPORT.md` 与 `docs/V2.1.1_REVIEW_REPORT.md`。
 
 ---
 
 ## 📚 完整课程规模
 
-- **66 节正式课（235 道递进任务，全部含迁移题与反思题）**
+- **72 节正式课（259 道递进任务，全部含迁移题与反思题）**
   - **第一阶段 · 思维启蒙（第 1–4 周，24 课）**：`D01–D05`、`P01–P05`、`L01–L05`、`S01–S04`、`X01`、`W01–W04`
   - **第二阶段 · 思维进阶（第 5–8 周，24 课）**：`D06–D10`、`P06–P10`、`L06–L10`、`S05–S08`、`X02`、`W05–W08`
-  - **第三阶段 · 跃升与毕业（第 9–12 周，18 课）**：`D11–D12`、`P11–P12`、`L11–L12`、`S09–S10`、`W09–W10`、`X03–X04`、`TJ01–TJ06`
+  - **第三阶段 · 跃升与毕业（第 9–12 周，24 课）**：`D11–D12`、`P11–P12`、`L11–L12`、`S09–S10`、`W09–W10`、`X03–X04`、`TJ01–TJ06`、`SH01–SH06`
 - **12 项开放式思考实验室**：`LAB01–LAB12`
-- **六大主题岛屿**：数字王国 `number`、规律森林 `pattern`、逻辑城堡 `logic`、空间迷宫 `space`、智慧生活岛 `life`（猫和老鼠欢乐世界）、万国山海经 `shanhai`（筹备中）
-- **888 条英文神经语音 MP3**：`public/audio/en/*.mp3`（音色 `en-US-AnaNeural`，27 条公共短句 + 66 课故事/反思 + 235 题×3 + 12 实验室×2），全部随仓库源码入库。
+- **六大主题岛屿**：
+  - 数字王国 `number`（小粉猪家庭数字王国）
+  - 规律森林 `pattern`（节奏精灵音乐森林）
+  - 逻辑城堡 `logic`（救援小队逻辑城堡）
+  - 空间迷宫 `space`（奇妙道具空间迷宫）
+  - 智慧生活岛 `life`（猫和老鼠欢乐世界，16 课）
+  - 万国山海经 `shanhai`（世界奇兽图鉴，6 课）
+- **972 条英文神经语音 MP3**：`public/audio/en/*.mp3`（音色 `en-US-AnaNeural`，27 条公共短句 + 72 课故事/反思 + 259 题×3 + 12 实验室×2）。
 
 ---
 
@@ -85,10 +99,11 @@
 
 - **前端**：React 18 + TypeScript 5.6（strict）+ Vite 5 + 原生 CSS
 - **PWA**：手写 `public/sw.js`（不引入 Workbox），两个缓存桶：
-  - 壳缓存 `math-adventure-island-v2.2.0-<buildHash>`：仅预缓存 9 条核心资源（0 条 audio）
-  - 音频桶 `math-adventure-island-audio-v1`：按需缓存 888 条英文 MP3，应用壳升级时自动保留
+  - 壳缓存 `math-adventure-island-v2.2.1-<buildHash>`：仅预缓存 9 条核心资源（0 条 audio）
+  - 音频桶 `math-adventure-island-audio-v1`：按需缓存 972 条英文 MP3，应用壳升级时自动保留
   - 版本更新采用「发现新版本 → 用户点击『立即更新』→ 跳过等待并刷新」流程，不打断答题
 - **数据与引擎解耦**：课程数据全部位于 `src/data/lessons/*.json`，`TaskRunner` 统一调度 6 大引擎（`ChoiceEngine` / `QuantityEngine` / `SortOrderEngine` / `ShapePuzzleEngine` / `GridPathEngine` / `ChaseMazeEngine`）与 `ThinkingLabEngine`
+- **六世界角色系统**：`src/data/familyWorlds.ts` + `FamilyCharacter.tsx` + `WorldStage.tsx`
 - **自适应**：`src/utils/adaptive.ts`（L1–L4 自适应与「具象巩固模式」）
 - **语音**：`src/utils/speech.ts`（本地 MP3 英文语音 + 字幕 + 可选 `playbackRate`；中文仅用于家长按需展开的「🀄 中文帮助」）
 - **存储**：`src/utils/storage.ts`（`localStorage`，schemaVersion 3，支持 JSON 导出/导入与旧版 v2 自动迁移）
@@ -102,21 +117,22 @@
 ├── .github/workflows/deploy.yml   # GitHub Actions：校验 → 构建 → 部署 GitHub Pages
 ├── docs/                          # 课程 JSON 指南、部署与平板指南、评审与测试报告
 ├── public/
-│   ├── audio/en/                  # 888 条英文神经语音 MP3（全部入库，离线可用）
+│   ├── audio/en/                  # 972 条英文神经语音 MP3（全部入库，离线可用）
 │   ├── icons/                     # PWA 图标
 │   ├── manifest.webmanifest
 │   └── sw.js                      # Service Worker 源码（构建时注入缓存名与预缓存清单）
 ├── scripts/
-│   ├── validate_curriculum.py     # 42 项题库 / 逻辑穷举 / Chase-Maze BFS / 语音脚本 / 迁移与源码校验
+│   ├── validate_curriculum.py     # 48 项题库 / 角色系统 / 逻辑穷举 / BFS / 语音 / 版权 / 源码校验
 │   ├── run_validate.mjs           # 跨平台校验入口（Windows→python，Linux→python3）
-│   ├── generate_voice_en.py       # 重新生成 888 条英文 MP3（仅补缺失）
+│   ├── generate_voice_en.py       # 重新生成 972 条英文 MP3（仅补缺失）
 │   └── finalize_single.mjs        # 单文件预览版收尾脚本
 ├── src/
 │   ├── components/
-│   │   ├── common/                # Header / MascotSpeech / VoiceCaption / SvgVisual / UpdateBanner…
+│   │   ├── common/                # FamilyCharacter / WorldStage / Header / MascotSpeech / VoiceCaption…
 │   │   ├── engines/               # TaskRunner、6 大引擎、ThinkingLabEngine
+│   │   ├── home/                  # IslandMap / LessonListModal（接入 WorldStage）
 │   │   └── parent/ParentPanel.tsx # 家长面板（含 V2.1 观察小结）
-│   ├── data/                      # modules.json、lessons/*.json、voice/enVoice.json
+│   ├── data/                      # modules.json、familyWorlds.ts、lessons/*.json、voice/enVoice.json
 │   ├── styles/global.css
 │   ├── types/curriculum.ts
 │   └── utils/                     # speech / voiceScript / audioCache / storage / adaptive / pwaUpdate…
@@ -127,7 +143,7 @@
 └── README.md
 ```
 
-> `node_modules/`、`dist/`、`dist-single/`、`*.zip`、根目录其它 `*.html`（保留 `index.html`）、`.env*` 已在 `.gitignore` 中忽略，**编译产物不入库**，由 GitHub Actions 自动构建部署。
+> `node_modules/`、`dist/`、`dist-single/`、`*.zip`、根目录其它 `*.html`（保留 `index.html`）、`.env*`、`public/custom-skins/`、`public/family-assets/` 已在 `.gitignore` 中忽略，**编译产物与本地家庭素材不入库**，由 GitHub Actions 自动构建部署。
 
 ---
 
@@ -139,23 +155,23 @@
 # 安装依赖（严格按 package-lock.json）
 npm ci
 
-# 42 项题库/逻辑/Chase-Maze BFS/语音/源码校验（严格模式，要求 0 error / 0 warning）
+# 48 项题库/角色/逻辑/Chase-Maze BFS/语音/版权/源码校验（严格模式，0 error / 0 warning）
 npm run validate:strict
 
 # 开发调试（不注册 Service Worker）
 npm run dev
 
-# 生产构建 → dist/（PWA 壳缓存名自动注入 math-adventure-island-v2.2.0-<hash>）
+# 生产构建 → dist/（PWA 壳缓存名自动注入 math-adventure-island-v2.2.1-<hash>）
 npm run build
 
-# 单文件预览版 → ../math-adventure-island-v2.2.0.html + ../audio/（888 条 MP3）
+# 单文件预览版 → ../math-adventure-island-v2.2.1.html + ../audio/（972 条 MP3）
 npm run build:single
 
 # 本地预览生产构建（http://localhost:4173）
 npm run preview
 ```
 
-如需重新生成英文语音（可选，仓库已包含全部 888 条 MP3）：
+如需重新生成英文语音（可选，仓库已包含全部 972 条 MP3）：
 
 ```bash
 pip install edge-tts
@@ -179,8 +195,8 @@ npm run validate:strict
 版本发布建议：
 
 ```bash
-git tag v2.2.0
-git push origin v2.2.0
+git tag v2.2.1
+git push origin v2.2.1
 ```
 
 ---
@@ -201,9 +217,9 @@ git push origin v2.2.0
 | :--- | :--- |
 | [`docs/DEPLOY_AND_TABLET_GUIDE.md`](docs/DEPLOY_AND_TABLET_GUIDE.md) | GitHub Actions 自动部署、iPad / 安卓安装、离线验收、版本更新机制 |
 | [`docs/CURRICULUM_JSON_GUIDE.md`](docs/CURRICULUM_JSON_GUIDE.md) | 题库 JSON 配置与扩展指南 |
-| [`docs/V2.2_REVIEW_REPORT.md`](docs/V2.2_REVIEW_REPORT.md) | V2.2-Family 六大世界主题版评审与验收报告（ChaseMaze 全交互、旧 v2 迁移、三视口海图 60/60） |
-| [`docs/V2.1.1_REVIEW_REPORT.md`](docs/V2.1.1_REVIEW_REPORT.md) | V2.1.1 极简精修评审与回归测试报告（3 项专项断言、冒烟 73/73、回归 48/48） |
-| [`docs/V2.1_REVIEW_REPORT.md`](docs/V2.1_REVIEW_REPORT.md) | V2.1 体验升级评审与自动化测试报告（含真机视口冒烟 67/67、回归 48/48） |
+| [`docs/V2.2.1_FAMILY_REVIEW_REPORT.md`](docs/V2.2.1_FAMILY_REVIEW_REPORT.md) | V2.2.1-Family 六世界角色系统、SH01–SH06 与实测验收报告 |
+| [`docs/V2.2_REVIEW_REPORT.md`](docs/V2.2_REVIEW_REPORT.md) | V2.2-Family 六大世界主题版评审与验收报告（历史存档） |
+| [`docs/V2.1.1_REVIEW_REPORT.md`](docs/V2.1.1_REVIEW_REPORT.md) | V2.1.1 极简精修评审与回归测试报告 |
+| [`docs/V2.1_REVIEW_REPORT.md`](docs/V2.1_REVIEW_REPORT.md) | V2.1 体验升级评审与自动化测试报告 |
 | [`docs/V2.0_REVIEW_REPORT.md`](docs/V2.0_REVIEW_REPORT.md) | V2.0 完整终版评审报告（历史存档） |
 | [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) | V2.0 开发与测试报告（历史存档） |
-| [`docs/V1.2_REVIEW_REPORT.md`](docs/V1.2_REVIEW_REPORT.md) | V1.2 评审报告（历史存档） |

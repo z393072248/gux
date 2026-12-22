@@ -11,6 +11,8 @@ interface MascotSpeechProps {
   onSpeak?: () => void;
   /** English Voice Mode：吉祥物反馈对应的英文音频；为空时走中文语音 */
   englishVoice?: { audio: string; text: string } | null;
+  /** V2.2.1-Family：用原创动画角色替换 Emoji 吉祥物头像 */
+  avatar?: React.ReactNode;
 }
 
 export const MascotSpeech: React.FC<MascotSpeechProps> = ({
@@ -20,7 +22,8 @@ export const MascotSpeech: React.FC<MascotSpeechProps> = ({
   speechEnabled = false,
   speechSeq = 0,
   onSpeak,
-  englishVoice = null
+  englishVoice = null,
+  avatar = null
 }) => {
   // 只自动朗读有实际内容的反馈；通过 speechSeq 确保连续两次触发相同提示也能重新播报。
   useEffect(() => {
@@ -35,7 +38,7 @@ export const MascotSpeech: React.FC<MascotSpeechProps> = ({
   return (
     <div className={`mascot-speech tone-${tone}`} role="status" aria-live="polite">
       <div className="mascot-avatar" aria-hidden="true">
-        {mascot}
+        {avatar ?? mascot}
       </div>
       <div className="speech-bubble">
         <p><RichText text={message} /></p>

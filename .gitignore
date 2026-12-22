@@ -20,6 +20,7 @@ Thumbs.db
 
 # Optional local-only custom character skins (never commit third-party assets)
 public/custom-skins/
+public/family-assets/
 
 # Logs
 *.log

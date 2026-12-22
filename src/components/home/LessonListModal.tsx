@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AppProgressData, CurriculumStage, Lesson, ModuleMeta } from '../../types/curriculum';
 import { LEVEL_LABELS } from '../../utils/adaptive';
 import { soundEngine } from '../../utils/sound';
+import { WorldStage } from '../common/WorldStage';
 
 interface LessonListModalProps {
   moduleMeta: ModuleMeta;
@@ -34,6 +35,7 @@ export const LessonListModal: React.FC<LessonListModalProps> = ({
 }) => {
   const modState = progress.moduleStates[moduleMeta.id];
   const completedSet = new Set(modState.completedLessonIds);
+  const completedCount = lessons.filter((l) => completedSet.has(l.id)).length;
   const [stageFilter, setStageFilter] = useState<0 | CurriculumStage>(0);
 
   const visibleLessons =
@@ -52,6 +54,12 @@ export const LessonListModal: React.FC<LessonListModalProps> = ({
           </div>
           <button className="btn-icon-pill" onClick={onClose}>✕ 关闭</button>
         </div>
+
+        <WorldStage
+          moduleMeta={moduleMeta}
+          completedCount={completedCount}
+          totalCount={lessons.length}
+        />
 
         <div className="stage-filter-tabs">
           {STAGE_TABS.map((tab) => (
@@ -76,7 +84,7 @@ export const LessonListModal: React.FC<LessonListModalProps> = ({
               <strong>{lessons.length === 0 ? '新世界正在筹备中' : '这个阶段暂时没有课程'}</strong>
               <p>
                 {lessons.length === 0
-                  ? `${moduleMeta.name}（${moduleMeta.tagline}）的首批奇兽探索关卡很快就会来到这里，先去其他五座小岛探险吧！`
+                  ? `${moduleMeta.name}的新探险关卡正在准备中，先去其他小岛探险吧！`
                   : '切换到「全部课程」看看其他阶段的精彩挑战。'}
               </p>
             </div>
