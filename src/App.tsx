@@ -4,7 +4,8 @@ import {
   MODULES,
   THINKING_LAB_CHALLENGES,
   getLessonsByModule,
-  getModuleMeta
+  getModuleMeta,
+  getNextLesson
 } from './data/curriculumIndex';
 import {
   AppProgressData,
@@ -219,7 +220,12 @@ export const App: React.FC = () => {
           lesson={view.lesson}
           moduleState={progress.moduleStates[view.lesson.moduleId]}
           speechEnabled={progress.speechEnabled}
+          nextLesson={getNextLesson(view.lesson.id)}
           onCompleteLesson={handleCompleteLesson}
+          onNextLesson={(next) => {
+            speechEngine.stop();
+            setView({ kind: 'lesson', lesson: next });
+          }}
           onExit={() => setView({ kind: 'home' })}
         />
       )}
@@ -284,7 +290,7 @@ export const App: React.FC = () => {
       )}
 
       <footer className="app-footer">
-        数学探险岛 · 小小思维家 V2.2.3 完整版（English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
+        数学探险岛 · 小小思维家 V2.2.4 完整版（English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
       </footer>
     </div>
   );

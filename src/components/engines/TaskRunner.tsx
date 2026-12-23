@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ExpressionLevel,
   Lesson,
   LessonCompletionRecord,
   ModuleAdaptiveState,
@@ -28,21 +27,20 @@ interface TaskRunnerProps {
   lesson: Lesson;
   moduleState: ModuleAdaptiveState;
   speechEnabled: boolean;
+  /** 完成本课后要直达的下一课（最后一个大关卡时为 null） */
+  nextLesson: Lesson | null;
   onCompleteLesson: (record: LessonCompletionRecord) => void;
+  onNextLesson: (lesson: Lesson) => void;
   onExit: () => void;
 }
-
-const EXPRESSION_OPTIONS: Array<{ id: ExpressionLevel; label: string; emoji: string }> = [
-  { id: 'explained', label: '能用自己的话讲出思路', emoji: '🌟' },
-  { id: 'demonstrated', label: '能边指着图/操作边展示', emoji: '🖐️' },
-  { id: 'guided', label: '在提示下能慢慢说出来', emoji: '🌱' }
-];
 
 export const TaskRunner: React.FC<TaskRunnerProps> = ({
   lesson,
   moduleState,
   speechEnabled,
+  nextLesson,
   onCompleteLesson,
+  onNextLesson,
   onExit
 }) => {
   // Capture the adaptive plan at lesson start so task order stays stable during the session
@@ -56,7 +54,7 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
   const lessonVoice = useMemo(() => getLessonEnglishVoice(lesson.id), [lesson.id]);
   const isEnglishVoice = Boolean(lessonVoice);
 
-  const [stage, setStage] = useState<'story' | 'play' | 'reflect' | 'celebrate'>('story');
+  const [stage, setStage] = useState<'story' | 'play' | 'celebrate'>('story');
   const [taskIdx, setTaskIdx] = useState(0);
   const [solved, setSolved] = useState(false);
   const [attempts, setAttempts] = useState(0);
@@ -70,8 +68,6 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
   // V2.1 3 级渐进式提示：第 2 次答错自动展示本节线索卡片；第 3 次及以上展开「🧱 具象操作小帮手」
   const [showHintCard, setShowHintCard] = useState(false);
   const [taskRecords, setTaskRecords] = useState<TaskAttemptRecord[]>([]);
-  const [expressionLevel, setExpressionLevel] = useState<ExpressionLevel | undefined>(undefined);
-  const [expressionNote, setExpressionNote] = useState('');
   const [speechNotice, setSpeechNotice] = useState<string | null>(null);
   const startTimeRef = useRef<number>(Date.now());
   // 点击事件里已预播放的英文音频路径（供紧随其后的 effect 跳过重复播放；手动重播不受影响）
@@ -94,7 +90,6 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
   const companion = getLessonCompanion(lesson.moduleId, lesson.id);
   const companionMood = (() => {
     if (stage === 'celebrate') return 'celebrate' as const;
-    if (stage === 'reflect') return 'think' as const;
     if (stage === 'story') return 'idle' as const;
     if (solved || speechTone === 'success') return 'happy' as const;
     if (speechTone === 'nudge') return 'surprised' as const;
@@ -122,22 +117,6 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
     }
     speechEngine.speak(`第 ${taskIdx + 1} 关，${task.title}。${task.prompt}`);
   }, [stage, taskIdx, activeTasks, speechEnabled, lessonVoice]);
-
-  // 进入「说说你是怎么想的」环节自动朗读本课反思问题（英文神经语音）
-  useEffect(() => {
-    if (stage !== 'reflect' || !speechEnabled) return;
-    if (lessonVoice) {
-      if (preplayedRef.current === lessonVoice.reflect.audio) {
-        preplayedRef.current = null;
-        return;
-      }
-      speechEngine.playEnglish(lessonVoice.reflect.audio, lessonVoice.reflect.text);
-      return;
-    }
-    const promptQ =
-      lesson.reflectionPrompt || '刚才这几关里，你最喜欢哪一道题？能给爸爸妈妈讲讲你是怎么想出来的吗？';
-    speechEngine.speak(promptQ);
-  }, [stage, speechEnabled, lesson.reflectionPrompt, lessonVoice]);
 
   const speakText = (text: string, audioKey?: string) => {
     if (!speechEnabled) {
@@ -253,11 +232,11 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
   const handleNext = () => {
     speechEngine.stop();
     preplayedRef.current = null;
-    soundEngine.playPop();
     setSpeechVoice(null);
     setShowZhHelp(false);
     setShowHintCard(false);
     if (taskIdx + 1 < activeTasks.length) {
+      soundEngine.playPop();
       // 在点击事件里预播放下一关英文题干（iOS Safari 更稳妥）；下方 effect 会因同一句正在播放而跳过
       const nextTask = activeTasks[taskIdx + 1];
       const nextLine = lessonVoice?.tasks[nextTask.id]?.prompt;
@@ -273,16 +252,12 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
       setSpeechTone('neutral');
       setSpeechText('新挑战来啦！仔细看一看，动手试一试吧！');
     } else {
-      if (lessonVoice && speechEnabled) {
-        preplayedRef.current = lessonVoice.reflect.audio;
-        speechEngine.playEnglish(lessonVoice.reflect.audio, lessonVoice.reflect.text);
-      }
-      // Transition to warm "说说你怎么想的" reflection step before finalizing stars
-      setStage('reflect');
+      // V2.2.4：完成大关卡后不再进入「说说想法」反思页，结算星星/装饰后直达下一课
+      finalizeLesson();
     }
   };
 
-  const finalizeLesson = (chosenLevel: ExpressionLevel, noteText: string) => {
+  const finalizeLesson = () => {
     if (finalizedRef.current) return;
     finalizedRef.current = true;
     speechEngine.stop();
@@ -314,13 +289,16 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
       multiAttemptTasks,
       transferStatus,
       transferPassed: transferStatus === 'passed',
-      expressionLevel: chosenLevel,
-      expressionNote: noteText.trim() || undefined,
+      expressionLevel: 'skipped',
       totalTasks: activeTasks.length,
       taskRecords
     };
     onCompleteLesson(completionRecord);
-    setStage('celebrate');
+    if (nextLesson) {
+      onNextLesson(nextLesson);
+    } else {
+      setStage('celebrate');
+    }
   };
 
   if (stage === 'story') {
@@ -381,79 +359,6 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
             }}
           >
             🚀 出发！共 {activeTasks.length} 个小挑战
-          </button>
-        </div>
-      </section>
-    );
-  }
-
-  if (stage === 'reflect') {
-    const promptQ =
-      lesson.reflectionPrompt || '刚才这几关里，你最喜欢哪一道题？能给爸爸妈妈讲讲你是怎么想出来的吗？';
-    return (
-      <section className={`lesson-card reflect-card world-theme-${lesson.moduleId}`}>
-        <div className="story-mascot story-mascot-character" data-testid="reflect-companion">
-          <FamilyCharacter character={companion} mood="think" size={88} animated />
-        </div>
-        <span className="lesson-pill">第 4 步：语言表达与回顾</span>
-        {isEnglishVoice && (
-          <div className="en-voice-badge">🎧 English Voice · 英文语音陪伴</div>
-        )}
-        <h2>说说你是怎么想的！</h2>
-        <p className="story-text">{promptQ}</p>
-        <div className="speak-row">
-          <button
-            className="btn-speak"
-            onClick={() =>
-              lessonVoice
-                ? speakEnglishLine(lessonVoice.reflect)
-                : speakText(`说说你是怎么想的！${promptQ}`)
-            }
-          >
-            🔊 听一听问题
-          </button>
-        </div>
-        <VoiceCaption />
-        {speechNotice && <p className="speech-notice">{speechNotice}</p>}
-
-        <div className="reflect-parent-box">
-          <strong>👨‍👧 家长观察记录（选填，不打分、不计对错）</strong>
-          <div className="expr-chips">
-            {EXPRESSION_OPTIONS.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                className={`expr-chip ${expressionLevel === opt.id ? 'expr-chip-active' : ''}`}
-                onClick={() => {
-                  soundEngine.playTap();
-                  setExpressionLevel(opt.id);
-                }}
-              >
-                {opt.emoji} {opt.label}
-              </button>
-            ))}
-          </div>
-          <textarea
-            className="reflect-textarea"
-            rows={2}
-            value={expressionNote}
-            onChange={(e) => setExpressionNote(e.target.value)}
-            placeholder="记录一句孩子刚才说出的精彩想法（可选）…"
-          />
-        </div>
-
-        <div className="story-actions">
-          <button
-            className="btn-secondary"
-            onClick={() => finalizeLesson('skipped', '')}
-          >
-            跳过，直接领星星 →
-          </button>
-          <button
-            className="btn-primary btn-large"
-            onClick={() => finalizeLesson(expressionLevel ?? 'skipped', expressionNote)}
-          >
-            🎉 讲完啦！领取探险星星
           </button>
         </div>
       </section>
@@ -696,8 +601,12 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
             >
               🔊 听讲解
             </button>
-            <button className="btn-primary btn-large" onClick={handleNext}>
-              {taskIdx + 1 < activeTasks.length ? '继续下一关 →' : '💬 说说我的想法 →'}
+            <button className="btn-primary btn-large" onClick={handleNext} data-testid="task-next-btn">
+              {taskIdx + 1 < activeTasks.length
+                ? '继续下一关 →'
+                : nextLesson
+                  ? '去往下一关 →'
+                  : '🏝️ 完成全部课程，回到地图'}
             </button>
           </div>
         )}

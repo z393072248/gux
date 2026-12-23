@@ -42,3 +42,23 @@ export function getLessonsByModule(moduleId: ModuleId): Lesson[] {
 export function getModuleMeta(moduleId: ModuleId): ModuleMeta {
   return MODULES.find((m) => m.id === moduleId) || MODULES[0];
 }
+
+/**
+ * V2.2.4 全局「去往下一关」：按岛屿内课程顺序取下一课；
+ * 若已是本岛最后一课，则顺延到下一座有课程的岛屿第一课；全部结束返回 null。
+ */
+export function getNextLesson(currentLessonId: string): Lesson | null {
+  const current = ALL_LESSONS.find((l) => l.id === currentLessonId);
+  if (!current) return null;
+  const moduleLessons = getLessonsByModule(current.moduleId);
+  const index = moduleLessons.findIndex((l) => l.id === currentLessonId);
+  if (index >= 0 && index + 1 < moduleLessons.length) {
+    return moduleLessons[index + 1];
+  }
+  const moduleIndex = MODULES.findIndex((m) => m.id === current.moduleId);
+  for (let i = moduleIndex + 1; i < MODULES.length; i++) {
+    const firstLesson = getLessonsByModule(MODULES[i].id)[0];
+    if (firstLesson) return firstLesson;
+  }
+  return null;
+}

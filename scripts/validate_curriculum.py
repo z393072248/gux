@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2.3
+Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2.4
 Covers:
   - All 72 formal lessons (60 core incl. W01-W10 + TJ01-TJ06 Tom & Jerry World + SH01-SH06 World Bestiary) across Stage 1-3 + 12 Thinking Lab challenges
   - Family world character system (6 worlds, original SVG multi-mood characters, local family-assets override hook, WorldStage scenes, copyright-safe repo)
@@ -643,12 +643,28 @@ def main():
         or "skipNextSaveRef" not in app_txt
         or "buildRangeResponse" not in sw_txt
         or "labNotesByChallenge" not in storage_txt
-        or "V2.2.3 全量 English Voice Mode" not in pp_txt
+        or "V2.2.4 全量 English Voice Mode" not in pp_txt
         or "72 节正式课" not in voice_txt
     ):
         fail("V2.2.3 regression guards missing (in-app banner / range slice / lab note dedupe / echo skip / version copy)")
     else:
         ok("V2.2.3 regression guards verified (in-app banner, Range 206 slices, lab note dedupe, echo skip, version copy)")
+
+    # V2.2.4: drop reflection stage, direct "去往下一关" navigation to next lesson
+    task_txt = (ROOT / "src" / "components" / "engines" / "TaskRunner.tsx").read_text(encoding="utf-8")
+    idx_txt = (ROOT / "src" / "data" / "curriculumIndex.ts").read_text(encoding="utf-8")
+    if (
+        "去往下一关 →" not in task_txt
+        or "nextLesson" not in task_txt
+        or "说说我的想法" in task_txt
+        or "stage === 'reflect'" in task_txt
+        or "getNextLesson" not in idx_txt
+        or "getNextLesson(view.lesson.id)" not in app_txt
+        or "V2.2.4" not in app_txt
+    ):
+        fail("V2.2.4 regression guards missing (next-lesson button / getNextLesson / reflection removed / version copy)")
+    else:
+        ok("V2.2.4 regression guards verified (direct next-lesson button, global getNextLesson, reflection stage removed)")
 
     # Static TS/TSX import check
     src_dir = ROOT / "src"
@@ -672,7 +688,7 @@ def main():
         for e in errors:
             print("ERROR:", e)
         sys.exit(1)
-    print("ALL V2.2.3 CURRICULUM, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, AND SOURCE CHECKS PASSED!")
+    print("ALL V2.2.4 CURRICULUM, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, AND SOURCE CHECKS PASSED!")
 
 if __name__ == "__main__":
     main()

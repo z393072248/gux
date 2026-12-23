@@ -1,14 +1,37 @@
-# 数学探险岛：小小思维家（Math Adventure Island）V2.2.3
+# 数学探险岛：小小思维家（Math Adventure Island）V2.2.4
 
 面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在主题角色、图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
 
 - 🌐 **在线体验（GitHub Pages 自动部署）**：<https://z393072248.github.io/gux/>
-- 🏷️ **当前版本**：`2.2.3` / V2.2.3（精简收口版：内置浏览器引导 + iPad Safari 音频重播修复）
+- 🏷️ **当前版本**：`2.2.4` / V2.2.4（直达下一关版：移除反思环节，通关一键进入下一课）
 - 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`）。
 
 ---
 
-## 🧹 V2.2.3 精简收口版（基于 V2.2.2）
+## 🚀 V2.2.4 直达下一关版（基于 V2.2.3）
+
+针对「完成一个大关卡后没有直接通往下一关的路径，还要绕回地图」的体验问题，本版移除「说说我的想法」反思环节，全局改为通关后一键直达下一课：
+
+1. **移除反思环节，结算后直达下一课**（`src/components/engines/TaskRunner.tsx`、`src/data/curriculumIndex.ts`、`src/App.tsx`）
+   - 删除 `reflect` 阶段与表达芯片/反思记录界面，阶段精简为 `story → play → celebrate`。
+   - 每课最后一小关的通关按钮由「💬 说说我的想法 →」改为「**去往下一关 →**」（`data-testid="task-next-btn"`）；中间小关仍为「继续下一关 →」。
+   - 点击后立即结算本课星星与海岛装饰（完成记录保留 `expressionLevel: 'skipped'` 兼容字段），并直接进入下一课故事页，不再经过反思页、旧庆祝页或绕回地图。
+   - 新增 `getNextLesson(currentLessonId)`：按各岛 `week/order` 课程顺序取下一课；本岛最后一课自动顺延到下一座岛的第一课（如 D12 → P01），全部 72 课结束（SH06）返回 `null`。
+   - 仅全局最后一课 SH06 完成后保留庆祝页与「回到海岛地图看新装饰」入口；底部按钮为「🏝️ 完成全部课程，回到地图」。
+2. **文案与版本同步**
+   - 家长面板标题更新为 `V2.2.4 全量 English Voice Mode`，删除反思页指引（改为「可在『思考实验室』笔记里随手记一句」），并追加 V2.2.4 摘要。
+   - 全站版本号 `2.2.4` / `V2.2.4`：`package.json`、`package-lock.json`、`index.html`、`App.tsx` 页脚、`vite.config.ts` 壳缓存 `math-adventure-island-v2.2.4-<hash>`、`public/sw.js` dev 兜底名、`scripts/finalize_single.mjs`、`scripts/validate_curriculum.py`。
+   - 保留 V2.2.3 的微信/QQ 引导条、Service Worker Range 206、思考实验室笔记去重与多标签跳过回声回写；`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 不变。
+
+**验证结果**
+- `npm run validate:strict`：**51 checks passed, 0 warnings, 0 errors**（新增 V2.2.4 直达下一关守卫）。
+- 本地专项 `smoke_v224.mjs` **20/20**：S01 四小关按钮文案、第 4 小关「去往下一关 →」直达 S02 故事页、S01 4 星与「超级大萝卜」装饰立即落盘、刷新保持；跨岛 D12 → P01 直达并正常入账 3 星；静态检查无反思页残留。
+- 基础回归 `smoke_infra_v224.mjs` **16/16**；全量主流程 `review_v224.mjs` **48/48**。
+- `npm run build` / `npm run build:single` 通过：输出 `math-adventure-island-v2.2.4.html` + `audio/`（972 MP3）。详细数据见 [`docs/V2.2.4_REVIEW_REPORT.md`](docs/V2.2.4_REVIEW_REPORT.md)。
+
+---
+
+## 🔧 历史版本：V2.2.3 精简收口版
 
 不做分阶段离线缓存、弱网重试退避、断点续传等过度设计，只做 4 项影响正常联网体验的轻量改动：
 
