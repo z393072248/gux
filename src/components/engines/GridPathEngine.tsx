@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { EmojiGlyph } from '../common/EmojiGlyph';
 import { GridCoord, GridPathTask } from '../../types/curriculum';
 import { soundEngine } from '../../utils/sound';
 
@@ -180,13 +181,13 @@ export const GridPathEngine: React.FC<GridPathEngineProps> = ({
                   className={`maze-cell ${isVisited ? 'maze-visited' : ''} ${isAdjacent && !solved ? 'maze-next' : ''} ${obs ? 'maze-obstacle' : ''} ${isGoal ? 'maze-goal' : ''}`}
                 >
                   {isCurrent ? (
-                    <span className="maze-mover">{task.moverEmoji}</span>
+                    <span className="maze-mover"><EmojiGlyph emoji={task.moverEmoji} /></span>
                   ) : obs ? (
-                    <span>{obs}</span>
+                    <EmojiGlyph emoji={obs} />
                   ) : isGoal ? (
-                    <span>{task.goalEmoji}</span>
+                    <EmojiGlyph emoji={task.goalEmoji} />
                   ) : colItem && !isVisited ? (
-                    <span>{colItem}</span>
+                    <EmojiGlyph emoji={colItem} />
                   ) : isVisited ? (
                     <span className="footprint">{isStart ? '🚩' : '🐾'}</span>
                   ) : null}

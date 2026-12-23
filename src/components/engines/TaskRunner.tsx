@@ -11,6 +11,7 @@ import { getLessonEnglishVoice, getSharedVoice, VoiceLine } from '../../utils/vo
 import { MascotSpeech } from '../common/MascotSpeech';
 import { ConfettiBurst } from '../common/ConfettiBurst';
 import { RichText } from '../common/RichText';
+import { EmojiGlyph } from '../common/EmojiGlyph';
 import { VoiceCaption } from '../common/VoiceCaption';
 import { ChoiceEngine } from './ChoiceEngine';
 import { QuantityEngine } from './QuantityEngine';
@@ -378,7 +379,7 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
         <div className="reward-showcase">
           <div className="reward-pill">⭐ 获得 +{activeTasks.length} 颗探险星</div>
           <div className="reward-pill">
-            {lesson.rewardDecoration.emoji} 解锁海岛装饰：{lesson.rewardDecoration.name}
+            <EmojiGlyph emoji={lesson.rewardDecoration.emoji} /> 解锁海岛装饰：{lesson.rewardDecoration.name}
           </div>
         </div>
         <button className="btn-primary btn-large" onClick={onExit}>

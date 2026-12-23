@@ -1,4 +1,5 @@
 import React from 'react';
+import { renderEmojiText } from './EmojiGlyph';
 
 interface RichTextProps {
   text: string;
@@ -16,11 +17,11 @@ export const RichText: React.FC<RichTextProps> = ({ text }) => {
         if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
           return (
             <strong key={idx} className="rich-highlight">
-              {part.slice(2, -2)}
+              {renderEmojiText(part.slice(2, -2))}
             </strong>
           );
         }
-        return <React.Fragment key={idx}>{part}</React.Fragment>;
+        return <React.Fragment key={idx}>{renderEmojiText(part)}</React.Fragment>;
       })}
     </>
   );

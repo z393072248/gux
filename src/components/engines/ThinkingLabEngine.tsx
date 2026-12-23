@@ -4,6 +4,7 @@ import { guessChildPattern, PatternGuessResult } from '../../utils/patternGuesse
 import { soundEngine } from '../../utils/sound';
 import { speechEngine } from '../../utils/speech';
 import { RichText } from '../common/RichText';
+import { EmojiGlyph } from '../common/EmojiGlyph';
 import { VoiceCaption } from '../common/VoiceCaption';
 import { getLabEnglishVoice } from '../../utils/voiceScript';
 
@@ -549,9 +550,9 @@ export const ThinkingLabEngine: React.FC<ThinkingLabEngineProps> = ({
                 const canAfford = cartTotal + it.price <= budget;
                 return (
                   <div key={it.id} className="shop-card">
-                    <span className="shop-emoji">{it.emoji}</span>
+                    <span className="shop-emoji"><EmojiGlyph emoji={it.emoji} /></span>
                     <strong>{it.name}</strong>
-                    <span className="price-tag">🪙 {it.price} 元</span>
+                    <span className="price-tag"><EmojiGlyph emoji="🪙" /> {it.price} 元</span>
                     <div className="bucket-mini-btns">
                       <button
                         className="mini-btn"
@@ -732,7 +733,7 @@ export const ThinkingLabEngine: React.FC<ThinkingLabEngineProps> = ({
                     else setRightPan((p) => [...p, it.id]);
                   }}
                 >
-                  <span>{it.emoji}</span>
+                  <span><EmojiGlyph emoji={it.emoji} /></span>
                   <small>{it.label}(重{it.weight})</small>
                 </button>
               ))}
@@ -914,11 +915,11 @@ export const ThinkingLabEngine: React.FC<ThinkingLabEngineProps> = ({
                     }}
                   >
                     <div className="bucket-top">
-                      <span>{slot.emoji} {slot.label}</span>
+                      <span><EmojiGlyph emoji={slot.emoji} /> {slot.label}</span>
                     </div>
                     <div className="bucket-items" style={{ justifyContent: 'center', minHeight: 54 }}>
                       {actObj ? (
-                        <span className="disc-chip">{actObj.emoji} {actObj.label}</span>
+                        <span className="disc-chip"><EmojiGlyph emoji={actObj.emoji} /> {actObj.label}</span>
                       ) : (
                         <span className="empty-hint">点这里安排活动</span>
                       )}
@@ -941,7 +942,7 @@ export const ThinkingLabEngine: React.FC<ThinkingLabEngineProps> = ({
                     if (nxtEmpty) setActivePlanSlot(nxtEmpty.id);
                   }}
                 >
-                  <span>{act.emoji}</span>
+                  <span><EmojiGlyph emoji={act.emoji} /></span>
                   <small>{act.label}</small>
                 </button>
               ))}
@@ -1000,7 +1001,7 @@ export const ThinkingLabEngine: React.FC<ThinkingLabEngineProps> = ({
                   setExpressionLevel(opt.id);
                 }}
               >
-                {opt.emoji} {opt.label}
+                <EmojiGlyph emoji={opt.emoji} /> {opt.label}
               </button>
             ))}
           </div>

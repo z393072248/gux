@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { QuantityTask } from '../../types/curriculum';
 import { soundEngine } from '../../utils/sound';
+import { EmojiGlyph } from '../common/EmojiGlyph';
 
 interface QuantityEngineProps {
   task: QuantityTask;
@@ -110,12 +111,12 @@ export const QuantityEngine: React.FC<QuantityEngineProps> = ({
       <div className="engine-stage quantity-stage">
         <div className="adjust-plate">
           <div className="plate-header">
-            <span>{task.buckets[0]?.emoji} {task.buckets[0]?.label}</span>
+            <span><EmojiGlyph emoji={task.buckets[0]?.emoji || ''} /> {task.buckets[0]?.label}</span>
             <span className="count-pill">现在：{currentCount} 个</span>
           </div>
           <div className="plate-items">
             {Array.from({ length: currentCount }).map((_, idx) => (
-              <span key={idx} className="manip-item pop-in">{task.itemEmoji}</span>
+              <span key={idx} className="manip-item pop-in"><EmojiGlyph emoji={task.itemEmoji} /></span>
             ))}
             {currentCount === 0 && <span className="empty-hint">盘子空空的</span>}
           </div>
@@ -351,7 +352,7 @@ export const QuantityEngine: React.FC<QuantityEngineProps> = ({
               onPointerCancel={(e) => finishTokenDrag(e, true)}
               title="点一下放进选中篮子，或按住拖进任意篮子"
             >
-              {task.itemEmoji}
+              <EmojiGlyph emoji={task.itemEmoji} />
             </button>
           ))}
           {remaining === 0 && <span className="all-placed-tag">🎉 全部放进篮子啦！</span>}
@@ -377,7 +378,7 @@ export const QuantityEngine: React.FC<QuantityEngineProps> = ({
               }}
             >
               <div className="bucket-top">
-                <span className="bucket-title">{b.emoji} {b.label}</span>
+                <span className="bucket-title"><EmojiGlyph emoji={b.emoji} /> {b.label}</span>
                 <span className="bucket-count">{cnt}</span>
               </div>
               <div className="bucket-items">
@@ -401,7 +402,7 @@ export const QuantityEngine: React.FC<QuantityEngineProps> = ({
                     onPointerCancel={(e) => finishTokenDrag(e, true)}
                     title="点一下拿回桌面，或拖到别的篮子 / 拖到外面放回桌面"
                   >
-                    {task.itemEmoji}
+                    <EmojiGlyph emoji={task.itemEmoji} />
                   </button>
                 ))}
                 {cnt === 0 && <span className="empty-hint">点这里选中后放入</span>}
@@ -477,7 +478,7 @@ export const QuantityEngine: React.FC<QuantityEngineProps> = ({
             aria-hidden="true"
             style={{ left: dragState.pointerX, top: dragState.pointerY }}
           >
-            {dragState.emoji}
+            <EmojiGlyph emoji={dragState.emoji} />
           </div>,
           document.body
         )}

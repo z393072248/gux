@@ -1,5 +1,6 @@
 import React from 'react';
 import { VisualSpec } from '../../types/curriculum';
+import { EmojiGlyph, renderEmojiText } from './EmojiGlyph';
 
 interface SvgVisualProps {
   visual?: VisualSpec;
@@ -20,7 +21,7 @@ export const SvgVisual: React.FC<SvgVisualProps> = ({ visual }) => {
         >
           {items.map((item, idx) => (
             <span key={idx} className="emoji-token">
-              {item}
+              <EmojiGlyph emoji={item} />
             </span>
           ))}
         </div>
@@ -38,7 +39,7 @@ export const SvgVisual: React.FC<SvgVisualProps> = ({ visual }) => {
         <div className="group-box">
           <div className="group-emojis">
             {Array.from({ length: left }).map((_, i) => (
-              <span key={i}>{leftEmoji}</span>
+              <span key={i}><EmojiGlyph emoji={leftEmoji} /></span>
             ))}
           </div>
           <span className="group-badge">{left} 个</span>
@@ -47,7 +48,7 @@ export const SvgVisual: React.FC<SvgVisualProps> = ({ visual }) => {
         <div className="group-box">
           <div className="group-emojis">
             {Array.from({ length: right }).map((_, i) => (
-              <span key={i}>{rightEmoji}</span>
+              <span key={i}><EmojiGlyph emoji={rightEmoji} /></span>
             ))}
           </div>
           <span className="group-badge">{right} 个</span>
@@ -90,7 +91,7 @@ export const SvgVisual: React.FC<SvgVisualProps> = ({ visual }) => {
             <span className="compare-label">{top.label}</span>
             <div className="spaced-items" style={{ gap: `${top.gap}px` }}>
               {Array.from({ length: top.count }).map((_, i) => (
-                <span key={i} className="spaced-gem">{top.emoji}</span>
+                <span key={i} className="spaced-gem"><EmojiGlyph emoji={top.emoji} /></span>
               ))}
             </div>
           </div>
@@ -98,7 +99,7 @@ export const SvgVisual: React.FC<SvgVisualProps> = ({ visual }) => {
             <span className="compare-label">{bottom.label}</span>
             <div className="spaced-items" style={{ gap: `${bottom.gap}px` }}>
               {Array.from({ length: bottom.count }).map((_, i) => (
-                <span key={i} className="spaced-gem">{bottom.emoji}</span>
+                <span key={i} className="spaced-gem"><EmojiGlyph emoji={bottom.emoji} /></span>
               ))}
             </div>
           </div>
@@ -340,7 +341,7 @@ export const SvgVisual: React.FC<SvgVisualProps> = ({ visual }) => {
         <span className="train-head" aria-hidden="true">🚂</span>
         {items.map((item, idx) => (
           <div key={idx} className={`train-car ${item === '❓' ? 'train-car-blank' : ''}`}>
-            <span>{item}</span>
+            <span><EmojiGlyph emoji={item} /></span>
           </div>
         ))}
       </div>
@@ -353,7 +354,7 @@ export const SvgVisual: React.FC<SvgVisualProps> = ({ visual }) => {
       <div className="visual-card animal-line">
         {items.map((item, idx) => (
           <div key={idx} className="animal-slot">
-            <span className="animal-big">{item}</span>
+            <span className="animal-big"><EmojiGlyph emoji={item} /></span>
             <span className="animal-idx">第 {idx + 1}</span>
           </div>
         ))}
@@ -445,9 +446,9 @@ export const SvgVisual: React.FC<SvgVisualProps> = ({ visual }) => {
       <div className="visual-card shop-grid">
         {items.map((it, idx) => (
           <div key={idx} className="shop-card">
-            <span className="shop-emoji">{it.emoji}</span>
+            <span className="shop-emoji"><EmojiGlyph emoji={it.emoji} /></span>
             <strong>{it.name}</strong>
-            <span className="price-tag">🪙 {it.price} 元</span>
+            <span className="price-tag"><EmojiGlyph emoji="🪙" /> {it.price} 元</span>
           </div>
         ))}
       </div>
@@ -461,7 +462,7 @@ export const SvgVisual: React.FC<SvgVisualProps> = ({ visual }) => {
         {clues.map((clue, idx) => (
           <div key={idx} className="clue-pill">
             <span className="clue-num">线索 {idx + 1}</span>
-            <span>{clue}</span>
+            <span>{renderEmojiText(clue)}</span>
           </div>
         ))}
       </div>
@@ -611,7 +612,7 @@ export const SvgVisual: React.FC<SvgVisualProps> = ({ visual }) => {
               <div className="pictograph-stack" style={{ minHeight: `${maxC * 28 + 14}px` }}>
                 {Array.from({ length: item.count }).map((_, k) => (
                   <span key={k} className="pictograph-dot" style={{ backgroundColor: `${item.color}26`, borderColor: item.color }}>
-                    {item.emoji}
+                    <EmojiGlyph emoji={item.emoji} />
                   </span>
                 ))}
               </div>

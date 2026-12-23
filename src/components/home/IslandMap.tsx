@@ -4,6 +4,7 @@ import { LEVEL_LABELS, RecommendationResult } from '../../utils/adaptive';
 import { soundEngine } from '../../utils/sound';
 import { getWorldLeadCharacter } from '../../data/familyWorlds';
 import { FamilyCharacter } from '../common/FamilyCharacter';
+import { EmojiGlyph } from '../common/EmojiGlyph';
 
 interface IslandMapProps {
   modules: ModuleMeta[];
@@ -397,9 +398,9 @@ export const IslandMap: React.FC<IslandMapProps> = ({
                       <g key={deco.id} className="island-deco" transform={`translate(${dx.toFixed(1)} ${dy.toFixed(1)})`}>
                         <title>{`已解锁装饰：${deco.name}`}</title>
                         <circle r="14" fill="#ffffff" stroke="#f3b74c" strokeWidth="2.2" filter="url(#badgeShadow)" />
-                        <text x="0" y="0.5" textAnchor="middle" dominantBaseline="central" fontSize="15" aria-hidden="true">
-                          {deco.emoji}
-                        </text>
+                        <foreignObject x="-10" y="-10" width="20" height="20" aria-hidden="true">
+                          <div className="deco-map-glyph"><EmojiGlyph emoji={deco.emoji} /></div>
+                        </foreignObject>
                       </g>
                     );
                   })}
@@ -429,7 +430,7 @@ export const IslandMap: React.FC<IslandMapProps> = ({
             <div className="deco-items">
               {unlockedDecos.map((d) => (
                 <span key={d.id} className="deco-badge" title={d.name}>
-                  {d.emoji} {d.name}
+                  <EmojiGlyph emoji={d.emoji} /> {d.name}
                 </span>
               ))}
             </div>

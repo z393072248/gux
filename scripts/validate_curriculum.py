@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2.5
+Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2.6
 Covers:
   - All 72 formal lessons (60 core incl. W01-W10 + TJ01-TJ06 Tom & Jerry World + SH01-SH06 World Bestiary) across Stage 1-3 + 12 Thinking Lab challenges
   - Family world character system (6 worlds, original SVG multi-mood characters, local family-assets override hook, WorldStage scenes, copyright-safe repo)
@@ -643,7 +643,7 @@ def main():
         or "skipNextSaveRef" not in app_txt
         or "buildRangeResponse" not in sw_txt
         or "labNotesByChallenge" not in storage_txt
-        or "V2.2.5 全量 English Voice Mode" not in pp_txt
+        or "V2.2.6 全量 English Voice Mode" not in pp_txt
         or "72 节正式课" not in voice_txt
     ):
         fail("V2.2.3 regression guards missing (in-app banner / range slice / lab note dedupe / echo skip / version copy)")
@@ -660,7 +660,7 @@ def main():
         or "stage === 'reflect'" in task_txt
         or "getNextLesson" not in idx_txt
         or "getNextLesson(view.lesson.id)" not in app_txt
-        or "V2.2.5" not in app_txt
+        or "V2.2.6" not in app_txt
     ):
         fail("V2.2.4 regression guards missing (next-lesson button / getNextLesson / reflection removed / version copy)")
     else:
@@ -679,6 +679,40 @@ def main():
         fail("V2.2.5 regression guards missing (modal header SVG character / safe module emoji)")
     else:
         ok("V2.2.5 regression guards verified (modal header renders original SVG lead character, no unsupported wand emoji)")
+
+    # V2.2.6: global emoji fallback for Emoji 13+ glyphs missing on Windows 10
+    glyph_path = ROOT / "src" / "components" / "common" / "EmojiGlyph.tsx"
+    glyph_txt = glyph_path.read_text(encoding="utf-8") if glyph_path.exists() else ""
+    rich_txt = (ROOT / "src" / "components" / "common" / "RichText.tsx").read_text(encoding="utf-8")
+    grid_txt = (ROOT / "src" / "components" / "engines" / "GridPathEngine.tsx").read_text(encoding="utf-8")
+    qty_txt = (ROOT / "src" / "components" / "engines" / "QuantityEngine.tsx").read_text(encoding="utf-8")
+    svgvis_txt = (ROOT / "src" / "components" / "common" / "SvgVisual.tsx").read_text(encoding="utf-8")
+    choice_txt = (ROOT / "src" / "components" / "engines" / "ChoiceEngine.tsx").read_text(encoding="utf-8")
+    island_txt = (ROOT / "src" / "components" / "home" / "IslandMap.tsx").read_text(encoding="utf-8")
+    task_txt_226 = (ROOT / "src" / "components" / "engines" / "TaskRunner.tsx").read_text(encoding="utf-8")
+    required_glyphs = ["🪨", "🪶", "🪙", "🪞", "🪵", "🪷", "🫧", "🫙", "🫐", "🪁", "🪑"]
+    src_text_files = list((ROOT / "src").rglob("*.ts")) + list((ROOT / "src").rglob("*.tsx")) + list((ROOT / "src" / "data").rglob("*.json"))
+    stale_emoji_files = []
+    for fp in src_text_files:
+        txt = fp.read_text(encoding="utf-8")
+        if "🩶" in txt or "🪄" in txt:
+            stale_emoji_files.append(str(fp.relative_to(ROOT)))
+    if (
+        not glyph_txt
+        or any(g not in glyph_txt for g in required_glyphs)
+        or "renderEmojiText" not in rich_txt
+        or "EmojiGlyph" not in grid_txt
+        or "EmojiGlyph" not in qty_txt
+        or "EmojiGlyph" not in svgvis_txt
+        or "EmojiGlyph" not in choice_txt
+        or "EmojiGlyph" not in island_txt
+        or "foreignObject" not in island_txt
+        or "EmojiGlyph" not in task_txt_226
+        or stale_emoji_files
+    ):
+        fail(f"V2.2.6 regression guards missing (global emoji glyph fallback / renderer integration / stale emoji: {stale_emoji_files[:3]})")
+    else:
+        ok("V2.2.6 regression guards verified (11 custom SVG emoji glyphs, global renderer integration, no wand/grey-heart leftovers)")
 
     # Static TS/TSX import check
     src_dir = ROOT / "src"
@@ -702,7 +736,7 @@ def main():
         for e in errors:
             print("ERROR:", e)
         sys.exit(1)
-    print("ALL V2.2.5 CURRICULUM, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, AND SOURCE CHECKS PASSED!")
+    print("ALL V2.2.6 CURRICULUM, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, EMOJI GLYPH FALLBACK, AND SOURCE CHECKS PASSED!")
 
 if __name__ == "__main__":
     main()

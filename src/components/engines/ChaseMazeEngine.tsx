@@ -7,6 +7,7 @@ import {
   GridCoord
 } from '../../types/curriculum';
 import { soundEngine } from '../../utils/sound';
+import { EmojiGlyph } from '../common/EmojiGlyph';
 
 type Coord = [number, number];
 type JerryMood = 'idle' | 'happy' | 'hide' | 'bonk' | 'celebrate';
@@ -898,7 +899,7 @@ export const ChaseMazeEngine: React.FC<ChaseMazeEngineProps> = ({
                       }}
                     >
                       {isFixedWall ? (
-                        <span className="chase-wall-icon" aria-hidden="true">🪑</span>
+                        <span className="chase-wall-icon" aria-hidden="true"><EmojiGlyph emoji="🪑" /></span>
                       ) : (
                         <>
                           {isWatched && (

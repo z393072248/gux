@@ -4,6 +4,7 @@ import { ShapePiece, ShapePuzzleTask } from '../../types/curriculum';
 import { soundEngine } from '../../utils/sound';
 import { speechEngine } from '../../utils/speech';
 import { getSharedVoice } from '../../utils/voiceScript';
+import { EmojiGlyph } from '../common/EmojiGlyph';
 
 interface ShapePuzzleEngineProps {
   task: ShapePuzzleTask;
@@ -568,7 +569,7 @@ export const ShapePuzzleEngine: React.FC<ShapePuzzleEngineProps> = ({
         </div>
 
         <div className="mirror-axis" aria-label="对称镜子线">
-          <span>🪞</span>
+          <EmojiGlyph emoji="🪞" />
         </div>
 
         <div className="mirror-half">
