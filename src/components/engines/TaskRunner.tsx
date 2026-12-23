@@ -2,12 +2,14 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Lesson,
   LessonCompletionRecord,
+  MathStrategy,
   ModuleAdaptiveState,
   TaskAttemptRecord,
   TransferStatus
 } from '../../types/curriculum';
 import { buildAdaptiveTaskPlan } from '../../utils/adaptive';
 import { getLessonEnglishVoice, getSharedVoice, VoiceLine } from '../../utils/voiceScript';
+import { getGrowthLessonDisplayCode, isGrowthLesson } from '../../data/growthWorld';
 import { MascotSpeech } from '../common/MascotSpeech';
 import { ConfettiBurst } from '../common/ConfettiBurst';
 import { RichText } from '../common/RichText';
@@ -19,6 +21,9 @@ import { SortOrderEngine } from './SortOrderEngine';
 import { ShapePuzzleEngine } from './ShapePuzzleEngine';
 import { GridPathEngine } from './GridPathEngine';
 import { ChaseMazeEngine } from './ChaseMazeEngine';
+import { MakeTenEngine } from './MakeTenEngine';
+import { NumberJumpEngine } from './NumberJumpEngine';
+import { CodeLockEngine } from './CodeLockEngine';
 import { soundEngine } from '../../utils/sound';
 import { speechEngine } from '../../utils/speech';
 import { getFamilyWorld, getLessonCompanion } from '../../data/familyWorlds';
@@ -54,6 +59,9 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
   // V1.3 English Voice Mode：全量 V2.0 课程（60 课 + 12 项思考实验室）使用随应用部署的英文神经语音 MP3
   const lessonVoice = useMemo(() => getLessonEnglishVoice(lesson.id), [lesson.id]);
   const isEnglishVoice = Boolean(lessonVoice);
+  // V2.3 成长世界 48 课不单独生成逐题 MP3：中文读题 + 复用既有 shared 英文鼓励短句
+  const isGrowth = isGrowthLesson(lesson);
+  const useSharedEnglishPraise = !lessonVoice && isGrowth;
 
   const [stage, setStage] = useState<'story' | 'play' | 'celebrate'>('story');
   const [taskIdx, setTaskIdx] = useState(0);
@@ -173,7 +181,11 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
       setSpeechText(`🌱 ${nudge || '没关系，不着急，再仔细看看图和线索，换一种想法试试看！'}`);
       const rotate = ['oops_try_again', 'look_carefully', 'try_again'];
       const key = rotate[(wrongCountRef.current - 1) % rotate.length];
-      setSpeechVoice(lessonVoice ? getSharedVoice(key) ?? getSharedVoice('try_again') : null);
+      setSpeechVoice(
+        lessonVoice || useSharedEnglishPraise
+          ? getSharedVoice(key) ?? getSharedVoice('try_again')
+          : null
+      );
       return;
     }
 
@@ -182,7 +194,13 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
 
     if (nextAttempts === 2) {
       setSpeechText(`💡 小线索来啦：${currentTask.hint}`);
-      setSpeechVoice(lessonVoice ? taskVoice?.hint ?? getSharedVoice('look_carefully') : null);
+      setSpeechVoice(
+        lessonVoice
+          ? taskVoice?.hint ?? getSharedVoice('look_carefully')
+          : useSharedEnglishPraise
+            ? getSharedVoice('look_carefully')
+            : null
+      );
       return;
     }
 
@@ -192,7 +210,13 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
     // V2.1.1：第 4 / 5 次及以上答错也必须保持温和鼓励观察，绝不播放 another_way / well_done 等表扬语
     const rotateDeep = ['keep_going', 'look_carefully', 'try_again'];
     const keyDeep = rotateDeep[(nextAttempts - 3) % rotateDeep.length];
-    setSpeechVoice(lessonVoice ? getSharedVoice(keyDeep) ?? taskVoice?.hint ?? null : null);
+    setSpeechVoice(
+      lessonVoice
+        ? getSharedVoice(keyDeep) ?? taskVoice?.hint ?? null
+        : useSharedEnglishPraise
+          ? getSharedVoice(keyDeep) ?? getSharedVoice('keep_going')
+          : null
+    );
   };
 
   const handleMilestone = (msg: string) => {
@@ -202,7 +226,11 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
     setSpeechTone('success');
     setSpeechText(msg);
     setSpeechSeq((s) => s + 1);
-    setSpeechVoice(lessonVoice ? getSharedVoice(key) ?? getSharedVoice('well_done') : null);
+    setSpeechVoice(
+      lessonVoice || useSharedEnglishPraise
+        ? getSharedVoice(key) ?? getSharedVoice('well_done')
+        : null
+    );
   };
 
   const handleShowHint = () => {
@@ -221,7 +249,13 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
     setSpeechTone('success');
     setSpeechSeq((s) => s + 1);
     setSpeechText(`✨ ${currentTask.successMessage} ${currentTask.explanation}`);
-    setSpeechVoice(lessonVoice ? taskVoice?.success ?? null : null);
+    setSpeechVoice(
+      lessonVoice
+        ? taskVoice?.success ?? null
+        : useSharedEnglishPraise
+          ? getSharedVoice('well_done') ?? getSharedVoice('amazing')
+          : null
+    );
 
     const rec: TaskAttemptRecord = {
       taskId: currentTask.id,
@@ -230,7 +264,8 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
       usedHint,
       completedIndependently: !usedHint && attempts === 0,
       isTransfer: Boolean(currentTask.isTransfer),
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
+      ...(currentTask.strategyTag ? { strategy: currentTask.strategyTag } : {})
     };
     setTaskRecords((prev) => [...prev, rec]);
   };
@@ -283,6 +318,15 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
       transferStatus = allTransferStrong ? 'passed' : 'needs-practice';
     }
 
+    const strategiesUsed = Array.from(
+      new Set(
+        [
+          ...taskRecords.map((r) => r.strategy),
+          ...(currentTask.strategyTag ? [currentTask.strategyTag] : [])
+        ].filter((s): s is MathStrategy => Boolean(s))
+      )
+    );
+
     const completionRecord: LessonCompletionRecord = {
       lessonId: lesson.id,
       lessonTitle: lesson.title,
@@ -297,7 +341,8 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
       transferPassed: transferStatus === 'passed',
       expressionLevel: 'skipped',
       totalTasks: activeTasks.length,
-      taskRecords
+      taskRecords,
+      ...(strategiesUsed.length > 0 ? { strategiesUsed } : {})
     };
     onCompleteLesson(completionRecord);
     if (nextLesson) {
@@ -316,10 +361,15 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
         <div className="story-mascot story-mascot-character" data-testid="story-companion">
           <FamilyCharacter character={companion} mood="idle" size={96} animated />
         </div>
-        <span className="lesson-pill">{lesson.code} · {lesson.subtitle}</span>
+        <span className="lesson-pill">{isGrowth ? getGrowthLessonDisplayCode(lesson) : lesson.code} · {lesson.subtitle}</span>
         <span className="story-world-chip">{familyWorld.themeName}</span>
         {isEnglishVoice && (
           <div className="en-voice-badge">🎧 English Voice · 英文语音陪伴</div>
+        )}
+        {isGrowth && (
+          <div className="growth-voice-badge" data-testid="growth-voice-badge">
+            🌱 20 以内成长世界 · 中文读题 + 英文鼓励
+          </div>
         )}
         <h2>{lesson.title}</h2>
         <div className="adaptive-mode-badge">{adaptivePlan.modeLabel}</div>
@@ -402,8 +452,9 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
       <ConfettiBurst active={solved} />
       <div className="play-top">
         <div className="play-meta">
-          <span className="lesson-pill">{lesson.code} · 第 {taskIdx + 1} / {activeTasks.length} 关</span>
+          <span className="lesson-pill">{isGrowth ? getGrowthLessonDisplayCode(lesson) : lesson.code} · 第 {taskIdx + 1} / {activeTasks.length} 关</span>
           {isEnglishVoice && <span className="en-voice-pill">🎧 English Voice</span>}
+          {isGrowth && <span className="growth-pill">🌱 成长世界</span>}
           {currentTask.isTransfer && <span className="transfer-pill">🌟 迁移小挑战</span>}
           {adaptivePlan.autoConcreteScaffold && (
             <span className="scaffold-pill">🧱 具象巩固模式</span>
@@ -566,6 +617,33 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
           onHintUsed={() => setUsedHint(true)}
         />
       )}
+      {currentTask.engine === 'make-ten' && (
+        <MakeTenEngine
+          key={currentTask.id}
+          task={currentTask}
+          solved={solved}
+          onAttemptWrong={handleAttemptWrong}
+          onComplete={handleTaskSolved}
+        />
+      )}
+      {currentTask.engine === 'number-jump' && (
+        <NumberJumpEngine
+          key={currentTask.id}
+          task={currentTask}
+          solved={solved}
+          onAttemptWrong={handleAttemptWrong}
+          onComplete={handleTaskSolved}
+        />
+      )}
+      {currentTask.engine === 'code-lock' && (
+        <CodeLockEngine
+          key={currentTask.id}
+          task={currentTask}
+          solved={solved}
+          onAttemptWrong={handleAttemptWrong}
+          onComplete={handleTaskSolved}
+        />
+      )}
 
       <MascotSpeech
         mascot={lesson.mascot}
@@ -576,7 +654,7 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
         speechSeq={speechSeq}
         englishVoice={speechVoice}
         onSpeak={() => {
-          if (lessonVoice && speechVoice) {
+          if (speechVoice) {
             speakEnglishLine(speechVoice);
           } else {
             speakText(speechText);

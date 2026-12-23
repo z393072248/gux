@@ -91,7 +91,16 @@ export interface AdaptiveTaskPlan {
   modeLabel: string;
 }
 
-const CONCRETE_ENGINES: TaskEngineType[] = ['quantity', 'grid-path', 'shape-puzzle', 'sort-order', 'chase-maze'];
+const CONCRETE_ENGINES: TaskEngineType[] = [
+  'quantity',
+  'grid-path',
+  'shape-puzzle',
+  'sort-order',
+  'chase-maze',
+  'make-ten',
+  'number-jump',
+  'code-lock'
+];
 
 export function buildAdaptiveTaskPlan(
   lesson: Lesson,

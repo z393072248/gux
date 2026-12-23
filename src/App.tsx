@@ -33,6 +33,8 @@ import { UpdateBanner } from './components/common/UpdateBanner';
 import { EmojiGlyph } from './components/common/EmojiGlyph';
 import { IslandMap } from './components/home/IslandMap';
 import { LessonListModal } from './components/home/LessonListModal';
+import { GrowthWorldModal } from './components/home/GrowthWorldModal';
+import { MathPlayground } from './components/common/MathPlayground';
 import { TaskRunner } from './components/engines/TaskRunner';
 import { ThinkingLabEngine } from './components/engines/ThinkingLabEngine';
 import { ParentGate } from './components/parent/ParentGate';
@@ -42,6 +44,7 @@ type ViewState =
   | { kind: 'home' }
   | { kind: 'lesson'; lesson: Lesson }
   | { kind: 'lab'; challenge: ThinkingLabTask }
+  | { kind: 'playground' }
   | { kind: 'parent' };
 
 interface LessonToastState {
@@ -60,6 +63,7 @@ export const App: React.FC = () => {
   const [progress, setProgress] = useState<AppProgressData>(() => loadProgress());
   const [view, setView] = useState<ViewState>({ kind: 'home' });
   const [selectedIsland, setSelectedIsland] = useState<ModuleId | null>(null);
+  const [growthWorldOpen, setGrowthWorldOpen] = useState(false);
   const [showParentGate, setShowParentGate] = useState(false);
   const [preplayedLabAudio, setPreplayedLabAudio] = useState<string | null>(null);
   const [showInAppBrowserBanner, setShowInAppBrowserBanner] = useState(isInAppBrowser);
@@ -202,6 +206,8 @@ export const App: React.FC = () => {
         onGoHome={() => {
           speechEngine.stop();
           setLessonToast(null);
+          setSelectedIsland(null);
+          setGrowthWorldOpen(false);
           setView({ kind: 'home' });
         }}
       />
@@ -260,9 +266,21 @@ export const App: React.FC = () => {
             setLessonToast(null);
             setView({ kind: 'lesson', lesson });
           }}
-          onSelectIsland={(modId) => setSelectedIsland(modId)}
+          onSelectIsland={(modId) => {
+            setGrowthWorldOpen(false);
+            setSelectedIsland(modId);
+          }}
           onOpenLab={handleOpenLab}
+          onOpenGrowthWorld={() => setGrowthWorldOpen(true)}
+          onOpenPlayground={() => {
+            setLessonToast(null);
+            setView({ kind: 'playground' });
+          }}
         />
+      )}
+
+      {view.kind === 'playground' && (
+        <MathPlayground onClose={() => setView({ kind: 'home' })} />
       )}
 
       {view.kind === 'lesson' && (
@@ -341,6 +359,32 @@ export const App: React.FC = () => {
             setLessonToast(null);
             setView({ kind: 'lesson', lesson });
           }}
+          onOpenGrowthWorld={() => {
+            setSelectedIsland(null);
+            setGrowthWorldOpen(true);
+          }}
+          onOpenPlayground={() => {
+            setSelectedIsland(null);
+            setLessonToast(null);
+            setView({ kind: 'playground' });
+          }}
+        />
+      )}
+
+      {growthWorldOpen && view.kind === 'home' && (
+        <GrowthWorldModal
+          progress={progress}
+          onClose={() => setGrowthWorldOpen(false)}
+          onStartLesson={(lesson) => {
+            setGrowthWorldOpen(false);
+            setLessonToast(null);
+            setView({ kind: 'lesson', lesson });
+          }}
+          onOpenPlayground={() => {
+            setGrowthWorldOpen(false);
+            setLessonToast(null);
+            setView({ kind: 'playground' });
+          }}
         />
       )}
 
@@ -356,7 +400,7 @@ export const App: React.FC = () => {
       )}
 
       <footer className="app-footer">
-        数学探险岛 · 小小思维家 V2.2.7 完整版（English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
+        数学探险岛 · 小小思维家 V2.3.0 完整版（20 以内成长世界 + English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
       </footer>
     </div>
   );

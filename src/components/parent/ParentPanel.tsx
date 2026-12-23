@@ -8,6 +8,7 @@ import {
   isAudioCacheSupported,
   precacheAllEnglishAudio
 } from '../../utils/audioCache';
+import { getGrowthLessonDisplayCode, isGrowthLesson } from '../../data/growthWorld';
 
 interface ParentPanelProps {
   modules: ModuleMeta[];
@@ -26,7 +27,8 @@ interface ParentPanelProps {
 const STAGE_META: Array<{ id: CurriculumStage; label: string; weeks: number[]; desc: string }> = [
   { id: 1, label: '第 1 阶段 · 启蒙（第 1–4 周）', weeks: [1, 2, 3, 4], desc: '10以内数感、一维规律、双条件逻辑、方向对称与整点' },
   { id: 2, label: '第 2 阶段 · 进阶（第 5–8 周）', weeks: [5, 6, 7, 8], desc: '20以内凑十数位、二维规律、逻辑表格、旋转拼图与立体方块' },
-  { id: 3, label: '第 3 阶段 · 跃升（第 9–12 周）', weeks: [9, 10, 11, 12], desc: '百数表未知数、4×4数独、重叠计数、图形分割与周期余数' }
+  { id: 3, label: '第 3 阶段 · 跃升（第 9–12 周）', weeks: [9, 10, 11, 12], desc: '百数表未知数、4×4数独、重叠计数、图形分割与周期余数' },
+  { id: 4, label: '第 4 阶段 · 成长世界（第 13–20 周）', weeks: [13, 14, 15, 16, 17, 18, 19, 20], desc: '数字王国扩建：11—20 认识、分合、20 以内加减、凑十策略、进退位与生活应用（8 区域 48 关）' }
 ];
 
 export const ParentPanel: React.FC<ParentPanelProps> = ({
@@ -266,7 +268,7 @@ export const ParentPanel: React.FC<ParentPanelProps> = ({
 
       {activeTab === 'lessons' && (
         <div className="parent-section">
-          <h3>全三阶段完整课程（共 {allLessons.length} 节正式课）</h3>
+          <h3>全四阶段完整课程（共 {allLessons.length} 节正式课 · 含 48 节 20 以内成长世界）</h3>
           <div className="stage-filter-tabs">
             {STAGE_META.map((st) => (
               <button
@@ -298,7 +300,7 @@ export const ParentPanel: React.FC<ParentPanelProps> = ({
                         className={`manual-lesson-btn ${done ? 'is-done' : ''}`}
                         onClick={() => onSelectLesson(lesson)}
                       >
-                        <span><strong>{lesson.code}</strong> {lesson.title}</span>
+                        <span><strong>{isGrowthLesson(lesson) ? getGrowthLessonDisplayCode(lesson) : lesson.code}</strong> {lesson.title}</span>
                         <small>{done ? '⭐ 已完成（可重玩）' : `${lesson.tasks.length} 关 · ${lesson.subtitle}`}</small>
                       </button>
                     );
@@ -342,6 +344,17 @@ export const ParentPanel: React.FC<ParentPanelProps> = ({
                       <span>表达：{h.expressionLevel === 'explained' ? '🌟 能讲出思路' : h.expressionLevel === 'demonstrated' ? '🖐️ 能边操作边展示' : '🌱 引导下表达'}</span>
                     )}
                     <span>用时：{Math.max(1, Math.round(h.durationSeconds / 60))} 分钟</span>
+                    {h.strategiesUsed && h.strategiesUsed.length > 0 && (
+                      <span>
+                        计算策略：{h.strategiesUsed.map((s) => ({
+                          'direct-count': '直接数',
+                          decompose: '拆分',
+                          'make-ten': '凑十',
+                          inverse: '逆推',
+                          mixed: '综合'
+                        }[s] || s)).join(' / ')}
+                      </span>
+                    )}
                   </div>
                   {h.expressionNote && <p className="muted-small" style={{ marginTop: 6 }}>💬 孩子思路记录：{h.expressionNote}</p>}
                 </div>
@@ -391,9 +404,9 @@ export const ParentPanel: React.FC<ParentPanelProps> = ({
           </div>
 
           <div className="setting-card">
-            <h3>🎧 英文语音陪伴与离线缓存（V2.2.7 全量 English Voice Mode）</h3>
+            <h3>🎧 英文语音陪伴与离线缓存（V2.3.0 全量 English Voice Mode）</h3>
             <p className="muted-text">
-              全部六座主题岛（{allLessons.length} 节正式课 + 12 项思考实验室）均已配备小甜豆 Ana 英文神经语音，帮助孩子在游戏画面和操作中自然建立英文声音与思维的链接。V2.1 新增「🐢 慢一点」0.85 倍速重听按钮（不改动原 MP3 文件）；答题页右上角保留家长可控的「🀄 中文帮助」（默认收起），孩子卡住时可随时展开并用中文朗读。V2.2 新增智慧生活岛「猫和老鼠欢乐世界」TJ01–TJ06 六节原创关卡；V2.2.1 新增万国山海经 SH01–SH06 六节原创关卡与六世界原创角色/主题场景（原创 SVG 角色，无第三方版权素材）。V2.2.2 进一步修复多标签页学习记录并发覆盖、拖拽监听性能与线上按需音频缓存问题；V2.2.3 新增微信/QQ 内置浏览器引导，并修复 iPad Safari 缓存音频重播与思考实验室重复笔记问题；V2.2.4 精简收口：完成大关卡后移除「说说想法」环节，直接结算星星/装饰并前往下一关；V2.2.5 修复课程弹窗标题图标在部分 Windows 设备上显示为方框的问题，统一改为原创角色 SVG；V2.2.6 全局扫描并替换 Emoji 13+ 缺字风险符号（石头、羽毛、金币、罐子、荷花、木柴、镜子等），统一改用内置原创 SVG 图标；V2.2.7 补齐思考实验室迷宫石头与提示卡片兜底，新增果汁盒图标与海图纯 SVG 装饰渲染，修复 Safari Range 切片异常兜底并打磨直达下一关的回顶与轻喜报衔接。
+              原有六座主题岛（72 节正式课 + 12 项思考实验室）均已配备小甜豆 Ana 英文神经语音，帮助孩子在游戏画面和操作中自然建立英文声音与思维的链接。V2.1 新增「🐢 慢一点」0.85 倍速重听按钮（不改动原 MP3 文件）；答题页右上角保留家长可控的「🀄 中文帮助」（默认收起），孩子卡住时可随时展开并用中文朗读。V2.2 新增智慧生活岛「猫和老鼠欢乐世界」TJ01–TJ06 六节原创关卡；V2.2.1 新增万国山海经 SH01–SH06 六节原创关卡与六世界原创角色/主题场景（原创 SVG 角色，无第三方版权素材）。V2.2.2 进一步修复多标签页学习记录并发覆盖、拖拽监听性能与线上按需音频缓存问题；V2.2.3 新增微信/QQ 内置浏览器引导，并修复 iPad Safari 缓存音频重播与思考实验室重复笔记问题；V2.2.4 精简收口：完成大关卡后移除「说说想法」环节，直接结算星星/装饰并前往下一关；V2.2.5 修复课程弹窗标题图标在部分 Windows 设备上显示为方框的问题，统一改为原创角色 SVG；V2.2.6 全局扫描并替换 Emoji 13+ 缺字风险符号（石头、羽毛、金币、罐子、荷花、木柴、镜子等），统一改用内置原创 SVG 图标；V2.2.7 补齐思考实验室迷宫石头与提示卡片兜底，新增果汁盒图标与海图纯 SVG 装饰渲染，修复 Safari Range 切片异常兜底并打磨直达下一关的回顶与轻喜报衔接；V2.3.0 在数字王国下新增「20 以内计算成长世界」8 大区域 48 关与自由数学游乐场，新增凑十搬运、数轴跳跃、密码锁三种交互引擎，保留原有 72 节课与全部学习记录，新增课程采用中文读题 + 既有 shared 英文鼓励语音。
             </p>
             <p className="muted-small">
               音频采用独立持久化缓存桶（升级应用版本不重复下载）。孩子玩过的关卡会自动缓存；如需在飞机或完全无网环境下畅玩全部课程，可在连网时点击下方按钮一键离线缓存。

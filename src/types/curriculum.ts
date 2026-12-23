@@ -1,6 +1,16 @@
 export type ModuleId = 'number' | 'pattern' | 'logic' | 'space' | 'life' | 'shanhai';
 export type AdaptiveLevel = 1 | 2 | 3 | 4;
-export type CurriculumStage = 1 | 2 | 3;
+export type CurriculumStage = 1 | 2 | 3 | 4;
+export type GrowthRegionId =
+  | 'garden'
+  | 'split'
+  | 'add'
+  | 'sub'
+  | 'maketen'
+  | 'bridge'
+  | 'shop'
+  | 'challenge';
+export type MathStrategy = 'direct-count' | 'decompose' | 'make-ten' | 'inverse' | 'mixed';
 export type TransferStatus = 'passed' | 'needs-practice' | 'not-tested';
 export type ExpressionLevel = 'explained' | 'demonstrated' | 'guided' | 'skipped';
 
@@ -11,7 +21,10 @@ export type TaskEngineType =
   | 'shape-puzzle'
   | 'grid-path'
   | 'thinking-lab'
-  | 'chase-maze';
+  | 'chase-maze'
+  | 'make-ten'
+  | 'number-jump'
+  | 'code-lock';
 
 export interface VisualSpec {
   kind:
@@ -30,7 +43,8 @@ export interface VisualSpec {
     | 'matrix-grid'
     | 'cube-stack'
     | 'bar-chart'
-    | 'venn-diagram';
+    | 'venn-diagram'
+    | 'part-whole';
   data: Record<string, unknown>;
 }
 
@@ -53,6 +67,10 @@ export interface BaseTask {
   successMessage: string;
   explanation: string;
   visual?: VisualSpec;
+  /** V2.3 成长世界：记录孩子使用的计算策略（仅观察，不打分） */
+  strategyTag?: MathStrategy;
+  /** V2.3 成长世界：便于自动化校验的算式真值（如 "8+5=13" 或 "15=10+5"） */
+  mathCheck?: string;
 }
 
 export interface ChoiceTask extends BaseTask {
@@ -205,6 +223,38 @@ export interface ThinkingLabTask extends BaseTask {
   guidingQuestions: string[];
 }
 
+export interface MakeTenTask extends BaseTask {
+  engine: 'make-ten';
+  /** add: 从右组拖到左组凑满 10；subtract: 把物品拿走做退位减 */
+  mode: 'add' | 'subtract';
+  leftCount: number;
+  rightCount: number;
+  totalCount: number;
+  subtractCount?: number;
+  itemEmoji: string;
+  itemName: string;
+  choices: number[];
+  validAnswers: string[];
+}
+
+export interface NumberJumpTask extends BaseTask {
+  engine: 'number-jump';
+  start: number;
+  /** 正数向右跳（加法），负数向左跳（减法） */
+  delta: number;
+  min: number;
+  max: number;
+  jumperEmoji: string;
+}
+
+export interface CodeLockTask extends BaseTask {
+  engine: 'code-lock';
+  digits: number;
+  initialDigits?: string;
+  validAnswers: string[];
+  lockEmoji?: string;
+}
+
 export type LessonTask =
   | ChoiceTask
   | QuantityTask
@@ -212,13 +262,20 @@ export type LessonTask =
   | ShapePuzzleTask
   | GridPathTask
   | ThinkingLabTask
-  | ChaseMazeTask;
+  | ChaseMazeTask
+  | MakeTenTask
+  | NumberJumpTask
+  | CodeLockTask;
 
 export interface Lesson {
   id: string;
   code: string;
   moduleId: ModuleId;
   stage?: CurriculumStage;
+  /** V2.3 数字王国·20以内成长世界：所属主题区域（旧课程无此字段） */
+  regionId?: GrowthRegionId;
+  /** V2.3 区域内的课程序号 1-6 */
+  regionOrder?: number;
   week: number;
   order: number;
   title: string;
@@ -257,6 +314,7 @@ export interface TaskAttemptRecord {
   completedIndependently: boolean;
   isTransfer: boolean;
   timestamp: string;
+  strategy?: MathStrategy;
 }
 
 export interface LessonCompletionRecord {
@@ -276,6 +334,8 @@ export interface LessonCompletionRecord {
   expressionNote?: string;
   totalTasks: number;
   taskRecords: TaskAttemptRecord[];
+  /** V2.3：本节尝试过的计算策略集合（仅观察记录） */
+  strategiesUsed?: MathStrategy[];
 }
 
 export interface ThinkingLabNote {

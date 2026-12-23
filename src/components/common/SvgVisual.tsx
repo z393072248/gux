@@ -646,5 +646,58 @@ export const SvgVisual: React.FC<SvgVisualProps> = ({ visual }) => {
     );
   }
 
+  if (kind === 'part-whole') {
+    const whole = String(data.whole ?? '?');
+    const left = String(data.left ?? '?');
+    const right = String(data.right ?? '?');
+    const title = String(data.title || '');
+    const isBlank = (v: string) => v === '?' || v === '？' || v === '❓';
+    return (
+      <div className="visual-card part-whole-card">
+        <svg viewBox="0 0 360 210" className="svg-fit" role="img" aria-label={title || `分合图：${whole} 分成 ${left} 和 ${right}`}>
+          {title && (
+            <text x="180" y="18" textAnchor="middle" fontSize="13" fontWeight="800" fill="#4b5d78">
+              {title}
+            </text>
+          )}
+          {/* 连接线：整体分出两个部分 */}
+          <path d="M 180 96 C 148 120 122 122 108 138" fill="none" stroke="#9fb3d6" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M 180 96 C 212 120 238 122 252 138" fill="none" stroke="#9fb3d6" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="180" cy="70" r="42" fill="#fff4d6" stroke="#e08d3c" strokeWidth="3.5" />
+          <text x="180" y="80" textAnchor="middle" fontSize="30" fontWeight="900" fill="#b46510">
+            {whole}
+          </text>
+          <circle
+            cx="104"
+            cy="160"
+            r="38"
+            fill={isBlank(left) ? '#fff4d6' : '#e8f1ff'}
+            stroke={isBlank(left) ? '#e08d3c' : '#557fe0'}
+            strokeWidth="3.5"
+            strokeDasharray={isBlank(left) ? '7 5' : undefined}
+          />
+          <text x="104" y="170" textAnchor="middle" fontSize="28" fontWeight="900" fill={isBlank(left) ? '#d4741c' : '#365ec2'}>
+            {left}
+          </text>
+          <circle
+            cx="256"
+            cy="160"
+            r="38"
+            fill={isBlank(right) ? '#fff4d6' : '#e9f8ef'}
+            stroke={isBlank(right) ? '#e08d3c' : '#3e9d6c'}
+            strokeWidth="3.5"
+            strokeDasharray={isBlank(right) ? '7 5' : undefined}
+          />
+          <text x="256" y="170" textAnchor="middle" fontSize="28" fontWeight="900" fill={isBlank(right) ? '#d4741c' : '#237a4d'}>
+            {right}
+          </text>
+          <text x="180" y="202" textAnchor="middle" fontSize="11" fontWeight="700" fill="#7a8ca8">
+            整体 = 部分 + 部分
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
   return null;
 };

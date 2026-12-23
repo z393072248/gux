@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2.7
+Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.3.0
 Covers:
-  - All 72 formal lessons (60 core incl. W01-W10 + TJ01-TJ06 Tom & Jerry World + SH01-SH06 World Bestiary) across Stage 1-3 + 12 Thinking Lab challenges
+  - All 72 legacy formal lessons ... + 12 Thinking Lab challenges
+  - V2.3 Growth World: 8 regions x 6 = 48 lessons / 240 tasks / 3 new engines / mathCheck truth / 48 unique deco
   - Family world character system (6 worlds, original SVG multi-mood characters, local family-assets override hook, WorldStage scenes, copyright-safe repo)
   - Chase-Maze (chase-maze) exhaustive BFS proof: at least one valid box/bait placement yields a full cheese-collect + goal solution, with zero entity conflicts
   - Schema v3 old-v2 backup compatibility marker check
@@ -18,7 +19,7 @@ Covers:
   - Audio MP3 presence check (warnings by default if audio/en/ only has README.txt; fail on --strict-audio)
   - Static TS/TSX import/export & JSX syntax checks (NOT a substitute for `tsc`!)
 """
-import argparse, collections, itertools, json, pathlib, re, sys
+import argparse, ast, collections, itertools, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "src" / "data"
@@ -58,8 +59,80 @@ def load_all():
     lessons.extend(life_lab["lifeLessons"])
     lessons.extend(json.loads((DATA_DIR / "lessons" / "tj_world.json").read_text(encoding="utf-8")))
     lessons.extend(json.loads((DATA_DIR / "lessons" / "shanhai_world.json").read_text(encoding="utf-8")))
+    growth_lessons = json.loads((DATA_DIR / "lessons" / "v23_growth_world.json").read_text(encoding="utf-8"))
     en_voice = json.loads((DATA_DIR / "voice" / "enVoice.json").read_text(encoding="utf-8"))
-    return lessons, life_lab["thinkingLab"], en_voice
+    return lessons, growth_lessons, life_lab["thinkingLab"], en_voice
+
+def eval_mathcheck(expr):
+    """Safely evaluate V2.3 mathCheck strings like '8+5=13', '7=1+6', '11<13<15', '12-4+6=14'."""
+    if not isinstance(expr, str) or not expr.strip():
+        return False
+    src = expr.replace("×", "*").replace(" ", "")
+    try:
+        tree = ast.parse(src, mode="eval")
+    except Exception:
+        return False
+
+    def ev(node):
+        if isinstance(node, ast.Expression):
+            return ev(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, int) and not isinstance(node.value, bool):
+            return node.value
+        if isinstance(node, ast.BinOp):
+            left, right = ev(node.left), ev(node.right)
+            if isinstance(node.op, ast.Add):
+                return left + right
+            if isinstance(node.op, ast.Sub):
+                return left - right
+            if isinstance(node.op, ast.Mult):
+                return left * right
+            raise ValueError("unsupported binop")
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return -ev(node.operand)
+        raise ValueError("unsupported node")
+
+    def ev_cmp(node):
+        if isinstance(node, ast.Expression):
+            return ev_cmp(node.body)
+        if isinstance(node, ast.Compare) and len(node.ops) == 1:
+            left = ev(node.left)
+            right = ev(node.comparators[0])
+            op = node.ops[0]
+            if isinstance(op, ast.Eq):
+                return left == right
+            if isinstance(op, ast.Lt):
+                return left < right
+            if isinstance(op, ast.Gt):
+                return left > right
+            if isinstance(op, ast.LtE):
+                return left <= right
+            if isinstance(op, ast.GtE):
+                return left >= right
+            raise ValueError("unsupported compare")
+        if isinstance(node, ast.Compare):
+            vals = [ev(node.left)] + [ev(c) for c in node.comparators]
+            for i, op in enumerate(node.ops):
+                a, b = vals[i], vals[i + 1]
+                if isinstance(op, ast.Lt) and not a < b:
+                    return False
+                elif isinstance(op, ast.Gt) and not a > b:
+                    return False
+                elif isinstance(op, ast.Eq) and not a == b:
+                    return False
+                elif isinstance(op, ast.LtE) and not a <= b:
+                    return False
+                elif isinstance(op, ast.GtE) and not a >= b:
+                    return False
+                else:
+                    if not isinstance(op, (ast.Lt, ast.Gt, ast.Eq, ast.LtE, ast.GtE)):
+                        raise ValueError("unsupported compare")
+            return True
+        raise ValueError("unsupported compare root")
+
+    try:
+        return bool(ev_cmp(tree))
+    except Exception:
+        return False
 
 def is_strictly_periodic(seq, max_period=3):
     for p in range(1, min(max_period, len(seq) // 2) + 1):
@@ -346,18 +419,46 @@ def main():
     parser.add_argument("--strict-audio", action="store_true", help="Fail if any MP3 in public/audio/en/ is missing")
     args = parser.parse_args()
 
-    lessons, labs, en_voice = load_all()
+    lessons, growth_lessons, labs, en_voice = load_all()
+    base_lessons = [l for l in lessons if not l.get("regionId")]
 
-    if len(lessons) < 60:
-        fail(f"Expected at least 60 lessons across 3 stages, found {len(lessons)}")
+    if len(base_lessons) != 72:
+        fail(f"Expected 72 legacy lessons across stages 1-3, found {len(base_lessons)}")
     else:
-        core_missing = [lid for lid in ["W01", "W02", "W03", "W04", "W05", "W06", "W07", "W08", "W09", "W10"] if lid not in {l['id'] for l in lessons}]
-        tj_missing = [lid for lid in ["TJ01", "TJ02", "TJ03", "TJ04", "TJ05", "TJ06"] if lid not in {l['id'] for l in lessons}]
-        sh_missing = [lid for lid in ["SH01", "SH02", "SH03", "SH04", "SH05", "SH06"] if lid not in {l['id'] for l in lessons}]
+        core_missing = [lid for lid in ["W01", "W02", "W03", "W04", "W05", "W06", "W07", "W08", "W09", "W10"] if lid not in {l['id'] for l in base_lessons}]
+        tj_missing = [lid for lid in ["TJ01", "TJ02", "TJ03", "TJ04", "TJ05", "TJ06"] if lid not in {l['id'] for l in base_lessons}]
+        sh_missing = [lid for lid in ["SH01", "SH02", "SH03", "SH04", "SH05", "SH06"] if lid not in {l['id'] for l in base_lessons}]
         if core_missing or tj_missing or sh_missing:
             fail(f"Missing required lessons: core={core_missing}, tj={tj_missing}, sh={sh_missing}")
         else:
-            ok(f"All {len(lessons)} lessons present (60 core incl. W01-W10 + TJ01-TJ06 + SH01-SH06)")
+            ok(f"All {len(base_lessons)} legacy lessons present (60 core incl. W01-W10 + TJ01-TJ06 + SH01-SH06)")
+
+    # V2.3 Growth World structural checks (48 lessons / 240 tasks / 8 regions x 6)
+    region_ids = ["garden", "split", "add", "sub", "maketen", "bridge", "shop", "challenge"]
+    growth_tasks_all = [t for l in growth_lessons for t in l["tasks"]]
+    growth_region_counts = collections.Counter(l.get("regionId") for l in growth_lessons)
+    if (
+        len(growth_lessons) != 48
+        or len(growth_tasks_all) != 240
+        or sorted(growth_region_counts.keys()) != sorted(region_ids)
+        or any(growth_region_counts[r] != 6 for r in region_ids)
+    ):
+        fail(f"V2.3 growth structure invalid: lessons={len(growth_lessons)}, tasks={len(growth_tasks_all)}, regions={dict(growth_region_counts)}")
+    else:
+        ok(f"V2.3 growth world structure verified: 8 regions x 6 lessons = {len(growth_lessons)} lessons / {len(growth_tasks_all)} tasks")
+
+    for rid in region_ids:
+        r_lessons = [l for l in growth_lessons if l.get("regionId") == rid]
+        r_tasks = [t for l in r_lessons for t in l["tasks"]]
+        r_engines = sorted({t["engine"] for t in r_tasks})
+        if len(r_engines) < 2 or r_engines == ["choice"]:
+            fail(f"V2.3 region {rid} needs >=2 interaction engines and cannot be all choice: {r_engines}")
+        for l in r_lessons:
+            if len(l.get("tasks", [])) != 5 or not l["tasks"][-1].get("isTransfer"):
+                fail(f"V2.3 lesson {l.get('id')} must have 5 tasks with last task as transfer")
+        if sorted(l.get("regionOrder") for l in r_lessons) != [1, 2, 3, 4, 5, 6]:
+            fail(f"V2.3 region {rid} regionOrder must be 1..6")
+    ok("V2.3 region guards verified (>=2 engines per region, 6 ordered lessons, transfer last task)")
 
     if len(labs) != 12:
         fail(f"Expected 12 Thinking Lab challenges, found {len(labs)}")
@@ -366,9 +467,16 @@ def main():
 
     seen_lids, seen_tids, seen_decos = set(), set(), set()
     task_map = {}
+    growth_schema_errors = []
 
     for lesson in lessons:
         lid = lesson["id"]
+        is_growth = bool(lesson.get("regionId"))
+        if is_growth:
+            if lesson.get("moduleId") != "number" or lesson.get("stage") != 4 or not (13 <= lesson.get("week", 0) <= 20):
+                growth_schema_errors.append(f"{lid}: growth lesson must be moduleId=number stage=4 week 13-20")
+            if not lesson.get("regionId") or not lesson.get("code", "").startswith("NG"):
+                growth_schema_errors.append(f"{lid}: growth lesson missing regionId or NG code")
         if lid in seen_lids:
             fail(f"Duplicate lesson ID: {lid}")
         seen_lids.add(lid)
@@ -384,9 +492,9 @@ def main():
         if not any(t.get("isTransfer") for t in tasks):
             fail(f"{lid}: missing transfer task")
 
-        # Verify English voice script exists for lesson
+        # Verify English voice script exists for legacy 72 lessons (V2.3 growth uses shared English praise)
         lv = en_voice.get("lessons", {}).get(lid)
-        if not lv or not lv.get("story") or not lv.get("reflect"):
+        if not is_growth and (not lv or not lv.get("story") or not lv.get("reflect")):
             fail(f"{lid}: missing English voice story/reflect in enVoice.json")
 
         for t in tasks:
@@ -396,10 +504,20 @@ def main():
             seen_tids.add(tid)
             task_map[tid] = t
 
-            if lv:
+            if lv and not is_growth:
                 tv = lv.get("tasks", {}).get(tid)
                 if not tv or not all(tv.get(k, {}).get("audio") for k in ("prompt", "hint", "success")):
                     fail(f"{tid}: missing English voice prompt/hint/success in enVoice.json")
+
+            if is_growth:
+                for req in ("title", "prompt", "hint", "concreteTip", "successMessage", "explanation", "strategyTag"):
+                    if not t.get(req):
+                        growth_schema_errors.append(f"{tid}: missing {req}")
+                if t.get("strategyTag") not in {"direct-count", "decompose", "make-ten", "inverse", "mixed"}:
+                    growth_schema_errors.append(f"{tid}: invalid strategyTag {t.get('strategyTag')}")
+                mc = t.get("mathCheck")
+                if mc is not None and not eval_mathcheck(mc):
+                    growth_schema_errors.append(f"{tid}: mathCheck '{mc}' is false or unparsable")
 
             blob = " ".join(str(t.get(k, "")) for k in ["title", "prompt", "hint", "concreteTip", "successMessage", "explanation"])
             for fw in FORBIDDEN_WORDS:
@@ -440,6 +558,14 @@ def main():
                 elif t["mode"] == "adjust-count":
                     if not (0 <= t["targetTotal"] <= t["totalItems"]) or t.get("initialCount") == t.get("targetTotal"):
                         fail(f"{tid}: invalid adjust-count")
+                elif t["mode"] == "decompose-discover":
+                    is_growth_task = t.get("id", "").startswith("NG")
+                    if len(t.get("buckets", [])) < 2 or (is_growth_task and t.get("requiredUniqueSolutions", 0) < 2):
+                        fail(f"{tid}: invalid decompose-discover")
+                    elif t.get("forbidZero") and t["totalItems"] < len(t["buckets"]):
+                        fail(f"{tid}: decompose-discover cannot give each bucket >=1")
+                else:
+                    fail(f"{tid}: unsupported quantity mode {t.get('mode')}")
 
             elif eng == "chase-maze":
                 err, sol_count, desc = chase_validate(t)
@@ -513,13 +639,124 @@ def main():
                             if len(set(col)) != gRows:
                                 fail(f"{tid}: Sudoku col {c} has duplicate {col}")
                         ok(f"{tid}: {gRows}x{gCols} Sudoku Latin-square proof passed")
+                elif t["mode"] == "fill-blanks":
+                    slots = t.get("slots", [])
+                    if not slots:
+                        fail(f"{tid}: fill-blanks missing slots")
+                    else:
+                        expected_ids = set()
+                        blank_count = 0
+                        for slot in slots:
+                            if slot.get("fixedTokenId"):
+                                if slot["fixedTokenId"] not in tids_set:
+                                    fail(f"{tid}: fill-blanks fixed token {slot['fixedTokenId']} missing")
+                            else:
+                                blank_count += 1
+                                exp = slot.get("expectedTokenIds") or []
+                                if not exp:
+                                    fail(f"{tid}: fill-blanks blank slot has no expectedTokenIds")
+                                for eid in exp:
+                                    if eid not in tids_set:
+                                        fail(f"{tid}: fill-blanks expected token {eid} missing")
+                                    expected_ids.add(eid)
+                        if blank_count == 0:
+                            fail(f"{tid}: fill-blanks has no blank slot")
+                elif t["mode"] == "create-pattern":
+                    # Legacy P05/P06/TJ06/SH02 open-ended pattern builder: tokens must be present
+                    if not t.get("tokens"):
+                        fail(f"{tid}: create-pattern missing tokens")
+                else:
+                    fail(f"{tid}: unsupported sort-order mode {t.get('mode')}")
+
+            elif eng == "make-ten":
+                mode = t.get("mode")
+                choices = t.get("choices", [])
+                valid = t.get("validAnswers", [])
+                if mode not in ("add", "subtract"):
+                    growth_schema_errors.append(f"{tid}: make-ten invalid mode {mode}")
+                elif not choices or len(choices) != len(set(choices)) or not valid:
+                    growth_schema_errors.append(f"{tid}: make-ten choices/validAnswers invalid")
+                elif any(str(n) not in [str(c) for c in choices] for n in valid):
+                    growth_schema_errors.append(f"{tid}: make-ten validAnswers not in choices")
+                elif t.get("leftCount", 0) + t.get("rightCount", 0) != t.get("totalCount"):
+                    growth_schema_errors.append(f"{tid}: make-ten left+right != totalCount")
+                elif mode == "add":
+                    needed = 10 - t["leftCount"]
+                    if not (1 <= t.get("leftCount", 0) < 10) or not (0 < t["rightCount"] <= 10):
+                        growth_schema_errors.append(f"{tid}: make-ten add left/right count invalid")
+                    if t["rightCount"] < needed:
+                        growth_schema_errors.append(f"{tid}: make-ten add rightCount cannot make ten")
+                    if t["totalCount"] > 20:
+                        growth_schema_errors.append(f"{tid}: make-ten sum exceeds 20")
+                    expect = t["leftCount"] + t["rightCount"]
+                    if [str(v) for v in valid] != [str(expect)]:
+                        growth_schema_errors.append(f"{tid}: make-ten add validAnswers != {expect}")
+                else:
+                    sub = t.get("subtractCount", 0)
+                    if not (0 < sub <= t["totalCount"]) or t["totalCount"] > 20:
+                        growth_schema_errors.append(f"{tid}: make-ten subtractCount invalid")
+                    if sub <= t["rightCount"]:
+                        growth_schema_errors.append(f"{tid}: make-ten subtract must exceed loose rightCount so ten-bundle is exercised")
+                    expect = t["totalCount"] - sub
+                    if [str(v) for v in valid] != [str(expect)]:
+                        growth_schema_errors.append(f"{tid}: make-ten subtract validAnswers != {expect}")
+
+            elif eng == "number-jump":
+                if not all(isinstance(t.get(k), int) for k in ("start", "delta", "min", "max")):
+                    growth_schema_errors.append(f"{tid}: number-jump missing integer fields")
+                else:
+                    target = t["start"] + t["delta"]
+                    if not (t["min"] <= t["start"] <= t["max"]) or not (t["min"] <= target <= t["max"]):
+                        growth_schema_errors.append(f"{tid}: number-jump out of range (target {target})")
+                    if [str(v) for v in t.get("validAnswers", [])] != [str(target)]:
+                        growth_schema_errors.append(f"{tid}: number-jump validAnswers != {target}")
+
+            elif eng == "code-lock":
+                digits = t.get("digits")
+                valid = t.get("validAnswers", [])
+                if digits not in (1, 2, 3):
+                    growth_schema_errors.append(f"{tid}: code-lock invalid digits {digits}")
+                elif not valid or any(not re.fullmatch(rf"\d{{{digits}}}", str(v)) for v in valid):
+                    growth_schema_errors.append(f"{tid}: code-lock validAnswers must be {digits}-digit strings")
+                init = t.get("initialDigits")
+                if init is not None and (not str(init).isdigit() or len(str(init)) > digits):
+                    growth_schema_errors.append(f"{tid}: code-lock invalid initialDigits {init}")
+
+            elif eng not in ("choice", "quantity", "sort-order", "grid-path", "shape-puzzle", "chase-maze"):
+                growth_schema_errors.append(f"{tid}: unknown engine '{eng}'")
+
+    if growth_schema_errors:
+        for msg in growth_schema_errors[:12]:
+            fail(msg)
+        if len(growth_schema_errors) > 12:
+            fail(f"... plus {len(growth_schema_errors) - 12} more V2.3 growth schema errors")
+    else:
+        ok("V2.3 growth schema verified: 240 tasks, strategyTag, mathCheck truth, make-ten/number-jump/code-lock schemas, fill-blanks")
+
+    growth_missing_mc = [t["id"] for t in growth_tasks_all if t["engine"] != "grid-path" and not t.get("mathCheck")]
+    if growth_missing_mc:
+        fail(f"V2.3 non-grid-path tasks missing mathCheck: {growth_missing_mc[:6]}")
+    else:
+        ok("V2.3 mathCheck coverage verified (all non-grid-path growth tasks carry verified mathCheck)")
+
+    growth_engine_kinds = sorted({t["engine"] for t in growth_tasks_all})
+    if not {"make-ten", "number-jump", "code-lock"}.issubset(set(growth_engine_kinds)):
+        fail(f"V2.3 missing new engines in growth tasks: {growth_engine_kinds}")
+    else:
+        ok(f"V2.3 new engines present in curriculum: {','.join(growth_engine_kinds)}")
+
+    shared_voice = en_voice.get("shared", {})
+    if not {"well_done", "amazing", "try_again"}.issubset(set(shared_voice.keys())):
+        fail("V2.3 growth shared English praise keys missing in enVoice.json shared")
+    else:
+        ok("V2.3 growth shared English praise voices available (no new MP3s)")
 
     # Verify all 12 labs have English voice scripts
     for lb in labs:
         lv = en_voice.get("labs", {}).get(lb["id"])
         if not lv or not lv.get("prompt", {}).get("audio") or not lv.get("guide", {}).get("audio"):
             fail(f"{lb['id']}: missing English voice in enVoice.json")
-    ok(f"100% enVoice.json script coverage verified across all {len(lessons)} lessons + {len(labs)} labs")
+    ok(f"100% enVoice.json script coverage verified across all {len(base_lessons)} legacy lessons + {len(labs)} labs (growth uses shared lines)")
 
     # Check physical MP3 files (warning in code-only repo, error if --strict-audio)
     mp3_paths = []
@@ -643,8 +880,8 @@ def main():
         or "skipNextSaveRef" not in app_txt
         or "buildRangeResponse" not in sw_txt
         or "labNotesByChallenge" not in storage_txt
-        or "V2.2.7 全量 English Voice Mode" not in pp_txt
-        or "72 节正式课" not in voice_txt
+        or "V2.3.0 全量 English Voice Mode" not in pp_txt
+        or "72 节原有正式课" not in voice_txt
     ):
         fail("V2.2.3 regression guards missing (in-app banner / range slice / lab note dedupe / echo skip / version copy)")
     else:
@@ -660,7 +897,7 @@ def main():
         or "stage === 'reflect'" in task_txt
         or "getNextLesson" not in idx_txt
         or "getNextLesson(view.lesson.id)" not in app_txt
-        or "V2.2.7" not in app_txt
+        or "V2.3.0" not in app_txt
     ):
         fail("V2.2.4 regression guards missing (next-lesson button / getNextLesson / reflection removed / version copy)")
     else:
@@ -743,6 +980,89 @@ def main():
     else:
         ok("V2.2.7 regression guards verified (LAB02/hint glyphs, SW clone fallback, scroll top, toast, next label, persistence cleanup)")
 
+    # V2.3.0: Growth World (8 regions x 6 lessons), 3 new engines, playground, version sync
+    v23_paths = [
+        "src/data/lessons/v23_growth_world.json",
+        "src/data/growthWorld.ts",
+        "src/components/engines/MakeTenEngine.tsx",
+        "src/components/engines/NumberJumpEngine.tsx",
+        "src/components/engines/CodeLockEngine.tsx",
+        "src/components/home/GrowthWorldModal.tsx",
+        "src/components/common/MathPlayground.tsx",
+        "scripts/generate_v23_curriculum.py",
+    ]
+    missing_v23 = [p for p in v23_paths if not (ROOT / p).exists()]
+    if missing_v23:
+        fail(f"V2.3 required files missing: {missing_v23}")
+    else:
+        mt_txt = (ROOT / "src/components/engines/MakeTenEngine.tsx").read_text(encoding="utf-8")
+        nj_txt = (ROOT / "src/components/engines/NumberJumpEngine.tsx").read_text(encoding="utf-8")
+        cl_txt = (ROOT / "src/components/engines/CodeLockEngine.tsx").read_text(encoding="utf-8")
+        gwm_txt = (ROOT / "src/components/home/GrowthWorldModal.tsx").read_text(encoding="utf-8")
+        pg_txt = (ROOT / "src/components/common/MathPlayground.tsx").read_text(encoding="utf-8")
+        gw_txt = (ROOT / "src/data/growthWorld.ts").read_text(encoding="utf-8")
+        idx_ts = (ROOT / "src/data/curriculumIndex.ts").read_text(encoding="utf-8")
+        pkg_json = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        lock_json = json.loads((ROOT / "package-lock.json").read_text(encoding="utf-8"))
+        index_txt = (ROOT / "index.html").read_text(encoding="utf-8")
+        vc_txt_23 = (ROOT / "vite.config.ts").read_text(encoding="utf-8")
+        fs_txt = (ROOT / "scripts/finalize_single.mjs").read_text(encoding="utf-8")
+        v23_markers_ok = (
+            "make-ten-engine" in mt_txt
+            and "onPointerDown" in mt_txt
+            and "handleUndo" in mt_txt
+            and "handleReset" in mt_txt
+            and "createPortal" in mt_txt
+            and "number-jump-engine" in nj_txt
+            and "jump-confirm" in nj_txt
+            and "code-lock-engine" in cl_txt
+            and "code-lock-check" in cl_txt
+            and "growth-world-modal" in gwm_txt
+            and "growth-region-" in gwm_txt
+            and "growth-lesson-" in gwm_txt
+            and "math-playground" in pg_txt
+            and "playground-equation" in pg_txt
+            and "playground-quiz" in pg_txt
+            and "localStorage" not in pg_txt
+            and "saveProgress" not in pg_txt
+            and "GROWTH_LESSONS" in idx_ts
+            and "GROWTH_REGIONS" in gw_txt
+            and "getNextLesson" in idx_ts
+            and "growth-world-entry" in island_txt
+            and "playground-entry" in island_txt
+            and "growth-world-banner" in modal_txt
+            and "!isGrowthLesson(l)" in modal_txt
+            and "kind: 'playground'" in app_txt
+            and "growthWorldOpen" in app_txt
+            and "MathPlayground" in app_txt
+            and "GrowthWorldModal" in app_txt
+            and "currentTask.engine === 'make-ten'" in task_txt
+            and "currentTask.engine === 'number-jump'" in task_txt
+            and "currentTask.engine === 'code-lock'" in task_txt
+            and "strategiesUsed" in task_txt
+            and "VALID_ENGINES" in storage_txt
+            and "'make-ten'" in storage_txt
+            and "'number-jump'" in storage_txt
+            and "'code-lock'" in storage_txt
+        )
+        v23_version_ok = (
+            pkg_json.get("version") == "2.3.0"
+            and lock_json.get("version") == "2.3.0"
+            and lock_json.get("packages", {}).get("", {}).get("version") == "2.3.0"
+            and "V2.3.0" in index_txt
+            and "V2.3.0" in app_txt
+            and "V2.3.0 全量 English Voice Mode" in pp_txt
+            and "math-adventure-island-v2.3.0-" in vc_txt_23
+            and "math-adventure-island-dev-v2.3.0" in sw_txt
+            and "math-adventure-island-v2.3.0.html" in fs_txt
+        )
+        if not v23_markers_ok:
+            fail("V2.3 integration markers missing (growth map/entry/modal, playground, engines, TaskRunner strategy, storage engines)")
+        elif not v23_version_ok:
+            fail("V2.3 version sync missing (2.3.0 package/lock/index/App/ParentPanel/vite/sw/finalize)")
+        else:
+            ok("V2.3 guards verified (growth map + 3 engines + playground + version sync 2.3.0 + no progress writes in playground)")
+
     # Static TS/TSX import check
     src_dir = ROOT / "src"
     ts_files = list(src_dir.rglob("*.ts")) + list(src_dir.rglob("*.tsx"))
@@ -765,7 +1085,7 @@ def main():
         for e in errors:
             print("ERROR:", e)
         sys.exit(1)
-    print("ALL V2.2.7 CURRICULUM, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, EMOJI GLYPH FALLBACK, AND SOURCE CHECKS PASSED!")
+    print("ALL V2.3.0 CURRICULUM, GROWTH WORLD (48 LESSONS / 240 TASKS), NEW ENGINES, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, EMOJI GLYPH FALLBACK, AND SOURCE CHECKS PASSED!")
 
 if __name__ == "__main__":
     main()

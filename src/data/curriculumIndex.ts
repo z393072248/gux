@@ -11,6 +11,7 @@ import stage3AdvancedJson from './lessons/stage3_advanced.json';
 import lifeAndLabJson from './lessons/life_and_lab.json';
 import tjWorldJson from './lessons/tj_world.json';
 import shanhaiWorldJson from './lessons/shanhai_world.json';
+import { GROWTH_LESSONS } from './growthWorld';
 import { Lesson, ModuleId, ModuleMeta, ThinkingLabTask } from '../types/curriculum';
 
 export const MODULES: ModuleMeta[] = modulesJson as unknown as ModuleMeta[];
@@ -27,7 +28,8 @@ export const ALL_LESSONS: Lesson[] = [
   ...(stage2SpaceLifeJson as unknown as Lesson[]),
   ...(stage3AdvancedJson as unknown as Lesson[]),
   ...(tjWorldJson as unknown as Lesson[]),
-  ...(shanhaiWorldJson as unknown as Lesson[])
+  ...(shanhaiWorldJson as unknown as Lesson[]),
+  ...GROWTH_LESSONS
 ];
 
 export const THINKING_LAB_CHALLENGES: ThinkingLabTask[] =

@@ -3,6 +3,7 @@ import {
   AppProgressData,
   ExpressionLevel,
   LessonCompletionRecord,
+  MathStrategy,
   ModuleAdaptiveState,
   ModuleId,
   TaskAttemptRecord,
@@ -22,8 +23,12 @@ const VALID_ENGINES: TaskEngineType[] = [
   'shape-puzzle',
   'grid-path',
   'thinking-lab',
-  'chase-maze'
+  'chase-maze',
+  'make-ten',
+  'number-jump',
+  'code-lock'
 ];
+const VALID_STRATEGIES: MathStrategy[] = ['direct-count', 'decompose', 'make-ten', 'inverse', 'mixed'];
 const VALID_TRANSFER_STATUSES: TransferStatus[] = ['passed', 'needs-practice', 'not-tested'];
 const VALID_EXPRESSION_LEVELS: ExpressionLevel[] = ['explained', 'demonstrated', 'guided', 'skipped'];
 
@@ -98,6 +103,10 @@ function validateTaskAttempt(
   if (!isValidIsoDateString(item.timestamp)) {
     return { ok: false, error: `任务记录第 ${index + 1} 项缺少合法的 timestamp 日期。` };
   }
+  const strategy =
+    typeof item.strategy === 'string' && VALID_STRATEGIES.includes(item.strategy as MathStrategy)
+      ? (item.strategy as MathStrategy)
+      : undefined;
   return {
     ok: true,
     value: {
@@ -107,7 +116,8 @@ function validateTaskAttempt(
       usedHint: Boolean(item.usedHint),
       completedIndependently: Boolean(item.completedIndependently),
       isTransfer: Boolean(item.isTransfer),
-      timestamp: item.timestamp
+      timestamp: item.timestamp,
+      ...(strategy ? { strategy } : {})
     }
   };
 }
@@ -158,6 +168,15 @@ function validateHistoryItem(
       : undefined;
 
   const totalTasks = isFiniteNonNeg(item.totalTasks) ? Math.floor(item.totalTasks) : parsedTasks.length;
+  const strategiesUsed = Array.isArray(item.strategiesUsed)
+    ? Array.from(
+        new Set(
+          item.strategiesUsed.filter(
+            (s): s is MathStrategy => typeof s === 'string' && VALID_STRATEGIES.includes(s as MathStrategy)
+          )
+        )
+      )
+    : undefined;
 
   return {
     ok: true,
@@ -179,7 +198,8 @@ function validateHistoryItem(
       expressionLevel,
       expressionNote: typeof item.expressionNote === 'string' ? item.expressionNote.slice(0, 500) : undefined,
       totalTasks,
-      taskRecords: parsedTasks
+      taskRecords: parsedTasks,
+      ...(strategiesUsed && strategiesUsed.length > 0 ? { strategiesUsed } : {})
     }
   };
 }

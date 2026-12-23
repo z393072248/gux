@@ -5,6 +5,8 @@ import { soundEngine } from '../../utils/sound';
 import { WorldStage } from '../common/WorldStage';
 import { FamilyCharacter } from '../common/FamilyCharacter';
 import { getWorldLeadCharacter } from '../../data/familyWorlds';
+import { isGrowthLesson } from '../../data/growthWorld';
+import { EmojiGlyph } from '../common/EmojiGlyph';
 
 interface LessonListModalProps {
   moduleMeta: ModuleMeta;
@@ -12,6 +14,9 @@ interface LessonListModalProps {
   progress: AppProgressData;
   onClose: () => void;
   onStartLesson: (lesson: Lesson) => void;
+  /** V2.3 数字王国：打开 20 以内计算成长世界弹窗 */
+  onOpenGrowthWorld?: () => void;
+  onOpenPlayground?: () => void;
 }
 
 function getLessonStage(l: Lesson): CurriculumStage {
@@ -33,16 +38,21 @@ export const LessonListModal: React.FC<LessonListModalProps> = ({
   lessons,
   progress,
   onClose,
-  onStartLesson
+  onStartLesson,
+  onOpenGrowthWorld,
+  onOpenPlayground
 }) => {
   const modState = progress.moduleStates[moduleMeta.id];
   const completedSet = new Set(modState.completedLessonIds);
-  const completedCount = lessons.filter((l) => completedSet.has(l.id)).length;
+  const regularLessons = lessons.filter((l) => !isGrowthLesson(l));
+  const growthLessons = lessons.filter((l) => isGrowthLesson(l));
+  const completedCount = regularLessons.filter((l) => completedSet.has(l.id)).length;
+  const growthDone = growthLessons.filter((l) => completedSet.has(l.id)).length;
   const leadCharacter = getWorldLeadCharacter(moduleMeta.id);
   const [stageFilter, setStageFilter] = useState<0 | CurriculumStage>(0);
 
   const visibleLessons =
-    stageFilter === 0 ? lessons : lessons.filter((l) => getLessonStage(l) === stageFilter);
+    stageFilter === 0 ? regularLessons : regularLessons.filter((l) => getLessonStage(l) === stageFilter);
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -63,8 +73,48 @@ export const LessonListModal: React.FC<LessonListModalProps> = ({
         <WorldStage
           moduleMeta={moduleMeta}
           completedCount={completedCount}
-          totalCount={lessons.length}
+          totalCount={regularLessons.length}
         />
+
+        {growthLessons.length > 0 && onOpenGrowthWorld && (
+          <div className="growth-world-banner" data-testid="growth-world-banner">
+            <div className="growth-world-banner-head">
+              <span className="growth-world-banner-icon" aria-hidden="true">
+                <EmojiGlyph emoji="🌱" />
+              </span>
+              <div>
+                <strong>20 以内计算成长世界 · 数字王国扩建</strong>
+                <p>8 大主题区域 · {growthLessons.length} 关 · 已完成 {growthDone} / {growthLessons.length} 关</p>
+              </div>
+            </div>
+            <div className="growth-world-banner-actions">
+              <button
+                type="button"
+                className="btn-primary growth-world-banner-btn"
+                data-testid="open-growth-world-btn"
+                onClick={() => {
+                  soundEngine.playPop();
+                  onOpenGrowthWorld();
+                }}
+              >
+                🌱 进入成长世界 →
+              </button>
+              {onOpenPlayground && (
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  data-testid="modal-playground-btn"
+                  onClick={() => {
+                    soundEngine.playTap();
+                    onOpenPlayground();
+                  }}
+                >
+                  🎨 自由数学游乐场
+                </button>
+              )}
+            </div>
+          </div>
+        )}
 
         <div className="stage-filter-tabs">
           {STAGE_TABS.map((tab) => (
@@ -86,9 +136,9 @@ export const LessonListModal: React.FC<LessonListModalProps> = ({
           {visibleLessons.length === 0 && (
             <div className="lesson-empty-state">
               <div className="lesson-empty-icon" aria-hidden="true">{moduleMeta.emoji}</div>
-              <strong>{lessons.length === 0 ? '新世界正在筹备中' : '这个阶段暂时没有课程'}</strong>
+              <strong>{regularLessons.length === 0 ? '新世界正在筹备中' : '这个阶段暂时没有课程'}</strong>
               <p>
-                {lessons.length === 0
+                {regularLessons.length === 0
                   ? `${moduleMeta.name}的新探险关卡正在准备中，先去其他小岛探险吧！`
                   : '切换到「全部课程」看看其他阶段的精彩挑战。'}
               </p>

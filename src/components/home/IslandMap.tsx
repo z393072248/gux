@@ -15,6 +15,10 @@ interface IslandMapProps {
   onStartLesson: (lesson: Lesson) => void;
   onSelectIsland: (moduleId: ModuleId) => void;
   onOpenLab: (challenge: ThinkingLabTask) => void;
+  /** V2.3 数字王国扩建：20 以内计算成长世界入口 */
+  onOpenGrowthWorld?: () => void;
+  /** V2.3 自由数学游乐场入口 */
+  onOpenPlayground?: () => void;
 }
 
 interface Point {
@@ -103,11 +107,17 @@ export const IslandMap: React.FC<IslandMapProps> = ({
   recommendation,
   onStartLesson,
   onSelectIsland,
-  onOpenLab
+  onOpenLab,
+  onOpenGrowthWorld,
+  onOpenPlayground
 }) => {
   const unlockedDecos = allLessons
     .filter((l) => progress.unlockedDecorations.includes(l.rewardDecoration.id))
     .map((l) => l.rewardDecoration);
+  const growthLessons = allLessons.filter((l) => Boolean(l.regionId));
+  const growthDone = growthLessons.filter((l) =>
+    progress.moduleStates.number.completedLessonIds.includes(l.id)
+  ).length;
 
   const routeNodes = ROUTE_ORDER
     .map((id) => modules.find((m) => m.id === id))
@@ -138,6 +148,53 @@ export const IslandMap: React.FC<IslandMapProps> = ({
             <FamilyCharacter character={heroCharacter} mood="happy" size={78} animated />
           </div>
         </div>
+
+        {/* V2.3 数字王国扩建：20 以内计算成长世界 + 自由数学游乐场 */}
+        {(onOpenGrowthWorld || onOpenPlayground) && (
+          <div className="growth-entry-card" data-testid="growth-entry-card">
+            <div className="growth-entry-head">
+              <span className="growth-entry-icon" aria-hidden="true"><EmojiGlyph emoji="🌱" /></span>
+              <div>
+                <h3>数字王国扩建 · 20 以内计算成长世界</h3>
+                <p>8 大主题区域 · 48 个探险关卡 · 从数一数、拆一拆到凑十与生活应用</p>
+              </div>
+            </div>
+            <div className="growth-entry-progress">
+              <div className="growth-entry-bar">
+                <i style={{ width: `${growthLessons.length ? Math.round((growthDone / growthLessons.length) * 100) : 0}%` }} />
+              </div>
+              <span>已点亮 {growthDone} / {growthLessons.length} 关</span>
+            </div>
+            <div className="growth-entry-actions">
+              {onOpenGrowthWorld && (
+                <button
+                  type="button"
+                  className="btn-primary growth-entry-btn"
+                  data-testid="growth-world-entry"
+                  onClick={() => {
+                    soundEngine.playPop();
+                    onOpenGrowthWorld();
+                  }}
+                >
+                  🌱 进入成长世界
+                </button>
+              )}
+              {onOpenPlayground && (
+                <button
+                  type="button"
+                  className="btn-secondary growth-playground-btn"
+                  data-testid="playground-entry"
+                  onClick={() => {
+                    soundEngine.playTap();
+                    onOpenPlayground();
+                  }}
+                >
+                  🎨 自由数学游乐场
+                </button>
+              )}
+            </div>
+          </div>
+        )}
 
         <div className="lab-banner">
           <div className="lab-banner-head">

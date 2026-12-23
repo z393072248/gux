@@ -1,7 +1,8 @@
 import enVoice from '../data/voice/enVoice.json';
 
 /**
- * V2.1 English Voice Mode 台词读取（全量：72 节正式课 + 12 项思考实验室 + 公共短句）。
+ * V2.3 台词读取：72 节原有正式课 + 12 项思考实验室 + 公共短句（972 条既有英文 MP3 保持不变）。
+ * V2.3 新增的 48 节「20 以内成长世界」课程不新增逐题 MP3，中文读题并复用 shared 既有英文鼓励短句。
  * 台词与音频路径统一维护在 src/data/voice/enVoice.json；
  * 音频由 scripts/generate_voice_en.py 批量生成到 public/audio/en/。
  */

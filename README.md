@@ -1,14 +1,45 @@
-# 数学探险岛：小小思维家（Math Adventure Island）V2.2.7
+# 数学探险岛：小小思维家（Math Adventure Island）V2.3.0
 
 面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在主题角色、图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
 
 - 🌐 **在线体验（GitHub Pages 自动部署）**：<https://z393072248.github.io/gux/>
-- 🏷️ **当前版本**：`2.2.7` / V2.2.7（精修收口版：补齐兜底图标、纯 SVG 海图装饰、直达下一关体验与持久化细节）
+- 🏷️ **当前版本**：`2.3.0` / V2.3.0（数字王国扩建大版本：20 以内成长世界 + 自由数学游乐场 + 3 个新交互引擎）
 - 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`）。
+- 🧩 **完整规模**：原有 6 大世界 72 节正式课 + 12 项思考实验室（972 条英文 MP3 原样保留）+ **20 以内成长世界 8 大区域 × 6 关 = 48 节正式课 / 240 任务**（共 120 节正式课）。
 
 ---
 
-## 🛠️ V2.2.7 精修收口版（基于 V2.2.6）
+## 🌱 V2.3.0 数字王国扩建版（基于 V2.2.7）
+
+按《数字王国_V2.2-Family 扩建方案与开发任务书》执行的大版本升级；未重写应用，不改动旧 72 课、12 个思考实验室与 972 条英文 MP3，`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 保持不变，旧存档无缝兼容。
+
+1. **20 以内成长世界（48 关 / 240 任务）**
+   - 8 大主题区域：数字花园（认识 11—20）、分合城堡、加法乐园、减法海湾、凑十魔法屋、进退位冒险桥、数字购物街、数字挑战岛；每区 6 关、每关 5 题，各 30 题，最后一题为迁移挑战。
+   - 课程 JSON：`src/data/lessons/v23_growth_world.json`；生成器 `scripts/generate_v23_curriculum.py`；48 关逐关清单见 [`docs/V2.3.0_RESOURCE_MANIFEST.md`](docs/V2.3.0_RESOURCE_MANIFEST.md)。
+   - 归属现有「数字王国」模块（stage 4、第 13—20 周），显示码 `N01-01`—`N08-06`；`getLessonsByModule('number')` 旧课在前、成长课按区域顺序在后。
+2. **3 个新交互引擎**
+   - **凑十搬运**（`MakeTenEngine.tsx`）：`8+5` 必须亲手把右边 2 个苹果拖/点到左边 8 凑成 10，实时显示 `8 + 2 = 10，10 + 3 = 13`，支持撤销、重置、选答案；退位减 `13-5` 先从散装 3 个拿 3 个、再从整十拿 2 个，显示 `13 - 3 - 2 = 8`；答错不扣分，第 2 次答错展开关键线索提示卡。
+   - **数轴跳一跳**（`NumberJumpEngine.tsx`）：逐格左右跳、弧线轨迹、可回退调整后确认落点。
+   - **数字密码锁**（`CodeLockEngine.tsx`）：多位 ▲▼ 滚轮拨数、重置、检查解锁；`SvgVisual` 新增 `part-whole` 部分—整体图。
+3. **成长世界入口与自由数学游乐场**
+   - 首页海图新增成长入口卡（已点亮 x / 48 关）与游乐场按钮；新增 `GrowthWorldModal.tsx` 8 区域 × 6 关入口弹窗；数字王国课程列表顶部新增金色成长横幅（旧 12 课列表保持经典视图）。
+   - 自由数学游乐场（`MathPlayground.tsx`）：总数 5—20、4 种实物、分 2/3 份、点池或篮子 ±1 分配、实时显示 `15 = 10 + 5` 等算式、重置；「考考我」随机把一份变 `?` 让孩子出题猜数；**不读写正式进度、星星与历史**。
+4. **学习记录与语音策略**
+   - 成长课任务带 `strategyTag`（direct-count / decompose / make-ten / inverse / mixed）与 `mathCheck`；完成记录写入 `strategiesUsed`、逐题 `strategy`、`usedHint`、`independent` 与 `durationSeconds`，家长面板历史卡片显示策略名称。
+   - 48 节成长课中文读题 + 复用 `enVoice.json` 既有 `shared` 英文鼓励短句（不新增 MP3）；故事页显示「🌱 20 以内成长世界 · 中文读题 + 英文鼓励」标识，闯关页显示「🌱 成长世界」pill。
+   - 不设速度评价、无强制倒计时、答错不扣分、允许多解；自适应沿用既有规则，不因一题错降难度、不因连对大幅升级。
+5. **版本、校验与测试**
+   - 版本同步：`package.json`、`package-lock.json`、`index.html`、`App.tsx` 页脚、`vite.config.ts` 壳缓存 `math-adventure-island-v2.3.0-<hash>`、`public/sw.js` dev 兜底、`ParentPanel.tsx` 标题说明、`scripts/finalize_single.mjs`。
+   - `scripts/validate_curriculum.py` 扩展为 **61 checks**：旧 72 课严格不变、成长 48 课 / 240 题 / 8×6 / 每区 ≥ 2 引擎且非全 choice / 每课末题迁移 / `strategyTag` / 235 条 `mathCheck` AST 验真 / 三引擎 schema 与守恒 / 游乐场无 localStorage / 版本同步。
+
+**验证结果**
+- `npm run validate:strict`：**61 checks passed, 0 warnings, 0 errors**。
+- `npm run build` / `npm run build:single` 通过：`dist/` 壳缓存 `math-adventure-island-v2.3.0-daafed4fe4`；单文件 `math-adventure-island-v2.3.0.html`（1,076,830 字节）+ `audio/` 972 MP3。
+- 本地自动化全绿：`smoke_v230.mjs` **36/36**（游乐场、成长弹窗、LAB02 石头、make-ten 8+5 / 退位减 13-5、数轴、密码锁、fill-blanks、NG27 直达 N05-04 回顶与轻喜报、策略/时长/独立/提示记录、首屏 0 写盘、海图纯 SVG）、`smoke_v230_regression.mjs` **22/22**、`smoke_v230_ui_regression.mjs` **10/10**、`smoke_v226.mjs` **14/14**、`smoke_infra_v230.mjs` **16/16**、`test_sw_clone_v227.mjs` **3/3**、`smoke_v230_touch.mjs` **3/3**（安卓触控模拟 + iPad 1194×834 一屏）、单文件 `smoke_single_v230.mjs` 与旧档兼容 `smoke_v230_compat.mjs` 通过。详细状态（已实现 / 已测通过 / 失败 0 / 未测）见 [`docs/V2.3.0_REVIEW_REPORT.md`](docs/V2.3.0_REVIEW_REPORT.md)。
+
+---
+
+## 🔧 历史版本：V2.2.7 精修收口版（基于 V2.2.6）
 
 本次不新增课程、不改动 972 条英文 MP3，保持 `AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 不变，仅修复 5 处代码审查问题：
 
@@ -342,8 +373,8 @@ npm run validate:strict
 版本发布建议：
 
 ```bash
-git tag v2.2.3
-git push origin v2.2.3
+git tag v2.3.0
+git push origin v2.3.0
 ```
 
 ---
@@ -364,6 +395,8 @@ git push origin v2.2.3
 | :--- | :--- |
 | [`docs/DEPLOY_AND_TABLET_GUIDE.md`](docs/DEPLOY_AND_TABLET_GUIDE.md) | GitHub Actions 自动部署、iPad / 安卓安装、离线验收、版本更新机制 |
 | [`docs/CURRICULUM_JSON_GUIDE.md`](docs/CURRICULUM_JSON_GUIDE.md) | 题库 JSON 配置与扩展指南 |
+| [`docs/V2.3.0_REVIEW_REPORT.md`](docs/V2.3.0_REVIEW_REPORT.md) | V2.3.0 数字王国扩建版验收与测试报告（已实现 / 已测通过 / 失败 / 未测） |
+| [`docs/V2.3.0_RESOURCE_MANIFEST.md`](docs/V2.3.0_RESOURCE_MANIFEST.md) | V2.3.0 课程与资源清单（8 区域、48 关逐关明细、引擎统计、语音与交付物） |
 | [`docs/V2.2.7_REVIEW_REPORT.md`](docs/V2.2.7_REVIEW_REPORT.md) | V2.2.7 精修收口版验收报告（LAB02/果汁盒、SW clone 兜底、回顶/轻喜报、持久化清理、海图纯 SVG） |
 | [`docs/V2.2.6_REVIEW_REPORT.md`](docs/V2.2.6_REVIEW_REPORT.md) | V2.2.6 Emoji 方框全局治理版验收报告（原创 SVG 兜底、9 个代表性页面线上复测） |
 | [`docs/V2.2.5_REVIEW_REPORT.md`](docs/V2.2.5_REVIEW_REPORT.md) | V2.2.5 弹窗角色图标修复版验收报告（六岛弹窗统一原创角色 SVG） |
