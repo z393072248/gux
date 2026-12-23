@@ -30,6 +30,7 @@ import { speechEngine } from './utils/speech';
 import { getLabEnglishVoice } from './utils/voiceScript';
 import { Header } from './components/common/Header';
 import { UpdateBanner } from './components/common/UpdateBanner';
+import { EmojiGlyph } from './components/common/EmojiGlyph';
 import { IslandMap } from './components/home/IslandMap';
 import { LessonListModal } from './components/home/LessonListModal';
 import { TaskRunner } from './components/engines/TaskRunner';
@@ -43,6 +44,13 @@ type ViewState =
   | { kind: 'lab'; challenge: ThinkingLabTask }
   | { kind: 'parent' };
 
+interface LessonToastState {
+  lessonTitle: string;
+  starsEarned: number;
+  decorationEmoji: string;
+  decorationName: string;
+}
+
 function isInAppBrowser(): boolean {
   if (typeof navigator === 'undefined') return false;
   return /MicroMessenger|QQ\//i.test(navigator.userAgent);
@@ -55,10 +63,13 @@ export const App: React.FC = () => {
   const [showParentGate, setShowParentGate] = useState(false);
   const [preplayedLabAudio, setPreplayedLabAudio] = useState<string | null>(null);
   const [showInAppBrowserBanner, setShowInAppBrowserBanner] = useState(isInAppBrowser);
+  const [lessonToast, setLessonToast] = useState<LessonToastState | null>(null);
   // 导入 / 重置需要真正覆盖本机存档；其余增量更新一律与最新存档合并，避免多标签页互相覆盖
   const replaceNextSaveRef = useRef(false);
   // 收到其它标签页的 storage 事件后，本次状态更新不再回写一次，避免多余回声
   const skipNextSaveRef = useRef(false);
+  // V2.2.7：首次挂载只同步声音开关，跳过无变化的首次 saveProgress
+  const didMountRef = useRef(false);
 
   useEffect(() => {
     const handleStorage = (event: StorageEvent) => {
@@ -74,6 +85,10 @@ export const App: React.FC = () => {
   useEffect(() => {
     soundEngine.enabled = progress.soundEnabled;
     speechEngine.enabled = progress.speechEnabled;
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
     if (skipNextSaveRef.current) {
       skipNextSaveRef.current = false;
       return;
@@ -83,9 +98,22 @@ export const App: React.FC = () => {
     const persisted = saveProgress(progress, replace);
     if (!replace && JSON.stringify(persisted) !== JSON.stringify(progress)) {
       // 若本标签页基于旧内存态写入，保存时已与其它标签页记录合并，立刻回填 React 状态
+      skipNextSaveRef.current = true;
       setProgress(persisted);
     }
   }, [progress]);
+
+  // V2.2.7：切换首页 / 课程 / 实验室 / 家长面板后自动回到顶部
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [view]);
+
+  // V2.2.7：通关轻喜报约 3.5 秒自动消失
+  useEffect(() => {
+    if (!lessonToast) return;
+    const timer = window.setTimeout(() => setLessonToast(null), 3500);
+    return () => window.clearTimeout(timer);
+  }, [lessonToast]);
 
   const updateProgress = (updater: (prev: AppProgressData) => AppProgressData) => {
     setProgress((prev) => {
@@ -117,6 +145,7 @@ export const App: React.FC = () => {
   };
 
   const handleOpenLab = (challenge: ThinkingLabTask) => {
+    setLessonToast(null);
     const lv = getLabEnglishVoice(challenge.id);
     if (lv && progress.speechEnabled) {
       speechEngine.playEnglish(lv.prompt.audio, lv.prompt.text);
@@ -150,7 +179,7 @@ export const App: React.FC = () => {
         lastPlayedDate: getLocalDateString(),
         labNotes: [
           note,
-          ...prev.labNotes.filter((n) => !(n.challengeId === note.challengeId && !awardStars))
+          ...prev.labNotes.filter((n) => n.challengeId !== note.challengeId)
         ].slice(0, 100)
       };
     });
@@ -172,11 +201,30 @@ export const App: React.FC = () => {
         showHomeButton={view.kind !== 'home'}
         onGoHome={() => {
           speechEngine.stop();
+          setLessonToast(null);
           setView({ kind: 'home' });
         }}
       />
 
       <UpdateBanner />
+
+      {lessonToast && view.kind === 'lesson' && (
+        <div className="lesson-toast" role="status" data-testid="lesson-next-toast">
+          <span className="lesson-toast-text">
+            🎉 《{lessonToast.lessonTitle}》通关！获得 +{lessonToast.starsEarned} ⭐，解锁装饰：
+            <EmojiGlyph emoji={lessonToast.decorationEmoji} /> {lessonToast.decorationName}
+          </span>
+          <button
+            type="button"
+            className="lesson-toast-close"
+            data-testid="lesson-next-toast-close"
+            aria-label="关闭通关提示"
+            onClick={() => setLessonToast(null)}
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {showInAppBrowserBanner && (
         <div className="inapp-browser-banner" data-testid="inapp-browser-banner" role="status">
@@ -208,7 +256,10 @@ export const App: React.FC = () => {
           labChallenges={THINKING_LAB_CHALLENGES}
           progress={progress}
           recommendation={recommendation}
-          onStartLesson={(lesson) => setView({ kind: 'lesson', lesson })}
+          onStartLesson={(lesson) => {
+            setLessonToast(null);
+            setView({ kind: 'lesson', lesson });
+          }}
           onSelectIsland={(modId) => setSelectedIsland(modId)}
           onOpenLab={handleOpenLab}
         />
@@ -222,11 +273,21 @@ export const App: React.FC = () => {
           speechEnabled={progress.speechEnabled}
           nextLesson={getNextLesson(view.lesson.id)}
           onCompleteLesson={handleCompleteLesson}
-          onNextLesson={(next) => {
+          onNextLesson={(next, starsEarned) => {
+            const prev = view.lesson;
+            setLessonToast({
+              lessonTitle: prev.title,
+              starsEarned,
+              decorationEmoji: prev.rewardDecoration.emoji,
+              decorationName: prev.rewardDecoration.name
+            });
             speechEngine.stop();
             setView({ kind: 'lesson', lesson: next });
           }}
-          onExit={() => setView({ kind: 'home' })}
+          onExit={() => {
+            setLessonToast(null);
+            setView({ kind: 'home' });
+          }}
         />
       )}
 
@@ -252,7 +313,10 @@ export const App: React.FC = () => {
           onUpdateDailyMinutes={(mins) =>
             updateProgress((prev) => ({ ...prev, dailyGoalMinutes: mins }))
           }
-          onSelectLesson={(lesson) => setView({ kind: 'lesson', lesson })}
+          onSelectLesson={(lesson) => {
+            setLessonToast(null);
+            setView({ kind: 'lesson', lesson });
+          }}
           onSelectLab={handleOpenLab}
           onImportProgress={(imported) => {
             replaceNextSaveRef.current = true;
@@ -274,6 +338,7 @@ export const App: React.FC = () => {
           onClose={() => setSelectedIsland(null)}
           onStartLesson={(lesson) => {
             setSelectedIsland(null);
+            setLessonToast(null);
             setView({ kind: 'lesson', lesson });
           }}
         />
@@ -283,6 +348,7 @@ export const App: React.FC = () => {
         <ParentGate
           onPass={() => {
             setShowParentGate(false);
+            setLessonToast(null);
             setView({ kind: 'parent' });
           }}
           onCancel={() => setShowParentGate(false)}
@@ -290,7 +356,7 @@ export const App: React.FC = () => {
       )}
 
       <footer className="app-footer">
-        数学探险岛 · 小小思维家 V2.2.6 完整版（English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
+        数学探险岛 · 小小思维家 V2.2.7 完整版（English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
       </footer>
     </div>
   );

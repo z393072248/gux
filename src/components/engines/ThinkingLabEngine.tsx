@@ -340,7 +340,7 @@ export const ThinkingLabEngine: React.FC<ThinkingLabEngineProps> = ({
                         }
                       }}
                     >
-                      {isCur ? '🐰' : obs ? obs.emoji : isGoal ? '💎' : visited ? '🐾' : ''}
+                      {isCur ? '🐰' : obs ? <EmojiGlyph emoji={obs.emoji} /> : isGoal ? '💎' : visited ? '🐾' : ''}
                     </button>
                   );
                 })

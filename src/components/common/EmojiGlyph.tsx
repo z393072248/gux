@@ -1,9 +1,10 @@
 import React from 'react';
 
 /**
- * V2.2.6：Emoji 13+ 字形兜底。
+ * V2.2.6 / V2.2.7：Emoji 13+ 字形兜底。
  * Windows 10 的 Segoe UI Emoji 缺少部分 Emoji 13.0–15.0 字形（如 🪨 🪶 🪙 🫙），
  * 直接显示会退化成方框。这里为课程中用到的这些符号提供原创内联 SVG，保证在旧系统上也“该是石头就是石头”。
+ * V2.2.7 补充 Emoji 12.0 的 🧃 果汁盒（LAB06 / LAB08），并导出纯 SVG 嵌套组件供海图装饰使用。
  */
 const ICONS: Record<string, { name: string; label: string; art: React.ReactNode }> = {
   '🪨': {
@@ -130,12 +131,26 @@ const ICONS: Record<string, { name: string; label: string; art: React.ReactNode 
         <rect x="40" y="38" width="6" height="18" rx="2.5" fill="#9e653a" />
       </>
     )
+  },
+  '🧃': {
+    name: 'juice', label: '果汁盒',
+    art: (
+      <>
+        <path d="M23 12 H43 L48 25 H17 Z" fill="#ffd38c" stroke="#c97b1e" strokeWidth="2.5" strokeLinejoin="round" />
+        <rect x="16" y="24" width="32" height="33" rx="4" fill="#ffb347" stroke="#c97b1e" strokeWidth="2.5" />
+        <rect x="16" y="35" width="32" height="11" fill="#fff6df" />
+        <circle cx="32" cy="40.5" r="6.5" fill="#ff8a2b" />
+        <path d="M34 30 Q38 26 41 27" fill="none" stroke="#6fbf73" strokeWidth="3" strokeLinecap="round" />
+        <path d="M38 12 L45 4" fill="none" stroke="#e85d75" strokeWidth="4" strokeLinecap="round" />
+        <path d="M21 47 H31" fill="none" stroke="#c97b1e" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+      </>
+    )
   }
 };
 
 export const hasCustomEmojiGlyph = (emoji: string): boolean => Boolean(ICONS[emoji]);
 
-export const CUSTOM_EMOJI_PATTERN = /(🪨|🪶|🪙|🪞|🪵|🪷|🫧|🫙|🫐|🪁|🪑)/g;
+export const CUSTOM_EMOJI_PATTERN = /(🪨|🪶|🪙|🪞|🪵|🪷|🫧|🫙|🫐|🪁|🪑|🧃)/g;
 
 interface EmojiGlyphProps {
   emoji: string;
@@ -158,6 +173,33 @@ export const EmojiGlyph: React.FC<EmojiGlyphProps> = ({ emoji, className = '' })
         {icon.art}
       </svg>
     </span>
+  );
+};
+
+interface SvgEmojiGlyphProps {
+  emoji: string;
+  size?: number;
+  className?: string;
+}
+
+/** V2.2.7：纯 SVG 嵌套图标（用于海图等 SVG 坐标系，避免旧版 iPadOS Safari 的 foreignObject 缩放偏移）。 */
+export const SvgEmojiGlyph: React.FC<SvgEmojiGlyphProps> = ({ emoji, size = 18, className = '' }) => {
+  const icon = ICONS[emoji];
+  if (!icon) return null;
+  return (
+    <svg
+      x={-size / 2}
+      y={-size / 2}
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      className={`svg-emoji-glyph ${className}`.trim()}
+      role="img"
+      aria-label={icon.label}
+      data-custom-emoji={icon.name}
+    >
+      {icon.art}
+    </svg>
   );
 };
 

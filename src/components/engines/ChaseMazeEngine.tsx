@@ -22,6 +22,7 @@ interface ChaseMazeEngineProps {
   onMilestone?: (msg: string) => void;
   onComplete: () => void;
   onNext?: () => void;
+  nextLabel?: string;
   onHintUsed?: () => void;
 }
 
@@ -183,6 +184,7 @@ export const ChaseMazeEngine: React.FC<ChaseMazeEngineProps> = ({
   onMilestone,
   onComplete,
   onNext,
+  nextLabel,
   onHintUsed
 }) => {
   const rows = task.rows;
@@ -1082,7 +1084,7 @@ export const ChaseMazeEngine: React.FC<ChaseMazeEngineProps> = ({
                 </button>
                 {onNext && (
                   <button type="button" className="chase-action-btn chase-btn-next" onClick={onNext}>
-                    下一关 →
+                    {nextLabel || '下一关 →'}
                   </button>
                 )}
               </div>

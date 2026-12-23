@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2.6
+Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2.7
 Covers:
   - All 72 formal lessons (60 core incl. W01-W10 + TJ01-TJ06 Tom & Jerry World + SH01-SH06 World Bestiary) across Stage 1-3 + 12 Thinking Lab challenges
   - Family world character system (6 worlds, original SVG multi-mood characters, local family-assets override hook, WorldStage scenes, copyright-safe repo)
@@ -643,7 +643,7 @@ def main():
         or "skipNextSaveRef" not in app_txt
         or "buildRangeResponse" not in sw_txt
         or "labNotesByChallenge" not in storage_txt
-        or "V2.2.6 全量 English Voice Mode" not in pp_txt
+        or "V2.2.7 全量 English Voice Mode" not in pp_txt
         or "72 节正式课" not in voice_txt
     ):
         fail("V2.2.3 regression guards missing (in-app banner / range slice / lab note dedupe / echo skip / version copy)")
@@ -660,7 +660,7 @@ def main():
         or "stage === 'reflect'" in task_txt
         or "getNextLesson" not in idx_txt
         or "getNextLesson(view.lesson.id)" not in app_txt
-        or "V2.2.6" not in app_txt
+        or "V2.2.7" not in app_txt
     ):
         fail("V2.2.4 regression guards missing (next-lesson button / getNextLesson / reflection removed / version copy)")
     else:
@@ -690,7 +690,8 @@ def main():
     choice_txt = (ROOT / "src" / "components" / "engines" / "ChoiceEngine.tsx").read_text(encoding="utf-8")
     island_txt = (ROOT / "src" / "components" / "home" / "IslandMap.tsx").read_text(encoding="utf-8")
     task_txt_226 = (ROOT / "src" / "components" / "engines" / "TaskRunner.tsx").read_text(encoding="utf-8")
-    required_glyphs = ["🪨", "🪶", "🪙", "🪞", "🪵", "🪷", "🫧", "🫙", "🫐", "🪁", "🪑"]
+    thinking_lab_txt = (ROOT / "src" / "components" / "engines" / "ThinkingLabEngine.tsx").read_text(encoding="utf-8")
+    required_glyphs = ["🪨", "🪶", "🪙", "🪞", "🪵", "🪷", "🫧", "🫙", "🫐", "🪁", "🪑", "🧃"]
     src_text_files = list((ROOT / "src").rglob("*.ts")) + list((ROOT / "src").rglob("*.tsx")) + list((ROOT / "src" / "data").rglob("*.json"))
     stale_emoji_files = []
     for fp in src_text_files:
@@ -706,13 +707,41 @@ def main():
         or "EmojiGlyph" not in svgvis_txt
         or "EmojiGlyph" not in choice_txt
         or "EmojiGlyph" not in island_txt
-        or "foreignObject" not in island_txt
+        or "SvgEmojiGlyph" not in glyph_txt
+        or "SvgEmojiGlyph" not in island_txt
+        or "hasCustomEmojiGlyph" not in island_txt
+        or "deco-map-glyph" in island_txt
+        or 'x="-10" y="-10"' in island_txt
         or "EmojiGlyph" not in task_txt_226
+        or "<EmojiGlyph emoji={obs.emoji}" not in thinking_lab_txt
         or stale_emoji_files
     ):
-        fail(f"V2.2.6 regression guards missing (global emoji glyph fallback / renderer integration / stale emoji: {stale_emoji_files[:3]})")
+        fail(f"V2.2.6 regression guards missing (global emoji glyph fallback / pure SVG map decor / LAB02 obstacle / stale emoji: {stale_emoji_files[:3]})")
     else:
-        ok("V2.2.6 regression guards verified (11 custom SVG emoji glyphs, global renderer integration, no wand/grey-heart leftovers)")
+        ok("V2.2.6 regression guards verified (12 custom SVG emoji glyphs, pure SVG map decor, LAB02 obstacle integration, no wand/grey-heart leftovers)")
+
+    # V2.2.7: LAB02 + hint-card glyph coverage, SW Range clone fallback, next-lesson polish, redundant persistence cleanup
+    chase_txt = (ROOT / "src" / "components" / "engines" / "ChaseMazeEngine.tsx").read_text(encoding="utf-8")
+    if (
+        "buildRangeResponse(cached.clone(), rangeHeader).catch(() => cached)" not in sw_txt
+        or "didMountRef" not in app_txt
+        or "window.scrollTo({ top: 0, behavior: 'auto' })" not in app_txt
+        or "lesson-next-toast" not in app_txt
+        or "skipNextSaveRef.current = true;" not in app_txt
+        or "n.challengeId !== note.challengeId" not in app_txt
+        or "window.scrollTo({ top: 0, behavior: 'auto' })" not in task_txt_226
+        or "<RichText text={currentTask.hint}" not in task_txt_226
+        or "<RichText text={`${currentTask.successMessage} ${currentTask.explanation}`}" not in task_txt_226
+        or "<RichText text={currentTask.concreteTip" not in task_txt_226
+        or "nextLabel={" not in task_txt_226
+        or "nextLabel?: string" not in chase_txt
+        or "nextLabel || '下一关 →'" not in chase_txt
+        or "SvgEmojiGlyph" not in island_txt
+        or "deco-map-glyph" in island_txt
+    ):
+        fail("V2.2.7 regression guards missing (LAB02/hint RichText, SW clone fallback, scroll top, toast, ChaseMaze label, didMount skip, note filter)")
+    else:
+        ok("V2.2.7 regression guards verified (LAB02/hint glyphs, SW clone fallback, scroll top, toast, next label, persistence cleanup)")
 
     # Static TS/TSX import check
     src_dir = ROOT / "src"
@@ -736,7 +765,7 @@ def main():
         for e in errors:
             print("ERROR:", e)
         sys.exit(1)
-    print("ALL V2.2.6 CURRICULUM, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, EMOJI GLYPH FALLBACK, AND SOURCE CHECKS PASSED!")
+    print("ALL V2.2.7 CURRICULUM, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, EMOJI GLYPH FALLBACK, AND SOURCE CHECKS PASSED!")
 
 if __name__ == "__main__":
     main()

@@ -14,7 +14,7 @@ const PRECACHE_ASSETS = /* __PRECACHE_MANIFEST__ */ [
 ];
 
 const RESOLVED_CACHE_NAME = CACHE_NAME.startsWith('__')
-  ? 'math-adventure-island-dev-v2.2.6'
+  ? 'math-adventure-island-dev-v2.2.7'
   : CACHE_NAME;
 
 function rangeNotSatisfiable(total) {
@@ -114,7 +114,7 @@ self.addEventListener('fetch', (event) => {
           if (cached) {
             const rangeHeader = event.request.headers.get('range');
             if (rangeHeader) {
-              return buildRangeResponse(cached, rangeHeader).catch(() => cached);
+              return buildRangeResponse(cached.clone(), rangeHeader).catch(() => cached);
             }
             return cached;
           }

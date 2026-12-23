@@ -31,7 +31,7 @@ interface TaskRunnerProps {
   /** 完成本课后要直达的下一课（最后一个大关卡时为 null） */
   nextLesson: Lesson | null;
   onCompleteLesson: (record: LessonCompletionRecord) => void;
-  onNextLesson: (lesson: Lesson) => void;
+  onNextLesson: (lesson: Lesson, starsEarned: number) => void;
   onExit: () => void;
 }
 
@@ -84,6 +84,11 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
       speechEngine.stop();
     };
   }, []);
+
+  // V2.2.7：切换故事/闯关/庆祝阶段或小关卡后自动回顶，避免小屏停在页面底部
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [stage, taskIdx]);
 
   const currentTask = activeTasks[taskIdx];
   const taskVoice = lessonVoice?.tasks[currentTask.id] ?? null;
@@ -296,7 +301,7 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
     };
     onCompleteLesson(completionRecord);
     if (nextLesson) {
-      onNextLesson(nextLesson);
+      onNextLesson(nextLesson, activeTasks.length);
     } else {
       setStage('celebrate');
     }
@@ -468,8 +473,8 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
             <span>默认收起 · 英文语音仍会照常播放</span>
           </div>
           <p><strong>题目：</strong><RichText text={currentTask.prompt} /></p>
-          <p><strong>提示：</strong>{currentTask.hint}</p>
-          <p><strong>讲解：</strong>{currentTask.successMessage} {currentTask.explanation}</p>
+          <p><strong>提示：</strong><RichText text={currentTask.hint} /></p>
+          <p><strong>讲解：</strong><RichText text={`${currentTask.successMessage} ${currentTask.explanation}`} /></p>
           <button
             type="button"
             className="btn-speak"
@@ -490,7 +495,7 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
       {showConcreteScaffold && (
         <div className="concrete-scaffold-card">
           <strong>🧱 具象操作小帮手：</strong>
-          <span>{currentTask.concreteTip}</span>
+          <span><RichText text={currentTask.concreteTip ?? ''} /></span>
         </div>
       )}
 
@@ -547,6 +552,13 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
           key={currentTask.id}
           task={currentTask}
           solved={solved}
+          nextLabel={
+            taskIdx + 1 < activeTasks.length
+              ? '继续下一关 →'
+              : nextLesson
+                ? '去往下一关 →'
+                : '🏝️ 完成全部课程，回到地图'
+          }
           onAttemptWrong={handleAttemptWrong}
           onMilestone={handleMilestone}
           onComplete={handleTaskSolved}

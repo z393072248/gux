@@ -489,19 +489,8 @@ button:disabled {
   height: 1.38em;
   vertical-align: 0;
 }
-.deco-map-glyph {
-  width: 20px;
-  height: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  line-height: 1;
-}
-.deco-map-glyph .emoji-glyph {
-  width: 18px;
-  height: 18px;
-  vertical-align: 0;
+.svg-emoji-glyph {
+  pointer-events: none;
 }
 
 .modal-title-group h2 {
@@ -2162,6 +2151,51 @@ button:disabled {
 }
 
 .inapp-browser-banner-close:active {
+  transform: scale(0.96);
+}
+
+/* V2.2.7 通关轻喜报（非阻塞，自动消失，可手动关闭） */
+.lesson-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fff7dc;
+  border: 1.5px solid #f0c965;
+  color: #7a5310;
+  border-radius: 16px;
+  padding: 6px 8px 6px 16px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  box-shadow: 0 6px 16px rgba(190, 140, 30, 0.12);
+}
+
+.lesson-toast-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-toast-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid #e8bd63;
+  background: #fffdf5;
+  color: #7a5310;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lesson-toast-close:active {
   transform: scale(0.96);
 }
 /* Pointer-events touch drag sorting (P1-2) */
