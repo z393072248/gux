@@ -1,14 +1,37 @@
-# 数学探险岛：小小思维家（Math Adventure Island）V2.2.5
+# 数学探险岛：小小思维家（Math Adventure Island）V2.2.6
 
 面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在主题角色、图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
 
 - 🌐 **在线体验（GitHub Pages 自动部署）**：<https://z393072248.github.io/gux/>
-- 🏷️ **当前版本**：`2.2.5` / V2.2.5（图标修复版：课程弹窗标题改为原创角色 SVG）
+- 🏷️ **当前版本**：`2.2.6` / V2.2.6（Emoji 方框全局治理版：缺字 Emoji 统一改用原创 SVG 图标）
 - 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`）。
 
 ---
 
-## 🛠️ V2.2.5 弹窗角色图标修复版（基于 V2.2.4）
+## 🛠️ V2.2.6 Emoji 方框全局治理版（基于 V2.2.5）
+
+针对 Windows 10 等旧系统缺少 Emoji 13.0–15.0 字形、导致课程中的石头/羽毛/金币/罐子等显示成方框的问题，本版做了一次全局扫描与兜底：**该是石头就是石头，该是什么就是什么**。
+
+1. **新增原创内联 SVG 图标兜底**（`src/components/common/EmojiGlyph.tsx`）
+   - 为 11 个旧系统缺字风险 Emoji 绘制原创 SVG：`🪨` 石头、`🪶` 羽毛、`🪙` 金币、`🪞` 镜子、`🪵` 木柴、`🪷` 荷花、`🫧` 泡泡、`🫙` 罐子、`🫐` 蓝莓、`🪁` 风筝、`🪑` 椅子。
+   - 导出 `EmojiGlyph`（单图标）、`renderEmojiText`（文本内自动替换）与 `CUSTOM_EMOJI_PATTERN`；全部使用自有 SVG，不依赖系统 emoji 字体，也不引入第三方版权素材。
+2. **全站渲染点接入**
+   - 通用 `RichText`（普通 + 加粗片段）、`GridPathEngine`（角色/障碍/终点/收集物）、`ChoiceEngine`、`QuantityEngine`（池子/篮子/拖拽幽灵）、`SvgVisual`（emoji-row / coin-shop / clue-cards / pictograph 等）、`ShapePuzzleEngine`（镜子轴）、`ChaseMazeEngine`（固定墙）、`ThinkingLabEngine`（商店/天平/计划表/表达式选项）、`IslandMap`（海图 `foreignObject` 装饰 + 收藏馆）与 `TaskRunner` 庆祝页装饰全部改用内置 SVG 兜底。
+   - `week3_logic.json` 小银钥匙 `🩶` 同步改为 `🗝️`（旧系统同样缺字）。
+3. **版本同步与守卫**
+   - 全站版本号同步 `2.2.6` / `V2.2.6`；壳缓存 `math-adventure-island-v2.2.6-<hash>`；家长面板标题更新为 `V2.2.6 全量 English Voice Mode` 并追加 V2.2.6 摘要。
+   - `scripts/validate_curriculum.py` 新增 V2.2.6 守卫（11 个兜底 Emoji 必须存在、各渲染组件必须接入 `EmojiGlyph` / `renderEmojiText`、`IslandMap` 必须使用 `foreignObject`、源码不得残留 `🪄` 或 `🩶`），检查项 52 → 53。
+
+**验证结果**
+- `npm run validate:strict`：**53 checks passed, 0 warnings, 0 errors**。
+- 本地专项 `smoke_v226.mjs` **14/14**：首页海图 `foreignObject` 装饰 6 个原创图标 + 收藏馆 6 件缺字装饰全部正常；S01-T2/T3 石头、SH03-T1 羽毛、D06-T3 蓝莓 + 罐子、W03-T2 金币、W06-T1 风筝 + 金币、L10-T1 金币行、L12-T3 木牌选项 + 线索文本、S03-T2 镜子轴全部渲染为对应 SVG，DOM 文本节点零残留缺字 Emoji、0 个零尺寸图标、0 报错。
+- 回归 `smoke_v225.mjs` **10/10**、`smoke_infra_v225.mjs` **16/16**；单文件 `smoke_single_v226.mjs` 通过。
+- 线上 `live_v226_audit.mjs` **14/14**：线上标题/页脚 V2.2.6，上述 9 个代表性页面全部无缺字方框，SW 壳缓存 `math-adventure-island-v2.2.6-0516674eb1`（9 条 / 0 音频）。
+- `npm run build` / `npm run build:single` 通过：输出 `math-adventure-island-v2.2.6.html` + `audio/`（972 MP3）。详细数据见 [`docs/V2.2.6_REVIEW_REPORT.md`](docs/V2.2.6_REVIEW_REPORT.md)。
+
+---
+
+## 🔧 历史版本：V2.2.5 弹窗角色图标修复版
 
 针对部分 Windows 设备上「空间迷宫」课程弹窗左上角显示为方框的问题：该位置原先使用 `🪄` emoji，旧版系统字体缺少该字形会渲染成豆腐块。本版直接替换为原创 SVG 角色，不再依赖系统 emoji 字体：
 
@@ -311,6 +334,8 @@ git push origin v2.2.3
 | :--- | :--- |
 | [`docs/DEPLOY_AND_TABLET_GUIDE.md`](docs/DEPLOY_AND_TABLET_GUIDE.md) | GitHub Actions 自动部署、iPad / 安卓安装、离线验收、版本更新机制 |
 | [`docs/CURRICULUM_JSON_GUIDE.md`](docs/CURRICULUM_JSON_GUIDE.md) | 题库 JSON 配置与扩展指南 |
+| [`docs/V2.2.6_REVIEW_REPORT.md`](docs/V2.2.6_REVIEW_REPORT.md) | V2.2.6 Emoji 方框全局治理版验收报告（11 个原创 SVG 兜底、9 个代表性页面线上复测） |
+| [`docs/V2.2.5_REVIEW_REPORT.md`](docs/V2.2.5_REVIEW_REPORT.md) | V2.2.5 弹窗角色图标修复版验收报告（六岛弹窗统一原创角色 SVG） |
 | [`docs/V2.2.3_REVIEW_REPORT.md`](docs/V2.2.3_REVIEW_REPORT.md) | V2.2.3 精简收口版验收报告（内置浏览器引导、Safari Range 206、笔记去重、回声回写与线上复测） |
 | [`docs/V2.2.2_REVIEW_REPORT.md`](docs/V2.2.2_REVIEW_REPORT.md) | V2.2.2 稳定性与并发修复版验收报告（历史存档） |
 | [`docs/V2.2.1_FAMILY_REVIEW_REPORT.md`](docs/V2.2.1_FAMILY_REVIEW_REPORT.md) | V2.2.1-Family 六世界角色系统、SH01–SH06 与实测验收报告（历史存档） |
