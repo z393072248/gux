@@ -27,7 +27,7 @@
 - 本地专项 `smoke_v223.mjs` **16/16**：微信/QQ UA 引导条与关闭、普通 UA 不显示、热区 44×44px；缓存命中 `Range: bytes=0-1023` 返回 206 + `Content-Range: bytes 0-1023/59328`（另测中间区间、越界 416、无 Range 200）；思考实验室同一挑战保存两次仅 1 条最新笔记、2 星；多标签同步 0 次回声回写。
 - 回归 `smoke_v222_fixes.mjs` **16/16**；`review_v20.mjs` **48/48**。
 - `npm run build` / `npm run build:single` 通过：输出 `math-adventure-island-v2.2.3.html`（843,133 字节）+ `audio/`（972 MP3）。
-- 线上复测与验收数据见 [`docs/V2.2.3_REVIEW_REPORT.md`](docs/V2.2.3_REVIEW_REPORT.md)。
+- 线上 V2.2.3 复测：`live_v223_audit.mjs` **30/30**（微信 UA 引导条与关闭、普通 UA 隐藏；壳缓存 `math-adventure-island-v2.2.3-1ab6d80a6c` 9 条/0 音频；D01_story 缓存命中 `Range: bytes=0-1023` 返回 206 + `Content-Range: bytes 0-1023/59328` + `audio/mpeg`，越界 416，无 Range 200；思考实验室二次保存 1 条 2 星；多标签 0 次回声回写；TJ02-T2 / SH01 / offline 冷启动回归通过）；`load_test_gux.py` 30 并发壳 + 15 并发 MP3 共 240 请求全部 200、0 个 429/5xx。GitHub Actions run `51223935344` success。详细数据见 [`docs/V2.2.3_REVIEW_REPORT.md`](docs/V2.2.3_REVIEW_REPORT.md)。
 
 ---
 
