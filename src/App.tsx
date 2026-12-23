@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALL_LESSONS,
   MODULES,
@@ -14,7 +14,15 @@ import {
   ThinkingLabNote,
   ThinkingLabTask
 } from './types/curriculum';
-import { createDefaultProgress, getLocalDateString, loadProgress, saveProgress } from './utils/storage';
+import {
+  STORAGE_KEY,
+  createDefaultProgress,
+  getLocalDateString,
+  loadProgress,
+  loadStoredProgress,
+  mergeProgressSnapshots,
+  saveProgress
+} from './utils/storage';
 import { getRecommendedLesson, updateProgressAfterLesson } from './utils/adaptive';
 import { soundEngine } from './utils/sound';
 import { speechEngine } from './utils/speech';
@@ -40,12 +48,38 @@ export const App: React.FC = () => {
   const [selectedIsland, setSelectedIsland] = useState<ModuleId | null>(null);
   const [showParentGate, setShowParentGate] = useState(false);
   const [preplayedLabAudio, setPreplayedLabAudio] = useState<string | null>(null);
+  // 导入 / 重置需要真正覆盖本机存档；其余增量更新一律与最新存档合并，避免多标签页互相覆盖
+  const replaceNextSaveRef = useRef(false);
+
+  useEffect(() => {
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== STORAGE_KEY) return;
+      if (event.storageArea && event.storageArea !== window.localStorage) return;
+      setProgress(loadProgress());
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
 
   useEffect(() => {
     soundEngine.enabled = progress.soundEnabled;
     speechEngine.enabled = progress.speechEnabled;
-    saveProgress(progress);
+    const replace = replaceNextSaveRef.current;
+    replaceNextSaveRef.current = false;
+    const persisted = saveProgress(progress, replace);
+    if (!replace && JSON.stringify(persisted) !== JSON.stringify(progress)) {
+      // 若本标签页基于旧内存态写入，保存时已与其它标签页记录合并，立刻回填 React 状态
+      setProgress(persisted);
+    }
   }, [progress]);
+
+  const updateProgress = (updater: (prev: AppProgressData) => AppProgressData) => {
+    setProgress((prev) => {
+      const latest = loadStoredProgress();
+      const base = latest ? mergeProgressSnapshots(latest, prev) : prev;
+      return updater(base);
+    });
+  };
 
   const recommendation = useMemo(
     () => getRecommendedLesson(ALL_LESSONS, progress),
@@ -65,7 +99,7 @@ export const App: React.FC = () => {
   }, [progress.lessonHistory]);
 
   const handleToggleSound = () => {
-    setProgress((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }));
+    updateProgress((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }));
   };
 
   const handleOpenLab = (challenge: ThinkingLabTask) => {
@@ -84,16 +118,16 @@ export const App: React.FC = () => {
     const next = !progress.speechEnabled;
     speechEngine.enabled = next;
     if (!next) speechEngine.stop();
-    setProgress((prev) => ({ ...prev, speechEnabled: next }));
+    updateProgress((prev) => ({ ...prev, speechEnabled: next }));
   };
 
   const handleCompleteLesson = (record: LessonCompletionRecord) => {
     if (view.kind !== 'lesson') return;
-    setProgress((prev) => updateProgressAfterLesson(prev, view.lesson, record));
+    updateProgress((prev) => updateProgressAfterLesson(prev, view.lesson, record));
   };
 
   const handleSaveLabNote = (note: ThinkingLabNote, awardStars: boolean) => {
-    setProgress((prev) => {
+    updateProgress((prev) => {
       // 同一项思考实验室只在第一次保存笔记时奖励 +2 星，重进/刷新后不再重复发星
       const alreadyAwarded = prev.labNotes.some((n) => n.challengeId === note.challengeId);
       return {
@@ -180,12 +214,18 @@ export const App: React.FC = () => {
           progress={progress}
           recommendation={recommendation}
           onUpdateDailyMinutes={(mins) =>
-            setProgress((prev) => ({ ...prev, dailyGoalMinutes: mins }))
+            updateProgress((prev) => ({ ...prev, dailyGoalMinutes: mins }))
           }
           onSelectLesson={(lesson) => setView({ kind: 'lesson', lesson })}
           onSelectLab={handleOpenLab}
-          onImportProgress={(imported) => setProgress(imported)}
-          onResetProgress={() => setProgress(createDefaultProgress())}
+          onImportProgress={(imported) => {
+            replaceNextSaveRef.current = true;
+            setProgress(imported);
+          }}
+          onResetProgress={() => {
+            replaceNextSaveRef.current = true;
+            setProgress(createDefaultProgress());
+          }}
           onClose={() => setView({ kind: 'home' })}
         />
       )}
@@ -214,7 +254,7 @@ export const App: React.FC = () => {
       )}
 
       <footer className="app-footer">
-        数学探险岛 · 小小思维家 V2.2.1 完整版（English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
+        数学探险岛 · 小小思维家 V2.2.2 完整版（English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
       </footer>
     </div>
   );

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2.1-Family
+Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2.2
 Covers:
   - All 72 formal lessons (60 core incl. W01-W10 + TJ01-TJ06 Tom & Jerry World + SH01-SH06 World Bestiary) across Stage 1-3 + 12 Thinking Lab challenges
   - Family world character system (6 worlds, original SVG multi-mood characters, local family-assets override hook, WorldStage scenes, copyright-safe repo)
@@ -620,6 +620,19 @@ def main():
         else:
             ok("Copyright-safe public assets verified (no third-party images/family-assets committed)")
 
+    # V2.2.2: multi-tab progress merge, listener stability, double-submit lock, relative skins, audio 206 backfill
+    if (
+        "mergeProgressSnapshots" not in storage_txt
+        or "addEventListener('storage'" not in (ROOT / "src" / "App.tsx").read_text(encoding="utf-8")
+        or "finalizedRef" not in (ROOT / "src" / "components" / "engines" / "TaskRunner.tsx").read_text(encoding="utf-8")
+        or "./family-assets/" not in fw_txt
+        or "response.status === 206" not in sw_txt
+        or "dragHandlersRef" not in (ROOT / "src" / "components" / "engines" / "ChaseMazeEngine.tsx").read_text(encoding="utf-8")
+    ):
+        fail("V2.2.2 regression guards missing (storage merge / listener stability / finalize lock / relative skins / audio 206)")
+    else:
+        ok("V2.2.2 regression guards verified (storage merge, stable listeners, finalize lock, relative skins, audio 206)")
+
     # Static TS/TSX import check
     src_dir = ROOT / "src"
     ts_files = list(src_dir.rglob("*.ts")) + list(src_dir.rglob("*.tsx"))
@@ -642,7 +655,7 @@ def main():
         for e in errors:
             print("ERROR:", e)
         sys.exit(1)
-    print("ALL V2.2.1-FAMILY CURRICULUM, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, AND SOURCE CHECKS PASSED!")
+    print("ALL V2.2.2 CURRICULUM, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, AND SOURCE CHECKS PASSED!")
 
 if __name__ == "__main__":
     main()

@@ -71,7 +71,8 @@ type CharacterSeed = Omit<
 >;
 
 function defineCharacter(worldId: ModuleId, seed: CharacterSeed): CharacterAsset {
-  const base = `/family-assets/${worldId}/${seed.id}`;
+  // 使用相对路径，确保 GitHub Pages 子路径（/gux/）部署时也能命中 /gux/family-assets/...
+  const base = `./family-assets/${worldId}/${seed.id}`;
   return {
     ...seed,
     portrait: `${base}.webp`,
@@ -87,7 +88,7 @@ function defineWorld(
 ): FamilyWorld {
   return {
     ...world,
-    customSkinDir: `/family-assets/${world.id}/`,
+    customSkinDir: `./family-assets/${world.id}/`,
     characters: world.characters.map((c) => defineCharacter(world.id, c))
   };
 }

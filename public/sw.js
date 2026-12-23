@@ -1,6 +1,7 @@
 const CACHE_PREFIX = 'math-adventure-island-';
 const AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1';
 const CACHE_NAME = '__BUILD_CACHE_NAME__';
+const audioBackfillPending = new Set();
 
 const PRECACHE_ASSETS = /* __PRECACHE_MANIFEST__ */ [
   './',
@@ -13,7 +14,7 @@ const PRECACHE_ASSETS = /* __PRECACHE_MANIFEST__ */ [
 ];
 
 const RESOLVED_CACHE_NAME = CACHE_NAME.startsWith('__')
-  ? 'math-adventure-island-dev-v2.2.1'
+  ? 'math-adventure-island-dev-v2.2.2'
   : CACHE_NAME;
 
 self.addEventListener('install', (event) => {
@@ -66,6 +67,24 @@ self.addEventListener('fetch', (event) => {
             if (response && response.status === 200 && response.type === 'basic') {
               const clone = response.clone();
               event.waitUntil(audioCache.put(event.request, clone));
+            } else if (response && response.status === 206) {
+              // V2.2.2：<audio> 在 GitHub Pages 上发 Range 请求会得到 206 局部响应，不能直接缓存；
+              // 后台补拉同一 URL 的完整 200 音频写入 Persistent Audio Bucket，保证“听过即离线可用”。
+              const audioUrl = event.request.url;
+              if (!audioBackfillPending.has(audioUrl)) {
+                audioBackfillPending.add(audioUrl);
+                event.waitUntil(
+                  fetch(audioUrl, { cache: 'reload' })
+                    .then((full) => {
+                      if (full && full.status === 200 && full.type === 'basic') {
+                        return audioCache.put(audioUrl, full);
+                      }
+                      return undefined;
+                    })
+                    .catch(() => undefined)
+                    .finally(() => audioBackfillPending.delete(audioUrl))
+                );
+              }
             }
             return response;
           });

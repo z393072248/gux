@@ -11,7 +11,7 @@ import {
   TransferStatus
 } from '../types/curriculum';
 
-const STORAGE_KEY = 'math_adventure_island_v1';
+export const STORAGE_KEY = 'math_adventure_island_v1';
 export const CURRENT_SCHEMA_VERSION = 3;
 
 const VALID_MODULES: ModuleId[] = ['number', 'pattern', 'logic', 'space', 'life', 'shanhai'];
@@ -381,24 +381,137 @@ export function validateAndMigrateProgress(
   };
 }
 
-export function loadProgress(): AppProgressData {
+export function loadStoredProgress(): AppProgressData | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createDefaultProgress();
+    if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
     const res = validateAndMigrateProgress(parsed, false);
-    return res.ok ? res.data : createDefaultProgress();
+    return res.ok ? res.data : null;
   } catch {
-    return createDefaultProgress();
+    return null;
   }
 }
 
-export function saveProgress(data: AppProgressData): void {
+export function loadProgress(): AppProgressData {
+  return loadStoredProgress() || createDefaultProgress();
+}
+
+function historyRecordKey(rec: LessonCompletionRecord): string {
+  return [
+    rec.lessonId,
+    rec.moduleId,
+    rec.completedAt,
+    rec.starsEarned,
+    rec.totalTasks,
+    rec.taskRecords
+      .map((t) => `${t.taskId}:${t.attempts}:${t.usedHint ? '1' : '0'}:${t.completedIndependently ? '1' : '0'}`)
+      .join(',')
+  ].join('|');
+}
+
+function latestHistoryTimestamp(history: LessonCompletionRecord[], moduleId: ModuleId): number {
+  let latest = 0;
+  for (const h of history) {
+    if (h.moduleId !== moduleId) continue;
+    const ts = Date.parse(h.completedAt);
+    if (Number.isFinite(ts) && ts > latest) latest = ts;
+  }
+  return latest;
+}
+
+/**
+ * V2.2.2 多标签页并发同步：把当前标签页的进度合并进最新本机存档。
+ * 合并规则以“不丢记录 / 不重复加星”为核心：
+ * - lessonHistory 按完成事件去重取并集，仅在 incoming 独有的事件上补加 starsEarned；
+ * - 思考实验室笔记按 id 合并，只对 base 尚未出现的 challengeId 补 +2 星；
+ * - moduleStates 合并 completedLessonIds / enginesMastered，并保留最近活跃一侧的自适应状态；
+ * - unlockedDecorations 取并集，lastPlayedDate 取较新日期。
+ */
+export function mergeProgressSnapshots(
+  base: AppProgressData,
+  incoming: AppProgressData
+): AppProgressData {
+  const baseHistoryKeys = new Set(base.lessonHistory.map(historyRecordKey));
+  const historyMap = new Map<string, LessonCompletionRecord>();
+  base.lessonHistory.forEach((rec) => historyMap.set(historyRecordKey(rec), rec));
+  let addedStars = 0;
+  incoming.lessonHistory.forEach((rec) => {
+    const key = historyRecordKey(rec);
+    if (!baseHistoryKeys.has(key)) {
+      historyMap.set(key, rec);
+      addedStars += rec.starsEarned;
+    }
+  });
+  const lessonHistory = Array.from(historyMap.values())
+    .sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt))
+    .slice(0, 200);
+
+  const baseLabChallengeIds = new Set(base.labNotes.map((n) => n.challengeId));
+  const incomingLabChallengeIds = new Set<string>();
+  const labNotesMap = new Map<string, ThinkingLabNote>();
+  base.labNotes.forEach((n) => labNotesMap.set(n.id, n));
+  let addedLabStars = 0;
+  incoming.labNotes.forEach((n) => {
+    if (!baseLabChallengeIds.has(n.challengeId) && !incomingLabChallengeIds.has(n.challengeId)) {
+      addedLabStars += 2;
+      incomingLabChallengeIds.add(n.challengeId);
+    }
+    labNotesMap.set(n.id, n);
+  });
+  const labNotes = Array.from(labNotesMap.values())
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
+    .slice(0, 100);
+
+  const moduleStates = {} as Record<ModuleId, ModuleAdaptiveState>;
+  for (const modId of VALID_MODULES) {
+    const baseMod = base.moduleStates[modId] || createDefaultModuleState();
+    const incMod = incoming.moduleStates[modId] || createDefaultModuleState();
+    const baseTime = latestHistoryTimestamp(base.lessonHistory, modId);
+    const incTime = latestHistoryTimestamp(incoming.lessonHistory, modId);
+    const adaptiveSource = incTime > baseTime ? incMod : baseMod;
+    moduleStates[modId] = {
+      ...adaptiveSource,
+      level: Math.max(baseMod.level, incMod.level) as AdaptiveLevel,
+      completedLessonIds: Array.from(new Set([...baseMod.completedLessonIds, ...incMod.completedLessonIds])),
+      transferPassedCount: Math.max(baseMod.transferPassedCount, incMod.transferPassedCount),
+      enginesMastered: Array.from(new Set([...baseMod.enginesMastered, ...incMod.enginesMastered]))
+    };
+  }
+
+  const dateCandidates = [base.lastPlayedDate, incoming.lastPlayedDate]
+    .filter((d): d is string => Boolean(d))
+    .sort();
+
+  return {
+    schemaVersion: CURRENT_SCHEMA_VERSION,
+    stars: base.stars + addedStars + addedLabStars,
+    unlockedDecorations: Array.from(new Set([...base.unlockedDecorations, ...incoming.unlockedDecorations])),
+    soundEnabled: incoming.soundEnabled,
+    speechEnabled: incoming.speechEnabled,
+    dailyGoalMinutes: incoming.dailyGoalMinutes,
+    moduleStates,
+    lessonHistory,
+    labNotes,
+    lastPlayedDate: dateCandidates.length > 0 ? dateCandidates[dateCandidates.length - 1] : null
+  };
+}
+
+/**
+ * 保存进度并返回最终落盘数据（默认与最新本机存档合并；replace=true 用于导入/重置覆盖）。
+ */
+export function saveProgress(data: AppProgressData, replace = false): AppProgressData {
+  let finalData = data;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    if (!replace) {
+      const latest = loadStoredProgress();
+      if (latest) finalData = mergeProgressSnapshots(latest, data);
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(finalData));
   } catch {
     // Ignore quota errors in private browsing
   }
+  return finalData;
 }
 
 export function exportProgressJson(data: AppProgressData): void {

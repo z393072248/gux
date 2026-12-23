@@ -76,6 +76,8 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
   const startTimeRef = useRef<number>(Date.now());
   // 点击事件里已预播放的英文音频路径（供紧随其后的 effect 跳过重复播放；手动重播不受影响）
   const preplayedRef = useRef<string | null>(null);
+  // V2.2.2：防止触屏快速连点「领取探险星星」导致同一课重复入账
+  const finalizedRef = useRef(false);
   // 盘活 27 条英文短句库：答错 / 里程碑时轮换使用 shared 音频（不打断题干朗读）
   const wrongCountRef = useRef(0);
   const milestoneCountRef = useRef(0);
@@ -281,6 +283,8 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
   };
 
   const finalizeLesson = (chosenLevel: ExpressionLevel, noteText: string) => {
+    if (finalizedRef.current) return;
+    finalizedRef.current = true;
     speechEngine.stop();
     preplayedRef.current = null;
     setSpeechVoice(null);

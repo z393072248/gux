@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   ChaseMazeDirection,
@@ -186,15 +186,16 @@ export const ChaseMazeEngine: React.FC<ChaseMazeEngineProps> = ({
 }) => {
   const rows = task.rows;
   const cols = task.cols;
-  const walls: Coord[] = task.walls.map(toTuple);
-  const cheeses: Coord[] = task.cheeses.map(toTuple);
-  const inventory: ChaseMazePropKind[] = task.inventory;
-  const startPos: Coord = toTuple(task.start);
-  const goalPos: Coord = toTuple(task.goal);
-  const tomPos: Coord = toTuple(task.tom);
+  // V2.2.2：稳定棋盘数据结构引用，避免拖拽高频重渲染时反复创建数组 / Set 触发依赖抖动
+  const walls = useMemo<Coord[]>(() => task.walls.map(toTuple), [task.walls]);
+  const cheeses = useMemo<Coord[]>(() => task.cheeses.map(toTuple), [task.cheeses]);
+  const inventory = task.inventory;
+  const startPos = useMemo<Coord>(() => toTuple(task.start), [task.start]);
+  const goalPos = useMemo<Coord>(() => toTuple(task.goal), [task.goal]);
+  const tomPos = useMemo<Coord>(() => toTuple(task.tom), [task.tom]);
 
-  const wallSet = new Set(walls.map(([r, c]) => keyOf(r, c)));
-  const cheeseKeySet = new Set(cheeses.map(([r, c]) => keyOf(r, c)));
+  const wallSet = useMemo(() => new Set(walls.map(([r, c]) => keyOf(r, c))), [walls]);
+  const cheeseKeySet = useMemo(() => new Set(cheeses.map(([r, c]) => keyOf(r, c))), [cheeses]);
 
   const [jerry, setJerry] = useState<Coord>([startPos[0], startPos[1]]);
   const [pathHist, setPathHist] = useState<Coord[]>([[startPos[0], startPos[1]]]);
@@ -222,6 +223,15 @@ export const ChaseMazeEngine: React.FC<ChaseMazeEngineProps> = ({
   const resetTimerRef = useRef<number | null>(null);
   const suppressTimerRef = useRef<number | null>(null);
   const firstWinRef = useRef(false);
+  // V2.2.2：全局 pointer / keydown 监听只挂载一次，通过 ref 读取每次渲染的最新棋盘与拖拽逻辑
+  const dragHandlersRef = useRef<{
+    move: (e: PointerEvent) => void;
+    finish: (e: PointerEvent, cancelled: boolean) => void;
+  }>({
+    move: () => undefined,
+    finish: () => undefined
+  });
+  const keyHandlerRef = useRef<(e: KeyboardEvent) => void>(() => undefined);
 
   const clearTimers = useCallback(() => {
     if (resetTimerRef.current !== null) {
@@ -479,6 +489,7 @@ export const ChaseMazeEngine: React.FC<ChaseMazeEngineProps> = ({
     if (hintLevel >= 3) {
       const path = solveFromState(nextBox, nextBait, jerry, collected);
       setHintPath(new Set((path || []).map(([rr, cc]) => keyOf(rr, cc))));
+      setHintSuggestions([]);
     }
   };
 
@@ -598,7 +609,7 @@ export const ChaseMazeEngine: React.FC<ChaseMazeEngineProps> = ({
         if (!firstWinRef.current) {
           firstWinRef.current = true;
           onComplete();
-        } else {
+        } else if (isNew) {
           onMilestone?.('🎉 又发现一种新解法！你真是爱动脑筋的小小设计师！');
         }
       }
@@ -706,89 +717,96 @@ export const ChaseMazeEngine: React.FC<ChaseMazeEngineProps> = ({
     }
   };
 
-  useEffect(() => {
-    const handlePointerMove = (e: PointerEvent) => {
-      const d = dragRef.current;
-      if (!d || d.pointerId !== e.pointerId) return;
-      if (!d.active) {
-        if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < 7) return;
-        d.active = true;
-      }
-      if (e.cancelable) e.preventDefault();
-      const hit = cellFromPoint(e.clientX, e.clientY - 22) || cellFromPoint(e.clientX, e.clientY);
-      d.overCell = hit;
-      setDragGhost({ kind: d.kind, x: e.clientX, y: e.clientY });
-      if (hit) {
-        const [r, c] = hit;
-        if (d.kind === 'jerry') {
-          const adj =
-            Math.abs(r - jerry[0]) + Math.abs(c - jerry[1]) === 1 &&
-            !wallSet.has(keyOf(r, c)) &&
-            !(placedBox && placedBox[0] === r && placedBox[1] === c) &&
-            !(r === tomPos[0] && c === tomPos[1]);
-          setHoverCell({ cell: hit, ok: adj });
-        } else {
-          setHoverCell({ cell: hit, ok: canPlaceProp(r, c, d.kind) });
-        }
-      } else {
-        setHoverCell(null);
-      }
-    };
-
-    const finishDrag = (e: PointerEvent, cancelled: boolean) => {
-      const d = dragRef.current;
-      if (!d || d.pointerId !== e.pointerId) return;
-      dragRef.current = null;
-      setDragGhost(null);
-      setHoverCell(null);
-      if (!d.active) return;
-      suppressClickRef.current = true;
-      if (suppressTimerRef.current !== null) window.clearTimeout(suppressTimerRef.current);
-      suppressTimerRef.current = window.setTimeout(() => {
-        suppressClickRef.current = false;
-        suppressTimerRef.current = null;
-      }, 80);
-      if (cancelled) return;
+  // 每次渲染把最新拖拽逻辑写入 ref；下方 effect 依赖 [] 仅挂载一次，拖拽期间不再反复拆装全局监听
+  const handlePointerMove = (e: PointerEvent) => {
+    const d = dragRef.current;
+    if (!d || d.pointerId !== e.pointerId) return;
+    if (!d.active) {
+      if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < 7) return;
+      d.active = true;
+    }
+    if (e.cancelable) e.preventDefault();
+    const hit = cellFromPoint(e.clientX, e.clientY - 22) || cellFromPoint(e.clientX, e.clientY);
+    d.overCell = hit;
+    setDragGhost({ kind: d.kind, x: e.clientX, y: e.clientY });
+    if (hit) {
+      const [r, c] = hit;
       if (d.kind === 'jerry') {
-        if (d.overCell) moveJerryTo(d.overCell[0], d.overCell[1]);
-      } else if (d.overCell) {
-        placeProp(d.kind, d.overCell[0], d.overCell[1]);
-      } else if (d.fromPlaced) {
-        removeProp(d.kind);
+        const adj =
+          Math.abs(r - jerry[0]) + Math.abs(c - jerry[1]) === 1 &&
+          !wallSet.has(keyOf(r, c)) &&
+          !(placedBox && placedBox[0] === r && placedBox[1] === c) &&
+          !(r === tomPos[0] && c === tomPos[1]);
+        setHoverCell({ cell: hit, ok: adj });
+      } else {
+        setHoverCell({ cell: hit, ok: canPlaceProp(r, c, d.kind) });
       }
-    };
+    } else {
+      setHoverCell(null);
+    }
+  };
 
-    const onUp = (e: PointerEvent) => finishDrag(e, false);
-    const onCancel = (e: PointerEvent) => finishDrag(e, true);
-    window.addEventListener('pointermove', handlePointerMove, { passive: false });
+  const finishDrag = (e: PointerEvent, cancelled: boolean) => {
+    const d = dragRef.current;
+    if (!d || d.pointerId !== e.pointerId) return;
+    dragRef.current = null;
+    setDragGhost(null);
+    setHoverCell(null);
+    if (!d.active) return;
+    suppressClickRef.current = true;
+    if (suppressTimerRef.current !== null) window.clearTimeout(suppressTimerRef.current);
+    suppressTimerRef.current = window.setTimeout(() => {
+      suppressClickRef.current = false;
+      suppressTimerRef.current = null;
+    }, 80);
+    if (cancelled) return;
+    if (d.kind === 'jerry') {
+      if (d.overCell) moveJerryTo(d.overCell[0], d.overCell[1]);
+    } else if (d.overCell) {
+      placeProp(d.kind, d.overCell[0], d.overCell[1]);
+    } else if (d.fromPlaced) {
+      removeProp(d.kind);
+    }
+  };
+
+  dragHandlersRef.current = { move: handlePointerMove, finish: finishDrag };
+
+  const handleKeyDown = (e: KeyboardEvent) => {
+    const target = e.target as HTMLElement | null;
+    if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+    const map: Record<string, ChaseMazeDirection> = {
+      ArrowUp: 'up',
+      ArrowDown: 'down',
+      ArrowLeft: 'left',
+      ArrowRight: 'right'
+    };
+    const dir = map[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    const [dr, dc] = DIRS[dir];
+    moveJerryTo(jerry[0] + dr, jerry[1] + dc);
+  };
+  keyHandlerRef.current = handleKeyDown;
+
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => dragHandlersRef.current.move(e);
+    const onUp = (e: PointerEvent) => dragHandlersRef.current.finish(e, false);
+    const onCancel = (e: PointerEvent) => dragHandlersRef.current.finish(e, true);
+    window.addEventListener('pointermove', onMove, { passive: false });
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onCancel);
     return () => {
-      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onCancel);
     };
-  });
+  }, []);
 
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
-      const map: Record<string, ChaseMazeDirection> = {
-        ArrowUp: 'up',
-        ArrowDown: 'down',
-        ArrowLeft: 'left',
-        ArrowRight: 'right'
-      };
-      const dir = map[e.key];
-      if (!dir) return;
-      e.preventDefault();
-      const [dr, dc] = DIRS[dir];
-      moveJerryTo(jerry[0] + dr, jerry[1] + dc);
-    };
+    const onKeyDown = (e: KeyboardEvent) => keyHandlerRef.current(e);
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  });
+  }, []);
 
   /* ==================== Derived render data ==================== */
 

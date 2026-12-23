@@ -1,14 +1,43 @@
-# 数学探险岛：小小思维家（Math Adventure Island）V2.2.1-Family
+# 数学探险岛：小小思维家（Math Adventure Island）V2.2.2
 
 面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在主题角色、图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
 
 - 🌐 **在线体验（GitHub Pages 自动部署）**：<https://z393072248.github.io/gux/>
-- 🏷️ **当前版本**：`2.2.1` / V2.2.1-Family
+- 🏷️ **当前版本**：`2.2.2` / V2.2.2（V2.2.1-Family 的稳定性与并发修复版）
 - 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`）。
 
 ---
 
-## 🎉 V2.2.1-Family 六世界动画角色版（基于 V2.2.0 增量补全）
+## 🛠️ V2.2.2 稳定性与并发修复版（基于 V2.2.1-Family）
+
+本版不新增课程，集中修复第三方代码审查指出的 **2 个 P1 + 4 个 P2** 问题，以及线上实测发现的 GitHub Pages Range 206 音频缓存缺陷：
+
+1. **P1 同浏览器多标签页学习记录互相覆盖**（`storage.ts` / `App.tsx`）
+   - 新增 `mergeProgressSnapshots`：课程历史按完成事件去重取并集，只对新增记录补加星星；实验室笔记、模块完成课、引擎掌握、装饰、自适应等级与迁移通过数均做并集/取优合并；`saveProgress` 默认先读最新本机存档合并再写回，导入备份与重置仍保持覆盖语义。
+   - `App.tsx` 监听 `storage` 事件即时同步其他标签页进度，所有状态更新走「先合并最新存档再应用更新」的 `updateProgress`。
+   - 实测：双标签 A 完成 D01、B 完成 SH01 后合并为 **8 星**、两课记录与装饰全部保留（修复前仅剩 4 星且 D01 丢失）。
+2. **P1 ChaseMaze 拖拽监听高频重建**（`ChaseMazeEngine.tsx`）
+   - `walls/cheeses/startPos/goalPos/tomPos/wallSet/cheeseKeySet` 全部 `useMemo` 稳定引用；pointermove/up/cancel 与 keydown 逻辑存入 ref，两个全局监听 `useEffect` 仅在挂载时绑定一次、卸载时移除。
+3. **P2 交互状态瑕疵**（`ChaseMazeEngine.tsx`）
+   - 第 3 级提示下放置道具重算路径时同步清空过期的 `hintSuggestions` 高亮；重复走完全相同的旧路线不再误触「又发现一种新解法」里程碑，只有真正新路线才触发。
+4. **P2 领星按钮防连点**（`TaskRunner.tsx`）
+   - `finalizeLesson` 增加 `finalizedRef` 锁，触屏快速连点两次只入账 1 次。
+5. **P2 自定义皮肤相对路径**（`familyWorlds.ts`）
+   - `/family-assets/...` 改为 `./family-assets/...`，GitHub Pages 子路径 `/gux/` 下开启 `?familySkins=1` 也请求正确的 `/gux/family-assets/...`，缺图仍无缝回退原创 SVG。
+6. **P2 文案与视觉**（`shanhai_world.json` / `ParentPanel.tsx`）
+   - `SH05-T3` 红宝石由 `💎` 改为 `♦️`，与蓝宝石 `🔷` 明确区分；家长面板同步补充 V2.2.1 山海经 / 六世界角色与 V2.2.2 修复说明。
+7. **额外修复：线上按需英文语音未进缓存桶**（`public/sw.js`）
+   - GitHub Pages 对 `<audio>` Range 请求返回 **HTTP 206**，旧逻辑只缓存 200。现改为遇到 206 时后台 `fetch(..., { cache: 'reload' })` 拉取完整 200 音频写入 `math-adventure-island-audio-v1`（`audioBackfillPending` 去重），**`AUDIO_CACHE_NAME` 保持原样不变**；壳缓存升级为 `math-adventure-island-v2.2.2-<hash>`。
+
+**验证结果**
+- `npm run validate:strict`：**49 checks passed, 0 warnings, 0 errors**（新增 V2.2.2 回归守卫）。
+- 本地回归（Vite preview）：`smoke_v222_fixes.mjs` **16/16**（含双标签合并 8 星、连点只入账 1 次、提示清空、重复旧路线不误触里程碑、诱饵新路线触发、相对皮肤路径、206 音频入桶与离线冷启动）；`smoke_v221_family.mjs` **52/52**；`smoke_v22.mjs` **60/60**；`smoke_v21.mjs` **73/73**；`review_v20.mjs` **48/48**。
+- `npm run build` / `npm run build:single` 通过：`math-adventure-island-v2.2.2.html`（约 821.7 KB）+ `audio/`（972 MP3）。
+- 线上 V2.2.1 基线压测与双标签复现、V2.2.2 线上复测数据见 [`docs/V2.2.2_REVIEW_REPORT.md`](docs/V2.2.2_REVIEW_REPORT.md)。
+
+---
+
+## 🔧 历史版本：V2.2.1-Family 六世界动画角色版（交付明细）
 
 针对 V2.2.0 评审指出的「前四岛只有 Emoji/文案、万国山海经 0 课、角色系统与场景不足」问题，本版不推翻 V2.2.0，增量补齐以下交付：
 
@@ -37,12 +66,12 @@
 
 5. **英文语音完整随仓库交付**
    - 新增 SH01–SH06 84 条英文语音（每课 story/reflect + 4 题×3 句），`public/audio/en/` 共计 **972 条 MP3**，全部入库、离线可用。
-   - **`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 原样不变**；壳缓存升级为 `math-adventure-island-v2.2.1-<hash>`，iPad 已缓存语音更新后零重下。
+   - **`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 原样不变**；V2.2.2 壳缓存升级为 `math-adventure-island-v2.2.2-<hash>`，iPad 已缓存语音更新后零重下。
 
 6. **验证与构建**
-   - `npm run validate:strict`：**48 项校验 0 error / 0 warning**（含 72 课、972 MP3、Chase-Maze Python BFS、矩阵/路径/对称校验、旧 v2 迁移标记、六世界角色系统、版权安全检查、`AUDIO_CACHE_NAME` 红线）。
-   - `npm run build` / `npm run build:single` 通过；单文件 `math-adventure-island-v2.2.1.html` + `audio/`（972 MP3）。
-   - Playwright 验收：`smoke_v221_family.mjs` **52/52**（三视口六岛、六世界场景与角色互动、SH01–SH06 实测、缺图回退）、`smoke_v22.mjs` **60/60**（ChaseMaze 全交互 + 旧 v2 迁移回归）、`smoke_v21.mjs` **73/73**、`review_v20.mjs` **48/48**。
+   - `npm run validate:strict`：**49 项校验 0 error / 0 warning**（V2.2.1 初始 48 项，V2.2.2 新增 1 项回归守卫；含 72 课、972 MP3、Chase-Maze Python BFS、矩阵/路径/对称校验、旧 v2 迁移标记、六世界角色系统、版权安全检查、`AUDIO_CACHE_NAME` 红线）。
+   - `npm run build` / `npm run build:single` 通过；单文件 `math-adventure-island-v2.2.2.html` + `audio/`（972 MP3）。
+   - Playwright 验收（V2.2.2 复跑）：`smoke_v222_fixes.mjs` **16/16**、`smoke_v221_family.mjs` **52/52**（三视口六岛、六世界场景与角色互动、SH01–SH06 实测、缺图回退）、`smoke_v22.mjs` **60/60**（ChaseMaze 全交互 + 旧 v2 迁移回归）、`smoke_v21.mjs` **73/73**、`review_v20.mjs` **48/48**。
 
 ### 家庭素材本地钩子（可选，仅本地使用，不入库）
 
@@ -99,7 +128,7 @@
 
 - **前端**：React 18 + TypeScript 5.6（strict）+ Vite 5 + 原生 CSS
 - **PWA**：手写 `public/sw.js`（不引入 Workbox），两个缓存桶：
-  - 壳缓存 `math-adventure-island-v2.2.1-<buildHash>`：仅预缓存 9 条核心资源（0 条 audio）
+  - 壳缓存 `math-adventure-island-v2.2.2-<buildHash>`：仅预缓存 9 条核心资源（0 条 audio）
   - 音频桶 `math-adventure-island-audio-v1`：按需缓存 972 条英文 MP3，应用壳升级时自动保留
   - 版本更新采用「发现新版本 → 用户点击『立即更新』→ 跳过等待并刷新」流程，不打断答题
 - **数据与引擎解耦**：课程数据全部位于 `src/data/lessons/*.json`，`TaskRunner` 统一调度 6 大引擎（`ChoiceEngine` / `QuantityEngine` / `SortOrderEngine` / `ShapePuzzleEngine` / `GridPathEngine` / `ChaseMazeEngine`）与 `ThinkingLabEngine`
@@ -161,10 +190,10 @@ npm run validate:strict
 # 开发调试（不注册 Service Worker）
 npm run dev
 
-# 生产构建 → dist/（PWA 壳缓存名自动注入 math-adventure-island-v2.2.1-<hash>）
+# 生产构建 → dist/（PWA 壳缓存名自动注入 math-adventure-island-v2.2.2-<hash>）
 npm run build
 
-# 单文件预览版 → ../math-adventure-island-v2.2.1.html + ../audio/（972 条 MP3）
+# 单文件预览版 → ../math-adventure-island-v2.2.2.html + ../audio/（972 条 MP3）
 npm run build:single
 
 # 本地预览生产构建（http://localhost:4173）
@@ -195,8 +224,8 @@ npm run validate:strict
 版本发布建议：
 
 ```bash
-git tag v2.2.1
-git push origin v2.2.1
+git tag v2.2.2
+git push origin v2.2.2
 ```
 
 ---
@@ -217,7 +246,8 @@ git push origin v2.2.1
 | :--- | :--- |
 | [`docs/DEPLOY_AND_TABLET_GUIDE.md`](docs/DEPLOY_AND_TABLET_GUIDE.md) | GitHub Actions 自动部署、iPad / 安卓安装、离线验收、版本更新机制 |
 | [`docs/CURRICULUM_JSON_GUIDE.md`](docs/CURRICULUM_JSON_GUIDE.md) | 题库 JSON 配置与扩展指南 |
-| [`docs/V2.2.1_FAMILY_REVIEW_REPORT.md`](docs/V2.2.1_FAMILY_REVIEW_REPORT.md) | V2.2.1-Family 六世界角色系统、SH01–SH06 与实测验收报告 |
+| [`docs/V2.2.2_REVIEW_REPORT.md`](docs/V2.2.2_REVIEW_REPORT.md) | V2.2.2 稳定性与并发修复版验收报告（线上基线压测、双标签复现、6 项审查修复、206 音频缓存修复与线上复测） |
+| [`docs/V2.2.1_FAMILY_REVIEW_REPORT.md`](docs/V2.2.1_FAMILY_REVIEW_REPORT.md) | V2.2.1-Family 六世界角色系统、SH01–SH06 与实测验收报告（历史存档） |
 | [`docs/V2.2_REVIEW_REPORT.md`](docs/V2.2_REVIEW_REPORT.md) | V2.2-Family 六大世界主题版评审与验收报告（历史存档） |
 | [`docs/V2.1.1_REVIEW_REPORT.md`](docs/V2.1.1_REVIEW_REPORT.md) | V2.1.1 极简精修评审与回归测试报告 |
 | [`docs/V2.1_REVIEW_REPORT.md`](docs/V2.1_REVIEW_REPORT.md) | V2.1 体验升级评审与自动化测试报告 |
