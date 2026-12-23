@@ -1,14 +1,44 @@
-# 数学探险岛：小小思维家（Math Adventure Island）V2.2.6
+# 数学探险岛：小小思维家（Math Adventure Island）V2.2.7
 
 面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在主题角色、图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
 
 - 🌐 **在线体验（GitHub Pages 自动部署）**：<https://z393072248.github.io/gux/>
-- 🏷️ **当前版本**：`2.2.6` / V2.2.6（Emoji 方框全局治理版：缺字 Emoji 统一改用原创 SVG 图标）
+- 🏷️ **当前版本**：`2.2.7` / V2.2.7（精修收口版：补齐兜底图标、纯 SVG 海图装饰、直达下一关体验与持久化细节）
 - 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`）。
 
 ---
 
-## 🛠️ V2.2.6 Emoji 方框全局治理版（基于 V2.2.5）
+## 🛠️ V2.2.7 精修收口版（基于 V2.2.6）
+
+本次不新增课程、不改动 972 条英文 MP3，保持 `AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 不变，仅修复 5 处代码审查问题：
+
+1. **补齐 EmojiGlyph 覆盖**
+   - `ThinkingLabEngine` 的 `free-maze` 障碍改为 `<EmojiGlyph emoji={obs.emoji} />`，补齐 LAB02 石头方框。
+   - `TaskRunner` 中文帮助卡中的 `hint`、`successMessage` / `explanation` 与具象小帮手 `concreteTip` 全部经 `<RichText>` 渲染，避免后续文本新 Emoji 漏网。
+   - `EmojiGlyph` 新增 Emoji 12.0 的 `🧃` 果汁盒（用于 LAB06 / LAB08），原创 SVG 兜底图标共 12 个。
+2. **修复 `public/sw.js` Range 异常兜底**
+   - `buildRangeResponse(cached.clone(), rangeHeader).catch(() => cached)`：切片消费副本流，异常兜底返回的原始 `cached` 仍可安全返回。
+3. **打磨 V2.2.4「直达下一关」衔接**
+   - `App.tsx` 切换 `view` 与 `TaskRunner.tsx` 切换 `stage` / `taskIdx` 时 `window.scrollTo({ top: 0, behavior: 'auto' })`。
+   - `ChaseMazeEngine` 新增 `nextLabel?: string`，由 `TaskRunner` 传入与底部栏一致文案：中间关「继续下一关 →」、本课最后关「去往下一关 →」、全局最后关「🏝️ 完成全部课程，回到地图」。
+   - 通关轻喜报：切入下一课前记录 3.5 秒非阻塞 toast（含通关课名、获得星数、解锁装饰 `<EmojiGlyph>`），可手动关闭，不阻塞出发。
+4. **去除多余持久化与过滤冗余**
+   - `App.tsx` 新增 `didMountRef`：首屏挂载只同步声音开关，跳过首次无变化的 `saveProgress`（首屏 0 次 `localStorage.setItem`）。
+   - 存档回填 `setProgress(persisted)` 前置 `skipNextSaveRef.current = true`，避免紧接着再写一次；`handleSaveLabNote` 过滤简化为按 `challengeId` 去重。
+5. **海图装饰去 `<foreignObject>`**
+   - `EmojiGlyph.tsx` 导出纯 SVG 嵌套组件 `SvgEmojiGlyph`；`IslandMap` 命中兜底表的装饰改用 `<SvgEmojiGlyph emoji={deco.emoji} size={18} />`，常规 Emoji 仍用原生 `<text>`，避免旧版 iPadOS Safari 变换缩放偏移。
+
+**验证结果**
+- `npm run validate:strict`：**54 checks passed, 0 warnings, 0 errors**（V2.2.6 守卫升级为纯 SVG `SvgEmojiGlyph`，并新增 V2.2.7 守卫）。
+- 本地专项 `smoke_v227.mjs` **22/22**：LAB02 石头 `data-custom-emoji="rock"`、LAB08 果汁盒 `juice`、S01→S02 自动回顶（`before=276 → after=0`）+ 轻喜报（可关闭 44×44px）、TJ02-T4 ChaseMaze「去往下一关 →」、轻喜报 3.5 秒自动消失、首屏 0 次 `setItem`、海图 6 个纯 SVG 装饰且装饰位 0 `foreignObject` / 0 零尺寸。
+- `test_sw_clone_v227.mjs` **3/3**：Range 异常兜底返回未消费原始 `cached`、正常 206 切片、无 Range 200。
+- 回归：`smoke_v225.mjs` 10/10、`smoke_infra_v225.mjs` 16/16（本地壳缓存 `math-adventure-island-v2.2.7-e5b7a9b7c5`）、`smoke_v226.mjs` 14/14、单文件 `smoke_single_v227.mjs` 通过。
+- 线上 `live_v227_audit.mjs` **15/15**：线上标题/页脚 V2.2.7、`sw.js` 已含 `cached.clone()` 兜底且音频缓存名未变、LAB02/LAB08 图标与海图纯 SVG 正常、S01→S02 回顶与轻喜报、TJ02-T4 文案、SW 壳缓存 `math-adventure-island-v2.2.7-6f6ebc23e7`（9 条 / 0 音频）。
+- `npm run build` / `npm run build:single` 通过：输出 `math-adventure-island-v2.2.7.html`（851,277 字节）+ `audio/`（972 MP3）。详细数据见 [`docs/V2.2.7_REVIEW_REPORT.md`](docs/V2.2.7_REVIEW_REPORT.md)。
+
+---
+
+## 🔧 历史版本：V2.2.6 Emoji 方框全局治理版
 
 针对 Windows 10 等旧系统缺少 Emoji 13.0–15.0 字形、导致课程中的石头/羽毛/金币/罐子等显示成方框的问题，本版做了一次全局扫描与兜底：**该是石头就是石头，该是什么就是什么**。
 
@@ -334,7 +364,8 @@ git push origin v2.2.3
 | :--- | :--- |
 | [`docs/DEPLOY_AND_TABLET_GUIDE.md`](docs/DEPLOY_AND_TABLET_GUIDE.md) | GitHub Actions 自动部署、iPad / 安卓安装、离线验收、版本更新机制 |
 | [`docs/CURRICULUM_JSON_GUIDE.md`](docs/CURRICULUM_JSON_GUIDE.md) | 题库 JSON 配置与扩展指南 |
-| [`docs/V2.2.6_REVIEW_REPORT.md`](docs/V2.2.6_REVIEW_REPORT.md) | V2.2.6 Emoji 方框全局治理版验收报告（11 个原创 SVG 兜底、9 个代表性页面线上复测） |
+| [`docs/V2.2.7_REVIEW_REPORT.md`](docs/V2.2.7_REVIEW_REPORT.md) | V2.2.7 精修收口版验收报告（LAB02/果汁盒、SW clone 兜底、回顶/轻喜报、持久化清理、海图纯 SVG） |
+| [`docs/V2.2.6_REVIEW_REPORT.md`](docs/V2.2.6_REVIEW_REPORT.md) | V2.2.6 Emoji 方框全局治理版验收报告（原创 SVG 兜底、9 个代表性页面线上复测） |
 | [`docs/V2.2.5_REVIEW_REPORT.md`](docs/V2.2.5_REVIEW_REPORT.md) | V2.2.5 弹窗角色图标修复版验收报告（六岛弹窗统一原创角色 SVG） |
 | [`docs/V2.2.3_REVIEW_REPORT.md`](docs/V2.2.3_REVIEW_REPORT.md) | V2.2.3 精简收口版验收报告（内置浏览器引导、Safari Range 206、笔记去重、回声回写与线上复测） |
 | [`docs/V2.2.2_REVIEW_REPORT.md`](docs/V2.2.2_REVIEW_REPORT.md) | V2.2.2 稳定性与并发修复版验收报告（历史存档） |
