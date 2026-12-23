@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2.2
+Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.2.3
 Covers:
   - All 72 formal lessons (60 core incl. W01-W10 + TJ01-TJ06 Tom & Jerry World + SH01-SH06 World Bestiary) across Stage 1-3 + 12 Thinking Lab challenges
   - Family world character system (6 worlds, original SVG multi-mood characters, local family-assets override hook, WorldStage scenes, copyright-safe repo)
@@ -633,6 +633,23 @@ def main():
     else:
         ok("V2.2.2 regression guards verified (storage merge, stable listeners, finalize lock, relative skins, audio 206)")
 
+    # V2.2.3: in-app browser banner, Range 206 cached slices, lab note dedupe, skip echo save
+    app_txt = (ROOT / "src" / "App.tsx").read_text(encoding="utf-8")
+    pp_txt = (ROOT / "src" / "components" / "parent" / "ParentPanel.tsx").read_text(encoding="utf-8")
+    voice_txt = (ROOT / "src" / "utils" / "voiceScript.ts").read_text(encoding="utf-8")
+    if (
+        "inapp-browser-banner" not in app_txt
+        or "MicroMessenger|QQ\\/" not in app_txt
+        or "skipNextSaveRef" not in app_txt
+        or "buildRangeResponse" not in sw_txt
+        or "labNotesByChallenge" not in storage_txt
+        or "V2.2.3 全量 English Voice Mode" not in pp_txt
+        or "72 节正式课" not in voice_txt
+    ):
+        fail("V2.2.3 regression guards missing (in-app banner / range slice / lab note dedupe / echo skip / version copy)")
+    else:
+        ok("V2.2.3 regression guards verified (in-app banner, Range 206 slices, lab note dedupe, echo skip, version copy)")
+
     # Static TS/TSX import check
     src_dir = ROOT / "src"
     ts_files = list(src_dir.rglob("*.ts")) + list(src_dir.rglob("*.tsx"))
@@ -655,7 +672,7 @@ def main():
         for e in errors:
             print("ERROR:", e)
         sys.exit(1)
-    print("ALL V2.2.2 CURRICULUM, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, AND SOURCE CHECKS PASSED!")
+    print("ALL V2.2.3 CURRICULUM, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, AND SOURCE CHECKS PASSED!")
 
 if __name__ == "__main__":
     main()

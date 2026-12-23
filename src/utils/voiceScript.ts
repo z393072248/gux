@@ -1,7 +1,7 @@
 import enVoice from '../data/voice/enVoice.json';
 
 /**
- * V2.1 English Voice Mode 台词读取（全量：60 节正式课 + 12 项思考实验室 + 公共短句）。
+ * V2.1 English Voice Mode 台词读取（全量：72 节正式课 + 12 项思考实验室 + 公共短句）。
  * 台词与音频路径统一维护在 src/data/voice/enVoice.json；
  * 音频由 scripts/generate_voice_en.py 批量生成到 public/audio/en/。
  */

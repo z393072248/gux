@@ -14,8 +14,57 @@ const PRECACHE_ASSETS = /* __PRECACHE_MANIFEST__ */ [
 ];
 
 const RESOLVED_CACHE_NAME = CACHE_NAME.startsWith('__')
-  ? 'math-adventure-island-dev-v2.2.2'
+  ? 'math-adventure-island-dev-v2.2.3'
   : CACHE_NAME;
+
+function rangeNotSatisfiable(total) {
+  return new Response(null, {
+    status: 416,
+    statusText: 'Range Not Satisfiable',
+    headers: {
+      'Content-Range': `bytes */${total}`,
+      'Accept-Ranges': 'bytes'
+    }
+  });
+}
+
+// V2.2.3：缓存命中时按 Range 返回标准 206 切片，避免 iPad Safari 重播已缓存 MP3 静音
+async function buildRangeResponse(cachedResponse, rangeHeader) {
+  const buffer = await cachedResponse.arrayBuffer();
+  const total = buffer.byteLength;
+  const match = /^bytes=(\d*)-(\d*)$/i.exec((rangeHeader || '').trim());
+  if (!total || !match || (match[1] === '' && match[2] === '')) {
+    return rangeNotSatisfiable(total);
+  }
+
+  let start;
+  let end;
+  if (match[1] === '') {
+    // 后缀范围：bytes=-N
+    const suffixLength = Number(match[2]);
+    if (!Number.isFinite(suffixLength) || suffixLength <= 0) return rangeNotSatisfiable(total);
+    start = Math.max(0, total - suffixLength);
+    end = total - 1;
+  } else {
+    start = Number(match[1]);
+    end = match[2] === '' ? total - 1 : Math.min(Number(match[2]), total - 1);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start >= total || start > end) {
+      return rangeNotSatisfiable(total);
+    }
+  }
+
+  const chunk = buffer.slice(start, end + 1);
+  return new Response(chunk, {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'Content-Type': 'audio/mpeg',
+      'Content-Length': String(chunk.byteLength),
+      'Content-Range': `bytes ${start}-${end}/${total}`,
+      'Accept-Ranges': 'bytes'
+    }
+  });
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -62,14 +111,20 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.open(AUDIO_CACHE_NAME).then((audioCache) =>
         audioCache.match(event.request, { ignoreVary: true }).then((cached) => {
-          if (cached) return cached;
+          if (cached) {
+            const rangeHeader = event.request.headers.get('range');
+            if (rangeHeader) {
+              return buildRangeResponse(cached, rangeHeader).catch(() => cached);
+            }
+            return cached;
+          }
           return fetch(event.request).then((response) => {
             if (response && response.status === 200 && response.type === 'basic') {
               const clone = response.clone();
               event.waitUntil(audioCache.put(event.request, clone));
             } else if (response && response.status === 206) {
               // V2.2.2：<audio> 在 GitHub Pages 上发 Range 请求会得到 206 局部响应，不能直接缓存；
-              // 后台补拉同一 URL 的完整 200 音频写入 Persistent Audio Bucket，保证“听过即离线可用”。
+              // 后台补拉同一 URL 的完整 200 音频写入 Persistent Audio Bucket，保证“听过即可复用”。
               const audioUrl = event.request.url;
               if (!audioBackfillPending.has(audioUrl)) {
                 audioBackfillPending.add(audioUrl);

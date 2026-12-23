@@ -1,14 +1,37 @@
-# 数学探险岛：小小思维家（Math Adventure Island）V2.2.2
+# 数学探险岛：小小思维家（Math Adventure Island）V2.2.3
 
 面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在主题角色、图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
 
 - 🌐 **在线体验（GitHub Pages 自动部署）**：<https://z393072248.github.io/gux/>
-- 🏷️ **当前版本**：`2.2.2` / V2.2.2（V2.2.1-Family 的稳定性与并发修复版）
+- 🏷️ **当前版本**：`2.2.3` / V2.2.3（精简收口版：内置浏览器引导 + iPad Safari 音频重播修复）
 - 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`）。
 
 ---
 
-## 🛠️ V2.2.2 稳定性与并发修复版（基于 V2.2.1-Family）
+## 🧹 V2.2.3 精简收口版（基于 V2.2.2）
+
+不做分阶段离线缓存、弱网重试退避、断点续传等过度设计，只做 4 项影响正常联网体验的轻量改动：
+
+1. **微信 / QQ 内置浏览器温和引导条**（`App.tsx` + `global.css`）
+   - 仅当 UA 匹配 `/MicroMessenger|QQ\//i` 时，在 `UpdateBanner` 下方显示 `data-testid="inapp-browser-banner"` 暖色提示条，普通浏览器不显示；关闭按钮热区 44×44px，位于文档流内不遮挡首页。
+2. **iPad Safari 重播已缓存音频不再静音**（`public/sw.js`）
+   - 新增 `buildRangeResponse(cachedResponse, rangeHeader)`：音频缓存命中且请求带 `Range` 时按字节返回标准 **206 Partial Content**（`Content-Range`、`Content-Length`、`Accept-Ranges: bytes`、`Content-Type: audio/mpeg`），越界返回 **416**；无 `Range` 返回完整 200 缓存；原有 206 后台补拉完整音频逻辑保留，`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 不变。
+3. **思考实验室重复笔记与多标签页回声回写修复**（`storage.ts` + `App.tsx`）
+   - `mergeProgressSnapshots` 的 `labNotes` 改为按 `challengeId` 去重，保留 `createdAt` 较新的一条（时间相同优先 `incoming`），旧记录不再因合并复活；`addedLabStars` 仍只对首次出现的 `challengeId` 加 2 星。
+   - `App.tsx` 新增 `skipNextSaveRef`，收到 `storage` 事件同步进度后的那一次渲染跳过 `saveProgress` 回写，消除多余回声写入。
+4. **版本与文案同步**
+   - 全站版本号同步 `2.2.3` / `V2.2.3`；壳缓存 `math-adventure-island-v2.2.3-<hash>`；家长面板小标题更新为 `V2.2.3 全量 English Voice Mode`；`voiceScript.ts` 注释同步 72 节正式课。
+
+**验证结果**
+- `npm run validate:strict`：**50 checks passed, 0 warnings, 0 errors**（新增 V2.2.3 回归守卫）。
+- 本地专项 `smoke_v223.mjs` **16/16**：微信/QQ UA 引导条与关闭、普通 UA 不显示、热区 44×44px；缓存命中 `Range: bytes=0-1023` 返回 206 + `Content-Range: bytes 0-1023/59328`（另测中间区间、越界 416、无 Range 200）；思考实验室同一挑战保存两次仅 1 条最新笔记、2 星；多标签同步 0 次回声回写。
+- 回归 `smoke_v222_fixes.mjs` **16/16**；`review_v20.mjs` **48/48**。
+- `npm run build` / `npm run build:single` 通过：输出 `math-adventure-island-v2.2.3.html`（843,133 字节）+ `audio/`（972 MP3）。
+- 线上复测与验收数据见 [`docs/V2.2.3_REVIEW_REPORT.md`](docs/V2.2.3_REVIEW_REPORT.md)。
+
+---
+
+## 🔧 历史版本：V2.2.2 稳定性与并发修复版
 
 本版不新增课程，集中修复第三方代码审查指出的 **2 个 P1 + 4 个 P2** 问题，以及线上实测发现的 GitHub Pages Range 206 音频缓存缺陷：
 
@@ -128,7 +151,7 @@
 
 - **前端**：React 18 + TypeScript 5.6（strict）+ Vite 5 + 原生 CSS
 - **PWA**：手写 `public/sw.js`（不引入 Workbox），两个缓存桶：
-  - 壳缓存 `math-adventure-island-v2.2.2-<buildHash>`：仅预缓存 9 条核心资源（0 条 audio）
+  - 壳缓存 `math-adventure-island-v2.2.3-<buildHash>`：仅预缓存 9 条核心资源（0 条 audio）
   - 音频桶 `math-adventure-island-audio-v1`：按需缓存 972 条英文 MP3，应用壳升级时自动保留
   - 版本更新采用「发现新版本 → 用户点击『立即更新』→ 跳过等待并刷新」流程，不打断答题
 - **数据与引擎解耦**：课程数据全部位于 `src/data/lessons/*.json`，`TaskRunner` 统一调度 6 大引擎（`ChoiceEngine` / `QuantityEngine` / `SortOrderEngine` / `ShapePuzzleEngine` / `GridPathEngine` / `ChaseMazeEngine`）与 `ThinkingLabEngine`
@@ -190,10 +213,10 @@ npm run validate:strict
 # 开发调试（不注册 Service Worker）
 npm run dev
 
-# 生产构建 → dist/（PWA 壳缓存名自动注入 math-adventure-island-v2.2.2-<hash>）
+# 生产构建 → dist/（PWA 壳缓存名自动注入 math-adventure-island-v2.2.3-<hash>）
 npm run build
 
-# 单文件预览版 → ../math-adventure-island-v2.2.2.html + ../audio/（972 条 MP3）
+# 单文件预览版 → ../math-adventure-island-v2.2.3.html + ../audio/（972 条 MP3）
 npm run build:single
 
 # 本地预览生产构建（http://localhost:4173）
@@ -224,8 +247,8 @@ npm run validate:strict
 版本发布建议：
 
 ```bash
-git tag v2.2.2
-git push origin v2.2.2
+git tag v2.2.3
+git push origin v2.2.3
 ```
 
 ---
@@ -246,7 +269,8 @@ git push origin v2.2.2
 | :--- | :--- |
 | [`docs/DEPLOY_AND_TABLET_GUIDE.md`](docs/DEPLOY_AND_TABLET_GUIDE.md) | GitHub Actions 自动部署、iPad / 安卓安装、离线验收、版本更新机制 |
 | [`docs/CURRICULUM_JSON_GUIDE.md`](docs/CURRICULUM_JSON_GUIDE.md) | 题库 JSON 配置与扩展指南 |
-| [`docs/V2.2.2_REVIEW_REPORT.md`](docs/V2.2.2_REVIEW_REPORT.md) | V2.2.2 稳定性与并发修复版验收报告（线上基线压测、双标签复现、6 项审查修复、206 音频缓存修复与线上复测） |
+| [`docs/V2.2.3_REVIEW_REPORT.md`](docs/V2.2.3_REVIEW_REPORT.md) | V2.2.3 精简收口版验收报告（内置浏览器引导、Safari Range 206、笔记去重、回声回写与线上复测） |
+| [`docs/V2.2.2_REVIEW_REPORT.md`](docs/V2.2.2_REVIEW_REPORT.md) | V2.2.2 稳定性与并发修复版验收报告（历史存档） |
 | [`docs/V2.2.1_FAMILY_REVIEW_REPORT.md`](docs/V2.2.1_FAMILY_REVIEW_REPORT.md) | V2.2.1-Family 六世界角色系统、SH01–SH06 与实测验收报告（历史存档） |
 | [`docs/V2.2_REVIEW_REPORT.md`](docs/V2.2_REVIEW_REPORT.md) | V2.2-Family 六大世界主题版评审与验收报告（历史存档） |
 | [`docs/V2.1.1_REVIEW_REPORT.md`](docs/V2.1.1_REVIEW_REPORT.md) | V2.1.1 极简精修评审与回归测试报告 |

@@ -421,10 +421,11 @@ function latestHistoryTimestamp(history: LessonCompletionRecord[], moduleId: Mod
 }
 
 /**
- * V2.2.2 多标签页并发同步：把当前标签页的进度合并进最新本机存档。
+ * V2.2.2 / V2.2.3 多标签页并发同步：把当前标签页的进度合并进最新本机存档。
  * 合并规则以“不丢记录 / 不重复加星”为核心：
  * - lessonHistory 按完成事件去重取并集，仅在 incoming 独有的事件上补加 starsEarned；
- * - 思考实验室笔记按 id 合并，只对 base 尚未出现的 challengeId 补 +2 星；
+ * - 思考实验室笔记按 challengeId 去重，保留 createdAt 较新的一条（时间相同优先 incoming），
+ *   只对 base 尚未出现的 challengeId 补 +2 星；
  * - moduleStates 合并 completedLessonIds / enginesMastered，并保留最近活跃一侧的自适应状态；
  * - unlockedDecorations 取并集，lastPlayedDate 取较新日期。
  */
@@ -449,17 +450,30 @@ export function mergeProgressSnapshots(
 
   const baseLabChallengeIds = new Set(base.labNotes.map((n) => n.challengeId));
   const incomingLabChallengeIds = new Set<string>();
-  const labNotesMap = new Map<string, ThinkingLabNote>();
-  base.labNotes.forEach((n) => labNotesMap.set(n.id, n));
+  const labNotesByChallenge = new Map<string, ThinkingLabNote>();
+  const putLabNote = (note: ThinkingLabNote, preferIncoming: boolean) => {
+    const existing = labNotesByChallenge.get(note.challengeId);
+    if (!existing) {
+      labNotesByChallenge.set(note.challengeId, note);
+      return;
+    }
+    const existingTs = Date.parse(existing.createdAt);
+    const noteTs = Date.parse(note.createdAt);
+    if (!Number.isFinite(noteTs)) return;
+    if (!Number.isFinite(existingTs) || noteTs > existingTs || (noteTs === existingTs && preferIncoming)) {
+      labNotesByChallenge.set(note.challengeId, note);
+    }
+  };
+  base.labNotes.forEach((n) => putLabNote(n, false));
   let addedLabStars = 0;
   incoming.labNotes.forEach((n) => {
     if (!baseLabChallengeIds.has(n.challengeId) && !incomingLabChallengeIds.has(n.challengeId)) {
       addedLabStars += 2;
       incomingLabChallengeIds.add(n.challengeId);
     }
-    labNotesMap.set(n.id, n);
+    putLabNote(n, true);
   });
-  const labNotes = Array.from(labNotesMap.values())
+  const labNotes = Array.from(labNotesByChallenge.values())
     .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
     .slice(0, 100);
 

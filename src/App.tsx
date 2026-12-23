@@ -42,19 +42,28 @@ type ViewState =
   | { kind: 'lab'; challenge: ThinkingLabTask }
   | { kind: 'parent' };
 
+function isInAppBrowser(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return /MicroMessenger|QQ\//i.test(navigator.userAgent);
+}
+
 export const App: React.FC = () => {
   const [progress, setProgress] = useState<AppProgressData>(() => loadProgress());
   const [view, setView] = useState<ViewState>({ kind: 'home' });
   const [selectedIsland, setSelectedIsland] = useState<ModuleId | null>(null);
   const [showParentGate, setShowParentGate] = useState(false);
   const [preplayedLabAudio, setPreplayedLabAudio] = useState<string | null>(null);
+  const [showInAppBrowserBanner, setShowInAppBrowserBanner] = useState(isInAppBrowser);
   // 导入 / 重置需要真正覆盖本机存档；其余增量更新一律与最新存档合并，避免多标签页互相覆盖
   const replaceNextSaveRef = useRef(false);
+  // 收到其它标签页的 storage 事件后，本次状态更新不再回写一次，避免多余回声
+  const skipNextSaveRef = useRef(false);
 
   useEffect(() => {
     const handleStorage = (event: StorageEvent) => {
       if (event.key !== null && event.key !== STORAGE_KEY) return;
       if (event.storageArea && event.storageArea !== window.localStorage) return;
+      skipNextSaveRef.current = true;
       setProgress(loadProgress());
     };
     window.addEventListener('storage', handleStorage);
@@ -64,6 +73,10 @@ export const App: React.FC = () => {
   useEffect(() => {
     soundEngine.enabled = progress.soundEnabled;
     speechEngine.enabled = progress.speechEnabled;
+    if (skipNextSaveRef.current) {
+      skipNextSaveRef.current = false;
+      return;
+    }
     const replace = replaceNextSaveRef.current;
     replaceNextSaveRef.current = false;
     const persisted = saveProgress(progress, replace);
@@ -164,6 +177,23 @@ export const App: React.FC = () => {
 
       <UpdateBanner />
 
+      {showInAppBrowserBanner && (
+        <div className="inapp-browser-banner" data-testid="inapp-browser-banner" role="status">
+          <span className="inapp-browser-banner-text">
+            💡 当前在微信/QQ 内置浏览器中，建议点右上角「···」用 Safari 或系统浏览器打开，体验更流畅。
+          </span>
+          <button
+            type="button"
+            className="inapp-browser-banner-close"
+            data-testid="inapp-browser-banner-close"
+            aria-label="关闭内置浏览器提示"
+            onClick={() => setShowInAppBrowserBanner(false)}
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
       {view.kind === 'home' && todayMinutes >= progress.dailyGoalMinutes && (
         <div className="eye-rest-banner" role="status">
           🌿 今天已经快乐探险约 {todayMinutes} 分钟啦！小眼睛可以远眺休息一会儿，明天再来玩哦（想继续玩也完全可以）。
@@ -254,7 +284,7 @@ export const App: React.FC = () => {
       )}
 
       <footer className="app-footer">
-        数学探险岛 · 小小思维家 V2.2.2 完整版（English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
+        数学探险岛 · 小小思维家 V2.2.3 完整版（English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
       </footer>
     </div>
   );
