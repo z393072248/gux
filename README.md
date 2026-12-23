@@ -33,7 +33,7 @@
 - `npm run validate:strict`：**49 checks passed, 0 warnings, 0 errors**（新增 V2.2.2 回归守卫）。
 - 本地回归（Vite preview）：`smoke_v222_fixes.mjs` **16/16**（含双标签合并 8 星、连点只入账 1 次、提示清空、重复旧路线不误触里程碑、诱饵新路线触发、相对皮肤路径、206 音频入桶与离线冷启动）；`smoke_v221_family.mjs` **52/52**；`smoke_v22.mjs` **60/60**；`smoke_v21.mjs` **73/73**；`review_v20.mjs` **48/48**。
 - `npm run build` / `npm run build:single` 通过：`math-adventure-island-v2.2.2.html`（约 821.7 KB）+ `audio/`（972 MP3）。
-- 线上 V2.2.1 基线压测与双标签复现、V2.2.2 线上复测数据见 [`docs/V2.2.2_REVIEW_REPORT.md`](docs/V2.2.2_REVIEW_REPORT.md)。
+- 线上 V2.2.2 复测：`live_v222_audit.mjs` **19/19**（含 206 音频入桶、offline 冷启动）；`multi_tab_v222.mjs` 双标签合并 **8 星且 D01 不丢失**；`load_test_gux.py` 30 并发壳 + 15 并发 MP3 全部 200、0 个 429/5xx；`?familySkins=1` 在 `/gux/` 子路径下请求 `/gux/family-assets/...` 并正常回退。详细数据见 [`docs/V2.2.2_REVIEW_REPORT.md`](docs/V2.2.2_REVIEW_REPORT.md)。
 
 ---
 
