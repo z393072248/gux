@@ -1,14 +1,33 @@
-# 数学探险岛：小小思维家（Math Adventure Island）V2.2.4
+# 数学探险岛：小小思维家（Math Adventure Island）V2.2.5
 
 面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在主题角色、图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
 
 - 🌐 **在线体验（GitHub Pages 自动部署）**：<https://z393072248.github.io/gux/>
-- 🏷️ **当前版本**：`2.2.4` / V2.2.4（直达下一关版：移除反思环节，通关一键进入下一课）
+- 🏷️ **当前版本**：`2.2.5` / V2.2.5（图标修复版：课程弹窗标题改为原创角色 SVG）
 - 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`）。
 
 ---
 
-## 🚀 V2.2.4 直达下一关版（基于 V2.2.3）
+## 🛠️ V2.2.5 弹窗角色图标修复版（基于 V2.2.4）
+
+针对部分 Windows 设备上「空间迷宫」课程弹窗左上角显示为方框的问题：该位置原先使用 `🪄` emoji，旧版系统字体缺少该字形会渲染成豆腐块。本版直接替换为原创 SVG 角色，不再依赖系统 emoji 字体：
+
+1. **课程弹窗标题统一显示原创角色**（`src/components/home/LessonListModal.tsx`、`src/styles/global.css`）
+   - 六座岛的弹窗标题图标全部改为对应世界的领衔原创角色 SVG（如空间迷宫显示「星蓝机器猫」，数字王国显示「猪爸爸」，规律森林显示「节奏精灵」等），固定 48×48px。
+   - 不再渲染 `moduleMeta.emoji`，彻底避免旧系统缺字显示方框；空状态与家长面板中的空间迷宫 emoji 同步从 `🪄` 换成通用 `🧩`。
+2. **版本同步**
+   - 全站版本号同步 `2.2.5` / `V2.2.5`；壳缓存 `math-adventure-island-v2.2.5-<hash>`；家长面板标题更新为 `V2.2.5 全量 English Voice Mode` 并追加修复摘要。
+   - `scripts/validate_curriculum.py` 新增 V2.2.5 守卫（弹窗必须使用 `FamilyCharacter` + `getWorldLeadCharacter`，源码不含 `🪄`），检查项 51 → 52。
+
+**验证结果**
+- `npm run validate:strict`：**52 checks passed, 0 warnings, 0 errors**。
+- 本地专项 `smoke_v225.mjs` **10/10**：六岛弹窗标题均显示 48×48 原创 SVG 角色且无 emoji/方框；S01 → S02「去往下一关 →」保持；0 报错。
+- 回归 `smoke_infra_v225.mjs` **16/16**；`review_v225.mjs` **48/48**。
+- `npm run build` / `npm run build:single` 通过：输出 `math-adventure-island-v2.2.5.html` + `audio/`（972 MP3）。详细数据见 [`docs/V2.2.5_REVIEW_REPORT.md`](docs/V2.2.5_REVIEW_REPORT.md)。
+
+---
+
+## 🔧 历史版本：V2.2.4 直达下一关版
 
 针对「完成一个大关卡后没有直接通往下一关的路径，还要绕回地图」的体验问题，本版移除「说说我的想法」反思环节，全局改为通关后一键直达下一课：
 

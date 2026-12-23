@@ -3,6 +3,8 @@ import { AppProgressData, CurriculumStage, Lesson, ModuleMeta } from '../../type
 import { LEVEL_LABELS } from '../../utils/adaptive';
 import { soundEngine } from '../../utils/sound';
 import { WorldStage } from '../common/WorldStage';
+import { FamilyCharacter } from '../common/FamilyCharacter';
+import { getWorldLeadCharacter } from '../../data/familyWorlds';
 
 interface LessonListModalProps {
   moduleMeta: ModuleMeta;
@@ -36,6 +38,7 @@ export const LessonListModal: React.FC<LessonListModalProps> = ({
   const modState = progress.moduleStates[moduleMeta.id];
   const completedSet = new Set(modState.completedLessonIds);
   const completedCount = lessons.filter((l) => completedSet.has(l.id)).length;
+  const leadCharacter = getWorldLeadCharacter(moduleMeta.id);
   const [stageFilter, setStageFilter] = useState<0 | CurriculumStage>(0);
 
   const visibleLessons =
@@ -46,7 +49,9 @@ export const LessonListModal: React.FC<LessonListModalProps> = ({
       <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <div className="modal-title-group">
-            <span className="modal-emoji">{moduleMeta.emoji}</span>
+            <span className="modal-emoji" aria-hidden="true">
+              <FamilyCharacter character={leadCharacter} size={48} animated={false} />
+            </span>
             <div>
               <h2>{moduleMeta.name}</h2>
               <p>{moduleMeta.tagline} · 当前阶段：{LEVEL_LABELS[modState.level].name}</p>

@@ -462,7 +462,12 @@ button:disabled {
 }
 
 .modal-emoji {
-  font-size: 40px;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .modal-title-group h2 {
