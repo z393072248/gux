@@ -1,14 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { MakeTenTask } from '../../types/curriculum';
+import { MakeTenTask, ObservedStrategy } from '../../types/curriculum';
 import { soundEngine } from '../../utils/sound';
 import { EmojiGlyph } from '../common/EmojiGlyph';
+import { OBSERVED_STRATEGY_LABELS } from '../../utils/strategyLabels';
 
 interface MakeTenEngineProps {
   task: MakeTenTask;
   solved: boolean;
   onAttemptWrong: (nudge?: string) => void;
   onComplete: () => void;
+  /** V2.3.2：把「实际操作中观察到的策略」上报给 TaskRunner，仅在操作有证据时调用 */
+  onStrategyObserved?: (strategy: ObservedStrategy) => void;
 }
 
 type DragMeta = {
@@ -31,7 +34,8 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
   task,
   solved,
   onAttemptWrong,
-  onComplete
+  onComplete,
+  onStrategyObserved
 }) => {
   const isAdd = task.mode === 'add';
   const [moved, setMoved] = useState(0);
@@ -86,6 +90,30 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
     // 两边混合拿 → 直接数剩下
     return `剩余 ${leftNow} + ${rightNow} = ${answerSlot}`;
   }, [isAdd, task.leftCount, task.rightCount, task.totalCount, neededForTen, subtractCount, takenRight, takenLeft, leftNow, rightNow, answerSlot]);
+
+  /**
+   * V2.3.2 策略观察（只记录有操作证据的结论）：
+   * - 加法：把右组刚好搬够 10-leftCount 个 → 凑十法；
+   * - 退位减：先拿完散的再从整十拿 → 平十法；全从整十拿 → 破十法；两边混着拿 → 混合拆分；
+   * - 只从散的里拿够（不碰整十）→ 直接数；步骤未完成 → 未知。
+   */
+  const observedStrategy = useMemo<ObservedStrategy>(() => {
+    if (isAdd) {
+      return addStepDone ? 'make-ten' : 'unknown';
+    }
+    if (!subtractStepDone) return 'unknown';
+    if (takenLeft === subtractCount && takenRight === 0) return 'break-ten';
+    if (takenRight === subtractCount && takenLeft === 0) return 'direct-count';
+    if (takenRight >= task.rightCount && takenLeft > 0) return 'flat-ten';
+    return 'mixed-split';
+  }, [isAdd, addStepDone, subtractStepDone, takenLeft, takenRight, subtractCount, task.rightCount]);
+
+  useEffect(() => {
+    if (observedStrategy === 'unknown') return;
+    onStrategyObserved?.(observedStrategy);
+    // 只在观察结论变化时上报，避免每次渲染重复回调
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [observedStrategy]);
 
   const blockSuppressClick = () => {
     suppressClickRef.current = true;
@@ -296,7 +324,11 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
   );
 
   return (
-    <div className="engine-stage make-ten-stage" data-testid="make-ten-engine">
+    <div
+      className="engine-stage make-ten-stage"
+      data-testid="make-ten-engine"
+      data-observed-strategy={observedStrategy}
+    >
       <div className="make-ten-board">
         {isAdd ? (
           <>
@@ -347,6 +379,12 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
             {isAdd ? '左边 10 个 + 右边剩下的 = 一共多少个？' : '那么还剩多少个？'}
           </span>
         </div>
+      )}
+
+      {stepDone && observedStrategy !== 'unknown' && (
+        <p className="make-ten-observed" data-testid="make-ten-observed-strategy" role="status">
+          🧠 你刚才用的是：<strong>{OBSERVED_STRATEGY_LABELS[observedStrategy]}</strong>
+        </p>
       )}
 
       {stepDone && (

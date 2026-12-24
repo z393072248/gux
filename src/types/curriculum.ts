@@ -11,6 +11,20 @@ export type GrowthRegionId =
   | 'shop'
   | 'challenge';
 export type MathStrategy = 'direct-count' | 'decompose' | 'make-ten' | 'inverse' | 'mixed';
+/**
+ * V2.3.2：孩子实际操作中「观察到的」策略。
+ * 与题目配置里的 strategyTag（建议策略）严格分离：
+ * - 只有引擎能给出操作证据时才记录（如凑十 / 平十 / 破十 / 混合拆分）；
+ * - 证据不足一律记为 'unknown'，绝不根据题目配置或「答对了」反推。
+ */
+export type ObservedStrategy =
+  | 'make-ten'
+  | 'flat-ten'
+  | 'break-ten'
+  | 'mixed-split'
+  | 'direct-count'
+  | 'inverse'
+  | 'unknown';
 export type TransferStatus = 'passed' | 'needs-practice' | 'not-tested';
 export type ExpressionLevel = 'explained' | 'demonstrated' | 'guided' | 'skipped';
 
@@ -276,6 +290,12 @@ export interface Lesson {
   regionId?: GrowthRegionId;
   /** V2.3 区域内的课程序号 1-6 */
   regionOrder?: number;
+  /** V2.3.2 万国山海经·世界神话生物探索区域（希腊/北欧/埃及/日本/世界传说海域） */
+  mythRegionId?: MythRegionId;
+  /** V2.3.2 文化来源说明，如「希腊神话·公元前 8 世纪《神谱》」 */
+  cultureSource?: string;
+  /** V2.3.2 传说与现实区分说明 */
+  legendNote?: string;
   week: number;
   order: number;
   title: string;
@@ -293,6 +313,8 @@ export interface Lesson {
   };
   tasks: LessonTask[];
 }
+
+export type MythRegionId = 'greek' | 'norse' | 'egypt' | 'japan' | 'world-sea';
 
 export interface ModuleMeta {
   id: ModuleId;
@@ -314,7 +336,14 @@ export interface TaskAttemptRecord {
   completedIndependently: boolean;
   isTransfer: boolean;
   timestamp: string;
+  /** @deprecated V2.3.0/2.3.1 旧字段，等价于题目建议策略；导入时迁移为 plannedStrategy，不再作为实际策略使用 */
   strategy?: MathStrategy;
+  /** V2.3.2：题目设计时建议使用的策略（来自 task.strategyTag，不代表孩子真的用了） */
+  plannedStrategy?: MathStrategy | null;
+  /** V2.3.2：引擎在操作过程中观察到的策略；无充分证据时为 'unknown' */
+  observedStrategy?: ObservedStrategy;
+  /** V2.3.2：是否有操作证据支持 observedStrategy（false 表示未知/未观察） */
+  strategyObserved: boolean;
 }
 
 export interface LessonCompletionRecord {
@@ -334,8 +363,10 @@ export interface LessonCompletionRecord {
   expressionNote?: string;
   totalTasks: number;
   taskRecords: TaskAttemptRecord[];
-  /** V2.3：本节尝试过的计算策略集合（仅观察记录） */
+  /** V2.3：本节出现过的建议策略集合（历史字段，语义等同 plannedStrategy 集合） */
   strategiesUsed?: MathStrategy[];
+  /** V2.3.2：本节实际观察到的策略集合（仅含 strategyObserved=true 的记录） */
+  observedStrategies?: ObservedStrategy[];
 }
 
 export interface ThinkingLabNote {
@@ -365,7 +396,10 @@ export interface AppProgressData {
   soundEnabled: boolean;
   speechEnabled: boolean;
   dailyGoalMinutes: number;
+  /** 经典 72 课的自适应状态 */
   moduleStates: Record<ModuleId, ModuleAdaptiveState>;
+  /** V2.3.2：成长世界 48 课独立的自适应状态，不与经典线互相触发升级 */
+  growthModuleStates: Record<ModuleId, ModuleAdaptiveState>;
   lessonHistory: LessonCompletionRecord[];
   labNotes: ThinkingLabNote[];
   lastPlayedDate: string | null;

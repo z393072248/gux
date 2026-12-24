@@ -1,6 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import { soundEngine } from '../../utils/sound';
 import { EmojiGlyph } from '../common/EmojiGlyph';
+import { FamilyCharacter } from './FamilyCharacter';
+import { getWorldLeadCharacter } from '../../data/familyWorlds';
+import {
+  PART_WHOLE_CASES,
+  TEN_COMPOSITIONS,
+  TEEN_KEY_SPLITS,
+  TEEN_SPLITS,
+  getDecompositions
+} from '../../data/decompositionTable';
 
 interface MathPlaygroundProps {
   onClose: () => void;
@@ -18,12 +27,21 @@ const PLAYGROUND_ITEMS: PlaygroundItem[] = [
   { emoji: '🐟', name: '小鱼' }
 ];
 
+type PlaygroundTab = 'explore' | 'create' | 'ask' | 'table';
+
 interface QuizState {
   idx: number;
   answer: number;
   options: number[];
   wrongOptions: number[];
   solved: boolean;
+}
+
+interface AskQuestion {
+  prompt: string;
+  answer: number;
+  hint: string;
+  kind: 'split' | 'add' | 'sub' | 'half';
 }
 
 function buildQuizOptions(answer: number, total: number): number[] {
@@ -34,16 +52,67 @@ function buildQuizOptions(answer: number, total: number): number[] {
     if (!unique.includes(n)) unique.push(n);
   }
   const picked = unique.slice(0, 3);
-  // 打乱选项顺序，正确答案不总在第一位
   return picked.sort(() => Math.random() - 0.5);
 }
 
+function randomInt(min: number, max: number): number {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+/** 角色出题：随机从「分合 / 加法 / 减法 / 平均分」里出题，答案用输入而不是四选一 */
+function buildAskQuestion(): AskQuestion {
+  const kind = (['split', 'add', 'sub', 'half'] as const)[randomInt(0, 3)];
+  if (kind === 'split') {
+    const total = randomInt(6, 18);
+    const known = randomInt(1, total - 1);
+    return {
+      kind,
+      prompt: `${total} 可以分成 ${known} 和几？`,
+      answer: total - known,
+      hint: `从 ${total} 里拿走 ${known}，还剩几？`
+    };
+  }
+  if (kind === 'add') {
+    const a = randomInt(2, 9);
+    const b = randomInt(2, 9);
+    return {
+      kind,
+      prompt: `${a} + ${b} = 几？`,
+      answer: a + b,
+      hint: `可以先凑十：${a} 再加 ${10 - a} 变成 10，剩下的再加。`
+    };
+  }
+  if (kind === 'sub') {
+    const total = randomInt(11, 18);
+    const b = randomInt(2, 9);
+    return {
+      kind,
+      prompt: `${total} - ${b} = 几？`,
+      answer: total - b,
+      hint: `可以把 ${b} 拆开，先减到 10，再减剩下的。`
+    };
+  }
+  const half = randomInt(3, 10);
+  return {
+    kind,
+    prompt: `${half * 2} 平均分成 2 份，每份是几？`,
+    answer: half,
+    hint: '想一想：2 个几合起来是这个数？'
+  };
+}
+
 /**
- * V2.3 自由数学游乐场：
- * 不计正式进度、不加星、不写 lessonHistory；孩子选总数/实物/份数，自己分一分，
- * 观察 `15 = 10 + 5` 与对应加减算式，还能点「考考我」把自己出的题变成填空。
+ * V2.3.2 自由数学游乐场（升级版）：
+ * - 分一分：自定总数 5—20、实物、分成 2/3 份，观察分合与加减算式；
+ * - 我出题：自己选数字创造加法/减法题，输入答案，并看到多种解法；
+ * - 角色出题：由家庭角色随机出题，孩子用数字输入回答（不做四选一）；
+ * - 分合表：10 的全部组成、11—20 典型拆分、已知总数求部分、同一总数的多种拆法。
+ * 整个游乐场不计入正式进度、不加星、不写本地存储。
  */
 export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
+  const [tab, setTab] = useState<PlaygroundTab>('explore');
+
+  // ---------- 分一分 ----------
   const [total, setTotal] = useState(15);
   const [itemIdx, setItemIdx] = useState(0);
   const [parts, setParts] = useState(2);
@@ -56,10 +125,6 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
   const remaining = Math.max(0, total - placed);
   const allPlaced = placed === total;
 
-  /**
-   * V2.3.1 去剧透：「考考我」未答对前，被提问的那一份在算式里显示为「?」，
-   * 答对后才换回真实数量，孩子没法直接从算式里读到答案。
-   */
   const quizActive = Boolean(quiz && !quiz.solved);
   const askedIdx = quizActive && quiz ? quiz.idx : -1;
   const displayCounts = counts.map((c, i) => (i === askedIdx ? '?' : String(c)));
@@ -138,254 +203,648 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
     }
   };
 
+  // ---------- 我出题 ----------
+  const [createOp, setCreateOp] = useState<'add' | 'sub'>('add');
+  const [createA, setCreateA] = useState(8);
+  const [createB, setCreateB] = useState(5);
+  const [createAnswer, setCreateAnswer] = useState('');
+  const [createChecked, setCreateChecked] = useState<null | 'ok' | 'wrong'>(null);
+
+  const createResult = createOp === 'add' ? createA + createB : createA - createB;
+  const createEquation =
+    createOp === 'add' ? `${createA} + ${createB} = ?` : `${createA} - ${createB} = ?`;
+
+  const checkCreate = () => {
+    const n = Number(createAnswer);
+    if (!Number.isFinite(n)) return;
+    if (n === createResult) {
+      soundEngine.playSuccess();
+      setCreateChecked('ok');
+    } else {
+      soundEngine.playGentleNudge();
+      setCreateChecked('wrong');
+    }
+  };
+
+  const createMethods = useMemo(() => {
+    if (createChecked !== 'ok') return [] as string[];
+    if (createOp === 'add') {
+      const need = 10 - createA;
+      if (need > 0 && createB > need) {
+        return [
+          `凑十法：${createA} + ${need} = 10，10 + ${createB - need} = ${createResult}`,
+          `拆数法：把 ${createB} 拆成 ${need} 和 ${createB - need}，先凑十再加剩下的。`
+        ];
+      }
+      return [`数一数：从 ${createA} 开始，往后数 ${createB} 个，得到 ${createResult}。`];
+    }
+    return [
+      `倒着数：从 ${createA} 往前数 ${createB} 个，得到 ${createResult}。`,
+      `想加法：${createResult} + ${createB} = ${createA}，所以 ${createA} - ${createB} = ${createResult}。`
+    ];
+  }, [createChecked, createOp, createA, createB, createResult]);
+
+  // ---------- 角色出题 ----------
+  const [askQuestion, setAskQuestion] = useState<AskQuestion>(() => buildAskQuestion());
+  const [askAnswer, setAskAnswer] = useState('');
+  const [askChecked, setAskChecked] = useState<null | 'ok' | 'wrong'>(null);
+  const [askCount, setAskCount] = useState(0);
+  const askCharacter = getWorldLeadCharacter('number');
+
+  const checkAsk = () => {
+    const n = Number(askAnswer);
+    if (!Number.isFinite(n) || askAnswer.trim() === '') return;
+    if (n === askQuestion.answer) {
+      soundEngine.playSuccess();
+      setAskChecked('ok');
+    } else {
+      soundEngine.playGentleNudge();
+      setAskChecked('wrong');
+    }
+  };
+
+  const nextAsk = () => {
+    soundEngine.playTap();
+    setAskQuestion(buildAskQuestion());
+    setAskAnswer('');
+    setAskChecked(null);
+    setAskCount((c) => c + 1);
+  };
+
+  // ---------- 分合表 ----------
+  const [tableTotal, setTableTotal] = useState(12);
+  const tableSplits = useMemo(() => getDecompositions(tableTotal), [tableTotal]);
+
   return (
     <main className="playground-shell" data-testid="math-playground">
       <section className="playground-header">
         <div>
           <span className="playground-pill">🎨 自由数学游乐场 · 不计入正式进度</span>
           <h2>我来出题，我来分一分！</h2>
-          <p>选一个总数，挑喜欢的实物，想分成几份就分成几份。分法越多越好，还可以点「考考我」。</p>
+          <p>分一分、自己出题、让角色考考你，还能查分合表。同一道题可以有好几种想法，不用只选一个答案。</p>
         </div>
         <button type="button" className="btn-secondary" onClick={onClose} data-testid="playground-close">
           ✕ 回到海岛地图
         </button>
       </section>
 
-      <section className="playground-controls">
-        <div className="playground-control-group">
-          <strong>1. 选总数</strong>
-          <div className="playground-stepper">
-            <button
-              type="button"
-              className="btn-icon-pill"
-              onClick={() => changeTotal(-1)}
-              disabled={total <= 5}
-              aria-label="总数减一"
-            >
-              －
-            </button>
-            <span className="playground-total" data-testid="playground-total">{total}</span>
-            <button
-              type="button"
-              className="btn-icon-pill"
-              onClick={() => changeTotal(1)}
-              disabled={total >= 20}
-              aria-label="总数加一"
-            >
-              ＋
-            </button>
-          </div>
-          <small>可以选 5—20</small>
-        </div>
-
-        <div className="playground-control-group">
-          <strong>2. 选实物</strong>
-          <div className="playground-chip-row">
-            {PLAYGROUND_ITEMS.map((it, idx) => (
-              <button
-                key={it.emoji}
-                type="button"
-                className={`playground-chip ${idx === itemIdx ? 'playground-chip-active' : ''}`}
-                data-testid={`playground-item-${idx}`}
-                onClick={() => {
-                  soundEngine.playTap();
-                  setItemIdx(idx);
-                }}
-              >
-                <EmojiGlyph emoji={it.emoji} /> {it.name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="playground-control-group">
-          <strong>3. 分成几份</strong>
-          <div className="playground-chip-row">
-            {[2, 3].map((p) => (
-              <button
-                key={p}
-                type="button"
-                className={`playground-chip ${parts === p ? 'playground-chip-active' : ''}`}
-                data-testid={`playground-parts-${p}`}
-                onClick={() => changeParts(p)}
-              >
-                分成 {p} 份
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="playground-control-group playground-control-actions">
-          <button type="button" className="btn-secondary" onClick={() => resetAll()} data-testid="playground-reset">
-            ↺ 重新分
+      <div className="playground-tabs" role="tablist">
+        {(
+          [
+            ['explore', '🧺 分一分'],
+            ['create', '✍️ 我出题'],
+            ['ask', '🤖 角色出题'],
+            ['table', '📋 分合表']
+          ] as Array<[PlaygroundTab, string]>
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            className={`playground-tab ${tab === id ? 'is-active' : ''}`}
+            data-testid={`playground-tab-${id}`}
+            onClick={() => {
+              soundEngine.playTap();
+              setTab(id);
+            }}
+          >
+            {label}
           </button>
-        </div>
-      </section>
+        ))}
+      </div>
 
-      <section className="playground-stage">
-        <div className="playground-pool">
-          <div className="playground-pool-head">
-            <strong>还没分完的{item.name}</strong>
-            <span className="count-pill">还剩 {remaining} 个</span>
-          </div>
-          <div className="playground-pool-items">
-            {Array.from({ length: remaining }).map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                className="playground-token"
-                onClick={() => addOne(activeBasket)}
-                title={`点一下放进「第 ${activeBasket + 1} 份」`}
-                aria-label={`把${item.name}放进第 ${activeBasket + 1} 份`}
-              >
-                <EmojiGlyph emoji={item.emoji} />
-              </button>
-            ))}
-            {remaining === 0 && <span className="all-placed-tag">🎉 全部分完啦！</span>}
-          </div>
-        </div>
-
-        <div className={`playground-baskets cols-${parts}`}>
-          {counts.map((cnt, idx) => {
-            const isAsked = quiz && quiz.idx === idx;
-            const hideValue = isAsked && !quiz?.solved;
-            return (
-              <div
-                key={idx}
-                className={`playground-basket ${activeBasket === idx ? 'playground-basket-active' : ''}`}
-                data-testid={`playground-basket-${idx}`}
-                onClick={() => setActiveBasket(idx)}
-              >
-                <div className="playground-basket-head">
-                  <strong>第 {idx + 1} 份</strong>
-                  <span className="count-pill" data-testid={`playground-basket-count-${idx}`}>
-                    {hideValue ? '?' : cnt} 个
-                  </span>
-                </div>
-                <div className="playground-basket-items">
-                  {hideValue ? (
-                    <span className="playground-mystery" data-testid={`playground-basket-hidden-${idx}`}>
-                      <span className="playground-mystery-emoji" aria-hidden="true">🎁</span>
-                      藏起来啦！猜猜有几个？
-                    </span>
-                  ) : (
-                    <>
-                      {Array.from({ length: cnt }).map((_, i) => (
-                        <button
-                          key={i}
-                          type="button"
-                          className="playground-token"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            removeOne(idx);
-                          }}
-                          title="点一下放回桌面"
-                          aria-label={`把${item.name}放回桌面`}
-                        >
-                          <EmojiGlyph emoji={item.emoji} />
-                        </button>
-                      ))}
-                      {cnt === 0 && <span className="empty-hint">点这里选中，再点左边{item.name}</span>}
-                    </>
-                  )}
-                </div>
-                <div className="bucket-mini-btns">
-                  <button
-                    type="button"
-                    className="mini-btn"
-                    disabled={hideValue || cnt <= 0}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      removeOne(idx);
-                    }}
-                  >
-                    －1
-                  </button>
-                  <button
-                    type="button"
-                    className="mini-btn mini-btn-add"
-                    disabled={hideValue || remaining <= 0}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      addOne(idx);
-                    }}
-                  >
-                    ＋1
-                  </button>
-                </div>
+      {tab === 'explore' && (
+        <>
+          <section className="playground-controls">
+            <div className="playground-control-group">
+              <strong>1. 选总数</strong>
+              <div className="playground-stepper">
+                <button
+                  type="button"
+                  className="btn-icon-pill"
+                  onClick={() => changeTotal(-1)}
+                  disabled={total <= 5}
+                  aria-label="总数减一"
+                >
+                  －
+                </button>
+                <span className="playground-total" data-testid="playground-total">{total}</span>
+                <button
+                  type="button"
+                  className="btn-icon-pill"
+                  onClick={() => changeTotal(1)}
+                  disabled={total >= 20}
+                  aria-label="总数加一"
+                >
+                  ＋
+                </button>
               </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="playground-equations">
-        {!allPlaced ? (
-          <p className="playground-hint">
-            ✋ 还有 {remaining} 个{item.name}没分完。点一个{item.name}放到选中的篮子里，或者用篮子下面的 ＋1 / －1。
-          </p>
-        ) : (
-          <>
-            <div className="playground-equation-main" data-testid="playground-equation">
-              <span>{equationMainLeft}</span>
-              <span>{equationMainRight}</span>
+              <small>可以选 5—20</small>
             </div>
-            {!quizActive && (
-              <div className="playground-equation-sub">
-                {subtractionEquations.map((eq) => (
-                  <span key={eq} className="equation-chip">{eq}</span>
+
+            <div className="playground-control-group">
+              <strong>2. 选实物</strong>
+              <div className="playground-chip-row">
+                {PLAYGROUND_ITEMS.map((it, idx) => (
+                  <button
+                    key={it.emoji}
+                    type="button"
+                    className={`playground-chip ${idx === itemIdx ? 'playground-chip-active' : ''}`}
+                    data-testid={`playground-item-${idx}`}
+                    onClick={() => {
+                      soundEngine.playTap();
+                      setItemIdx(idx);
+                    }}
+                  >
+                    <EmojiGlyph emoji={it.emoji} /> {it.name}
+                  </button>
                 ))}
               </div>
+            </div>
+
+            <div className="playground-control-group">
+              <strong>3. 分成几份</strong>
+              <div className="playground-chip-row">
+                {[2, 3].map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    className={`playground-chip ${parts === p ? 'playground-chip-active' : ''}`}
+                    data-testid={`playground-parts-${p}`}
+                    onClick={() => changeParts(p)}
+                  >
+                    分成 {p} 份
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="playground-control-group playground-control-actions">
+              <button type="button" className="btn-secondary" onClick={() => resetAll()} data-testid="playground-reset">
+                ↺ 重新分
+              </button>
+            </div>
+          </section>
+
+          <section className="playground-stage">
+            <div className="playground-pool">
+              <div className="playground-pool-head">
+                <strong>还没分完的{item.name}</strong>
+                <span className="count-pill">还剩 {remaining} 个</span>
+              </div>
+              <div className="playground-pool-items">
+                {Array.from({ length: remaining }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    className="playground-token"
+                    onClick={() => addOne(activeBasket)}
+                    title={`点一下放进「第 ${activeBasket + 1} 份」`}
+                    aria-label={`把${item.name}放进第 ${activeBasket + 1} 份`}
+                  >
+                    <EmojiGlyph emoji={item.emoji} />
+                  </button>
+                ))}
+                {remaining === 0 && <span className="all-placed-tag">🎉 全部分完啦！</span>}
+              </div>
+            </div>
+
+            <div className={`playground-baskets cols-${parts}`}>
+              {counts.map((cnt, idx) => {
+                const isAsked = quiz && quiz.idx === idx;
+                const hideValue = isAsked && !quiz?.solved;
+                return (
+                  <div
+                    key={idx}
+                    className={`playground-basket ${activeBasket === idx ? 'playground-basket-active' : ''}`}
+                    data-testid={`playground-basket-${idx}`}
+                    onClick={() => setActiveBasket(idx)}
+                  >
+                    <div className="playground-basket-head">
+                      <strong>第 {idx + 1} 份</strong>
+                      <span className="count-pill" data-testid={`playground-basket-count-${idx}`}>
+                        {hideValue ? '?' : cnt} 个
+                      </span>
+                    </div>
+                    <div className="playground-basket-items">
+                      {hideValue ? (
+                        <span className="playground-mystery" data-testid={`playground-basket-hidden-${idx}`}>
+                          <span className="playground-mystery-emoji" aria-hidden="true">🎁</span>
+                          藏起来啦！猜猜有几个？
+                        </span>
+                      ) : (
+                        <>
+                          {Array.from({ length: cnt }).map((_, i) => (
+                            <button
+                              key={i}
+                              type="button"
+                              className="playground-token"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                removeOne(idx);
+                              }}
+                              title="点一下放回桌面"
+                              aria-label={`把${item.name}放回桌面`}
+                            >
+                              <EmojiGlyph emoji={item.emoji} />
+                            </button>
+                          ))}
+                          {cnt === 0 && <span className="empty-hint">点这里选中，再点左边{item.name}</span>}
+                        </>
+                      )}
+                    </div>
+                    <div className="bucket-mini-btns">
+                      <button
+                        type="button"
+                        className="mini-btn"
+                        disabled={hideValue || cnt <= 0}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          removeOne(idx);
+                        }}
+                      >
+                        －1
+                      </button>
+                      <button
+                        type="button"
+                        className="mini-btn mini-btn-add"
+                        disabled={hideValue || remaining <= 0}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          addOne(idx);
+                        }}
+                      >
+                        ＋1
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="playground-equations">
+            {!allPlaced ? (
+              <p className="playground-hint">
+                ✋ 还有 {remaining} 个{item.name}没分完。点一个{item.name}放到选中的篮子里，或者用篮子下面的 ＋1 / －1。
+              </p>
+            ) : (
+              <>
+                <div className="playground-equation-main" data-testid="playground-equation">
+                  <span>{equationMainLeft}</span>
+                  <span>{equationMainRight}</span>
+                </div>
+                {!quizActive && (
+                  <div className="playground-equation-sub">
+                    {subtractionEquations.map((eq) => (
+                      <span key={eq} className="equation-chip">{eq}</span>
+                    ))}
+                  </div>
+                )}
+                <div className="playground-equation-actions">
+                  {!quiz ? (
+                    <button
+                      type="button"
+                      className="btn-primary btn-check"
+                      data-testid="playground-quiz-start"
+                      onClick={startQuiz}
+                    >
+                      🧠 考考我
+                    </button>
+                  ) : (
+                    <button type="button" className="btn-secondary" onClick={() => setQuiz(null)}>
+                      ↺ 结束这道题
+                    </button>
+                  )}
+                </div>
+              </>
             )}
-            <div className="playground-equation-actions">
-              {!quiz ? (
+          </section>
+
+          {quiz && allPlaced && (
+            <section className="playground-quiz" data-testid="playground-quiz">
+              <div className="playground-quiz-head">
+                <strong>🧠 考考你：第 {quiz.idx + 1} 份藏起了几个{item.name}？</strong>
+                <span>看看总数 {total} 和另外几份，想一想。</span>
+              </div>
+              <div className="playground-quiz-options">
+                {quiz.options.map((n) => {
+                  const isWrong = quiz.wrongOptions.includes(n);
+                  const isCorrect = quiz.solved && n === quiz.answer;
+                  return (
+                    <button
+                      key={n}
+                      type="button"
+                      className={`make-ten-choice ${isWrong ? 'opt-rethink' : ''} ${isCorrect ? 'opt-correct' : ''}`}
+                      data-testid={`playground-quiz-option-${n}`}
+                      disabled={quiz.solved}
+                      onClick={() => answerQuiz(n)}
+                    >
+                      {n}
+                    </button>
+                  );
+                })}
+              </div>
+              {quiz.solved && (
+                <p className="playground-quiz-success">
+                  🎉 答对啦！第 {quiz.idx + 1} 份有 {quiz.answer} 个{item.name}，{counts.join(' + ')} = {total}。
+                </p>
+              )}
+            </section>
+          )}
+        </>
+      )}
+
+      {tab === 'create' && (
+        <section className="playground-create" data-testid="playground-create">
+          <div className="playground-create-controls">
+            <div className="playground-control-group">
+              <strong>1. 我想出一道什么题？</strong>
+              <div className="playground-chip-row">
                 <button
                   type="button"
-                  className="btn-primary btn-check"
-                  data-testid="playground-quiz-start"
-                  onClick={startQuiz}
+                  className={`playground-chip ${createOp === 'add' ? 'playground-chip-active' : ''}`}
+                  data-testid="playground-op-add"
+                  onClick={() => {
+                    soundEngine.playTap();
+                    setCreateOp('add');
+                    setCreateChecked(null);
+                    setCreateAnswer('');
+                  }}
                 >
-                  🧠 考考我
+                  ➕ 加法题
                 </button>
+                <button
+                  type="button"
+                  className={`playground-chip ${createOp === 'sub' ? 'playground-chip-active' : ''}`}
+                  data-testid="playground-op-sub"
+                  onClick={() => {
+                    soundEngine.playTap();
+                    setCreateOp('sub');
+                    setCreateChecked(null);
+                    setCreateAnswer('');
+                  }}
+                >
+                  ➖ 减法题
+                </button>
+              </div>
+            </div>
+            <div className="playground-control-group">
+              <strong>2. 自己决定两个数字</strong>
+              <div className="playground-number-pickers">
+                <div className="playground-stepper">
+                  <button
+                    type="button"
+                    className="btn-icon-pill"
+                    data-testid="create-a-minus"
+                    onClick={() => {
+                      setCreateA((v) => {
+                        const next = Math.max(1, v - 1);
+                        if (createOp === 'sub') setCreateB((b) => Math.min(b, next));
+                        return next;
+                      });
+                      setCreateChecked(null);
+                    }}
+                  >
+                    －
+                  </button>
+                  <span className="playground-total" data-testid="create-a">{createA}</span>
+                  <button
+                    type="button"
+                    className="btn-icon-pill"
+                    data-testid="create-a-plus"
+                    onClick={() => {
+                      setCreateA((v) => Math.min(createOp === 'add' ? 20 - createB : 20, Math.max(1, v + 1)));
+                      setCreateChecked(null);
+                    }}
+                  >
+                    ＋
+                  </button>
+                </div>
+                <span className="playground-op-symbol">{createOp === 'add' ? '＋' : '－'}</span>
+                <div className="playground-stepper">
+                  <button
+                    type="button"
+                    className="btn-icon-pill"
+                    data-testid="create-b-minus"
+                    onClick={() => {
+                      setCreateB((v) => Math.max(1, v - 1));
+                      setCreateChecked(null);
+                    }}
+                  >
+                    －
+                  </button>
+                  <span className="playground-total" data-testid="create-b">{createB}</span>
+                  <button
+                    type="button"
+                    className="btn-icon-pill"
+                    data-testid="create-b-plus"
+                    onClick={() => {
+                      setCreateB((v) => {
+                        const max = createOp === 'add' ? 20 - createA : createA;
+                        return Math.max(1, Math.min(max, v + 1));
+                      });
+                      setCreateChecked(null);
+                    }}
+                  >
+                    ＋
+                  </button>
+                </div>
+              </div>
+              <small>{createOp === 'add' ? '两数相加不超过 20 也没关系，先试着自己算' : '减法要保证第一个数不小于第二个数'}</small>
+            </div>
+          </div>
+
+          <div className="playground-create-board">
+            <div className="playground-create-equation" data-testid="create-equation">
+              {createOp === 'add' ? `${createA} + ${createB} = ?` : `${createA} - ${createB} = ?`}
+            </div>
+            <div className="playground-create-visual" data-testid="create-visual">
+              <div className="create-visual-group">
+                <span className="count-pill">第一组 {createA} 个</span>
+                <div className="create-visual-items">
+                  {Array.from({ length: createA }).map((_, i) => (
+                    <span key={i} className="playground-token-static"><EmojiGlyph emoji={item.emoji} /></span>
+                  ))}
+                </div>
+              </div>
+              {createOp === 'add' ? (
+                <div className="create-visual-group">
+                  <span className="count-pill">第二组 {createB} 个</span>
+                  <div className="create-visual-items">
+                    {Array.from({ length: createB }).map((_, i) => (
+                      <span key={i} className="playground-token-static"><EmojiGlyph emoji={item.emoji} /></span>
+                    ))}
+                  </div>
+                </div>
               ) : (
-                <button type="button" className="btn-secondary" onClick={() => setQuiz(null)}>
-                  ↺ 结束这道题
-                </button>
+                <div className="create-visual-group">
+                  <span className="count-pill">要拿走 {createB} 个</span>
+                  <div className="create-visual-items">
+                    {Array.from({ length: createB }).map((_, i) => (
+                      <span key={i} className="playground-token-static create-token-removed"><EmojiGlyph emoji={item.emoji} /></span>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
-          </>
-        )}
-      </section>
+            <div className="playground-answer-row">
+              <label htmlFor="create-answer-input">我的答案：</label>
+              <input
+                id="create-answer-input"
+                type="number"
+                inputMode="numeric"
+                className="playground-answer-input"
+                data-testid="create-answer"
+                value={createAnswer}
+                onChange={(e) => {
+                  setCreateAnswer(e.target.value);
+                  setCreateChecked(null);
+                }}
+              />
+              <button type="button" className="btn-primary btn-check" data-testid="create-check" onClick={checkCreate}>
+                ✅ 检查一下
+              </button>
+            </div>
+            {createChecked === 'ok' && (
+              <div className="playground-answer-ok" data-testid="create-feedback">
+                🎉 对啦！{createA} {createOp === 'add' ? '+' : '-'} {createB} = {createResult}
+                {createMethods.length > 0 && (
+                  <ul className="create-methods" data-testid="create-methods">
+                    {createMethods.map((m) => (
+                      <li key={m}>{m}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+            {createChecked === 'wrong' && (
+              <div className="playground-answer-wrong" data-testid="create-feedback">
+                🌱 再想一想：可以看着上面的实物，一个一个数，也可以先凑十。
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
-      {quiz && allPlaced && (
-        <section className="playground-quiz" data-testid="playground-quiz">
-          <div className="playground-quiz-head">
-            <strong>🧠 考考你：第 {quiz.idx + 1} 份藏起了几个{item.name}？</strong>
-            <span>看看总数 {total} 和另外几份，想一想。</span>
+      {tab === 'ask' && (
+        <section className="playground-ask" data-testid="playground-ask">
+          <div className="playground-ask-character">
+            <FamilyCharacter character={askCharacter} mood={askChecked === 'ok' ? 'celebrate' : 'think'} size={96} animated />
+            <div className="playground-ask-bubble">
+              <strong>🐷 数字王国的小考官出题啦：</strong>
+              <p data-testid="ask-question">{askQuestion.prompt}</p>
+              <small>{askQuestion.hint}</small>
+            </div>
           </div>
-          <div className="playground-quiz-options">
-            {quiz.options.map((n) => {
-              const isWrong = quiz.wrongOptions.includes(n);
-              const isCorrect = quiz.solved && n === quiz.answer;
-              return (
-                <button
-                  key={n}
-                  type="button"
-                  className={`make-ten-choice ${isWrong ? 'opt-rethink' : ''} ${isCorrect ? 'opt-correct' : ''}`}
-                  data-testid={`playground-quiz-option-${n}`}
-                  disabled={quiz.solved}
-                  onClick={() => answerQuiz(n)}
-                >
-                  {n}
-                </button>
-              );
-            })}
+          <div className="playground-answer-row">
+            <label htmlFor="ask-answer-input">我的答案：</label>
+            <input
+              id="ask-answer-input"
+              type="number"
+              inputMode="numeric"
+              className="playground-answer-input"
+              data-testid="ask-answer"
+              value={askAnswer}
+              onChange={(e) => {
+                setAskAnswer(e.target.value);
+                setAskChecked(null);
+              }}
+            />
+            <button type="button" className="btn-primary btn-check" data-testid="ask-check" onClick={checkAsk}>
+              ✅ 回答
+            </button>
+            <button type="button" className="btn-secondary" data-testid="ask-next" onClick={nextAsk}>
+              🔄 换一题
+            </button>
           </div>
-          {quiz.solved && (
-            <p className="playground-quiz-success">
-              🎉 答对啦！第 {quiz.idx + 1} 份有 {quiz.answer} 个{item.name}，{counts.join(' + ')} = {total}。
+          {askChecked === 'ok' && (
+            <p className="playground-answer-ok" data-testid="ask-feedback">
+              🎉 答对啦！{askQuestion.prompt.replace('几', String(askQuestion.answer))} 你已经答对 {askCount + 1} 题。
             </p>
           )}
+          {askChecked === 'wrong' && (
+            <p className="playground-answer-wrong" data-testid="ask-feedback">
+              🌱 没关系，提示：{askQuestion.hint}
+            </p>
+          )}
+        </section>
+      )}
+
+      {tab === 'table' && (
+        <section className="playground-table" data-testid="playground-table">
+          <div className="playground-table-block">
+            <h3>🔟 10 的全部组成</h3>
+            <div className="decomp-grid" data-testid="table-ten">
+              {TEN_COMPOSITIONS.map((p) => (
+                <span key={`${p.left}-${p.right}`} className="decomp-chip">
+                  {p.left} + {p.right} = 10
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="playground-table-block">
+            <h3>🧱 11—20 的典型拆分（整十 + 几）</h3>
+            <div className="decomp-grid" data-testid="table-teen">
+              {TEEN_SPLITS.map((p) => (
+                <span key={p.total} className="decomp-chip">
+                  {p.total} = {p.left} + {p.right}
+                </span>
+              ))}
+            </div>
+            <p className="muted-small">常用凑十/拆数组合：</p>
+            <div className="decomp-grid">
+              {TEEN_KEY_SPLITS.map((p) => (
+                <span key={`${p.total}-${p.left}`} className="decomp-chip decomp-chip-soft">
+                  {p.total} = {p.left} + {p.right}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="playground-table-block">
+            <h3>🧩 已知总数求部分 / 已知部分求另一部分</h3>
+            <div className="decomp-grid" data-testid="table-partwhole">
+              {PART_WHOLE_CASES.map((c) => (
+                <span key={c.prompt} className="decomp-chip">
+                  {c.prompt} → {c.missing}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="playground-table-block">
+            <h3>🔀 同一个数，有几种拆法？</h3>
+            <div className="playground-stepper">
+              <button
+                type="button"
+                className="btn-icon-pill"
+                data-testid="table-total-minus"
+                onClick={() => setTableTotal((v) => Math.max(5, v - 1))}
+              >
+                －
+              </button>
+              <span className="playground-total" data-testid="table-total">{tableTotal}</span>
+              <button
+                type="button"
+                className="btn-icon-pill"
+                data-testid="table-total-plus"
+                onClick={() => setTableTotal((v) => Math.min(20, v + 1))}
+              >
+                ＋
+              </button>
+            </div>
+            <div className="decomp-grid" data-testid="table-all-splits">
+              {tableSplits.map((p) => (
+                <span key={p.left} className="decomp-chip decomp-chip-soft">
+                  {p.total} = {p.left} + {p.right}
+                </span>
+              ))}
+            </div>
+            <p className="muted-small">一共有 {tableSplits.length} 种两份拆法（不把 0 和它自己算进去）。</p>
+          </div>
         </section>
       )}
     </main>

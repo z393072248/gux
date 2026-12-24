@@ -24,7 +24,7 @@ import {
   mergeProgressSnapshots,
   saveProgress
 } from './utils/storage';
-import { getRecommendedLesson, updateProgressAfterLesson } from './utils/adaptive';
+import { getAdaptiveStateForLesson, getRecommendedLesson, updateProgressAfterLesson } from './utils/adaptive';
 import { soundEngine } from './utils/sound';
 import { speechEngine } from './utils/speech';
 import { getLabEnglishVoice } from './utils/voiceScript';
@@ -34,6 +34,7 @@ import { EmojiGlyph } from './components/common/EmojiGlyph';
 import { IslandMap } from './components/home/IslandMap';
 import { LessonListModal } from './components/home/LessonListModal';
 import { GrowthWorldModal } from './components/home/GrowthWorldModal';
+import { MythWorldModal } from './components/home/MythWorldModal';
 import { MathPlayground } from './components/common/MathPlayground';
 import { TaskRunner } from './components/engines/TaskRunner';
 import { ThinkingLabEngine } from './components/engines/ThinkingLabEngine';
@@ -64,6 +65,7 @@ export const App: React.FC = () => {
   const [view, setView] = useState<ViewState>({ kind: 'home' });
   const [selectedIsland, setSelectedIsland] = useState<ModuleId | null>(null);
   const [growthWorldOpen, setGrowthWorldOpen] = useState(false);
+  const [mythWorldOpen, setMythWorldOpen] = useState(false);
   const [showParentGate, setShowParentGate] = useState(false);
   const [preplayedLabAudio, setPreplayedLabAudio] = useState<string | null>(null);
   const [showInAppBrowserBanner, setShowInAppBrowserBanner] = useState(isInAppBrowser);
@@ -287,7 +289,7 @@ export const App: React.FC = () => {
         <TaskRunner
           key={view.lesson.id}
           lesson={view.lesson}
-          moduleState={progress.moduleStates[view.lesson.moduleId]}
+          moduleState={getAdaptiveStateForLesson(progress, view.lesson)}
           speechEnabled={progress.speechEnabled}
           nextLesson={getNextLesson(view.lesson.id)}
           onCompleteLesson={handleCompleteLesson}
@@ -363,10 +365,26 @@ export const App: React.FC = () => {
             setSelectedIsland(null);
             setGrowthWorldOpen(true);
           }}
+          onOpenMythWorld={() => {
+            setSelectedIsland(null);
+            setMythWorldOpen(true);
+          }}
           onOpenPlayground={() => {
             setSelectedIsland(null);
             setLessonToast(null);
             setView({ kind: 'playground' });
+          }}
+        />
+      )}
+
+      {mythWorldOpen && view.kind === 'home' && (
+        <MythWorldModal
+          progress={progress}
+          onClose={() => setMythWorldOpen(false)}
+          onStartLesson={(lesson) => {
+            setMythWorldOpen(false);
+            setLessonToast(null);
+            setView({ kind: 'lesson', lesson });
           }}
         />
       )}
@@ -400,7 +418,7 @@ export const App: React.FC = () => {
       )}
 
       <footer className="app-footer">
-        数学探险岛 · 小小思维家 V2.3.1 完整版（20 以内成长世界 + English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
+        数学探险岛 · 小小思维家 V2.3.2 完整版（20 以内成长世界 + English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
       </footer>
     </div>
   );

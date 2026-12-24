@@ -5158,3 +5158,597 @@ button:disabled {
     font-size: 18px;
   }
 }
+
+/* ==================== V2.3.2 ==================== */
+
+/* 策略观察（建议 vs 实际） */
+.make-ten-observed {
+  margin: 6px 0 2px;
+  font-size: 14px;
+  color: #3f6b52;
+  background: #eef8f1;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+.strategy-observe-card {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #f7f5ff;
+  border: 1px solid #e3dcff;
+}
+.strategy-observe-card h3 {
+  margin: 0 0 6px;
+}
+.strategy-observe-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+.strategy-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.strategy-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ece7ff;
+  color: #5a4a9c;
+  font-size: 13px;
+}
+.strategy-chip-observed {
+  background: #e3f6ea;
+  color: #2f6b4a;
+}
+@media (max-width: 720px) {
+  .strategy-observe-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 家庭角色工作室 */
+.family-studio {
+  margin-bottom: 18px;
+  padding: 18px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #fff8f2, #f3f8ff);
+  border: 1px solid #ffe2cc;
+}
+.family-studio-head {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.family-studio-head h3 {
+  margin: 0 0 6px;
+}
+.family-studio-local-badge {
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #ffd1ab;
+  color: #a35b1f;
+}
+.family-studio-worlds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.family-studio-world {
+  border: 1px solid #eadfd4;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.family-studio-world.is-active {
+  background: #ffe9d6;
+  border-color: #ffb877;
+  color: #8a4a12;
+  font-weight: 700;
+}
+.family-studio-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 16px;
+}
+.family-studio-characters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: flex-start;
+}
+.family-studio-char {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 1px solid #eadfd4;
+  background: #fff;
+  cursor: pointer;
+}
+.family-studio-char.is-active {
+  border-color: #ffb877;
+  box-shadow: 0 4px 12px rgba(255, 168, 90, 0.22);
+}
+.family-studio-preview {
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px;
+  border: 1px solid #f0e6dc;
+}
+.family-studio-preview-stage {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+}
+.family-studio-mood-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin: 6px 0;
+}
+.family-studio-mood {
+  border-radius: 999px;
+  border: 1px solid #e5ddd5;
+  background: #fff;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.family-studio-mood.is-active {
+  background: #ffe9d6;
+  border-color: #ffb877;
+}
+.family-studio-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.family-studio-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.family-studio-slot {
+  background: #fff;
+  border: 1px solid #f0e6dc;
+  border-radius: 14px;
+  padding: 10px;
+}
+.family-studio-slot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  gap: 6px;
+}
+.slot-state {
+  font-size: 11px;
+  color: #9b8f85;
+}
+.slot-state-set {
+  color: #2f8a58;
+}
+.family-studio-slot-preview {
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0;
+  background: #faf7f3;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.family-studio-slot-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.family-studio-slot-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.family-studio-upload {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.family-studio-upload input[type='file'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.family-studio-pack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+}
+.family-studio-notice {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #eef8f1;
+  color: #2f6b4a;
+  font-size: 13px;
+}
+@media (max-width: 860px) {
+  .family-studio-body {
+    grid-template-columns: 1fr;
+  }
+  .family-studio-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 猫鼠迷宫家庭角色图片 */
+.chase-char-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+/* 神话探索 */
+.culture-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff6e5;
+  color: #8a5a12;
+  font-size: 12px;
+}
+.myth-legend-card {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #f4f7ff;
+  border: 1px solid #dfe7ff;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.myth-world-banner {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #eef3ff, #fff6e9);
+  border: 1px solid #e2e8ff;
+}
+.myth-world-banner-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.myth-world-banner-icon {
+  font-size: 26px;
+}
+.myth-world-banner p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+.myth-world-modal {
+  max-width: 860px;
+  width: min(94vw, 860px);
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.myth-modal-icon {
+  font-size: 30px;
+}
+.myth-world-intro {
+  margin: 8px 0 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #f7f7ff;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.myth-region-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.myth-region-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #e5e0d8;
+  background: #fff;
+  cursor: pointer;
+}
+.myth-region-tab.is-active {
+  background: #fff3e2;
+  border-color: #ffc07d;
+  font-weight: 700;
+}
+.myth-region-emoji {
+  font-size: 18px;
+}
+.myth-region-progress {
+  font-size: 12px;
+  color: #7a6a58;
+}
+.myth-region-detail {
+  padding: 14px;
+  border-radius: 16px;
+  background: #fbfaf7;
+  border: 1px solid #efe9df;
+}
+.myth-region-culture {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #7a5c2e;
+}
+.myth-lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+.myth-lesson-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid #e8e1d6;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+.myth-lesson-card.is-done {
+  background: #f0fbf4;
+  border-color: #bfe6cd;
+}
+.myth-lesson-code {
+  font-size: 11px;
+  color: #a08a6b;
+}
+.myth-lesson-meta {
+  font-size: 12px;
+  color: #6f6455;
+}
+.myth-legend-note {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #eef3ff;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.myth-world-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+@media (max-width: 720px) {
+  .myth-lesson-grid {
+    grid-template-columns: 1fr;
+  }
+  .myth-world-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* 游乐场 V2.3.2：更多玩法 */
+.playground-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.playground-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #e6ded3;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+.playground-tab.is-active {
+  background: #ffe9d6;
+  border-color: #ffb877;
+  color: #8a4a12;
+  font-weight: 700;
+}
+.playground-create,
+.playground-ask,
+.playground-table {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.playground-create-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.playground-create-board {
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid #efe6da;
+}
+.playground-create-equation {
+  font-size: 30px;
+  font-weight: 800;
+  text-align: center;
+  color: #3b4a6b;
+  letter-spacing: 2px;
+}
+.playground-create-visual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.create-visual-group {
+  background: #faf7f3;
+  border-radius: 12px;
+  padding: 10px;
+}
+.create-visual-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  min-height: 36px;
+}
+.playground-token-static {
+  font-size: 22px;
+  line-height: 1;
+}
+.create-token-removed {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.playground-answer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 8px;
+}
+.playground-answer-input {
+  width: 96px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid #e2d9cc;
+  font-size: 18px;
+  text-align: center;
+}
+.playground-answer-ok {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #eaf8ef;
+  color: #2f6b4a;
+}
+.playground-answer-wrong {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff4e5;
+  color: #8a5a12;
+}
+.create-methods {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.playground-ask {
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid #efe6da;
+}
+.playground-ask-character {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.playground-ask-bubble {
+  flex: 1;
+  background: #f7f7ff;
+  border-radius: 16px;
+  padding: 12px 16px;
+}
+.playground-ask-bubble p {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 6px 0;
+}
+.playground-ask-bubble small {
+  color: #6b7280;
+}
+.playground-table-block {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid #efe6da;
+}
+.playground-table-block h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.decomp-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.decomp-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #eef8f1;
+  color: #2f6b4a;
+  font-size: 13px;
+}
+.decomp-chip-soft {
+  background: #f4f1ff;
+  color: #5a4a9c;
+}
+.playground-number-pickers {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.playground-op-symbol {
+  font-size: 24px;
+  font-weight: 800;
+  color: #6b7280;
+}
+@media (max-width: 720px) {
+  .playground-create-controls {
+    grid-template-columns: 1fr;
+  }
+  .playground-create-visual {
+    grid-template-columns: 1fr;
+  }
+  .playground-ask-character {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.myth-legend-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

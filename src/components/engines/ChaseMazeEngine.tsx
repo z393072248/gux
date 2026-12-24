@@ -8,6 +8,8 @@ import {
 } from '../../types/curriculum';
 import { soundEngine } from '../../utils/sound';
 import { EmojiGlyph } from '../common/EmojiGlyph';
+import { resolveFamilySkinSrc, useFamilySkin } from '../../utils/familyAssets';
+import { CharacterMood } from '../../data/familyWorlds';
 
 type Coord = [number, number];
 type JerryMood = 'idle' | 'happy' | 'hide' | 'bonk' | 'celebrate';
@@ -173,6 +175,60 @@ function HoleSvg() {
       <text x="32" y="17" textAnchor="middle" fontSize="11" fontWeight="900" fill="#2d7a53">家</text>
     </svg>
   );
+}
+
+/* ==================== V2.3.2 家庭角色接入（猫鼠迷宫实际玩法） ==================== */
+
+function tomSkinMood(mood: TomMood): CharacterMood {
+  if (mood === 'bait') return 'happy';
+  if (mood === 'surprise') return 'surprised';
+  if (mood === 'dizzy') return 'think';
+  return 'idle';
+}
+
+function jerrySkinMood(mood: JerryMood): CharacterMood {
+  if (mood === 'celebrate') return 'celebrate';
+  if (mood === 'bonk' || mood === 'hide') return 'surprised';
+  if (mood === 'happy') return 'happy';
+  return 'idle';
+}
+
+/** 汤姆精灵：家庭素材存在时用家庭图片，缺失则回退原创 SVG（不破图） */
+function TomSprite({ facing, mood }: { facing: ChaseMazeDirection; mood: TomMood }) {
+  const skin = useFamilySkin('tom');
+  const src = resolveFamilySkinSrc(skin || undefined, tomSkinMood(mood));
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt="汤姆"
+        className="chase-char-svg chase-char-photo"
+        data-testid="chase-tom-family"
+        data-skin="family"
+        draggable={false}
+      />
+    );
+  }
+  return <TomSvg facing={facing} mood={mood} />;
+}
+
+/** 杰瑞精灵：同上，家庭角色替换会同时影响故事页和迷宫实际角色 */
+function JerrySprite({ mood }: { mood: JerryMood }) {
+  const skin = useFamilySkin('jerry');
+  const src = resolveFamilySkinSrc(skin || undefined, jerrySkinMood(mood));
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt="杰瑞"
+        className="chase-char-svg chase-char-photo"
+        data-testid="chase-jerry-family"
+        data-skin="family"
+        draggable={false}
+      />
+    );
+  }
+  return <JerrySvg />;
 }
 
 /* ==================== Engine ==================== */
@@ -912,7 +968,7 @@ export const ChaseMazeEngine: React.FC<ChaseMazeEngineProps> = ({
 
                           {isTom && (
                             <div className={`chase-char-wrap chase-tom-${effectiveTomMood}`}>
-                              <TomSvg facing={tomState.facing} mood={effectiveTomMood} />
+                              <TomSprite facing={tomState.facing} mood={effectiveTomMood} />
                               {tomBadge && <span className="chase-fx-badge">{tomBadge}</span>}
                             </div>
                           )}
@@ -961,7 +1017,7 @@ export const ChaseMazeEngine: React.FC<ChaseMazeEngineProps> = ({
                                 startDrag('jerry', e, false);
                               }}
                             >
-                              <JerrySvg />
+                              <JerrySprite mood={jerryMood} />
                               {jerryMood === 'bonk' && <span className="chase-fx-badge">💦</span>}
                               {jerryMood === 'celebrate' && <span className="chase-fx-badge">🎉</span>}
                             </div>

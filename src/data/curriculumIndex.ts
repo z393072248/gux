@@ -12,6 +12,7 @@ import lifeAndLabJson from './lessons/life_and_lab.json';
 import tjWorldJson from './lessons/tj_world.json';
 import shanhaiWorldJson from './lessons/shanhai_world.json';
 import { GROWTH_LESSONS, isGrowthLesson } from './growthWorld';
+import { MYTH_LESSONS } from './mythWorld';
 import { Lesson, ModuleId, ModuleMeta, ThinkingLabTask } from '../types/curriculum';
 
 export const MODULES: ModuleMeta[] = modulesJson as unknown as ModuleMeta[];
@@ -53,6 +54,14 @@ export function getModuleMeta(moduleId: ModuleId): ModuleMeta {
  * - 经典课只在非成长课中按岛屿顺序推进（D12 → P01、SH06 → null）。
  */
 export function getNextLesson(currentLessonId: string): Lesson | null {
+  const mythIndex = MYTH_LESSONS.findIndex((l) => l.id === currentLessonId);
+  if (mythIndex >= 0) {
+    // V2.3.2 世界神话探索线：区域顺序 → 下一节；全部走完回到神话地图（null）
+    const ordered = [...MYTH_LESSONS].sort((a, b) => a.week - b.week || a.order - b.order);
+    const idx = ordered.findIndex((l) => l.id === currentLessonId);
+    return idx >= 0 && idx + 1 < ordered.length ? ordered[idx + 1] : null;
+  }
+
   const current = ALL_LESSONS.find((l) => l.id === currentLessonId);
   if (!current) return null;
 

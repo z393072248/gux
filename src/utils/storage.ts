@@ -6,6 +6,7 @@ import {
   MathStrategy,
   ModuleAdaptiveState,
   ModuleId,
+  ObservedStrategy,
   TaskAttemptRecord,
   TaskEngineType,
   ThinkingLabNote,
@@ -13,7 +14,8 @@ import {
 } from '../types/curriculum';
 
 export const STORAGE_KEY = 'math_adventure_island_v1';
-export const CURRENT_SCHEMA_VERSION = 3;
+/** V2.3.2：schema v4 新增成长世界独立自适应状态与「建议/实际策略」分离字段 */
+export const CURRENT_SCHEMA_VERSION = 4;
 
 const VALID_MODULES: ModuleId[] = ['number', 'pattern', 'logic', 'space', 'life', 'shanhai'];
 const VALID_ENGINES: TaskEngineType[] = [
@@ -29,6 +31,15 @@ const VALID_ENGINES: TaskEngineType[] = [
   'code-lock'
 ];
 const VALID_STRATEGIES: MathStrategy[] = ['direct-count', 'decompose', 'make-ten', 'inverse', 'mixed'];
+const VALID_OBSERVED_STRATEGIES: ObservedStrategy[] = [
+  'make-ten',
+  'flat-ten',
+  'break-ten',
+  'mixed-split',
+  'direct-count',
+  'inverse',
+  'unknown'
+];
 const VALID_TRANSFER_STATUSES: TransferStatus[] = ['passed', 'needs-practice', 'not-tested'];
 const VALID_EXPRESSION_LEVELS: ExpressionLevel[] = ['explained', 'demonstrated', 'guided', 'skipped'];
 
@@ -82,7 +93,15 @@ export function createDefaultProgress(): AppProgressData {
     },
     lessonHistory: [],
     labNotes: [],
-    lastPlayedDate: null
+    lastPlayedDate: null,
+    growthModuleStates: {
+      number: createDefaultModuleState(),
+      pattern: createDefaultModuleState(),
+      logic: createDefaultModuleState(),
+      space: createDefaultModuleState(),
+      life: createDefaultModuleState(),
+      shanhai: createDefaultModuleState()
+    }
   };
 }
 
@@ -107,6 +126,20 @@ function validateTaskAttempt(
     typeof item.strategy === 'string' && VALID_STRATEGIES.includes(item.strategy as MathStrategy)
       ? (item.strategy as MathStrategy)
       : undefined;
+  const plannedStrategy =
+    typeof item.plannedStrategy === 'string' &&
+    VALID_STRATEGIES.includes(item.plannedStrategy as MathStrategy)
+      ? (item.plannedStrategy as MathStrategy)
+      : strategy ?? null;
+  const observedRaw =
+    typeof item.observedStrategy === 'string' &&
+    VALID_OBSERVED_STRATEGIES.includes(item.observedStrategy as ObservedStrategy)
+      ? (item.observedStrategy as ObservedStrategy)
+      : undefined;
+  // 关键：只有显式 strategyObserved === true 且存在有效观察值（不能是 unknown），才算「真的观察到」
+  const strategyObserved =
+    item.strategyObserved === true && Boolean(observedRaw) && observedRaw !== 'unknown';
+  const observedStrategy: ObservedStrategy = strategyObserved ? (observedRaw as ObservedStrategy) : 'unknown';
   return {
     ok: true,
     value: {
@@ -117,7 +150,10 @@ function validateTaskAttempt(
       completedIndependently: Boolean(item.completedIndependently),
       isTransfer: Boolean(item.isTransfer),
       timestamp: item.timestamp,
-      ...(strategy ? { strategy } : {})
+      ...(strategy ? { strategy } : {}),
+      plannedStrategy,
+      observedStrategy,
+      strategyObserved
     }
   };
 }
@@ -177,6 +213,23 @@ function validateHistoryItem(
         )
       )
     : undefined;
+  const parsedObserved = parsedTasks
+    .filter((t) => t.strategyObserved)
+    .map((t) => t.observedStrategy)
+    .filter((s): s is ObservedStrategy => Boolean(s) && s !== 'unknown');
+  const observedStrategies =
+    parsedObserved.length > 0
+      ? Array.from(new Set(parsedObserved))
+      : Array.isArray(item.observedStrategies)
+        ? Array.from(
+            new Set(
+              item.observedStrategies.filter(
+                (s): s is ObservedStrategy =>
+                  typeof s === 'string' && VALID_OBSERVED_STRATEGIES.includes(s as ObservedStrategy) && s !== 'unknown'
+              )
+            )
+          )
+        : undefined;
 
   return {
     ok: true,
@@ -199,7 +252,8 @@ function validateHistoryItem(
       expressionNote: typeof item.expressionNote === 'string' ? item.expressionNote.slice(0, 500) : undefined,
       totalTasks,
       taskRecords: parsedTasks,
-      ...(strategiesUsed && strategiesUsed.length > 0 ? { strategiesUsed } : {})
+      ...(strategiesUsed && strategiesUsed.length > 0 ? { strategiesUsed } : {}),
+      ...(observedStrategies && observedStrategies.length > 0 ? { observedStrategies } : {})
     }
   };
 }
@@ -352,6 +406,27 @@ export function validateAndMigrateProgress(
     mergedModules[modId] = res.value;
   }
 
+  // V2.3.2：经典线 / 成长线自适应状态分桶。
+  // 兼容 V2.3.0/2.3.1 存档：旧版把成长课（NGxx）完成记录混在 moduleStates 里，这里迁移到 growthModuleStates。
+  const rawGrowthModules = isRecord(input.growthModuleStates) ? input.growthModuleStates : {};
+  const mergedGrowthModules = { ...base.growthModuleStates };
+  for (const modId of VALID_MODULES) {
+    const growthRes = validateModuleState(rawGrowthModules[modId], modId, false);
+    let growthState = growthRes.ok ? growthRes.value : createDefaultModuleState();
+    const legacyGrowthIds = mergedModules[modId].completedLessonIds.filter((id) => id.startsWith('NG'));
+    if (legacyGrowthIds.length > 0) {
+      mergedModules[modId] = {
+        ...mergedModules[modId],
+        completedLessonIds: mergedModules[modId].completedLessonIds.filter((id) => !id.startsWith('NG'))
+      };
+      growthState = {
+        ...growthState,
+        completedLessonIds: Array.from(new Set([...growthState.completedLessonIds, ...legacyGrowthIds]))
+      };
+    }
+    mergedGrowthModules[modId] = growthState;
+  }
+
   const validHistory: LessonCompletionRecord[] = [];
   if (Array.isArray(input.lessonHistory)) {
     for (let i = 0; i < input.lessonHistory.length; i++) {
@@ -394,6 +469,7 @@ export function validateAndMigrateProgress(
         ? Math.min(60, Math.max(5, Math.round(input.dailyGoalMinutes)))
         : 15,
       moduleStates: mergedModules,
+      growthModuleStates: mergedGrowthModules,
       lessonHistory: validHistory.slice(0, 200),
       labNotes: validLabNotes.slice(0, 100),
       lastPlayedDate: isValidIsoDateString(input.lastPlayedDate) ? input.lastPlayedDate : null
@@ -517,6 +593,21 @@ export function mergeProgressSnapshots(
     .filter((d): d is string => Boolean(d))
     .sort();
 
+  // V2.3.2：成长世界自适应状态同样取并集，避免多标签页互相覆盖已完成的 NG 关卡
+  const growthModuleStates = {} as Record<ModuleId, ModuleAdaptiveState>;
+  for (const modId of VALID_MODULES) {
+    const baseG = base.growthModuleStates?.[modId] || createDefaultModuleState();
+    const incG = incoming.growthModuleStates?.[modId] || createDefaultModuleState();
+    growthModuleStates[modId] = {
+      ...(incG.completedLessonIds.length >= baseG.completedLessonIds.length ? incG : baseG),
+      level: Math.max(baseG.level, incG.level) as AdaptiveLevel,
+      completedLessonIds: Array.from(new Set([...baseG.completedLessonIds, ...incG.completedLessonIds])),
+      independentStreak: Math.max(baseG.independentStreak, incG.independentStreak),
+      transferPassedCount: Math.max(baseG.transferPassedCount, incG.transferPassedCount),
+      enginesMastered: Array.from(new Set([...baseG.enginesMastered, ...incG.enginesMastered]))
+    };
+  }
+
   return {
     schemaVersion: CURRENT_SCHEMA_VERSION,
     stars: base.stars + addedStars + addedLabStars,
@@ -525,6 +616,7 @@ export function mergeProgressSnapshots(
     speechEnabled: incoming.speechEnabled,
     dailyGoalMinutes: incoming.dailyGoalMinutes,
     moduleStates,
+    growthModuleStates,
     lessonHistory,
     labNotes,
     lastPlayedDate: dateCandidates.length > 0 ? dateCandidates[dateCandidates.length - 1] : null

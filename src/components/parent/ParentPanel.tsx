@@ -9,6 +9,8 @@ import {
   precacheAllEnglishAudio
 } from '../../utils/audioCache';
 import { getGrowthLessonDisplayCode, isGrowthLesson } from '../../data/growthWorld';
+import { OBSERVED_STRATEGY_LABELS, PLANNED_STRATEGY_LABELS } from '../../utils/strategyLabels';
+import { FamilyCharacterStudio } from './FamilyCharacterStudio';
 
 interface ParentPanelProps {
   modules: ModuleMeta[];
@@ -91,6 +93,29 @@ export const ParentPanel: React.FC<ParentPanelProps> = ({
       .map((n) => ({ text: n.childSummary.trim(), from: n.challengeTitle }))
   ].slice(0, 2);
   const hasAnyObservation = progress.lessonHistory.length > 0 || progress.labNotes.length > 0;
+
+  // V2.3.2：建议策略 vs 实际观察策略（严格区分，未观察不推断）
+  const strategySummary = (() => {
+    const planned = new Map<string, number>();
+    const observed = new Map<string, number>();
+    let observedTasks = 0;
+    let totalTasksWithEngine = 0;
+    progress.lessonHistory.forEach((h) => {
+      h.taskRecords.forEach((r) => {
+        totalTasksWithEngine += 1;
+        if (r.plannedStrategy) planned.set(r.plannedStrategy, (planned.get(r.plannedStrategy) || 0) + 1);
+        if (r.strategyObserved && r.observedStrategy && r.observedStrategy !== 'unknown') {
+          observed.set(r.observedStrategy, (observed.get(r.observedStrategy) || 0) + 1);
+          observedTasks += 1;
+        }
+      });
+    });
+    return { planned, observed, observedTasks, totalTasksWithEngine };
+  })();
+
+  const growthDone = allLessons.filter((l) => isGrowthLesson(l) && progress.growthModuleStates.number.completedLessonIds.includes(l.id)).length;
+  const growthTotal = allLessons.filter((l) => isGrowthLesson(l)).length;
+  const growthLevel = progress.growthModuleStates.number.level;
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -263,6 +288,51 @@ export const ParentPanel: React.FC<ParentPanelProps> = ({
               );
             })}
           </div>
+
+          <div className="strategy-observe-card" data-testid="strategy-observe-summary">
+            <h3>🧠 策略观察（建议 vs 实际）</h3>
+            <p className="muted-small">
+              「建议策略」是题目设计时想引导的方法；「实际观察到」只记录孩子操作里看得见的证据。
+              没看出方法时写“未观察到”，这不代表孩子不会，也不影响星星。
+            </p>
+            <div className="strategy-observe-cols">
+              <div>
+                <strong>建议策略（题目设计）</strong>
+                <div className="strategy-chip-row">
+                  {strategySummary.planned.size === 0 ? (
+                    <span className="muted-small">还没有记录</span>
+                  ) : (
+                    [...strategySummary.planned.entries()].map(([key, count]) => (
+                      <span key={key} className="strategy-chip">
+                        {PLANNED_STRATEGY_LABELS[key as keyof typeof PLANNED_STRATEGY_LABELS] || key} · {count}
+                      </span>
+                    ))
+                  )}
+                </div>
+              </div>
+              <div>
+                <strong>实际观察到</strong>
+                <div className="strategy-chip-row">
+                  {strategySummary.observed.size === 0 ? (
+                    <span className="muted-small">尚未观察到明确的操作方法</span>
+                  ) : (
+                    [...strategySummary.observed.entries()].map(([key, count]) => (
+                      <span key={key} className="strategy-chip strategy-chip-observed">
+                        {OBSERVED_STRATEGY_LABELS[key as keyof typeof OBSERVED_STRATEGY_LABELS] || key} · {count}
+                      </span>
+                    ))
+                  )}
+                </div>
+              </div>
+            </div>
+            <p className="muted-small">
+              已有操作证据 {strategySummary.observedTasks} / {strategySummary.totalTasksWithEngine} 题；
+              其余题目按“未知”记录，绝不根据答对反推方法。
+            </p>
+            <p className="muted-small" data-testid="growth-adaptive-line">
+              🌱 成长世界自适应：已完成 {growthDone}/{growthTotal} 关，独立等级 {LEVEL_LABELS[growthLevel].name}（与经典 72 课分开计算）。
+            </p>
+          </div>
         </div>
       )}
 
@@ -346,15 +416,15 @@ export const ParentPanel: React.FC<ParentPanelProps> = ({
                     <span>用时：{Math.max(1, Math.round(h.durationSeconds / 60))} 分钟</span>
                     {h.strategiesUsed && h.strategiesUsed.length > 0 && (
                       <span>
-                        计算策略：{h.strategiesUsed.map((s) => ({
-                          'direct-count': '直接数',
-                          decompose: '拆分',
-                          'make-ten': '凑十',
-                          inverse: '逆推',
-                          mixed: '综合'
-                        }[s] || s)).join(' / ')}
+                        建议策略（题目设计）：{h.strategiesUsed.map((s) => PLANNED_STRATEGY_LABELS[s] || s).join(' / ')}
                       </span>
                     )}
+                    <span data-testid="observed-strategy-line">
+                      实际观察到：
+                      {h.observedStrategies && h.observedStrategies.length > 0
+                        ? h.observedStrategies.map((s) => OBSERVED_STRATEGY_LABELS[s] || s).join(' / ')
+                        : '未观察到（操作证据不足，不代表孩子不会）'}
+                    </span>
                   </div>
                   {h.expressionNote && <p className="muted-small" style={{ marginTop: 6 }}>💬 孩子思路记录：{h.expressionNote}</p>}
                 </div>
@@ -403,10 +473,12 @@ export const ParentPanel: React.FC<ParentPanelProps> = ({
             </div>
           </div>
 
+          <FamilyCharacterStudio />
+
           <div className="setting-card">
-            <h3>🎧 英文语音陪伴与离线缓存（V2.3.1 全量 English Voice Mode）</h3>
+            <h3>🎧 英文语音陪伴与离线缓存（V2.3.2 全量 English Voice Mode）</h3>
             <p className="muted-text">
-              原有六座主题岛（72 节正式课 + 12 项思考实验室）均已配备小甜豆 Ana 英文神经语音，帮助孩子在游戏画面和操作中自然建立英文声音与思维的链接。V2.1 新增「🐢 慢一点」0.85 倍速重听按钮（不改动原 MP3 文件）；答题页右上角保留家长可控的「🀄 中文帮助」（默认收起），孩子卡住时可随时展开并用中文朗读。V2.2 新增智慧生活岛「猫和老鼠欢乐世界」TJ01–TJ06 六节原创关卡；V2.2.1 新增万国山海经 SH01–SH06 六节原创关卡与六世界原创角色/主题场景（原创 SVG 角色，无第三方版权素材）。V2.2.2 进一步修复多标签页学习记录并发覆盖、拖拽监听性能与线上按需音频缓存问题；V2.2.3 新增微信/QQ 内置浏览器引导，并修复 iPad Safari 缓存音频重播与思考实验室重复笔记问题；V2.2.4 精简收口：完成大关卡后移除「说说想法」环节，直接结算星星/装饰并前往下一关；V2.2.5 修复课程弹窗标题图标在部分 Windows 设备上显示为方框的问题，统一改为原创角色 SVG；V2.2.6 全局扫描并替换 Emoji 13+ 缺字风险符号（石头、羽毛、金币、罐子、荷花、木柴、镜子等），统一改用内置原创 SVG 图标；V2.2.7 补齐思考实验室迷宫石头与提示卡片兜底，新增果汁盒图标与海图纯 SVG 装饰渲染，修复 Safari Range 切片异常兜底并打磨直达下一关的回顶与轻喜报衔接；V2.3.0 在数字王国下新增「20 以内计算成长世界」8 大区域 48 关与自由数学游乐场，新增凑十搬运、数轴跳跃、密码锁三种交互引擎，保留原有 72 节课与全部学习记录，新增课程采用中文读题 + 既有 shared 英文鼓励语音；V2.3.1 精修：凑十/退位减选答案前不再剧透得数、游乐场「考考我」藏起实物与算式、密码锁补齐题干图示、经典线与成长线不再串跳、成长课「听题目/慢一点」不再触发 404 并支持 0.72 倍速中文慢读、数轴反向跳改用温和提示。
+              原有六座主题岛（72 节正式课 + 12 项思考实验室）均已配备小甜豆 Ana 英文神经语音，帮助孩子在游戏画面和操作中自然建立英文声音与思维的链接。V2.1 新增「🐢 慢一点」0.85 倍速重听按钮（不改动原 MP3 文件）；答题页右上角保留家长可控的「🀄 中文帮助」（默认收起），孩子卡住时可随时展开并用中文朗读。V2.2 新增智慧生活岛「猫和老鼠欢乐世界」TJ01–TJ06 六节原创关卡；V2.2.1 新增万国山海经 SH01–SH06 六节原创关卡与六世界原创角色/主题场景（原创 SVG 角色，无第三方版权素材）。V2.2.2 进一步修复多标签页学习记录并发覆盖、拖拽监听性能与线上按需音频缓存问题；V2.2.3 新增微信/QQ 内置浏览器引导，并修复 iPad Safari 缓存音频重播与思考实验室重复笔记问题；V2.2.4 精简收口：完成大关卡后移除「说说想法」环节，直接结算星星/装饰并前往下一关；V2.2.5 修复课程弹窗标题图标在部分 Windows 设备上显示为方框的问题，统一改为原创角色 SVG；V2.2.6 全局扫描并替换 Emoji 13+ 缺字风险符号（石头、羽毛、金币、罐子、荷花、木柴、镜子等），统一改用内置原创 SVG 图标；V2.2.7 补齐思考实验室迷宫石头与提示卡片兜底，新增果汁盒图标与海图纯 SVG 装饰渲染，修复 Safari Range 切片异常兜底并打磨直达下一关的回顶与轻喜报衔接；V2.3.0 在数字王国下新增「20 以内计算成长世界」8 大区域 48 关与自由数学游乐场，新增凑十搬运、数轴跳跃、密码锁三种交互引擎，保留原有 72 节课与全部学习记录，新增课程采用中文读题 + 既有 shared 英文鼓励语音；V2.3.1 精修：凑十/退位减选答案前不再剧透得数、游乐场「考考我」藏起实物与算式、密码锁补齐题干图示、经典线与成长线不再串跳、成长课「听题目/慢一点」不再触发 404 并支持 0.72 倍速中文慢读、数轴反向跳改用温和提示。V2.3.2 评审整改：学习记录把「建议策略」与「实际观察到的策略」分开记录（凑十 / 平十 / 破十 / 混合拆分 / 未知，绝不因答对反推方法）；经典线与成长世界各自独立的自适应状态，推荐不再越级；家长面板新增「家庭角色工作室」，可本地导入家庭照片并设置五种表情，素材只存本机 IndexedDB、不进公开构建；万国山海经新增希腊 / 北欧 / 埃及 / 日本 / 世界传说海域 5 区域 10 节世界神话探索课；自由数学游乐场新增自创加减题、角色出题与分合表。
             </p>
             <p className="muted-small">
               音频采用独立持久化缓存桶（升级应用版本不重复下载）。孩子玩过的关卡会自动缓存；如需在飞机或完全无网环境下畅玩全部课程，可在连网时点击下方按钮一键离线缓存。

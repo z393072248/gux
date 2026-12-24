@@ -17,6 +17,8 @@ interface LessonListModalProps {
   /** V2.3 数字王国：打开 20 以内计算成长世界弹窗 */
   onOpenGrowthWorld?: () => void;
   onOpenPlayground?: () => void;
+  /** V2.3.2 万国山海经：打开世界神话探索地图（仅 shanhai 岛显示） */
+  onOpenMythWorld?: () => void;
 }
 
 function getLessonStage(l: Lesson): CurriculumStage {
@@ -40,7 +42,8 @@ export const LessonListModal: React.FC<LessonListModalProps> = ({
   onClose,
   onStartLesson,
   onOpenGrowthWorld,
-  onOpenPlayground
+  onOpenPlayground,
+  onOpenMythWorld
 }) => {
   const modState = progress.moduleStates[moduleMeta.id];
   const completedSet = new Set(modState.completedLessonIds);
@@ -113,6 +116,31 @@ export const LessonListModal: React.FC<LessonListModalProps> = ({
                 </button>
               )}
             </div>
+          </div>
+        )}
+
+        {moduleMeta.id === 'shanhai' && onOpenMythWorld && (
+          <div className="myth-world-banner" data-testid="myth-world-banner">
+            <div className="myth-world-banner-head">
+              <span className="myth-world-banner-icon" aria-hidden="true">
+                <EmojiGlyph emoji="🌍" />
+              </span>
+              <div>
+                <strong>世界神话生物探索地图 · 万国山海经扩建</strong>
+                <p>希腊 / 北欧 / 埃及 / 日本 / 世界传说海域 · 5 区域 × 2 节 · 保留 SH01–SH06 原样</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="btn-primary"
+              data-testid="open-myth-world-btn"
+              onClick={() => {
+                soundEngine.playPop();
+                onOpenMythWorld();
+              }}
+            >
+              🌍 进入世界神话探索 →
+            </button>
           </div>
         )}
 

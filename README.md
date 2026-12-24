@@ -1,15 +1,72 @@
-# 数学探险岛：小小思维家（Math Adventure Island）V2.3.1
+# 数学探险岛：小小思维家（Math Adventure Island）V2.3.2
 
 面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在主题角色、图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
 
 - 🌐 **在线体验（GitHub Pages 自动部署）**：<https://z393072248.github.io/gux/>
-- 🏷️ **当前版本**：`2.3.1` / V2.3.1（V2.3.0 数字王国扩建大版本后的精修收口：2 个 P0 教学穿帮 Bug + 5 处工程细节）
-- 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`）。
-- 🧩 **完整规模**：原有 6 大世界 72 节正式课 + 12 项思考实验室（972 条英文 MP3 原样保留）+ **20 以内成长世界 8 大区域 × 6 关 = 48 节正式课 / 240 任务**（共 120 节正式课）。
+- 🏷️ **当前版本**：`2.3.2` / V2.3.2（代码评审整改版：学习策略真实性、双线自适应、家庭专属角色、世界神话探索、游乐场升级）
+- 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`，schema v4 自动迁移旧档）。
+- 🧩 **完整规模**：6 大世界 72 节正式课 + 12 项思考实验室（972 条英文 MP3 原样保留）+ 20 以内成长世界 8 区域 × 6 关 = 48 节 / 240 任务 + 世界神话探索 5 区域 × 2 节 = 10 节 / 30 任务（**共 130 节正式课**，神话线单独成图，不影响原 72 课与 SH 岛进度）。
 
 ---
 
-## 🔧 V2.3.1 精修版（基于 V2.3.0）
+## 🧭 V2.3.2 代码评审整改版（基于 V2.3.1）
+
+**开发原则**：不重写项目、不重置孩子学习数据、不改课程题库答案、不重录音频，`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 保持不变；原有 72 经典课 / 48 成长课 240 题 / 12 实验室 / 六世界 / 学习记录 / 星星装饰 / 现有引擎 / PWA 与音频缓存全部保留，旧 `schemaVersion: 3` 存档自动迁移到 4。
+
+### P0 构建与交付口径
+
+- 全链路在完整依赖环境执行：`npm ci` → `npm run validate` → `npm run validate:strict` → `npm run build` → `npm run build:single`。
+- **校验项数口径统一为 64 项**：源码包缺少 MP3 时音频检查仍计为 1 项并给出 warning，不再出现「源码包 61 项 / 完整包 62 项」的报告不一致。
+- **代码包与完整语音包严格区分**：
+  - `*-code.zip`：源码与配置，不含 `public/audio/en/*.mp3`，只应报告「`npm run validate` 通过（音频缺失为 warning）」，**不得**声称完整语音交付通过。
+  - `*-complete.zip`：含 972 条 MP3，`npm run validate:strict` 必须 64 项全绿。
+  - 校验器与文档中「804 条 / 60 课」的过时文案已更正为「972 条 / 72 课 + 12 实验室 + 27 公共短句」。
+
+### P1 学习策略数据真实性
+
+- `TaskAttemptRecord` 拆为三个字段：`plannedStrategy`（题目设计的建议策略）、`observedStrategy`（操作过程中观察到的策略）、`strategyObserved`（是否有足够证据）。
+- `MakeTenEngine` 只根据真实操作上报：凑十 `make-ten`、平十 `flat-ten`、破十 `break-ten`、混合拆分 `mixed-split`、直接数 `direct-count`；证据不足一律 `unknown`。
+- **不根据题目配置推断、不因答对反推**；选择题等无操作证据的题型固定 `observedStrategy: 'unknown'`、`strategyObserved: false`。
+- 家长面板新增「🧠 策略观察（建议 vs 实际）」，历史卡片明确区分「建议策略（题目设计）」与「实际观察到：… / 未观察到」。
+- 旧存档只有 `strategy` 时迁移为 `plannedStrategy`，观察值保持 `unknown`，绝不伪造。
+
+### P1 自适应系统（经典线 / 成长线独立）
+
+- `AppProgressData` 新增 `growthModuleStates`；经典课与成长课分别写入各自状态桶，互不覆盖。
+- `getRecommendedLesson(lessons, progress, scope)`：只在 classic 或 growth 池内推荐；`recommendedLevel <= 模块等级 + 1`，删除 `anyUnfinished` 越级兜底。
+- 巩固模式优先推荐含动手引擎的具象课；课内**保持原关卡顺序**（避免打乱「先搬再问剩余」这类前后依赖），通过 `autoConcreteScaffold` / `scaffold` 提供 L1 实物、L2 图形、L3 算式支架。
+- 自动化测试覆盖：不越级、双线互不影响、巩固具象优先、L1/L2/L3 支架分层。
+
+### P1 家庭专属角色系统（本地 IndexedDB，不进公开构建）
+
+- 家长面板 → 💾 数据管理 → **家庭角色工作室**：选择世界与角色，从相册/拍照导入图片，浏览器内 canvas 缩放到 ≤512px 后存本机 IndexedDB（`math_adventure_island_family_v1`）。
+- 每个角色可设置 `portrait / idle / happy / surprised / think / celebrate`；缺失状态按 **当前状态 → portrait → idle → 原创 SVG** 回退，绝不破图；一键恢复单个或全部原创角色。
+- 支持导出/导入「家庭角色包」JSON 换设备迁移；**素材从不上传、不写入 `public/`、不进入 GitHub Pages 构建**，线上站点也无法读取手机本地文件——这是浏览器安全边界，不是配置问题。
+- `ChaseMazeEngine` 的 Tom / Jerry 已接入同一套 `useFamilySkin` + `resolveFamilySkinSrc`，替换后故事页与猫鼠迷宫同时生效。
+- 使用方式：打开线上站点 → 家长面板 → 数据管理 → 选图片；离线时素材仍在 IndexedDB，可正常离线游玩；换设备用「导出角色包 → 新设备导入角色包」。
+
+### P1 万国山海经 · 世界神话探索
+
+- 保留 SH01–SH06 原样，新增独立 `MYTH_LESSONS`（不并入 72 课）：希腊、北欧、埃及、日本、世界传说海域 5 区域 × 2 节 = 10 节 / 30 任务。
+- 每节固定「分类比较 choice → 数量排序 sort-order → 迁移推理 choice」，重点练分类、比较、规律、数量、方向与推理；每节标注 `cultureSource` 与 `legendNote`，明确区分传说与现实，无恐怖血腥内容。
+- 入口：山海经岛课程弹窗顶部「🌍 万国山海经 · 世界神话探索」横幅；神话线内部顺序推进，`WS02 → null`，不污染经典线。
+
+### P2 数字王国内容与自由游乐场
+
+- 新增 `src/data/decompositionTable.ts`：10 的全部组成（11 组）、11—20 典型拆分、已知总数求部分 / 已知部分求另一部分、任意总数全部两份非空拆法。
+- 游乐场升级为四个页签：**分一分**（原探索，含 2/3 份与「考考我」遮罩）、**我出题**（自选加法/减法、自定两个数字、输入答案、展示多种解法）、**角色出题**（家庭角色随机出题，数字输入而非四选一）、**分合表**（组成与拆分覆盖表）。
+- 游乐场仍不计进度、不加星、不写本地存储。
+
+### 验证与交付
+
+- `npm run validate` / `npm run validate:strict`：**64 checks passed, 0 warnings, 0 errors**（完整音频包）。
+- `npm run build`：91 modules，JS 约 874 kB（`chunkSizeWarningLimit: 1000`，无黄字）；`npm run build:single`：`math-adventure-island-v2.3.2.html` + `audio/` 972 MP3。
+- 自动化：`smoke_v232.mjs` **26/26**、`unit_v232.mjs` **22/22**、`smoke_v231.mjs` **14/14**、`unit_v231.mjs` **7/7**、`smoke_v230_regression.mjs` **22/22**、`smoke_v230_ui_regression.mjs` **10/10**、`smoke_infra_v230.mjs` **16/16**、`smoke_v230_touch.mjs` **3/3**、单文件冒烟通过。
+- 完整报告（区分已实现 / 已静态检查 / 已自动化实际测试 / 未测试 / 需真机验证）见 [`docs/V2.3.2_REVIEW_REPORT.md`](docs/V2.3.2_REVIEW_REPORT.md)，资源清单见 [`docs/V2.3.2_RESOURCE_MANIFEST.md`](docs/V2.3.2_RESOURCE_MANIFEST.md)。
+
+---
+
+## 🔧 历史版本：V2.3.1 精修版（基于 V2.3.0）
 
 本次**不改动任何课程题库答案、不重录音频**，`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 保持不变，专注修复 2 个 P0 教学穿帮 Bug 与 5 处 P1/P2 工程细节：
 
@@ -252,16 +309,15 @@
    - `npm run build` / `npm run build:single` 通过；单文件 `math-adventure-island-v2.2.2.html` + `audio/`（972 MP3）。
    - Playwright 验收（V2.2.2 复跑）：`smoke_v222_fixes.mjs` **16/16**、`smoke_v221_family.mjs` **52/52**（三视口六岛、六世界场景与角色互动、SH01–SH06 实测、缺图回退）、`smoke_v22.mjs` **60/60**（ChaseMaze 全交互 + 旧 v2 迁移回归）、`smoke_v21.mjs` **73/73**、`review_v20.mjs` **48/48**。
 
-### 家庭素材本地钩子（可选，仅本地使用，不入库）
+### 家庭素材：V2.3.2 推荐用「家庭角色工作室」
 
-如果家长希望用自备的合法家庭素材覆盖默认原创 SVG：
+1. 打开线上站点或本地构建 → 顶部「👨‍👧 家长」→ 回答乘法小问题 → 「💾 语音缓存与数据管理」→ **家庭角色工作室**。
+2. 选世界与角色 → 点「选图片」从相册/拍照导入；浏览器内自动缩放到 512px 以内，存进本机 IndexedDB（`math_adventure_island_family_v1`），**不上传、不写 `public/`、不进 GitHub Pages 构建**。
+3. 可分别设置头像（兜底）/ 待机 / 开心 / 惊讶 / 思考 / 庆祝；缺失状态自动按 portrait → idle → 原创 SVG 回退。
+4. 换设备或重装：先「⬇️ 导出家庭角色包」，在新设备同一位置「⬆️ 导入家庭角色包」即可迁移；离线时素材仍在 IndexedDB，可离线游玩。
+5. 猫鼠迷宫 `TJ02 / TJ05` 的 Tom / Jerry 与故事页共用同一套素材，替换后立即生效。
 
-1. 将图片按以下路径放入本机（均已写入 `.gitignore`，不会进入 Git 仓库）：
-   - 目录：`public/family-assets/<worldId>/` 或 `public/custom-skins/`
-   - 文件名：`<characterId>.webp`、`<characterId>-idle.webp`、`<characterId>-happy.webp`、`<characterId>-surprised.webp`、`<characterId>-celebrate.webp`
-   - 角色 ID 可在 `src/data/familyWorlds.ts` 查看（如 `number/pig-dad`、`life/tom`、`shanhai/griffin`）。
-2. 在应用地址后加 `?familySkins=1`，或在本机浏览器控制台设置 `localStorage.setItem('math_adventure_island_family_skins_v1', '1')` 后刷新。
-3. 任意图片缺失或加载失败时，`FamilyCharacter` 会自动回退到原创 SVG，不会出现破图或白块。
+> 说明：网页无法自动读取手机相册或本地文件，必须由家长在文件选择器里主动选择；这是浏览器安全边界。旧版 `public/family-assets/` 本地钩子仅作为历史兼容保留（默认关闭，目录不入库），V2.3.2 起不再需要手工设置 `localStorage`。
 
 ---
 
@@ -291,6 +347,8 @@
   - **第一阶段 · 思维启蒙（第 1–4 周，24 课）**：`D01–D05`、`P01–P05`、`L01–L05`、`S01–S04`、`X01`、`W01–W04`
   - **第二阶段 · 思维进阶（第 5–8 周，24 课）**：`D06–D10`、`P06–P10`、`L06–L10`、`S05–S08`、`X02`、`W05–W08`
   - **第三阶段 · 跃升与毕业（第 9–12 周，24 课）**：`D11–D12`、`P11–P12`、`L11–L12`、`S09–S10`、`W09–W10`、`X03–X04`、`TJ01–TJ06`、`SH01–SH06`
+- **成长世界（V2.3.2 保留）**：数字王国下 8 区域 × 6 关 = 48 节 / 240 任务（`NG01–NG48`）
+- **世界神话探索（V2.3.2 新增，独立成图）**：希腊 `GR01–GR02`、北欧 `NR01–NR02`、埃及 `EG01–EG02`、日本 `JP01–JP02`、世界传说海域 `WS01–WS02` = 10 节 / 30 任务
 - **12 项开放式思考实验室**：`LAB01–LAB12`
 - **六大主题岛屿**：
   - 数字王国 `number`（小粉猪家庭数字王国）
@@ -298,8 +356,8 @@
   - 逻辑城堡 `logic`（救援小队逻辑城堡）
   - 空间迷宫 `space`（奇妙道具空间迷宫）
   - 智慧生活岛 `life`（猫和老鼠欢乐世界，16 课）
-  - 万国山海经 `shanhai`（世界奇兽图鉴，6 课）
-- **972 条英文神经语音 MP3**：`public/audio/en/*.mp3`（音色 `en-US-AnaNeural`，27 条公共短句 + 72 课故事/反思 + 259 题×3 + 12 实验室×2）。
+  - 万国山海经 `shanhai`（世界奇兽图鉴，6 课 + 神话探索 10 课）
+- **972 条英文神经语音 MP3**：`public/audio/en/*.mp3`（音色 `en-US-AnaNeural`，27 条公共短句 + 72 课故事/反思 + 259 题×3 + 12 实验室×2；成长世界与神话探索不新增 MP3，使用中文读题 + 既有 shared 英文鼓励句）。
 
 ---
 

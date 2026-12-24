@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-V2.0/V2.1 English Voice Mode · 全量英文语音生成脚本（804 条：60 课 + 12 实验室 + 27 公共短句）
+V2.3.2 English Voice Mode · 全量英文语音生成脚本（972 条：72 课 + 12 实验室 + 27 公共短句）
 ============================================
 读取 src/data/voice/enVoice.json（唯一台词源），用选定的神经语音生成 MP3 到
 public/audio/en/ 下；JSON 里每条台词都已写好 audio 路径，本脚本按路径生成。
@@ -60,7 +60,7 @@ async def main():
 
     lines = collect_lines(data)
     print(f"主讲人: {voice_cfg.get('name')} ({voice})  rate={rate} pitch={pitch} volume={volume}")
-    print(f"台词总数: {len(lines)}")
+    print(f"台词总数: {len(lines)}（当前 enVoice.json 覆盖 {len(data.get('lessons', {}))} 课 + {len(data.get('labs', {}))} 实验室 + {len(data.get('shared', {}))} 公共短句）")
 
     done = skipped = failed = 0
     for idx, (audio_rel, text) in enumerate(lines, 1):

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CharacterAsset, CharacterMood, familySkinsEnabled } from '../../data/familyWorlds';
+import { resolveFamilySkinSrc, useFamilySkin } from '../../utils/familyAssets';
 
 interface FamilyCharacterProps {
   character: CharacterAsset;
@@ -584,13 +585,17 @@ export const FamilyCharacter: React.FC<FamilyCharacterProps> = ({
 }) => {
   const [customFailed, setCustomFailed] = useState(false);
   const skinsOn = familySkinsEnabled();
+  // V2.3.2：家庭角色素材来自本机 IndexedDB（家长面板导入），优先于旧的 public/family-assets 路径
+  const familySkin = useFamilySkin(character.id);
 
   useEffect(() => {
     setCustomFailed(false);
-  }, [character.id, mood]);
+  }, [character.id, mood, familySkin?.updatedAt]);
 
-  const customSrc = mood === 'think' ? character.idle : character[mood] || character.portrait;
-  const useCustom = skinsOn && !customFailed && Boolean(customSrc);
+  const legacySrc = mood === 'think' ? character.idle : character[mood] || character.portrait;
+  const skinSrc = resolveFamilySkinSrc(familySkin || undefined, mood);
+  const customSrc = skinSrc || (skinsOn ? legacySrc : null);
+  const useCustom = !customFailed && Boolean(customSrc);
 
   return (
     <div
@@ -600,13 +605,13 @@ export const FamilyCharacter: React.FC<FamilyCharacterProps> = ({
       data-character-id={character.id}
       data-art={character.art}
       data-mood={mood}
-      data-skin={useCustom ? 'custom' : 'original'}
+      data-skin={useCustom ? (skinSrc ? 'family' : 'custom') : 'original'}
       aria-label={character.name}
       title={`${character.name} · ${character.role}`}
     >
       {useCustom ? (
         <img
-          src={customSrc}
+          src={customSrc ?? undefined}
           alt={character.name}
           draggable={false}
           onError={() => setCustomFailed(true)}

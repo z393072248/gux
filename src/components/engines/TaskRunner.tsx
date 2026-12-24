@@ -4,6 +4,7 @@ import {
   LessonCompletionRecord,
   MathStrategy,
   ModuleAdaptiveState,
+  ObservedStrategy,
   TaskAttemptRecord,
   TransferStatus
 } from '../../types/curriculum';
@@ -86,6 +87,8 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
   // 盘活 27 条英文短句库：答错 / 里程碑时轮换使用 shared 音频（不打断题干朗读）
   const wrongCountRef = useRef(0);
   const milestoneCountRef = useRef(0);
+  // V2.3.2：本题引擎观察到的实际操作策略；切题/重来时清空，避免把上一题的方法记到下一题
+  const observedStrategyRef = useRef<ObservedStrategy | null>(null);
 
   useEffect(() => {
     return () => {
@@ -97,6 +100,11 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [stage, taskIdx]);
+
+  // V2.3.2：换小关卡时清空上一题的策略观察，防止串味
+  useEffect(() => {
+    observedStrategyRef.current = null;
+  }, [taskIdx]);
 
   const currentTask = activeTasks[taskIdx];
   const taskVoice = lessonVoice?.tasks[currentTask.id] ?? null;
@@ -257,6 +265,10 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
           : null
     );
 
+    // V2.3.2：建议策略（题目设计）与观察策略（孩子实际操作）严格分开记录。
+    // 没有引擎证据时 observedStrategy 一律为 'unknown'，绝不因答对而推断用了某个方法。
+    const observed = observedStrategyRef.current;
+    const planned = currentTask.strategyTag ?? null;
     const rec: TaskAttemptRecord = {
       taskId: currentTask.id,
       engine: currentTask.engine,
@@ -265,7 +277,9 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
       completedIndependently: !usedHint && attempts === 0,
       isTransfer: Boolean(currentTask.isTransfer),
       timestamp: new Date().toISOString(),
-      ...(currentTask.strategyTag ? { strategy: currentTask.strategyTag } : {})
+      plannedStrategy: planned,
+      observedStrategy: observed ?? 'unknown',
+      strategyObserved: Boolean(observed && observed !== 'unknown')
     };
     setTaskRecords((prev) => [...prev, rec]);
   };
@@ -273,6 +287,7 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
   const handleNext = () => {
     speechEngine.stop();
     preplayedRef.current = null;
+    observedStrategyRef.current = null;
     setSpeechVoice(null);
     setShowZhHelp(false);
     setShowHintCard(false);
@@ -321,9 +336,17 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
     const strategiesUsed = Array.from(
       new Set(
         [
-          ...taskRecords.map((r) => r.strategy),
+          ...taskRecords.map((r) => r.plannedStrategy),
           ...(currentTask.strategyTag ? [currentTask.strategyTag] : [])
         ].filter((s): s is MathStrategy => Boolean(s))
+      )
+    );
+    const observedStrategies = Array.from(
+      new Set(
+        taskRecords
+          .filter((r) => r.strategyObserved)
+          .map((r) => r.observedStrategy)
+          .filter((s): s is ObservedStrategy => Boolean(s) && s !== 'unknown')
       )
     );
 
@@ -342,7 +365,8 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
       expressionLevel: 'skipped',
       totalTasks: activeTasks.length,
       taskRecords,
-      ...(strategiesUsed.length > 0 ? { strategiesUsed } : {})
+      ...(strategiesUsed.length > 0 ? { strategiesUsed } : {}),
+      ...(observedStrategies.length > 0 ? { observedStrategies } : {})
     };
     onCompleteLesson(completionRecord);
     if (nextLesson) {
@@ -363,6 +387,11 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
         </div>
         <span className="lesson-pill">{isGrowth ? getGrowthLessonDisplayCode(lesson) : lesson.code} · {lesson.subtitle}</span>
         <span className="story-world-chip">{familyWorld.themeName}</span>
+        {lesson.cultureSource && (
+          <span className="culture-chip" data-testid="myth-culture-chip">
+            📚 {lesson.cultureSource}
+          </span>
+        )}
         {isEnglishVoice && (
           <div className="en-voice-badge">🎧 English Voice · 英文语音陪伴</div>
         )}
@@ -374,6 +403,12 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
         <h2>{lesson.title}</h2>
         <div className="adaptive-mode-badge">{adaptivePlan.modeLabel}</div>
         <p className="story-text">{lesson.story}</p>
+        {lesson.legendNote && (
+          <div className="myth-legend-card" data-testid="myth-legend-note">
+            <strong>🔍 传说与现实：</strong>
+            <span>{lesson.legendNote}</span>
+          </div>
+        )}
         <div className="speak-row">
           <button
             className="btn-speak"
@@ -628,6 +663,9 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
           solved={solved}
           onAttemptWrong={handleAttemptWrong}
           onComplete={handleTaskSolved}
+          onStrategyObserved={(s) => {
+            observedStrategyRef.current = s;
+          }}
         />
       )}
       {currentTask.engine === 'number-jump' && (

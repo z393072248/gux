@@ -1,0 +1,1332 @@
+[
+  {
+    "id": "GR01",
+    "code": "GR01",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "mythRegionId": "greek",
+    "week": 21,
+    "order": 1,
+    "title": "半人马的运动会",
+    "subtitle": "分类与腿数",
+    "story": "希腊神话海湾要开运动会啦！半人马有 4 条腿，人类只有 2 条腿，狮鹫有 2 条腿和 2 只翅膀。先分类，再数腿。",
+    "mascot": "🪶",
+    "learningGoal": "按身体特征分类，用乘法或加法算出一群生物一共有多少条腿。",
+    "reflectionPrompt": "说说你用的是分类、比较，还是数一数的方法？",
+    "estimatedMinutes": 6,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco-myth-gr01",
+      "name": "半人马奖杯",
+      "emoji": "🏆"
+    },
+    "cultureSource": "古希腊神话（公元前 8 世纪起，《神谱》《伊利亚特》）",
+    "legendNote": "半人马是古希腊神话中的形象；现实中不存在半人马，但「马 + 人」的组合常被用来讲分类与数量。",
+    "tasks": [
+      {
+        "id": "GR01-T1",
+        "title": "数一数腿",
+        "prompt": "运动场上有 3 位半人马和 2 位人类，他们一共有多少条腿？",
+        "engine": "choice",
+        "difficulty": 2,
+        "hint": "先算半人马：3 个 4 条腿；再算人类：2 个 2 条腿。",
+        "concreteTip": "用手指点着数：每位半人马 4 条，数 3 次；每位人类 2 条，数 2 次。",
+        "successMessage": "分类数得真清楚！",
+        "explanation": "3×4=12，2×2=4，12+4=16 条腿。",
+        "options": [
+          {
+            "id": "10",
+            "label": "10 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "14",
+            "label": "14 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "16",
+            "label": "16 条"
+          },
+          {
+            "id": "18",
+            "label": "18 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "16"
+        ]
+      },
+      {
+        "id": "GR01-T2",
+        "title": "宝物排队",
+        "prompt": "把三堆宝物按数量从少到多排好队。",
+        "engine": "sort-order",
+        "mode": "order-all",
+        "difficulty": 1,
+        "hint": "先找数量最少的，再找最多的。",
+        "concreteTip": "把 3、5、8 从小到大读一遍。",
+        "successMessage": "排队成功！",
+        "explanation": "3 < 5 < 8，从小到大就是羽毛、金币、宝石。",
+        "tokens": [
+          {
+            "id": "gem",
+            "label": "8 颗宝石",
+            "emoji": "🪙"
+          },
+          {
+            "id": "feather",
+            "label": "3 片羽毛",
+            "emoji": "🪶"
+          },
+          {
+            "id": "coin",
+            "label": "5 枚金币",
+            "emoji": "🪙"
+          }
+        ],
+        "validOrders": [
+          [
+            "feather",
+            "coin",
+            "gem"
+          ]
+        ]
+      },
+      {
+        "id": "GR01-T3",
+        "title": "又来了一位",
+        "prompt": "如果再来 1 位半人马，腿的总数会从 16 变成多少？",
+        "engine": "choice",
+        "difficulty": 3,
+        "hint": "一位半人马有 4 条腿，16 再加 4。",
+        "concreteTip": "先伸出 4 根手指，再从 16 往后数 4 个。",
+        "successMessage": "迁移成功！",
+        "explanation": "16+4=20，来一位半人马就多 4 条腿。",
+        "options": [
+          {
+            "id": "18",
+            "label": "18 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "20",
+            "label": "20 条"
+          },
+          {
+            "id": "22",
+            "label": "22 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "24",
+            "label": "24 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "20"
+        ],
+        "isTransfer": true
+      }
+    ]
+  },
+  {
+    "id": "GR02",
+    "code": "GR02",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "mythRegionId": "greek",
+    "week": 22,
+    "order": 2,
+    "title": "狮鹫的宝藏分类",
+    "subtitle": "分类与平均分",
+    "story": "狮鹫在悬崖上守着 12 件宝物，要平均放进 3 个宝箱。分好后，再按数量给宝物排队。",
+    "mascot": "🪶",
+    "learningGoal": "把总数平均分成几份，理解「每份同样多」，并练习数量排序。",
+    "reflectionPrompt": "说说你用的是分类、比较，还是数一数的方法？",
+    "estimatedMinutes": 6,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco-myth-gr02",
+      "name": "狮鹫宝箱",
+      "emoji": "🪙"
+    },
+    "cultureSource": "古希腊神话（公元前 8 世纪起，《神谱》《伊利亚特》）",
+    "legendNote": "狮鹫（Griffin）是古希腊与近东传说中的狮身鹰翼生物，常被说成守护黄金；现实中不存在这种动物。",
+    "tasks": [
+      {
+        "id": "GR02-T1",
+        "title": "平均分宝箱",
+        "prompt": "12 件宝物平均放进 3 个宝箱，每个宝箱放几件？",
+        "engine": "choice",
+        "difficulty": 2,
+        "hint": "想：几个 3 合起来是 12？",
+        "concreteTip": "先每个箱子放 1 件，轮着放，放完再数每箱几件。",
+        "successMessage": "平均分得刚刚好！",
+        "explanation": "12÷3=4，每个宝箱 4 件。",
+        "options": [
+          {
+            "id": "3",
+            "label": "3 件",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "4",
+            "label": "4 件"
+          },
+          {
+            "id": "5",
+            "label": "5 件",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "6",
+            "label": "6 件",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "4"
+        ]
+      },
+      {
+        "id": "GR02-T2",
+        "title": "宝藏数量排队",
+        "prompt": "把三个宝箱里的宝物数量从少到多排好。",
+        "engine": "sort-order",
+        "mode": "order-all",
+        "difficulty": 1,
+        "hint": "找一找谁最少。",
+        "concreteTip": "2、6、9 三个数字，先读最小的。",
+        "successMessage": "排序完成！",
+        "explanation": "2 < 6 < 9。",
+        "tokens": [
+          {
+            "id": "nine",
+            "label": "9 件",
+            "emoji": "🪙"
+          },
+          {
+            "id": "two",
+            "label": "2 件",
+            "emoji": "🪙"
+          },
+          {
+            "id": "six",
+            "label": "6 件",
+            "emoji": "🪙"
+          }
+        ],
+        "validOrders": [
+          [
+            "two",
+            "six",
+            "nine"
+          ]
+        ]
+      },
+      {
+        "id": "GR02-T3",
+        "title": "规律接龙",
+        "prompt": "宝箱上的图案是：羽毛、金币、羽毛、金币、羽毛……下一个应该是什么？",
+        "engine": "choice",
+        "difficulty": 3,
+        "hint": "读一读：羽毛、金币，一直重复。",
+        "concreteTip": "用手指点着图案，两个一组念出来。",
+        "successMessage": "规律抓住啦！",
+        "explanation": "图案两个一组重复，羽毛后面是金币。",
+        "options": [
+          {
+            "id": "feather",
+            "label": "🪶 羽毛",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "coin",
+            "label": "🪙 金币"
+          },
+          {
+            "id": "gem",
+            "label": "💎 宝石",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "star",
+            "label": "⭐ 星星",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "coin"
+        ],
+        "isTransfer": true
+      }
+    ]
+  },
+  {
+    "id": "NR01",
+    "code": "NR01",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "mythRegionId": "norse",
+    "week": 23,
+    "order": 3,
+    "title": "世界树上的小松鼠",
+    "subtitle": "数序与上下移动",
+    "story": "北欧神话里有一棵巨大的世界树，树上有九层世界。小松鼠拉塔托斯克沿着树干上下跑，帮老鹰和巨龙传话。",
+    "mascot": "🪶",
+    "learningGoal": "在数序上向前、向后数，理解「从第几层到第几层要经过几层」。",
+    "reflectionPrompt": "说说你用的是分类、比较，还是数一数的方法？",
+    "estimatedMinutes": 6,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco-myth-nr01",
+      "name": "世界树嫩芽",
+      "emoji": "🌱"
+    },
+    "cultureSource": "北欧神话（《诗体埃达》《散文埃达》，13 世纪成书）",
+    "legendNote": "世界树尤克特拉希尔（Yggdrasil）与松鼠拉塔托斯克来自北欧神话《诗体埃达》；「九层世界」是神话想象，不是现实地理。",
+    "tasks": [
+      {
+        "id": "NR01-T1",
+        "title": "爬了几层",
+        "prompt": "松鼠从第 2 层爬到第 8 层，一共要爬几层楼梯？",
+        "engine": "choice",
+        "difficulty": 2,
+        "hint": "从 2 到 8，要走几段楼梯？",
+        "concreteTip": "伸出手指一段一段点：2→3、3→4……一直到 7→8。",
+        "successMessage": "数序很清楚！",
+        "explanation": "2→3、3→4、4→5、5→6、6→7、7→8，一共 6 层楼梯。",
+        "options": [
+          {
+            "id": "5",
+            "label": "5 层",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "6",
+            "label": "6 层"
+          },
+          {
+            "id": "7",
+            "label": "7 层",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "8",
+            "label": "8 层",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "6"
+        ]
+      },
+      {
+        "id": "NR01-T2",
+        "title": "世界层层排队",
+        "prompt": "把三层世界按层数从低到高排好。",
+        "engine": "sort-order",
+        "mode": "order-all",
+        "difficulty": 1,
+        "hint": "层数越小越靠下。",
+        "concreteTip": "1、4、9，先找最小的层数。",
+        "successMessage": "排好啦！",
+        "explanation": "1 < 4 < 9。",
+        "tokens": [
+          {
+            "id": "nine",
+            "label": "第 9 层",
+            "emoji": "🌳"
+          },
+          {
+            "id": "one",
+            "label": "第 1 层",
+            "emoji": "🌳"
+          },
+          {
+            "id": "four",
+            "label": "第 4 层",
+            "emoji": "🌳"
+          }
+        ],
+        "validOrders": [
+          [
+            "one",
+            "four",
+            "nine"
+          ]
+        ]
+      },
+      {
+        "id": "NR01-T3",
+        "title": "往下跑",
+        "prompt": "松鼠从第 9 层往下跑 3 层，会到第几层？",
+        "engine": "choice",
+        "difficulty": 3,
+        "hint": "往下就是往回数 3 个。",
+        "concreteTip": "从 9 开始，手指往下点：8、7、6。",
+        "successMessage": "方向感很棒！",
+        "explanation": "9-3=6，往下跑 3 层到第 6 层。",
+        "options": [
+          {
+            "id": "5",
+            "label": "第 5 层",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "6",
+            "label": "第 6 层"
+          },
+          {
+            "id": "7",
+            "label": "第 7 层",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "8",
+            "label": "第 8 层",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "6"
+        ],
+        "isTransfer": true
+      }
+    ]
+  },
+  {
+    "id": "NR02",
+    "code": "NR02",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "mythRegionId": "norse",
+    "week": 24,
+    "order": 4,
+    "title": "八足马的步数",
+    "subtitle": "倍数与步长",
+    "story": "奥丁的坐骑斯雷普尼尔有 8 条腿，跑起来像风一样。今天它要和小狼、乌鸦一起比一比谁的腿多。",
+    "mascot": "🪶",
+    "learningGoal": "比较不同生物的腿数，练习「几个几」和步长累加。",
+    "reflectionPrompt": "说说你用的是分类、比较，还是数一数的方法？",
+    "estimatedMinutes": 6,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco-myth-nr02",
+      "name": "八足马蹄印",
+      "emoji": "🐾"
+    },
+    "cultureSource": "北欧神话（《诗体埃达》《散文埃达》，13 世纪成书）",
+    "legendNote": "八足马斯雷普尼尔是北欧神话中奥丁的坐骑；现实中的马只有 4 条腿，八足马属于神话想象。",
+    "tasks": [
+      {
+        "id": "NR02-T1",
+        "title": "两匹马",
+        "prompt": "2 匹八足马一共有多少条腿？",
+        "engine": "choice",
+        "difficulty": 2,
+        "hint": "1 匹 8 条腿，2 匹就是 2 个 8。",
+        "concreteTip": "伸出 8 根手指算一次，再算一次，合起来数。",
+        "successMessage": "倍数算得真快！",
+        "explanation": "8+8=16，2 匹八足马 16 条腿。",
+        "options": [
+          {
+            "id": "8",
+            "label": "8 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "12",
+            "label": "12 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "16",
+            "label": "16 条"
+          },
+          {
+            "id": "18",
+            "label": "18 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "16"
+        ]
+      },
+      {
+        "id": "NR02-T2",
+        "title": "腿数排队",
+        "prompt": "把三只伙伴按腿数从少到多排好。",
+        "engine": "sort-order",
+        "mode": "order-all",
+        "difficulty": 1,
+        "hint": "乌鸦最少，八足马最多。",
+        "concreteTip": "2、4、8，从小到大读一遍。",
+        "successMessage": "比较得很准确！",
+        "explanation": "2 < 4 < 8。",
+        "tokens": [
+          {
+            "id": "horse",
+            "label": "八足马 8 条腿",
+            "emoji": "🐎"
+          },
+          {
+            "id": "raven",
+            "label": "乌鸦 2 条腿",
+            "emoji": "🐦"
+          },
+          {
+            "id": "wolf",
+            "label": "小狼 4 条腿",
+            "emoji": "🐺"
+          }
+        ],
+        "validOrders": [
+          [
+            "raven",
+            "wolf",
+            "horse"
+          ]
+        ]
+      },
+      {
+        "id": "NR02-T3",
+        "title": "每步 2 米",
+        "prompt": "八足马每步跑 2 米，跑 5 步一共跑几米？",
+        "engine": "choice",
+        "difficulty": 3,
+        "hint": "5 步就是 5 个 2 米。",
+        "concreteTip": "2、4、6、8、10，一步一步加上去。",
+        "successMessage": "步长累加成功！",
+        "explanation": "5×2=10 米。",
+        "options": [
+          {
+            "id": "7",
+            "label": "7 米",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "8",
+            "label": "8 米",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "10",
+            "label": "10 米"
+          },
+          {
+            "id": "12",
+            "label": "12 米",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "10"
+        ],
+        "isTransfer": true
+      }
+    ]
+  },
+  {
+    "id": "EG01",
+    "code": "EG01",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "mythRegionId": "egypt",
+    "week": 25,
+    "order": 5,
+    "title": "狮身人面像排队",
+    "subtitle": "分类与比较",
+    "story": "埃及神话沙丘上蹲着一排狮身人面像，安静地守着神庙。古希腊神话里的斯芬克斯才会出谜语；埃及的狮身人面像更像一位沉默的守卫。今天先来数一数、排一排。",
+    "mascot": "🪶",
+    "learningGoal": "按「有没有头」「有几条腿」分类计数，并把石像按高度排序。",
+    "reflectionPrompt": "说说你用的是分类、比较，还是数一数的方法？",
+    "estimatedMinutes": 6,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco-myth-eg01",
+      "name": "斯芬克斯石像",
+      "emoji": "🗿"
+    },
+    "cultureSource": "古埃及神话（金字塔铭文、神庙浮雕，约公元前 2400 年起）",
+    "legendNote": "狮身人面像在古埃及是守护神庙的形象（常见为狮身人面），希腊神话中的斯芬克斯则长着女人头、狮身和翅膀，会出谜语；两者来源不同。现实中不存在会说话的斯芬克斯。",
+    "tasks": [
+      {
+        "id": "EG01-T1",
+        "title": "数一数头",
+        "prompt": "3 座狮身人面像和 2 座方尖碑，一共有几个「头」？",
+        "engine": "choice",
+        "difficulty": 2,
+        "hint": "方尖碑没有头，只有狮身人面像有头。",
+        "concreteTip": "用手指点：一座石像一个头，方尖碑不用数头。",
+        "successMessage": "分类很清楚！",
+        "explanation": "只有 3 座石像有头，方尖碑没有头，所以一共 3 个头。",
+        "options": [
+          {
+            "id": "3",
+            "label": "3 个"
+          },
+          {
+            "id": "4",
+            "label": "4 个",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "5",
+            "label": "5 个",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "7",
+            "label": "7 个",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "3"
+        ]
+      },
+      {
+        "id": "EG01-T2",
+        "title": "石像高度排队",
+        "prompt": "把三座石像按高度从矮到高排好。",
+        "engine": "sort-order",
+        "mode": "order-all",
+        "difficulty": 1,
+        "hint": "数字越小越矮。",
+        "concreteTip": "3、7、10，先读最小的。",
+        "successMessage": "高度排序完成！",
+        "explanation": "3 < 7 < 10。",
+        "tokens": [
+          {
+            "id": "ten",
+            "label": "10 米",
+            "emoji": "🗿"
+          },
+          {
+            "id": "three",
+            "label": "3 米",
+            "emoji": "🗿"
+          },
+          {
+            "id": "seven",
+            "label": "7 米",
+            "emoji": "🗿"
+          }
+        ],
+        "validOrders": [
+          [
+            "three",
+            "seven",
+            "ten"
+          ]
+        ]
+      },
+      {
+        "id": "EG01-T3",
+        "title": "数一数腿",
+        "prompt": "一座狮身人面像有 4 条腿，3 座一共有多少条腿？",
+        "engine": "choice",
+        "difficulty": 3,
+        "hint": "每座 4 条腿，3 座就是 3 个 4。",
+        "concreteTip": "用手指点着数：4、8、12。",
+        "successMessage": "数得又快又准！",
+        "explanation": "4+4+4=12，也就是 3×4=12 条腿。",
+        "options": [
+          {
+            "id": "7",
+            "label": "7 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "10",
+            "label": "10 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "12",
+            "label": "12 条"
+          },
+          {
+            "id": "14",
+            "label": "14 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "12"
+        ],
+        "isTransfer": true
+      }
+    ]
+  },
+  {
+    "id": "EG02",
+    "code": "EG02",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "mythRegionId": "egypt",
+    "week": 26,
+    "order": 6,
+    "title": "圣甲虫推太阳",
+    "subtitle": "每份同样多",
+    "story": "古埃及人看见圣甲虫推着圆圆的粪球，就把它和太阳神联系起来。今天 4 只圣甲虫要一起推球。",
+    "mascot": "🪶",
+    "learningGoal": "用「每只几个」理解乘法与平均分，知道传说形象来自现实昆虫。",
+    "reflectionPrompt": "说说你用的是分类、比较，还是数一数的方法？",
+    "estimatedMinutes": 6,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco-myth-eg02",
+      "name": "圣甲虫护身符",
+      "emoji": "🪙"
+    },
+    "cultureSource": "古埃及神话（金字塔铭文、神庙浮雕，约公元前 2400 年起）",
+    "legendNote": "圣甲虫的形象来自现实中真实存在的蜣螂（俗称屎壳郎）；古埃及人把它与太阳神凯布利联系起来，属于宗教信仰与传说，不是「甲虫真的推太阳」。",
+    "tasks": [
+      {
+        "id": "EG02-T1",
+        "title": "一共几个球",
+        "prompt": "4 只圣甲虫，每只推 2 个球，一共有几个球？",
+        "engine": "choice",
+        "difficulty": 2,
+        "hint": "4 个 2 合起来。",
+        "concreteTip": "两只两只地数：2、4、6、8。",
+        "successMessage": "乘法思路出现啦！",
+        "explanation": "4×2=8 个球。",
+        "options": [
+          {
+            "id": "6",
+            "label": "6 个",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "8",
+            "label": "8 个"
+          },
+          {
+            "id": "10",
+            "label": "10 个",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "12",
+            "label": "12 个",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "8"
+        ]
+      },
+      {
+        "id": "EG02-T2",
+        "title": "球的大小排队",
+        "prompt": "把三个球按大小从大到小排好。",
+        "engine": "sort-order",
+        "mode": "order-all",
+        "difficulty": 1,
+        "hint": "先找最大的。",
+        "concreteTip": "用手比一比：大、中、小。",
+        "successMessage": "大小顺序正确！",
+        "explanation": "从大到小：大球、中球、小球。",
+        "tokens": [
+          {
+            "id": "small",
+            "label": "小球",
+            "emoji": "🪙"
+          },
+          {
+            "id": "big",
+            "label": "大球",
+            "emoji": "🪙"
+          },
+          {
+            "id": "mid",
+            "label": "中球",
+            "emoji": "🪙"
+          }
+        ],
+        "validOrders": [
+          [
+            "big",
+            "mid",
+            "small"
+          ]
+        ]
+      },
+      {
+        "id": "EG02-T3",
+        "title": "有几只甲虫",
+        "prompt": "每只圣甲虫推 2 个球，一共推了 10 个球，有几只圣甲虫？",
+        "engine": "choice",
+        "difficulty": 3,
+        "hint": "10 里面有几个 2？",
+        "concreteTip": "两个两个分：2、4、6、8、10，分了 5 次。",
+        "successMessage": "逆向思考成功！",
+        "explanation": "10÷2=5 只圣甲虫。",
+        "options": [
+          {
+            "id": "3",
+            "label": "3 只",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "4",
+            "label": "4 只",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "5",
+            "label": "5 只"
+          },
+          {
+            "id": "6",
+            "label": "6 只",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "5"
+        ],
+        "isTransfer": true
+      }
+    ]
+  },
+  {
+    "id": "JP01",
+    "code": "JP01",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "mythRegionId": "japan",
+    "week": 27,
+    "order": 7,
+    "title": "九尾狐的尾巴",
+    "subtitle": "倍数与比较",
+    "story": "日本妖怪森林里住着九尾狐。传说它有九条尾巴，每一条都藏着一个小法术。",
+    "mascot": "🪶",
+    "learningGoal": "用「每只几条」计算总数，比较 1、5、9 的大小，并知道九尾狐是传说形象。",
+    "reflectionPrompt": "说说你用的是分类、比较，还是数一数的方法？",
+    "estimatedMinutes": 6,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco-myth-jp01",
+      "name": "九尾狐铃铛",
+      "emoji": "🔔"
+    },
+    "cultureSource": "日本民间传说（《古事记》《今昔物语集》与各地妖怪传说）",
+    "legendNote": "九尾狐传说最早见于中国《山海经》，后来传入日本并发展出「九尾の狐」故事；现实中的狐狸只有 1 条尾巴。",
+    "tasks": [
+      {
+        "id": "JP01-T1",
+        "title": "两只九尾狐",
+        "prompt": "2 只九尾狐一共有多少条尾巴？",
+        "engine": "choice",
+        "difficulty": 2,
+        "hint": "1 只 9 条，2 只就是 9+9。",
+        "concreteTip": "先数 9 条，再数 9 条，合起来从 10 接着数。",
+        "successMessage": "算得又快又准！",
+        "explanation": "9+9=18 条尾巴。",
+        "options": [
+          {
+            "id": "9",
+            "label": "9 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "16",
+            "label": "16 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "18",
+            "label": "18 条"
+          },
+          {
+            "id": "20",
+            "label": "20 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "18"
+        ]
+      },
+      {
+        "id": "JP01-T2",
+        "title": "尾巴数量排队",
+        "prompt": "把三只狐狸按尾巴数量从少到多排好。",
+        "engine": "sort-order",
+        "mode": "order-all",
+        "difficulty": 1,
+        "hint": "小狐狸最少。",
+        "concreteTip": "1、5、9，从小到大读。",
+        "successMessage": "排序完成！",
+        "explanation": "1 < 5 < 9。",
+        "tokens": [
+          {
+            "id": "nine",
+            "label": "九尾狐 9 条",
+            "emoji": "🦊"
+          },
+          {
+            "id": "one",
+            "label": "小狐狸 1 条",
+            "emoji": "🦊"
+          },
+          {
+            "id": "five",
+            "label": "五尾狐 5 条",
+            "emoji": "🦊"
+          }
+        ],
+        "validOrders": [
+          [
+            "one",
+            "five",
+            "nine"
+          ]
+        ]
+      },
+      {
+        "id": "JP01-T3",
+        "title": "少了尾巴",
+        "prompt": "故事里有一只九尾狐不小心少了 2 条尾巴，还剩几条？",
+        "engine": "choice",
+        "difficulty": 3,
+        "hint": "9 去掉 2。",
+        "concreteTip": "从 9 往前数 2 个：8、7。",
+        "successMessage": "减法也很稳！",
+        "explanation": "9-2=7 条。",
+        "options": [
+          {
+            "id": "6",
+            "label": "6 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "7",
+            "label": "7 条"
+          },
+          {
+            "id": "8",
+            "label": "8 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "9",
+            "label": "9 条",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "7"
+        ],
+        "isTransfer": true
+      }
+    ]
+  },
+  {
+    "id": "JP02",
+    "code": "JP02",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "mythRegionId": "japan",
+    "week": 28,
+    "order": 8,
+    "title": "河童的黄瓜",
+    "subtitle": "平均分与除法",
+    "story": "日本民间传说里，河童最爱吃黄瓜，头顶上还顶着一个装着水的盘子。今天 5 只河童来到池塘边。",
+    "mascot": "🪶",
+    "learningGoal": "用平均分解决「每只几个」，理解除法就是「分得一样多」。",
+    "reflectionPrompt": "说说你用的是分类、比较，还是数一数的方法？",
+    "estimatedMinutes": 6,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco-myth-jp02",
+      "name": "河童黄瓜",
+      "emoji": "🥒"
+    },
+    "cultureSource": "日本民间传说（《古事记》《今昔物语集》与各地妖怪传说）",
+    "legendNote": "河童是日本各地民间传说中的妖怪，常被描述为头顶水盘、爱吃黄瓜；现实中不存在河童，这类传说也提醒孩子不要独自靠近水边。",
+    "tasks": [
+      {
+        "id": "JP02-T1",
+        "title": "一共几根黄瓜",
+        "prompt": "5 只河童，每只 3 根黄瓜，一共有几根？",
+        "engine": "choice",
+        "difficulty": 2,
+        "hint": "5 个 3 合起来。",
+        "concreteTip": "3、6、9、12、15，三个三个数。",
+        "successMessage": "连加很熟练！",
+        "explanation": "5×3=15 根。",
+        "options": [
+          {
+            "id": "10",
+            "label": "10 根",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "12",
+            "label": "12 根",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "15",
+            "label": "15 根"
+          },
+          {
+            "id": "18",
+            "label": "18 根",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "15"
+        ]
+      },
+      {
+        "id": "JP02-T2",
+        "title": "黄瓜排队",
+        "prompt": "把三堆黄瓜按数量从少到多排好。",
+        "engine": "sort-order",
+        "mode": "order-all",
+        "difficulty": 1,
+        "hint": "3 最少。",
+        "concreteTip": "3、6、9，一个一个加 3。",
+        "successMessage": "排好啦！",
+        "explanation": "3 < 6 < 9。",
+        "tokens": [
+          {
+            "id": "nine",
+            "label": "9 根",
+            "emoji": "🥒"
+          },
+          {
+            "id": "three",
+            "label": "3 根",
+            "emoji": "🥒"
+          },
+          {
+            "id": "six",
+            "label": "6 根",
+            "emoji": "🥒"
+          }
+        ],
+        "validOrders": [
+          [
+            "three",
+            "six",
+            "nine"
+          ]
+        ]
+      },
+      {
+        "id": "JP02-T3",
+        "title": "平均分黄瓜",
+        "prompt": "15 根黄瓜平均分给 5 只河童，每只分几根？",
+        "engine": "choice",
+        "difficulty": 3,
+        "hint": "想：5 个几合起来是 15？",
+        "concreteTip": "一根一根轮着分，分完数每只手里有几根。",
+        "successMessage": "平均分成功！",
+        "explanation": "15÷5=3 根。",
+        "options": [
+          {
+            "id": "2",
+            "label": "2 根",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "3",
+            "label": "3 根"
+          },
+          {
+            "id": "4",
+            "label": "4 根",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "5",
+            "label": "5 根",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "3"
+        ],
+        "isTransfer": true
+      }
+    ]
+  },
+  {
+    "id": "WS01",
+    "code": "WS01",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "mythRegionId": "world-sea",
+    "week": 29,
+    "order": 9,
+    "title": "尼斯湖的波纹",
+    "subtitle": "加法与减法",
+    "story": "苏格兰的尼斯湖很大很深，传说湖里住着水怪。今天湖面出现了好多波纹，我们一起数一数。",
+    "mascot": "🪶",
+    "learningGoal": "在传说情境中练习 20 以内加减法，并学会区分「传说」和「科学证据」。",
+    "reflectionPrompt": "说说你用的是分类、比较，还是数一数的方法？",
+    "estimatedMinutes": 6,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco-myth-ws01",
+      "name": "尼斯湖波纹",
+      "emoji": "🌊"
+    },
+    "cultureSource": "世界各地航海传说（苏格兰、欧洲沿海与太平洋岛国口述传统）",
+    "legendNote": "尼斯湖水怪是苏格兰的著名传说，几十年来有很多目击故事，但至今没有可靠的科学研究证据；照片和波纹也可能是浮木、鱼类或光线造成的。",
+    "tasks": [
+      {
+        "id": "WS01-T1",
+        "title": "一共几道波纹",
+        "prompt": "湖面先出现 6 道波纹，后来又出现 7 道，一共有几道？",
+        "engine": "choice",
+        "difficulty": 2,
+        "hint": "6 和 7 合起来，可以先凑十。",
+        "concreteTip": "从 6 开始，把 7 拆成 4 和 3：6+4=10，10+3=13。",
+        "successMessage": "凑十法用上了！",
+        "explanation": "6+7=13 道波纹。",
+        "options": [
+          {
+            "id": "11",
+            "label": "11 道",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "12",
+            "label": "12 道",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "13",
+            "label": "13 道"
+          },
+          {
+            "id": "14",
+            "label": "14 道",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "13"
+        ]
+      },
+      {
+        "id": "WS01-T2",
+        "title": "波纹数量排队",
+        "prompt": "把三次观察到的波纹数从少到多排好。",
+        "engine": "sort-order",
+        "mode": "order-all",
+        "difficulty": 1,
+        "hint": "4 最少。",
+        "concreteTip": "4、7、13，从小到大。",
+        "successMessage": "排序完成！",
+        "explanation": "4 < 7 < 13。",
+        "tokens": [
+          {
+            "id": "thirteen",
+            "label": "13 道",
+            "emoji": "🌊"
+          },
+          {
+            "id": "four",
+            "label": "4 道",
+            "emoji": "🌊"
+          },
+          {
+            "id": "seven",
+            "label": "7 道",
+            "emoji": "🌊"
+          }
+        ],
+        "validOrders": [
+          [
+            "four",
+            "seven",
+            "thirteen"
+          ]
+        ]
+      },
+      {
+        "id": "WS01-T3",
+        "title": "波纹消失",
+        "prompt": "13 道波纹里有 5 道慢慢消失了，还剩几道？",
+        "engine": "choice",
+        "difficulty": 3,
+        "hint": "13 去掉 5，可以先减 3 再减 2。",
+        "concreteTip": "13-3=10，10-2=8。",
+        "successMessage": "退位减很稳！",
+        "explanation": "13-5=8 道。",
+        "options": [
+          {
+            "id": "6",
+            "label": "6 道",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "7",
+            "label": "7 道",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "8",
+            "label": "8 道"
+          },
+          {
+            "id": "9",
+            "label": "9 道",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "8"
+        ],
+        "isTransfer": true
+      }
+    ]
+  },
+  {
+    "id": "WS02",
+    "code": "WS02",
+    "moduleId": "shanhai",
+    "stage": 3,
+    "mythRegionId": "world-sea",
+    "week": 30,
+    "order": 10,
+    "title": "美人鱼的珍珠",
+    "subtitle": "除法与倍数",
+    "story": "世界许多海边都有美人鱼的传说。故事里的美人鱼收集了亮闪闪的珍珠，要分给伙伴们。",
+    "mascot": "🪶",
+    "learningGoal": "用乘除互逆解决平均分问题，知道美人鱼传说在各地都有，现实原型可能是海牛。",
+    "reflectionPrompt": "说说你用的是分类、比较，还是数一数的方法？",
+    "estimatedMinutes": 6,
+    "recommendedLevel": 2,
+    "rewardDecoration": {
+      "id": "deco-myth-ws02",
+      "name": "美人鱼珍珠",
+      "emoji": "🫧"
+    },
+    "cultureSource": "世界各地航海传说（苏格兰、欧洲沿海与太平洋岛国口述传统）",
+    "legendNote": "美人鱼是欧洲、亚洲和太平洋岛屿都有的航海传说；现实中的海牛和儒艮有时会被远看误认成「上半身像人」的动物，但美人鱼本身并不存在。",
+    "tasks": [
+      {
+        "id": "WS02-T1",
+        "title": "两颗珍珠",
+        "prompt": "2 条美人鱼，每条收集 6 颗珍珠，一共有几颗？",
+        "engine": "choice",
+        "difficulty": 2,
+        "hint": "2 个 6 合起来。",
+        "concreteTip": "6+6，或者从 6 往后数 6 个。",
+        "successMessage": "算对啦！",
+        "explanation": "2×6=12 颗珍珠。",
+        "options": [
+          {
+            "id": "8",
+            "label": "8 颗",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "10",
+            "label": "10 颗",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "12",
+            "label": "12 颗"
+          },
+          {
+            "id": "14",
+            "label": "14 颗",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "12"
+        ]
+      },
+      {
+        "id": "WS02-T2",
+        "title": "珍珠数量排队",
+        "prompt": "把三堆珍珠按数量从少到多排好。",
+        "engine": "sort-order",
+        "mode": "order-all",
+        "difficulty": 1,
+        "hint": "2 最少。",
+        "concreteTip": "2、6、12，从小到大。",
+        "successMessage": "排序完成！",
+        "explanation": "2 < 6 < 12。",
+        "tokens": [
+          {
+            "id": "twelve",
+            "label": "12 颗",
+            "emoji": "🫧"
+          },
+          {
+            "id": "two",
+            "label": "2 颗",
+            "emoji": "🫧"
+          },
+          {
+            "id": "six",
+            "label": "6 颗",
+            "emoji": "🫧"
+          }
+        ],
+        "validOrders": [
+          [
+            "two",
+            "six",
+            "twelve"
+          ]
+        ]
+      },
+      {
+        "id": "WS02-T3",
+        "title": "三条美人鱼",
+        "prompt": "12 颗珍珠平均分给 3 条美人鱼，每条分几颗？",
+        "engine": "choice",
+        "difficulty": 3,
+        "hint": "3 个几合起来是 12？",
+        "concreteTip": "一颗一颗轮着分，分完数一数。",
+        "successMessage": "平均分成功！",
+        "explanation": "12÷3=4 颗。",
+        "options": [
+          {
+            "id": "3",
+            "label": "3 颗",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "4",
+            "label": "4 颗"
+          },
+          {
+            "id": "5",
+            "label": "5 颗",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          },
+          {
+            "id": "6",
+            "label": "6 颗",
+            "distractorPurpose": "常见误算：忘记分类或数错一组"
+          }
+        ],
+        "validAnswers": [
+          "4"
+        ],
+        "isTransfer": true
+      }
+    ]
+  }
+]
