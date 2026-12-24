@@ -400,7 +400,7 @@ export const App: React.FC = () => {
       )}
 
       <footer className="app-footer">
-        数学探险岛 · 小小思维家 V2.3.0 完整版（20 以内成长世界 + English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
+        数学探险岛 · 小小思维家 V2.3.1 完整版（20 以内成长世界 + English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
       </footer>
     </div>
   );

@@ -51,7 +51,7 @@ function pwaPrecacheManifestPlugin(): Plugin {
       walk(distPath);
 
       const buildDigest = hash.digest('hex').slice(0, 10);
-      const cacheName = `math-adventure-island-v2.3.0-${buildDigest}`;
+      const cacheName = `math-adventure-island-v2.3.1-${buildDigest}`;
       const manifestJson = JSON.stringify(Array.from(assets).sort(), null, 2);
 
       let swContent = fs.readFileSync(swPath, 'utf-8');
@@ -78,7 +78,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
-    // V2.0 课程与 804 条台词数据使主包约 520 KB；单文件构建会整体内联，此阈值仅用于消除无意义提示
-    chunkSizeWarningLimit: 800
+    // V2.3.1：V2.3 新增 48 课成长世界 JSON 后主包超过 800 KB，把阈值调到 1000 消除无意义黄字提示
+    chunkSizeWarningLimit: 1000
   }
 });

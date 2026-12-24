@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MakeTenTask } from '../../types/curriculum';
 import { soundEngine } from '../../utils/sound';
@@ -35,8 +35,6 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
 }) => {
   const isAdd = task.mode === 'add';
   const [moved, setMoved] = useState(0);
-  const [takenRight, setTakenRight] = useState(0);
-  const [takenLeft, setTakenLeft] = useState(0);
   const [takeHistory, setTakeHistory] = useState<Array<'left' | 'right'>>([]);
   const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
   const [dragState, setDragState] = useState<{
@@ -51,10 +49,14 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
   const trayRef = useRef<HTMLDivElement>(null);
   const suppressTimerRef = useRef<number | null>(null);
 
+  // V2.3.1：takenRight / takenLeft 由 takeHistory 单一事实源派生，避免多份 state 不一致
+  const takenRight = useMemo(() => takeHistory.filter((x) => x === 'right').length, [takeHistory]);
+  const takenLeft = useMemo(() => takeHistory.filter((x) => x === 'left').length, [takeHistory]);
+
   const neededForTen = Math.max(0, 10 - task.leftCount);
   const addStepDone = moved >= neededForTen;
   const subtractCount = task.subtractCount ?? 0;
-  const takenTotal = takenRight + takenLeft;
+  const takenTotal = takeHistory.length;
   const subtractStepDone = takenTotal >= subtractCount;
   const stepDone = isAdd ? addStepDone : subtractStepDone;
 
@@ -63,11 +65,27 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
   const trayNow = takenTotal;
 
   const targetTotal = isAdd ? task.leftCount + task.rightCount : task.totalCount - subtractCount;
-  const stepEquation = isAdd
-    ? `${task.leftCount} + ${neededForTen} = 10，10 + ${Math.max(0, task.rightCount - neededForTen)} = ${task.leftCount + task.rightCount}`
-    : subtractCount >= task.rightCount
-      ? `${task.totalCount} - ${task.rightCount} - ${subtractCount - task.rightCount} = ${targetTotal}`
-      : `${task.totalCount} - ${subtractCount} = ${targetTotal}`;
+  // V2.3.1 去剧透：未答对前最终得数一律掩码为「?」，答对后才揭晓
+  const answerSlot = solved ? targetTotal : '?';
+  const stepEquation = useMemo(() => {
+    if (isAdd) {
+      return `${task.leftCount} + ${neededForTen} = 10，10 + ${Math.max(0, task.rightCount - neededForTen)} = ${answerSlot}`;
+    }
+    // 退位减：按孩子的实际操作动态换算式，让算式与手上的拿法一致
+    if (task.rightCount > 0 && takenRight >= task.rightCount) {
+      // 先把散的拿完，再从整十拿 → 平十法
+      return takenLeft > 0
+        ? `${task.totalCount} - ${takenRight} - ${takenLeft} = ${answerSlot}`
+        : `${task.totalCount} - ${takenRight} = ${answerSlot}`;
+    }
+    if (takenLeft === subtractCount && takenRight === 0) {
+      // 全部从整十组拿 → 破十法
+      const leftAfter = 10 - subtractCount;
+      return `10 - ${subtractCount} = ${leftAfter}，${leftAfter} + ${task.rightCount} = ${answerSlot}`;
+    }
+    // 两边混合拿 → 直接数剩下
+    return `剩余 ${leftNow} + ${rightNow} = ${answerSlot}`;
+  }, [isAdd, task.leftCount, task.rightCount, task.totalCount, neededForTen, subtractCount, takenRight, takenLeft, leftNow, rightNow, answerSlot]);
 
   const blockSuppressClick = () => {
     suppressClickRef.current = true;
@@ -76,6 +94,17 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
       suppressClickRef.current = false;
     }, 80);
   };
+
+  // V2.3.1：卸载时清理点击抑制定时器，避免组件切走后回调仍在跑
+  useEffect(
+    () => () => {
+      if (suppressTimerRef.current) {
+        window.clearTimeout(suppressTimerRef.current);
+        suppressTimerRef.current = null;
+      }
+    },
+    []
+  );
 
   const moveAdd = () => {
     if (solved || moved >= neededForTen) return;
@@ -91,8 +120,6 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
     soundEngine.playPop();
     setSelectedChoice(null);
     setTakeHistory((h) => [...h, source]);
-    if (source === 'right') setTakenRight((v) => v + 1);
-    else setTakenLeft((v) => v + 1);
   };
 
   const handleTokenMove = (source: 'left' | 'right') => {
@@ -112,21 +139,14 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
       if (moved > 0) setMoved((m) => m - 1);
       return;
     }
-    setTakeHistory((history) => {
-      if (history.length === 0) return history;
-      const last = history[history.length - 1];
-      if (last === 'right') setTakenRight((v) => Math.max(0, v - 1));
-      else setTakenLeft((v) => Math.max(0, v - 1));
-      return history.slice(0, -1);
-    });
+    // V2.3.1：撤销只改 takeHistory 这一处事实源，takenRight / takenLeft 自动跟着回退
+    setTakeHistory((history) => (history.length === 0 ? history : history.slice(0, -1)));
   };
 
   const handleReset = () => {
     if (solved) return;
     soundEngine.playTap();
     setMoved(0);
-    setTakenRight(0);
-    setTakenLeft(0);
     setTakeHistory([]);
     setSelectedChoice(null);
   };
@@ -143,6 +163,13 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
       clientY <= rect.bottom + pad
     );
   };
+
+  /**
+   * V2.3.1：浮空幽灵的视觉中心在指针上方约 40px，
+   * 命中判定同时接受「视觉中心」和「手指落点」，孩子看哪儿放哪儿都能成功。
+   */
+  const hitsDropTarget = (clientX: number, clientY: number): boolean =>
+    isOverDropTarget(clientX, clientY - 40) || isOverDropTarget(clientX, clientY);
 
   const handlePointerDown = (source: 'left' | 'right', e: React.PointerEvent<HTMLButtonElement>) => {
     if (solved) return;
@@ -179,7 +206,7 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
       source: meta.source,
       x: e.clientX,
       y: e.clientY,
-      overTarget: isOverDropTarget(e.clientX, e.clientY)
+      overTarget: hitsDropTarget(e.clientX, e.clientY)
     });
   };
 
@@ -197,7 +224,7 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
       return;
     }
     blockSuppressClick();
-    const dropped = !cancelled && isOverDropTarget(e.clientX, e.clientY);
+    const dropped = !cancelled && hitsDropTarget(e.clientX, e.clientY);
     setDragState(null);
     if (!dropped) return;
     if (isAdd) {
@@ -306,7 +333,7 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
       <p className="make-ten-tip" role="status">
         {isAdd
           ? addStepDone
-            ? `🎉 左边凑成 10 啦！右边还剩 ${rightNow} 个，10 + ${rightNow} = ${task.leftCount + task.rightCount}`
+            ? `🎉 左边凑成 10 啦！右边还剩 ${rightNow} 个，10 + ${rightNow} = ${answerSlot}`
             : `试着把右边 ${task.itemName} 拖 ${neededForTen - moved} 个到左边，让左边凑成 10。`
           : subtractStepDone
             ? `🎉 拿走 ${subtractCount} 个啦！${stepEquation}`

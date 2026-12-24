@@ -191,10 +191,14 @@ export const NumberJumpEngine: React.FC<NumberJumpEngineProps> = ({
         </svg>
       </div>
 
-      <p className="jump-tip" role="status">
+      <p className="jump-tip" role="status" data-testid="jump-tip">
         {direction === 'right'
-          ? `从 ${task.start} 向右跳 ${stepCount} 格，现在已经从起点走了 ${movedFromStart} 格。`
-          : `从 ${task.start} 向左跳 ${stepCount} 格，现在已经从起点往回走了 ${-movedFromStart} 格。`}
+          ? movedFromStart < 0
+            ? `现在跑到起点左边 ${Math.abs(movedFromStart)} 格啦，试试往右跳哦！`
+            : `从 ${task.start} 向右跳 ${stepCount} 格，现在已经从起点走了 ${movedFromStart} 格。`
+          : movedFromStart > 0
+            ? `现在跑到起点右边 ${Math.abs(movedFromStart)} 格啦，试试往左跳哦！`
+            : `从 ${task.start} 向左跳 ${stepCount} 格，现在已经从起点往回走了 ${Math.abs(movedFromStart)} 格。`}
       </p>
 
       <div className="jump-controls">

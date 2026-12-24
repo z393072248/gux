@@ -112,7 +112,12 @@ class SpeechEngine {
     }
   }
 
-  speak(text: string, audioKey?: string): boolean {
+  /**
+   * 中文朗读入口。
+   * V2.3.1：新增可选语速 rate（默认 0.92），「🐢 慢一点」用 0.72 慢速读中文题干；
+   * rate 同时作用于中文语音与「有音频但播放失败」时的降级朗读。
+   */
+  speak(text: string, audioKey?: string, rate = 0.92): boolean {
     if (!this.enabled || typeof window === 'undefined') return false;
     this.stop();
 
@@ -126,7 +131,7 @@ class SpeechEngine {
         if (fellBack) return;
         fellBack = true;
         if (this.currentAudio === audio) this.currentAudio = null;
-        this.speakWithWebSpeech(cleaned);
+        this.speakWithWebSpeech(cleaned, rate);
       };
       audio.onerror = fallbackToWebSpeech;
       this.currentAudio = audio;
@@ -134,10 +139,10 @@ class SpeechEngine {
       return true;
     }
 
-    return this.speakWithWebSpeech(cleaned);
+    return this.speakWithWebSpeech(cleaned, rate);
   }
 
-  private speakWithWebSpeech(cleanedText: string): boolean {
+  private speakWithWebSpeech(cleanedText: string, rate = 0.92): boolean {
     if (
       typeof window === 'undefined' ||
       !('speechSynthesis' in window) ||
@@ -149,7 +154,7 @@ class SpeechEngine {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(cleanedText);
       utter.lang = 'zh-CN';
-      utter.rate = 0.92;
+      utter.rate = Number.isFinite(rate) && rate > 0 ? rate : 0.92;
       utter.pitch = 1.05;
 
       const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];

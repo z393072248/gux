@@ -132,12 +132,12 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
     speechEngine.speak(`第 ${taskIdx + 1} 关，${task.title}。${task.prompt}`);
   }, [stage, taskIdx, activeTasks, speechEnabled, lessonVoice]);
 
-  const speakText = (text: string, audioKey?: string) => {
+  const speakText = (text: string, audioKey?: string, rate?: number) => {
     if (!speechEnabled) {
       setSpeechNotice('请先点右上角「🗣️ 读题关」按钮开启语音读题。');
       return;
     }
-    const ok = speechEngine.speak(text, audioKey);
+    const ok = speechEngine.speak(text, audioKey, rate);
     if (!ok) {
       setSpeechNotice('当前浏览器暂不支持离线语音朗读，可由家长伴读（iPad 请在系统设置中下载中文语音包）。');
     } else {
@@ -484,7 +484,7 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
             onClick={() =>
               lessonVoice
                 ? speakEnglishLine(taskVoice?.prompt)
-                : speakText(`${currentTask.title}。${currentTask.prompt}`, currentTask.id)
+                : speakText(`${currentTask.title}。${currentTask.prompt}`)
             }
             aria-label="朗读题目"
           >
@@ -496,10 +496,14 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
             onClick={() =>
               lessonVoice
                 ? speakEnglishLine(taskVoice?.prompt, 0.85)
-                : speakText(`${currentTask.title}。${currentTask.prompt}`, currentTask.id)
+                : speakText(`${currentTask.title}。${currentTask.prompt}`, undefined, 0.72)
             }
             aria-label="慢速重听题目"
-            title="用 0.85 倍速慢慢再听一遍题目"
+            title={
+              lessonVoice
+                ? '用 0.85 倍速慢慢再听一遍英文题目'
+                : '用 0.72 倍速慢慢读一遍中文题目'
+            }
           >
             🐢 慢一点
           </button>

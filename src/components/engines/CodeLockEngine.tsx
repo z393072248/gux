@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CodeLockTask } from '../../types/curriculum';
 import { soundEngine } from '../../utils/sound';
 import { EmojiGlyph } from '../common/EmojiGlyph';
+import { SvgVisual } from '../common/SvgVisual';
 
 interface CodeLockEngineProps {
   task: CodeLockTask;
@@ -55,10 +56,12 @@ export const CodeLockEngine: React.FC<CodeLockEngineProps> = ({
 
   return (
     <div className="engine-stage code-lock-stage" data-testid="code-lock-engine">
-      <div className="code-lock-visual" aria-hidden="true">
-        <span className="code-lock-shackle" />
+      {/* V2.3.1：题干图示（小棒捆 / 苹果组 / 商店价签等）必须看得见，否则孩子无从推理密码 */}
+      <SvgVisual visual={task.visual} />
+      <div className="code-lock-visual">
+        <span className="code-lock-shackle" aria-hidden="true" />
         <div className="code-lock-body">
-          <span className="code-lock-emoji"><EmojiGlyph emoji={lockEmoji} /></span>
+          <span className="code-lock-emoji" aria-hidden="true"><EmojiGlyph emoji={lockEmoji} /></span>
           <div className="code-lock-digits">
             {values.map((v, idx) => (
               <div key={idx} className="code-digit-column">

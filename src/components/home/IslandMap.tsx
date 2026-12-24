@@ -3,6 +3,7 @@ import { AppProgressData, Lesson, ModuleId, ModuleMeta, ThinkingLabTask } from '
 import { LEVEL_LABELS, RecommendationResult } from '../../utils/adaptive';
 import { soundEngine } from '../../utils/sound';
 import { getWorldLeadCharacter } from '../../data/familyWorlds';
+import { isGrowthLesson } from '../../data/growthWorld';
 import { FamilyCharacter } from '../common/FamilyCharacter';
 import { EmojiGlyph, SvgEmojiGlyph, hasCustomEmojiGlyph } from '../common/EmojiGlyph';
 
@@ -316,7 +317,9 @@ export const IslandMap: React.FC<IslandMapProps> = ({
               const shape = ISLAND_SHAPES[mod.id] ?? ISLAND_SHAPES.number;
               const { rx, ry } = shape;
               const state = progress.moduleStates[mod.id];
-              const modLessons = allLessons.filter((l) => l.moduleId === mod.id);
+              // V2.3.1：岛屿进度只统计经典 72 课，成长世界 48 课单独有自己的 x / 48 卡片口径，
+              // 这样海图「数字王国 x / 12 关」与课程弹窗、成长世界卡片三处完全一致。
+              const modLessons = allLessons.filter((l) => l.moduleId === mod.id && !isGrowthLesson(l));
               const doneCount = state.completedLessonIds.filter((id) =>
                 modLessons.some((l) => l.id === id)
               ).length;

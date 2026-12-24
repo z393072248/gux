@@ -56,11 +56,15 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
   const remaining = Math.max(0, total - placed);
   const allPlaced = placed === total;
 
-  const equation = useMemo(() => {
-    if (!allPlaced) return '';
-    const partsExpr = counts.join(' + ');
-    return `${total} = ${partsExpr}`;
-  }, [allPlaced, counts, total]);
+  /**
+   * V2.3.1 去剧透：「考考我」未答对前，被提问的那一份在算式里显示为「?」，
+   * 答对后才换回真实数量，孩子没法直接从算式里读到答案。
+   */
+  const quizActive = Boolean(quiz && !quiz.solved);
+  const askedIdx = quizActive && quiz ? quiz.idx : -1;
+  const displayCounts = counts.map((c, i) => (i === askedIdx ? '?' : String(c)));
+  const equationMainLeft = `${total} = ${displayCounts.join(' + ')}`;
+  const equationMainRight = `${displayCounts.join(' + ')} = ${total}`;
 
   const subtractionEquations = useMemo(() => {
     if (!allPlaced) return [] as string[];
@@ -90,6 +94,7 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
   };
 
   const removeOne = (idx: number) => {
+    soundEngine.playTap();
     setCounts((prev) => prev.map((c, i) => (i === idx ? Math.max(0, c - 1) : c)));
     setQuiz(null);
   };
@@ -258,28 +263,37 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
                   </span>
                 </div>
                 <div className="playground-basket-items">
-                  {Array.from({ length: cnt }).map((_, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      className="playground-token"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        removeOne(idx);
-                      }}
-                      title="点一下放回桌面"
-                      aria-label={`把${item.name}放回桌面`}
-                    >
-                      <EmojiGlyph emoji={item.emoji} />
-                    </button>
-                  ))}
-                  {cnt === 0 && <span className="empty-hint">点这里选中，再点左边{item.name}</span>}
+                  {hideValue ? (
+                    <span className="playground-mystery" data-testid={`playground-basket-hidden-${idx}`}>
+                      <span className="playground-mystery-emoji" aria-hidden="true">🎁</span>
+                      藏起来啦！猜猜有几个？
+                    </span>
+                  ) : (
+                    <>
+                      {Array.from({ length: cnt }).map((_, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          className="playground-token"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            removeOne(idx);
+                          }}
+                          title="点一下放回桌面"
+                          aria-label={`把${item.name}放回桌面`}
+                        >
+                          <EmojiGlyph emoji={item.emoji} />
+                        </button>
+                      ))}
+                      {cnt === 0 && <span className="empty-hint">点这里选中，再点左边{item.name}</span>}
+                    </>
+                  )}
                 </div>
                 <div className="bucket-mini-btns">
                   <button
                     type="button"
                     className="mini-btn"
-                    disabled={cnt <= 0}
+                    disabled={hideValue || cnt <= 0}
                     onClick={(e) => {
                       e.stopPropagation();
                       removeOne(idx);
@@ -290,7 +304,7 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
                   <button
                     type="button"
                     className="mini-btn mini-btn-add"
-                    disabled={remaining <= 0}
+                    disabled={hideValue || remaining <= 0}
                     onClick={(e) => {
                       e.stopPropagation();
                       addOne(idx);
@@ -313,14 +327,16 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
         ) : (
           <>
             <div className="playground-equation-main" data-testid="playground-equation">
-              <span>{equation}</span>
-              <span>{counts.join(' + ')} = {total}</span>
+              <span>{equationMainLeft}</span>
+              <span>{equationMainRight}</span>
             </div>
-            <div className="playground-equation-sub">
-              {subtractionEquations.map((eq) => (
-                <span key={eq} className="equation-chip">{eq}</span>
-              ))}
-            </div>
+            {!quizActive && (
+              <div className="playground-equation-sub">
+                {subtractionEquations.map((eq) => (
+                  <span key={eq} className="equation-chip">{eq}</span>
+                ))}
+              </div>
+            )}
             <div className="playground-equation-actions">
               {!quiz ? (
                 <button

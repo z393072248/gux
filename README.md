@@ -1,15 +1,45 @@
-# 数学探险岛：小小思维家（Math Adventure Island）V2.3.0
+# 数学探险岛：小小思维家（Math Adventure Island）V2.3.1
 
 面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在主题角色、图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
 
 - 🌐 **在线体验（GitHub Pages 自动部署）**：<https://z393072248.github.io/gux/>
-- 🏷️ **当前版本**：`2.3.0` / V2.3.0（数字王国扩建大版本：20 以内成长世界 + 自由数学游乐场 + 3 个新交互引擎）
+- 🏷️ **当前版本**：`2.3.1` / V2.3.1（V2.3.0 数字王国扩建大版本后的精修收口：2 个 P0 教学穿帮 Bug + 5 处工程细节）
 - 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`）。
 - 🧩 **完整规模**：原有 6 大世界 72 节正式课 + 12 项思考实验室（972 条英文 MP3 原样保留）+ **20 以内成长世界 8 大区域 × 6 关 = 48 节正式课 / 240 任务**（共 120 节正式课）。
 
 ---
 
-## 🌱 V2.3.0 数字王国扩建版（基于 V2.2.7）
+## 🔧 V2.3.1 精修版（基于 V2.3.0）
+
+本次**不改动任何课程题库答案、不重录音频**，`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 保持不变，专注修复 2 个 P0 教学穿帮 Bug 与 5 处 P1/P2 工程细节：
+
+1. **[P0] 凑十引擎选答案前不再剧透得数（`MakeTenEngine.tsx`）**
+   - 未答对前 `stepEquation` 与 `.make-ten-tip` 的最终得数一律掩码为 `?`（`8 + 2 = 10，10 + 3 = ?`、`13 - 3 - 2 = ?`），只有 `solved === true` 才揭晓 `= 13` / `= 8`。
+   - 退位减算式按孩子实际操作动态生成：先把散的拿完 → 平十法 `13 - 3 - 2 = ?`；全部从整十拿 → 破十法 `10 - 5 = 5，5 + 3 = ?`；两边混合 → `剩余 7 + 1 = ?`。
+   - 删除 `takenRight` / `takenLeft` 两份冗余 state，改由 `takeHistory` 单一事实源 `useMemo` 派生，消除 `handleUndo` 在 `setState` updater 内嵌套 `setState` 的反模式；新增卸载清理 `suppressTimerRef`；拖拽命中兼容浮空幽灵视觉中心（`clientY - 40` 与落点双判定）。
+2. **[P0] 游乐场「考考我」真正藏起实物与算式（`MathPlayground.tsx`）**
+   - 被提问的篮子不再渲染实物，改为神秘遮罩卡「🎁 藏起来啦！猜猜有几个？」，并临时禁用该篮子 `－1 / ＋1`；`.playground-equation-main` 该份数量显示为 `?`（`15 = ? + 5`、`? + 5 = 15`），同时隐藏会暴露答案的 `.playground-equation-sub` 减法式；答对后全部恢复。`removeOne` 补上 `soundEngine.playTap()`，与 `addOne` 手感一致。
+3. **[P1] 密码锁补齐 6 道题的题干图示（`CodeLockEngine.tsx`）**
+   - 新增 `<SvgVisual visual={task.visual} />`，`NG02-T2`（小棒捆）、`NG17-T2`（苹果组）、`NG37-T2/T4`、`NG38-T2`、`NG41-T2`（商店价签）全部可见；`aria-hidden="true"` 只保留在纯装饰的 `.code-lock-shackle` / `.code-lock-emoji`，不再把可交互的数字按钮一起隐藏。
+4. **[P1] 经典线与成长线彻底隔离（`curriculumIndex.ts` / `IslandMap.tsx`）**
+   - `getNextLesson`：成长课只在 `GROWTH_LESSONS` 内推进，`NG48 → null`（进入通关庆祝页）；经典 72 课只在非成长课中按岛屿顺序推进（`D12 → P01`、`SH06 → null`）。
+   - 海图岛屿进度只统计经典课，「数字王国」显示 `x / 12 关`，与课程弹窗、独立成长世界卡片的 `x / 48 关` 三处口径一致；装饰摆放与收藏馆仍包含全部已解锁装饰。
+5. **[P1] 成长课「听题目 / 慢一点」不再 404（`speech.ts` / `TaskRunner.tsx`）**
+   - `speak(text, audioKey?, rate = 0.92)` 与 `speakWithWebSpeech(cleanedText, rate = 0.92)` 增加语速参数；`!lessonVoice` 时「🔊 听题目」不再把 `currentTask.id` 当 `audioKey`（消除 `./audio/NGxx-Tx.mp3` 的 404），「🐢 慢一点」以 `rate = 0.72` 慢速读中文题干。
+6. **[P2] 儿童文案与构建阈值**
+   - 数轴反向跳不再显示 `-1 格`，改为「现在跑到起点左边 N 格啦，试试往右跳哦！」（向左题同理）；`vite.config.ts` `chunkSizeWarningLimit` 调至 `1000`。
+7. **版本与校验**
+   - 全站同步 `2.3.1` / `V2.3.1`（`package.json`、`package-lock.json`、`index.html`、`App.tsx` 页脚、`vite.config.ts` 壳缓存 `math-adventure-island-v2.3.1-<hash>`、`public/sw.js` dev 兜底、`ParentPanel.tsx`、`scripts/finalize_single.mjs`、`scripts/validate_curriculum.py`）。
+   - `validate:strict` 扩为 **62 checks**（新增 V2.3.1 守卫：掩码、游乐场遮罩、密码锁图示与 aria、双线隔离、语速参数、反向跳文案、体积阈值）。
+
+**验证结果（V2.3.1）**
+- `npm run validate:strict`：**62 checks passed, 0 warnings, 0 errors**。
+- `npm run build` / `npm run build:single` 通过：`dist/assets/index-YK_ushPI.js` 824.25 kB（无体积黄字提示）；单文件 `math-adventure-island-v2.3.1.html`（1,053.3 KB）+ `audio/` 972 MP3。
+- 本地自动化全绿：`smoke_v231.mjs` **14/14**（首页 x/12 与弹窗一致、D12→P01、NG48→庆祝页、成长课 0 audio 请求 0 个 404 + 0.72 慢读、破十法/混合算式与掩码揭晓）、`unit_v231.mjs` **7/7**（`getNextLesson` 纯函数级双线隔离）、`smoke_v230.mjs` **43/43**、`smoke_v230_regression.mjs` **22/22**、`smoke_v230_ui_regression.mjs` **10/10**、`smoke_v226.mjs` **14/14**、`smoke_infra_v230.mjs` **16/16**、`test_sw_clone_v227.mjs` **3/3**、`smoke_v230_touch.mjs` **3/3**、单文件 `smoke_single_v230.mjs` 与旧档兼容 `smoke_v230_compat.mjs` 通过。报告见 [`docs/V2.3.1_REVIEW_REPORT.md`](docs/V2.3.1_REVIEW_REPORT.md)。
+
+---
+
+## 🌱 历史版本：V2.3.0 数字王国扩建版（基于 V2.2.7）
 
 按《数字王国_V2.2-Family 扩建方案与开发任务书》执行的大版本升级；未重写应用，不改动旧 72 课、12 个思考实验室与 972 条英文 MP3，`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 保持不变，旧存档无缝兼容。
 
@@ -373,8 +403,8 @@ npm run validate:strict
 版本发布建议：
 
 ```bash
-git tag v2.3.0
-git push origin v2.3.0
+git tag v2.3.1
+git push origin v2.3.1
 ```
 
 ---
@@ -395,6 +425,7 @@ git push origin v2.3.0
 | :--- | :--- |
 | [`docs/DEPLOY_AND_TABLET_GUIDE.md`](docs/DEPLOY_AND_TABLET_GUIDE.md) | GitHub Actions 自动部署、iPad / 安卓安装、离线验收、版本更新机制 |
 | [`docs/CURRICULUM_JSON_GUIDE.md`](docs/CURRICULUM_JSON_GUIDE.md) | 题库 JSON 配置与扩展指南 |
+| [`docs/V2.3.1_REVIEW_REPORT.md`](docs/V2.3.1_REVIEW_REPORT.md) | V2.3.1 精修版验收与测试报告（2 个 P0 教学穿帮 Bug + 5 处工程细节） |
 | [`docs/V2.3.0_REVIEW_REPORT.md`](docs/V2.3.0_REVIEW_REPORT.md) | V2.3.0 数字王国扩建版验收与测试报告（已实现 / 已测通过 / 失败 / 未测） |
 | [`docs/V2.3.0_RESOURCE_MANIFEST.md`](docs/V2.3.0_RESOURCE_MANIFEST.md) | V2.3.0 课程与资源清单（8 区域、48 关逐关明细、引擎统计、语音与交付物） |
 | [`docs/V2.2.7_REVIEW_REPORT.md`](docs/V2.2.7_REVIEW_REPORT.md) | V2.2.7 精修收口版验收报告（LAB02/果汁盒、SW clone 兜底、回顶/轻喜报、持久化清理、海图纯 SVG） |
