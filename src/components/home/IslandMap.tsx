@@ -4,6 +4,7 @@ import { LEVEL_LABELS, RecommendationResult } from '../../utils/adaptive';
 import { soundEngine } from '../../utils/sound';
 import { getWorldLeadCharacter } from '../../data/familyWorlds';
 import { isGrowthLesson } from '../../data/growthWorld';
+import { MYTH_LESSONS } from '../../data/mythWorld';
 import { FamilyCharacter } from '../common/FamilyCharacter';
 import { EmojiGlyph, SvgEmojiGlyph, hasCustomEmojiGlyph } from '../common/EmojiGlyph';
 
@@ -112,7 +113,10 @@ export const IslandMap: React.FC<IslandMapProps> = ({
   onOpenGrowthWorld,
   onOpenPlayground
 }) => {
-  const unlockedDecos = allLessons
+  // V2.3.4：神话课不并入 ALL_LESSONS，但它们的装饰也必须出现在海图与收藏馆；
+  // 仅用于装饰展示，不影响经典课 x / 6 关与成长 48 关的计数口径。
+  const allDecorLessons = [...allLessons, ...MYTH_LESSONS];
+  const unlockedDecos = allDecorLessons
     .filter((l) => progress.unlockedDecorations.includes(l.rewardDecoration.id))
     .map((l) => l.rewardDecoration);
   const growthLessons = allLessons.filter((l) => Boolean(l.regionId));
@@ -333,7 +337,7 @@ export const IslandMap: React.FC<IslandMapProps> = ({
               const highlight = smoothClosedPath(
                 blobPoints(center.x - rx * 0.16, center.y - ry * 0.2, rx * 0.52, ry * 0.4, [1, 0.95, 1.04, 0.94, 1.02, 0.96, 1.03, 0.95])
               );
-              const modDecos = allLessons
+              const modDecos = allDecorLessons
                 .filter((l) => l.moduleId === mod.id && progress.unlockedDecorations.includes(l.rewardDecoration.id))
                 .map((l) => l.rewardDecoration);
               const extraDecos = modDecos.length - DECO_SLOTS.length;
@@ -491,7 +495,7 @@ export const IslandMap: React.FC<IslandMapProps> = ({
         <div className="deco-shelf map-deco-shelf">
           <div className="deco-shelf-title">
             <strong>🏝️ 我的海岛收藏馆</strong>
-            <span>已点亮 {unlockedDecos.length} / {allLessons.length} 件装饰 · 已摆放到岛屿上</span>
+            <span>已点亮 {unlockedDecos.length} / {allDecorLessons.length} 件装饰 · 已摆放到岛屿上</span>
           </div>
           {unlockedDecos.length > 0 ? (
             <div className="deco-items">

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { EmojiGlyph } from '../common/EmojiGlyph';
 import { ChoiceTask } from '../../types/curriculum';
 import { SvgVisual } from '../common/SvgVisual';
@@ -7,6 +7,8 @@ import { soundEngine } from '../../utils/sound';
 interface ChoiceEngineProps {
   task: ChoiceTask;
   solved: boolean;
+  /** V2.3.4：L3 符号支架默认折叠题干图示，由孩子按需展开 */
+  hideVisualInitially?: boolean;
   onAttemptWrong: (nudge?: string) => void;
   onComplete: () => void;
 }
@@ -14,11 +16,17 @@ interface ChoiceEngineProps {
 export const ChoiceEngine: React.FC<ChoiceEngineProps> = ({
   task,
   solved,
+  hideVisualInitially = false,
   onAttemptWrong,
   onComplete
 }) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [triedWrongIds, setTriedWrongIds] = useState<string[]>([]);
+  const [showVisual, setShowVisual] = useState(!hideVisualInitially);
+
+  useEffect(() => {
+    setShowVisual(!hideVisualInitially);
+  }, [hideVisualInitially, task.id]);
 
   const handleSelect = (optId: string) => {
     if (solved) return;
@@ -34,10 +42,22 @@ export const ChoiceEngine: React.FC<ChoiceEngineProps> = ({
   };
 
   const gridCols = task.options.length === 4 || task.options.length === 2 ? 2 : Math.min(task.options.length, 3);
+  const hasVisual = Boolean(task.visual);
 
   return (
     <div className="engine-stage">
-      <SvgVisual visual={task.visual} />
+      {hasVisual && !showVisual ? (
+        <button
+          type="button"
+          className="btn-secondary choice-visual-toggle"
+          data-testid="choice-visual-toggle"
+          onClick={() => setShowVisual(true)}
+        >
+          🖼️ 查看辅助图示
+        </button>
+      ) : (
+        <SvgVisual visual={task.visual} />
+      )}
 
       <div className={`choice-grid cols-${gridCols}`}>
         {task.options.map((opt) => {

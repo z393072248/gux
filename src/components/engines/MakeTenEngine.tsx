@@ -137,7 +137,7 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
   }, [isAdd, addStepDone, subtractStepDone, isBreakTenSequence, isFlatTenSequence]);
 
   useEffect(() => {
-    if (observedStrategy === 'unknown') return;
+    // V2.3.4：撤销/未完成时也要上报 unknown，及时清空 TaskRunner 里的旧策略引用
     onStrategyObserved?.(observedStrategy);
     // 只在观察结论变化时上报，避免每次渲染重复回调
     // eslint-disable-next-line react-hooks/exhaustive-deps

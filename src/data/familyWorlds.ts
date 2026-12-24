@@ -426,6 +426,36 @@ export const FAMILY_WORLDS: Record<ModuleId, FamilyWorld> = {
         secondary: '#ffe8f0',
         accent: '#6c9df5',
         line: '我收集了好多珍珠，要平均分给海里的朋友；帮我算算每份几颗吧。'
+      },
+      {
+        id: 'kunpeng',
+        name: '鲲鹏',
+        art: 'kunpeng',
+        role: '乘风翱翔的天空巨兽',
+        color: '#5f9fe0',
+        secondary: '#eaf7ff',
+        accent: '#ffd166',
+        line: '当我展开翅膀，天空就是我的探险地图！'
+      },
+      {
+        id: 'dangkang',
+        name: '当康',
+        art: 'dangkang',
+        role: '带来丰收的瑞兽',
+        color: '#d9a05b',
+        secondary: '#fff2cf',
+        accent: '#7bc66a',
+        line: '丰收的季节到啦！谷穗要数清楚，也要分得公平哦。'
+      },
+      {
+        id: 'bifang',
+        name: '毕方',
+        art: 'bifang',
+        role: '独脚火羽神鸟',
+        color: '#ef7b5e',
+        secondary: '#fff0d6',
+        accent: '#ffd166',
+        line: '我守着宝石阵的线索，仔细排除就能找到答案！'
       }
     ],
     interactions: [
@@ -465,6 +495,13 @@ export function getCharacterById(moduleId: ModuleId, characterId: string): Chara
  * 不再全部回退到小龙向导，也让家长能在工作室里给这些角色导入家庭照片。
  */
 export const MYTH_COMPANION_IDS: Record<string, string> = {
+  // 原有 SH01–SH06 中国奇兽
+  SH01: 'griffin',
+  SH02: 'ninefox',
+  SH03: 'kunpeng',
+  SH04: 'dangkang',
+  SH05: 'bifang',
+  // 世界神话探索 10 课
   GR01: 'centaur',
   GR02: 'griffin',
   NR01: 'squirrel',
@@ -484,55 +521,10 @@ export const MYTH_COMPANION_IDS: Record<string, string> = {
 export function getLessonCompanion(moduleId: ModuleId, lessonId: string): CharacterAsset {
   const world = getFamilyWorld(moduleId);
   if (moduleId === 'shanhai') {
-    const mythId = MYTH_COMPANION_IDS[lessonId.slice(0, 4)];
-    if (mythId) {
-      return getCharacterById('shanhai', mythId) || world.characters[0];
+    const companionId = MYTH_COMPANION_IDS[lessonId.slice(0, 4)];
+    if (companionId) {
+      return getCharacterById('shanhai', companionId) || world.characters[0];
     }
-    const extraArt: Record<string, CharacterAsset> = {
-      SH01: defineCharacter('shanhai', {
-        id: 'griffin',
-        name: '狮鹫',
-        art: 'griffin',
-        role: '狮身鹰翼的守门兽',
-        color: '#d8a45b',
-        secondary: '#fff0c9',
-        accent: '#6c9df5',
-        line: '我有狮子的身体和鹰的翅膀，观察我的时候要看清每个部分哦！'
-      }),
-      SH03: defineCharacter('shanhai', {
-        id: 'kunpeng',
-        name: '鲲鹏',
-        art: 'kunpeng',
-        role: '乘风翱翔的天空巨兽',
-        color: '#5f9fe0',
-        secondary: '#eaf7ff',
-        accent: '#ffd166',
-        line: '当我展开翅膀，天空就是我的探险地图！'
-      }),
-      SH04: defineCharacter('shanhai', {
-        id: 'dangkang',
-        name: '当康',
-        art: 'dangkang',
-        role: '带来丰收的瑞兽',
-        color: '#d9a05b',
-        secondary: '#fff2cf',
-        accent: '#7bc66a',
-        line: '丰收的季节到啦！谷穗要数清楚，也要分得公平哦。'
-      }),
-      SH05: defineCharacter('shanhai', {
-        id: 'bifang',
-        name: '毕方',
-        art: 'bifang',
-        role: '独脚火羽神鸟',
-        color: '#ef7b5e',
-        secondary: '#fff0d6',
-        accent: '#ffd166',
-        line: '我守着宝石阵的线索，仔细排除就能找到答案！'
-      })
-    };
-    const prefix = lessonId.slice(0, 4);
-    if (extraArt[prefix]) return extraArt[prefix];
-    if (prefix === 'SH02') return getCharacterById('shanhai', 'ninefox') || world.characters[0];
     return world.characters[0];
   }
   if (moduleId === 'life') {

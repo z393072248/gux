@@ -47,10 +47,14 @@ export const LessonListModal: React.FC<LessonListModalProps> = ({
 }) => {
   const modState = progress.moduleStates[moduleMeta.id];
   const completedSet = new Set(modState.completedLessonIds);
+  // V2.3.4：成长世界 48 关的完成记录在 growthModuleStates，不能再用经典线集合统计
+  const growthCompletedSet = new Set(
+    progress.growthModuleStates?.[moduleMeta.id]?.completedLessonIds ?? []
+  );
   const regularLessons = lessons.filter((l) => !isGrowthLesson(l));
   const growthLessons = lessons.filter((l) => isGrowthLesson(l));
   const completedCount = regularLessons.filter((l) => completedSet.has(l.id)).length;
-  const growthDone = growthLessons.filter((l) => completedSet.has(l.id)).length;
+  const growthDone = growthLessons.filter((l) => growthCompletedSet.has(l.id)).length;
   const leadCharacter = getWorldLeadCharacter(moduleMeta.id);
   const [stageFilter, setStageFilter] = useState<0 | CurriculumStage>(0);
 

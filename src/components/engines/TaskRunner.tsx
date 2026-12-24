@@ -11,6 +11,7 @@ import {
 import { buildAdaptiveTaskPlan } from '../../utils/adaptive';
 import { getLessonEnglishVoice, getSharedVoice, VoiceLine } from '../../utils/voiceScript';
 import { getGrowthLessonDisplayCode, isGrowthLesson } from '../../data/growthWorld';
+import { isMythLesson } from '../../data/mythWorld';
 import { MascotSpeech } from '../common/MascotSpeech';
 import { ConfettiBurst } from '../common/ConfettiBurst';
 import { RichText } from '../common/RichText';
@@ -63,7 +64,9 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
   const isEnglishVoice = Boolean(lessonVoice);
   // V2.3 成长世界 48 课不单独生成逐题 MP3：中文读题 + 复用既有 shared 英文鼓励短句
   const isGrowth = isGrowthLesson(lesson);
-  const useSharedEnglishPraise = !lessonVoice && isGrowth;
+  // V2.3.4：神话 10 课同样不新增 MP3，英文鼓励沿用 shared 语音
+  const isMyth = isMythLesson(lesson);
+  const useSharedEnglishPraise = !lessonVoice && (isGrowth || isMyth);
 
   const [stage, setStage] = useState<'story' | 'play' | 'celebrate'>('story');
   const [taskIdx, setTaskIdx] = useState(0);
@@ -401,6 +404,11 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
             🌱 20 以内成长世界 · 中文读题 + 英文鼓励
           </div>
         )}
+        {isMyth && (
+          <div className="myth-voice-badge" data-testid="myth-voice-badge">
+            🌍 世界神话探索 · 中文读题 + 英文鼓励
+          </div>
+        )}
         <h2>{lesson.title}</h2>
         <div className="adaptive-mode-badge">{adaptivePlan.modeLabel}</div>
         <p className="story-text">{lesson.story}</p>
@@ -494,6 +502,7 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
           <span className="lesson-pill">{isGrowth ? getGrowthLessonDisplayCode(lesson) : lesson.code} · 第 {taskIdx + 1} / {activeTasks.length} 关</span>
           {isEnglishVoice && <span className="en-voice-pill">🎧 English Voice</span>}
           {isGrowth && <span className="growth-pill">🌱 成长世界</span>}
+          {isMyth && <span className="myth-pill">🌍 世界神话</span>}
           {currentTask.isTransfer && <span className="transfer-pill">🌟 迁移小挑战</span>}
           {adaptivePlan.autoConcreteScaffold && (
             <span className="scaffold-pill">🧱 具象巩固模式</span>
@@ -602,6 +611,7 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
           key={currentTask.id}
           task={currentTask}
           solved={solved}
+          hideVisualInitially={adaptivePlan.scaffold === 'symbolic'}
           onAttemptWrong={handleAttemptWrong}
           onComplete={handleTaskSolved}
         />

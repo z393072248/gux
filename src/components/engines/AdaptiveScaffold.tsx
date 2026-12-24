@@ -9,21 +9,39 @@ interface AdaptiveScaffoldProps {
   scaffold: ScaffoldLevel;
 }
 
-function makeTenGroups(task: LessonTask): { left: number; right: number; emoji: string } | null {
+interface MakeTenGroups {
+  mode: 'add' | 'subtract';
+  left: number;
+  right: number;
+  emoji: string;
+}
+
+function makeTenGroups(task: LessonTask): MakeTenGroups | null {
   if (task.engine !== 'make-ten') return null;
   return {
-    left: task.mode === 'add' ? task.leftCount : task.leftCount,
+    mode: task.mode,
+    left: task.leftCount,
     right: task.rightCount,
     emoji: task.itemEmoji
   };
 }
 
+/** 这三类引擎是空间/图形操作，不适用“找到数量、分一分、写答案”的计算支架。 */
+function isSpatialEngine(task: LessonTask): boolean {
+  return (
+    task.engine === 'grid-path' ||
+    task.engine === 'shape-puzzle' ||
+    task.engine === 'chase-maze'
+  );
+}
+
 /**
- * V2.3.3：L1/L2/L3 真正改变辅助方式，而不是只改一行模式文字。
- * - L1 实物：默认展开，先动手、点数、说思路；
- * - L2 图形：默认展开十格框/分组图，减少直接指令；
- * - L3 符号：默认收起，只留“需要时看图”，孩子主动展开。
- * 核心操作对象始终保留在引擎里，支架只减少/增加辅助，不破坏游戏机制。
+ * V2.3.4：让 L1/L2/L3 真正改变辅助方式，并修正加法题的概念标签。
+ * - L1 实物：具体动手步骤 + 十格框，默认展开；
+ * - L2 图形：只保留图形/分组模型与简短数量关系，减少文字；
+ * - L3 符号：默认收起，只留“看看图示”；
+ * - 迷宫/拼图/追捕只在 L1 显示题干自带的 concreteTip，L2/L3 不占高。
+ * 核心操作对象始终保留在引擎里，支架只增减辅助，不破坏游戏机制。
  */
 export const AdaptiveScaffold: React.FC<AdaptiveScaffoldProps> = ({ task, scaffold }) => {
   const [open, setOpen] = useState(scaffold !== 'symbolic');
@@ -31,6 +49,24 @@ export const AdaptiveScaffold: React.FC<AdaptiveScaffoldProps> = ({ task, scaffo
   useEffect(() => {
     setOpen(scaffold !== 'symbolic');
   }, [task.id, scaffold]);
+
+  if (isSpatialEngine(task)) {
+    if (scaffold !== 'concrete' || !task.concreteTip) return null;
+    return (
+      <section
+        className="adaptive-scaffold adaptive-scaffold-concrete adaptive-scaffold-compact"
+        data-testid="adaptive-scaffold"
+        data-scaffold={scaffold}
+      >
+        <div className="adaptive-scaffold-head">
+          <strong>🧱 先动手试试</strong>
+        </div>
+        <div className="adaptive-scaffold-body">
+          <p>{task.concreteTip}</p>
+        </div>
+      </section>
+    );
+  }
 
   const groups = makeTenGroups(task);
   const title =
@@ -44,8 +80,12 @@ export const AdaptiveScaffold: React.FC<AdaptiveScaffoldProps> = ({ task, scaffo
     scaffold === 'concrete'
       ? task.concreteTip || '用桌上的小物件摆一摆，手口一致点数，再说是怎么想的。'
       : scaffold === 'visual'
-        ? '看十格框和分组图，先用手比一比，再把想法写成算式。'
+        ? groups
+          ? '看十格框和分组图，先用手比一比，再把想法写成算式。'
+          : '先看图，找一找数量关系。'
         : '先读数字和条件，自己列式或说思路；卡住了再点开图示。';
+
+  const showIntro = scaffold !== 'visual' || !groups;
 
   return (
     <section
@@ -69,11 +109,15 @@ export const AdaptiveScaffold: React.FC<AdaptiveScaffoldProps> = ({ task, scaffo
       </div>
       {open && (
         <div className="adaptive-scaffold-body" data-testid="adaptive-scaffold-body">
-          <p>{intro}</p>
+          {showIntro && <p>{intro}</p>}
           {groups ? (
             <div className="adaptive-scaffold-groups" aria-label="分组图示">
               <div className="adaptive-group adaptive-group-ten">
-                <span className="adaptive-group-label">整十组 · {groups.left} 个</span>
+                <span className="adaptive-group-label">
+                  {groups.mode === 'add'
+                    ? `第一组（离 10 还差 ${Math.max(0, 10 - groups.left)} 个）· ${groups.left} 个`
+                    : `整十组 · ${groups.left} 个`}
+                </span>
                 <div className="adaptive-ten-frame">
                   {Array.from({ length: 10 }).map((_, i) => (
                     <span key={i} className={`adaptive-cell ${i < groups.left ? 'is-filled' : ''}`}>
@@ -84,7 +128,11 @@ export const AdaptiveScaffold: React.FC<AdaptiveScaffoldProps> = ({ task, scaffo
               </div>
               {groups.right > 0 && (
                 <div className="adaptive-group">
-                  <span className="adaptive-group-label">散数 · {groups.right} 个</span>
+                  <span className="adaptive-group-label">
+                    {groups.mode === 'add'
+                      ? `第二组 · ${groups.right} 个`
+                      : `散数 · ${groups.right} 个`}
+                  </span>
                   <div className="adaptive-ten-frame adaptive-ten-frame-small">
                     {Array.from({ length: Math.min(10, groups.right) }).map((_, i) => (
                       <span key={i} className="adaptive-cell is-filled">

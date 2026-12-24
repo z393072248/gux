@@ -158,17 +158,20 @@ export const WorldStage: React.FC<WorldStageProps> = ({
   totalCount
 }) => {
   const world = getFamilyWorld(moduleMeta.id);
+  // V2.3.4：山海经角色已扩到 14 位，顶部场景只展示前 4 位主打角色，
+  // 其余角色仍在神话地图、图鉴与家庭角色工作室里出现，避免横向溢出。
+  const stageCharacters = world.characters.slice(0, 4);
   const [activeIdx, setActiveIdx] = useState(0);
   const [mood, setMood] = useState<CharacterMood>('idle');
-  const [line, setLine] = useState(world.characters[0].line);
+  const [line, setLine] = useState(stageCharacters[0].line);
 
   useEffect(() => {
     setActiveIdx(0);
     setMood('idle');
-    setLine(world.characters[0].line);
+    setLine(stageCharacters[0].line);
   }, [world.id, world.characters]);
 
-  const activeCharacter = world.characters[activeIdx] || world.characters[0];
+  const activeCharacter = stageCharacters[activeIdx] || stageCharacters[0];
 
   return (
     <section
@@ -214,7 +217,7 @@ export const WorldStage: React.FC<WorldStageProps> = ({
         </div>
       </div>
       <div className="world-stage-cast">
-        {world.characters.map((ch, idx) => {
+        {stageCharacters.map((ch, idx) => {
           const isActive = idx === activeIdx;
           const moodForChar = isActive ? mood : 'idle';
           return (

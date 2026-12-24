@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-V2.3.3 English Voice Mode · 全量英文语音生成脚本（972 条：72 课 + 12 实验室 + 27 公共短句）
+V2.3.4 English Voice Mode · 全量英文语音生成脚本（972 条：72 课 + 12 实验室 + 27 公共短句）
 ============================================
 读取 src/data/voice/enVoice.json（唯一台词源），用选定的神经语音生成 MP3 到
 public/audio/en/ 下；JSON 里每条台词都已写好 audio 路径，本脚本按路径生成。

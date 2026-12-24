@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.3.3
+Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.3.4
 Covers:
   - All 72 legacy formal lessons ... + 12 Thinking Lab challenges
   - V2.3 Growth World: 8 regions x 6 = 48 lessons / 240 tasks / 3 new engines / mathCheck truth / 48 unique deco
@@ -931,7 +931,7 @@ def main():
         or "skipNextSaveRef" not in app_txt
         or "buildRangeResponse" not in sw_txt
         or "labNotesByChallenge" not in storage_txt
-        or "V2.3.3 全量 English Voice Mode" not in pp_txt
+        or "V2.3.4 全量 English Voice Mode" not in pp_txt
         or "72 节原有正式课" not in voice_txt
     ):
         fail("V2.2.3 regression guards missing (in-app banner / range slice / lab note dedupe / echo skip / version copy)")
@@ -948,7 +948,7 @@ def main():
         or "stage === 'reflect'" in task_txt
         or "getNextLesson" not in idx_txt
         or "getNextLesson(view.lesson.id)" not in app_txt
-        or "V2.3.3" not in app_txt
+        or "V2.3.4" not in app_txt
     ):
         fail("V2.2.4 regression guards missing (next-lesson button / getNextLesson / reflection removed / version copy)")
     else:
@@ -1097,22 +1097,22 @@ def main():
             and "'code-lock'" in storage_txt
         )
         v23_version_ok = (
-            pkg_json.get("version") == "2.3.3"
-            and lock_json.get("version") == "2.3.3"
-            and lock_json.get("packages", {}).get("", {}).get("version") == "2.3.3"
-            and "V2.3.3" in index_txt
-            and "V2.3.3" in app_txt
-            and "V2.3.3 全量 English Voice Mode" in pp_txt
-            and "math-adventure-island-v2.3.3-" in vc_txt_23
-            and "math-adventure-island-dev-v2.3.3" in sw_txt
-            and "math-adventure-island-v2.3.3.html" in fs_txt
+            pkg_json.get("version") == "2.3.4"
+            and lock_json.get("version") == "2.3.4"
+            and lock_json.get("packages", {}).get("", {}).get("version") == "2.3.4"
+            and "V2.3.4" in index_txt
+            and "V2.3.4" in app_txt
+            and "V2.3.4 全量 English Voice Mode" in pp_txt
+            and "math-adventure-island-v2.3.4-" in vc_txt_23
+            and "math-adventure-island-dev-v2.3.4" in sw_txt
+            and "math-adventure-island-v2.3.4.html" in fs_txt
         )
         if not v23_markers_ok:
             fail("V2.3 integration markers missing (growth map/entry/modal, playground, engines, TaskRunner strategy, storage engines)")
         elif not v23_version_ok:
-            fail("V2.3 version sync missing (2.3.3 package/lock/index/App/ParentPanel/vite/sw/finalize)")
+            fail("V2.3 version sync missing (2.3.4 package/lock/index/App/ParentPanel/vite/sw/finalize)")
         else:
-            ok("V2.3 guards verified (growth map + 3 engines + playground + version sync 2.3.3 + no progress writes in playground)")
+            ok("V2.3 guards verified (growth map + 3 engines + playground + version sync 2.3.4 + no progress writes in playground)")
 
     # V2.3.1: teaching spoiler fixes + growth/classic line isolation + voice rate + child-friendly jump copy
     speech_txt = (ROOT / "src/utils/speech.ts").read_text(encoding="utf-8")
@@ -1244,7 +1244,7 @@ def main():
         and "rebuildAdaptiveStatesFromHistory" in adaptive_state_txt
         and "computeIndependentStreak" in adaptive_state_txt
         and "rebuildAdaptiveStatesFromHistory" in storage_txt
-        and "computeIndependentStreak" in storage_txt
+        and "replayModuleAdaptiveState" in storage_txt
         and "parseFamilySkinPack" in family_assets_txt
         and "MAX_DATA_URL_CHARS" in family_assets_txt
         and "pack.version !== 1" in family_assets_txt
@@ -1257,6 +1257,44 @@ def main():
         fail("V2.3.3 review fixes missing (growth progress / ordered strategy / playground bounds / real scaffold / adaptive replay / strict pack / myth characters)")
     else:
         ok("V2.3.3 review guards verified (growthModuleStates reads, order-based flat/break-ten, playground bounds, L1-L3 scaffolds, legacy replay + merge, strict role pack, 10 myth characters)")
+
+    # V2.3.4 review fixes: growth source in all visible surfaces, split-line replay merge,
+    # layered scaffolds, subtraction hints, myth layout/voice/decor, strategy undo, family myth cast.
+    world_stage_txt = (ROOT / "src/components/common/WorldStage.tsx").read_text(encoding="utf-8")
+    v234_markers_ok = (
+        "growthCompletedSet" in modal_txt
+        and "progress.growthModuleStates?.[moduleMeta.id]?.completedLessonIds" in modal_txt
+        and "!isGrowthLesson(l)" in pp_txt
+        and "progress.growthModuleStates?.[lesson.moduleId] ?? progress.moduleStates[lesson.moduleId]" in pp_txt
+        and "replayModuleAdaptiveState" in adaptive_state_txt
+        and "replayModuleAdaptiveState(" in storage_txt
+        and "const mergeAdaptiveState" in storage_txt
+        and "latestHistoryTimestamp(base.lessonHistory, modId, growth)" in storage_txt
+        and "const dateCandidates" in storage_txt
+        and "第一组（离 10 还差" in scaffold_txt
+        and "整十组 ·" in scaffold_txt
+        and "adaptive-scaffold-compact" in scaffold_txt
+        and "hideVisualInitially" in choice_txt
+        and "adaptivePlan.scaffold === 'symbolic'" in task_txt
+        and "buildSubtractionHint" in pg_txt
+        and "十位上的 10 不动" in pg_txt
+        and "const stageCharacters = world.characters.slice(0, 4)" in world_stage_txt
+        and "allDecorLessons" in island_txt
+        and "MYTH_LESSONS" in island_txt
+        and "const isMyth = isMythLesson(lesson)" in task_txt
+        and "myth-voice-badge" in task_txt
+        and "myth-pill" in task_txt
+        and "useSharedEnglishPraise" in task_txt
+        and "onStrategyObserved?.(observedStrategy)" in mt_txt
+        and "observedStrategy !== 'unknown'" in mt_txt
+        and "kunpeng" in family_worlds_txt
+        and "dangkang" in family_worlds_txt
+        and "bifang" in family_worlds_txt
+    )
+    if not v234_markers_ok:
+        fail("V2.3.4 review fixes missing (growth source / split replay merge / layered scaffold / subtraction hint / myth layout+voice+decor / strategy undo / family myth cast)")
+    else:
+        ok("V2.3.4 review guards verified (three growth surfaces, split-line replay merge, L1-L3 scaffolds, subtraction hints, 4-character myth stage, myth decor/voice, unknown-strategy undo, 14-character shanhai cast)")
 
     # Static TS/TSX import check
     src_dir = ROOT / "src"
@@ -1280,7 +1318,7 @@ def main():
         for e in errors:
             print("ERROR:", e)
         sys.exit(1)
-    print("ALL V2.3.3 CURRICULUM, GROWTH WORLD (48 LESSONS / 240 TASKS), NEW ENGINES, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, EMOJI GLYPH FALLBACK, AND SOURCE CHECKS PASSED!")
+    print("ALL V2.3.4 CURRICULUM, GROWTH WORLD (48 LESSONS / 240 TASKS), NEW ENGINES, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, EMOJI GLYPH FALLBACK, AND SOURCE CHECKS PASSED!")
 
 if __name__ == "__main__":
     main()

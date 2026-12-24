@@ -12,7 +12,11 @@ import {
   ThinkingLabNote,
   TransferStatus
 } from '../types/curriculum';
-import { computeIndependentStreak, rebuildAdaptiveStatesFromHistory } from './adaptiveState';
+import {
+  isGrowthLessonId,
+  rebuildAdaptiveStatesFromHistory,
+  replayModuleAdaptiveState
+} from './adaptiveState';
 
 export const STORAGE_KEY = 'math_adventure_island_v1';
 /** V2.3.2：schema v4 新增成长世界独立自适应状态与「建议/实际策略」分离字段 */
@@ -520,10 +524,14 @@ function historyRecordKey(rec: LessonCompletionRecord): string {
   ].join('|');
 }
 
-function latestHistoryTimestamp(history: LessonCompletionRecord[], moduleId: ModuleId): number {
+function latestHistoryTimestamp(
+  history: LessonCompletionRecord[],
+  moduleId: ModuleId,
+  growth: boolean
+): number {
   let latest = 0;
   for (const h of history) {
-    if (h.moduleId !== moduleId) continue;
+    if (h.moduleId !== moduleId || isGrowthLessonId(h.lessonId) !== growth) continue;
     const ts = Date.parse(h.completedAt);
     if (Number.isFinite(ts) && ts > latest) latest = ts;
   }
@@ -587,48 +595,82 @@ export function mergeProgressSnapshots(
     .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
     .slice(0, 100);
 
-  const moduleStates = {} as Record<ModuleId, ModuleAdaptiveState>;
-  for (const modId of VALID_MODULES) {
-    const baseMod = base.moduleStates[modId] || createDefaultModuleState();
-    const incMod = incoming.moduleStates[modId] || createDefaultModuleState();
-    const baseTime = latestHistoryTimestamp(base.lessonHistory, modId);
-    const incTime = latestHistoryTimestamp(incoming.lessonHistory, modId);
+  // V2.3.4：经典线 / 成长线统一按各自历史回放重算。
+  // 关键点：
+  // 1) 历史按 isGrowthLessonId 分桶，NG 课不能影响经典线的最新时间戳；
+  // 2) 连续独立次数必须从回放结果取，不能取 max，也不能从升级清零前倒推；
+  // 3) 无历史时才按该线最新时间戳选择快照，保留保守值。
+  const mergeAdaptiveState = (modId: ModuleId, growth: boolean): ModuleAdaptiveState => {
+    const baseMod = (growth ? base.growthModuleStates?.[modId] : base.moduleStates[modId])
+      || createDefaultModuleState();
+    const incMod = (growth ? incoming.growthModuleStates?.[modId] : incoming.moduleStates[modId])
+      || createDefaultModuleState();
+    const completedLessonIds = Array.from(
+      new Set([...baseMod.completedLessonIds, ...incMod.completedLessonIds])
+    );
+    const enginesMastered = Array.from(
+      new Set([...baseMod.enginesMastered, ...incMod.enginesMastered])
+    );
+    const baseTime = latestHistoryTimestamp(base.lessonHistory, modId, growth);
+    const incTime = latestHistoryTimestamp(incoming.lessonHistory, modId, growth);
     const adaptiveSource = incTime > baseTime ? incMod : baseMod;
-    moduleStates[modId] = {
-      ...adaptiveSource,
-      level: Math.max(baseMod.level, incMod.level) as AdaptiveLevel,
-      completedLessonIds: Array.from(new Set([...baseMod.completedLessonIds, ...incMod.completedLessonIds])),
-      transferPassedCount: Math.max(baseMod.transferPassedCount, incMod.transferPassedCount),
-      enginesMastered: Array.from(new Set([...baseMod.enginesMastered, ...incMod.enginesMastered]))
+    const hasHistory = lessonHistory.some(
+      (h) => h.moduleId === modId && isGrowthLessonId(h.lessonId) === growth
+    );
+
+    if (!hasHistory) {
+      return {
+        ...adaptiveSource,
+        level: Math.max(baseMod.level, incMod.level) as AdaptiveLevel,
+        completedLessonIds,
+        enginesMastered
+      };
+    }
+
+    const replayed = replayModuleAdaptiveState(
+      lessonHistory,
+      modId,
+      growth,
+      completedLessonIds,
+      enginesMastered
+    );
+    const finalLevel = Math.max(
+      replayed.level,
+      baseMod.level,
+      incMod.level
+    ) as AdaptiveLevel;
+
+    return {
+      ...replayed,
+      level: finalLevel,
+      completedLessonIds,
+      enginesMastered,
+      // 只有回放等级就是最终等级时，才使用回放出的连续独立次数；
+      // 若快照保留了更高等级，连胜一律归零，避免把升级清零前的旧连胜叠加回来。
+      independentStreak:
+        finalLevel === replayed.level ? replayed.independentStreak : 0,
+      transferPassedCount: Math.max(
+        replayed.transferPassedCount,
+        baseMod.transferPassedCount,
+        incMod.transferPassedCount
+      ),
+      needsConsolidation:
+        finalLevel === replayed.level
+          ? replayed.needsConsolidation
+          : adaptiveSource.needsConsolidation
     };
+  };
+
+  const moduleStates = {} as Record<ModuleId, ModuleAdaptiveState>;
+  const growthModuleStates = {} as Record<ModuleId, ModuleAdaptiveState>;
+  for (const modId of VALID_MODULES) {
+    moduleStates[modId] = mergeAdaptiveState(modId, false);
+    growthModuleStates[modId] = mergeAdaptiveState(modId, true);
   }
 
   const dateCandidates = [base.lastPlayedDate, incoming.lastPlayedDate]
     .filter((d): d is string => Boolean(d))
     .sort();
-
-  // V2.3.2：成长世界自适应状态同样取并集，避免多标签页互相覆盖已完成的 NG 关卡
-  const growthModuleStates = {} as Record<ModuleId, ModuleAdaptiveState>;
-  for (const modId of VALID_MODULES) {
-    const baseG = base.growthModuleStates?.[modId] || createDefaultModuleState();
-    const incG = incoming.growthModuleStates?.[modId] || createDefaultModuleState();
-    const hasGrowthHistory = lessonHistory.some(
-      (h) => h.moduleId === modId && h.lessonId.startsWith('NG')
-    );
-    const adaptiveG =
-      incG.completedLessonIds.length >= baseG.completedLessonIds.length ? incG : baseG;
-    growthModuleStates[modId] = {
-      ...adaptiveG,
-      level: Math.max(baseG.level, incG.level) as AdaptiveLevel,
-      completedLessonIds: Array.from(new Set([...baseG.completedLessonIds, ...incG.completedLessonIds])),
-      // V2.3.3：连续独立次数不是单调数据，不能取 max；有历史时按合并后的历史重算。
-      independentStreak: hasGrowthHistory
-        ? computeIndependentStreak(lessonHistory, modId, true)
-        : adaptiveG.independentStreak,
-      transferPassedCount: Math.max(baseG.transferPassedCount, incG.transferPassedCount),
-      enginesMastered: Array.from(new Set([...baseG.enginesMastered, ...incG.enginesMastered]))
-    };
-  }
 
   return {
     schemaVersion: CURRENT_SCHEMA_VERSION,

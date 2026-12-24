@@ -103,6 +103,42 @@ export function computeIndependentStreak(
   return streak;
 }
 
+/**
+ * V2.3.4：按某一条线（经典 / 成长）的历史记录，从保守起点重放自适应状态。
+ * 只重放 advanceAdaptiveState，不增加星星、装饰品或重复课程奖励。
+ * completedFallbackIds / enginesFallback 用于历史被截断时保留已完成事实，
+ * 但不会伪造独立连胜或等级。
+ */
+export function replayModuleAdaptiveState(
+  history: LessonCompletionRecord[],
+  moduleId: ModuleId,
+  growth: boolean,
+  completedFallbackIds: string[],
+  enginesFallback: TaskEngineType[]
+): ModuleAdaptiveState {
+  let state: ModuleAdaptiveState = {
+    level: 1,
+    completedLessonIds: [...new Set(completedFallbackIds)],
+    independentStreak: 0,
+    transferPassedCount: 0,
+    enginesMastered: [...new Set(enginesFallback)],
+    needsConsolidation: false
+  };
+
+  const ordered = history
+    .filter(
+      (h) =>
+        h.moduleId === moduleId &&
+        isGrowthLessonId(h.lessonId) === growth
+    )
+    .sort((a, b) => Date.parse(a.completedAt) - Date.parse(b.completedAt));
+
+  for (const record of ordered) {
+    state = advanceAdaptiveState(state, record);
+  }
+  return state;
+}
+
 const MODULE_IDS: ModuleId[] = ['number', 'pattern', 'logic', 'space', 'life', 'shanhai'];
 
 function createConservativeSeed(base: ModuleAdaptiveState): ModuleAdaptiveState {

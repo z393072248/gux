@@ -73,6 +73,24 @@ export function buildAdditionHint(a: number, b: number): string {
     : `从 ${larger} 开始，往后数 ${smaller} 个；也可以用小手指着数一数。`;
 }
 
+/**
+ * V2.3.4：角色出题减法提示必须区分退位 / 不退位。
+ * 18-3 个位够减，不应再说“先减到 10”；13-5 才需要先拿走散数再破十。
+ */
+export function buildSubtractionHint(total: number, b: number): string {
+  const ones = total - 10;
+  if (total <= 10) {
+    return `从 ${total} 里直接拿走 ${b} 个，数一数还剩几个。`;
+  }
+  if (b > ones) {
+    return `先从 ${total} 里拿走散的 ${ones} 个变成 10，再从 10 里拿走剩下的 ${b - ones} 个。`;
+  }
+  if (b === ones) {
+    return `${total} 是 1 个十和 ${ones} 个一，正好拿走 ${b} 个，剩下整整 10！`;
+  }
+  return `十位上的 10 不动，直接用个位 ${ones} 减 ${b}，再合上 10。`;
+}
+
 /** 角色出题：随机从「分合 / 加法 / 减法 / 平均分」里出题，答案用输入而不是四选一 */
 function buildAskQuestion(): AskQuestion {
   const kind = (['split', 'add', 'sub', 'half'] as const)[randomInt(0, 3)];
@@ -103,7 +121,7 @@ function buildAskQuestion(): AskQuestion {
       kind,
       prompt: `${total} - ${b} = 几？`,
       answer: total - b,
-      hint: `可以把 ${b} 拆开，先减到 10，再减剩下的。`
+      hint: buildSubtractionHint(total, b)
     };
   }
   const half = randomInt(3, 10);
