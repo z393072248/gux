@@ -116,8 +116,11 @@ export const IslandMap: React.FC<IslandMapProps> = ({
     .filter((l) => progress.unlockedDecorations.includes(l.rewardDecoration.id))
     .map((l) => l.rewardDecoration);
   const growthLessons = allLessons.filter((l) => Boolean(l.regionId));
+  // V2.3.3：成长课与经典课完成记录分开存储，海图只统计成长线自己的完成数。
+  const growthCompletedIds =
+    progress.growthModuleStates?.number?.completedLessonIds ?? [];
   const growthDone = growthLessons.filter((l) =>
-    progress.moduleStates.number.completedLessonIds.includes(l.id)
+    growthCompletedIds.includes(l.id)
   ).length;
 
   const routeNodes = ROUTE_ORDER

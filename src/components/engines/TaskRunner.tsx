@@ -23,6 +23,7 @@ import { ShapePuzzleEngine } from './ShapePuzzleEngine';
 import { GridPathEngine } from './GridPathEngine';
 import { ChaseMazeEngine } from './ChaseMazeEngine';
 import { MakeTenEngine } from './MakeTenEngine';
+import { AdaptiveScaffold } from './AdaptiveScaffold';
 import { NumberJumpEngine } from './NumberJumpEngine';
 import { CodeLockEngine } from './CodeLockEngine';
 import { soundEngine } from '../../utils/sound';
@@ -480,7 +481,10 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
   }
 
   const showConcreteScaffold =
-    !solved && Boolean(currentTask.concreteTip) && (adaptivePlan.autoConcreteScaffold || attempts >= 3);
+    !solved &&
+    Boolean(currentTask.concreteTip) &&
+    adaptivePlan.scaffold !== 'concrete' &&
+    attempts >= 3;
 
   return (
     <section className={`lesson-card play-card world-theme-${lesson.moduleId}`}>
@@ -581,6 +585,9 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
           </button>
         </div>
       )}
+
+      {/* V2.3.3：L1 实物 / L2 图形 / L3 符号支架真正进入答题界面 */}
+      <AdaptiveScaffold task={currentTask} scaffold={adaptivePlan.scaffold} />
 
       {showConcreteScaffold && (
         <div className="concrete-scaffold-card">

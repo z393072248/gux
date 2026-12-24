@@ -59,6 +59,20 @@ function randomInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+/**
+ * V2.3.3：只有较小加数真的够补十时，才给凑十提示；
+ * 否则 3+4 这类题会被错误地要求“拿出 7 个”，反而误导孩子。
+ */
+export function buildAdditionHint(a: number, b: number): string {
+  const larger = Math.max(a, b);
+  const smaller = Math.min(a, b);
+  const needed = 10 - larger;
+  const canMakeTen = larger < 10 && needed > 0 && smaller >= needed;
+  return canMakeTen
+    ? `先从 ${smaller} 个里面拿出 ${needed} 个，给 ${larger} 凑成 10，剩下的一起数。`
+    : `从 ${larger} 开始，往后数 ${smaller} 个；也可以用小手指着数一数。`;
+}
+
 /** 角色出题：随机从「分合 / 加法 / 减法 / 平均分」里出题，答案用输入而不是四选一 */
 function buildAskQuestion(): AskQuestion {
   const kind = (['split', 'add', 'sub', 'half'] as const)[randomInt(0, 3)];
@@ -79,7 +93,7 @@ function buildAskQuestion(): AskQuestion {
       kind,
       prompt: `${a} + ${b} = 几？`,
       answer: a + b,
-      hint: `可以先凑十：${a} 再加 ${10 - a} 变成 10，剩下的再加。`
+      hint: buildAdditionHint(a, b)
     };
   }
   if (kind === 'sub') {
@@ -208,13 +222,19 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
   const [createA, setCreateA] = useState(8);
   const [createB, setCreateB] = useState(5);
   const [createAnswer, setCreateAnswer] = useState('');
-  const [createChecked, setCreateChecked] = useState<null | 'ok' | 'wrong'>(null);
+  const [createChecked, setCreateChecked] = useState<null | 'ok' | 'wrong' | 'empty'>(null);
 
   const createResult = createOp === 'add' ? createA + createB : createA - createB;
   const createEquation =
     createOp === 'add' ? `${createA} + ${createB} = ?` : `${createA} - ${createB} = ?`;
 
   const checkCreate = () => {
+    // V2.3.3：Number('') === 0，空答案必须先拦住，不能让 5-5 被判对
+    if (createAnswer.trim() === '') {
+      soundEngine.playTap();
+      setCreateChecked('empty');
+      return;
+    }
     const n = Number(createAnswer);
     if (!Number.isFinite(n)) return;
     if (n === createResult) {
@@ -224,6 +244,42 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
       soundEngine.playGentleNudge();
       setCreateChecked('wrong');
     }
+  };
+
+  /** V2.3.3：切换运算类型时同步修正数字，避免出现 4-7 或超过 20 的加法 */
+  const switchCreateOp = (nextOp: 'add' | 'sub') => {
+    let a = createA;
+    let b = createB;
+    if (nextOp === 'sub') {
+      b = Math.min(b, a);
+    } else {
+      a = Math.min(a, 19);
+      b = Math.max(1, Math.min(b, 20 - a));
+    }
+    setCreateA(a);
+    setCreateB(b);
+    setCreateOp(nextOp);
+    setCreateAnswer('');
+    setCreateChecked(null);
+  };
+
+  /** V2.3.3：数字调整也维持同一约束，且不在 setState updater 里调用其他 setState */
+  const changeCreateA = (delta: number) => {
+    const maxA = createOp === 'add' ? 20 - createB : 20;
+    const nextA = Math.max(1, Math.min(maxA, createA + delta));
+    const nextB = createOp === 'sub' ? Math.min(createB, nextA) : createB;
+    setCreateA(nextA);
+    setCreateB(nextB);
+    setCreateAnswer('');
+    setCreateChecked(null);
+  };
+
+  const changeCreateB = (delta: number) => {
+    const maxB = createOp === 'add' ? 20 - createA : createA;
+    const nextB = Math.max(1, Math.min(maxB, createB + delta));
+    setCreateB(nextB);
+    setCreateAnswer('');
+    setCreateChecked(null);
   };
 
   const createMethods = useMemo(() => {
@@ -568,9 +624,7 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
                   data-testid="playground-op-add"
                   onClick={() => {
                     soundEngine.playTap();
-                    setCreateOp('add');
-                    setCreateChecked(null);
-                    setCreateAnswer('');
+                    switchCreateOp('add');
                   }}
                 >
                   ➕ 加法题
@@ -581,9 +635,7 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
                   data-testid="playground-op-sub"
                   onClick={() => {
                     soundEngine.playTap();
-                    setCreateOp('sub');
-                    setCreateChecked(null);
-                    setCreateAnswer('');
+                    switchCreateOp('sub');
                   }}
                 >
                   ➖ 减法题
@@ -598,14 +650,7 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
                     type="button"
                     className="btn-icon-pill"
                     data-testid="create-a-minus"
-                    onClick={() => {
-                      setCreateA((v) => {
-                        const next = Math.max(1, v - 1);
-                        if (createOp === 'sub') setCreateB((b) => Math.min(b, next));
-                        return next;
-                      });
-                      setCreateChecked(null);
-                    }}
+                    onClick={() => changeCreateA(-1)}
                   >
                     －
                   </button>
@@ -614,10 +659,7 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
                     type="button"
                     className="btn-icon-pill"
                     data-testid="create-a-plus"
-                    onClick={() => {
-                      setCreateA((v) => Math.min(createOp === 'add' ? 20 - createB : 20, Math.max(1, v + 1)));
-                      setCreateChecked(null);
-                    }}
+                    onClick={() => changeCreateA(1)}
                   >
                     ＋
                   </button>
@@ -628,10 +670,7 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
                     type="button"
                     className="btn-icon-pill"
                     data-testid="create-b-minus"
-                    onClick={() => {
-                      setCreateB((v) => Math.max(1, v - 1));
-                      setCreateChecked(null);
-                    }}
+                    onClick={() => changeCreateB(-1)}
                   >
                     －
                   </button>
@@ -640,13 +679,7 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
                     type="button"
                     className="btn-icon-pill"
                     data-testid="create-b-plus"
-                    onClick={() => {
-                      setCreateB((v) => {
-                        const max = createOp === 'add' ? 20 - createA : createA;
-                        return Math.max(1, Math.min(max, v + 1));
-                      });
-                      setCreateChecked(null);
-                    }}
+                    onClick={() => changeCreateB(1)}
                   >
                     ＋
                   </button>
@@ -724,6 +757,11 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
                 🌱 再想一想：可以看着上面的实物，一个一个数，也可以先凑十。
               </div>
             )}
+            {createChecked === 'empty' && (
+              <div className="playground-answer-wrong" data-testid="create-feedback">
+                ✏️ 先写下你的答案，再点“检查一下”。
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -735,7 +773,7 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
             <div className="playground-ask-bubble">
               <strong>🐷 数字王国的小考官出题啦：</strong>
               <p data-testid="ask-question">{askQuestion.prompt}</p>
-              <small>{askQuestion.hint}</small>
+              <small data-testid="ask-hint">{askQuestion.hint}</small>
             </div>
           </div>
           <div className="playground-answer-row">

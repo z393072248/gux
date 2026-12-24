@@ -12,6 +12,7 @@ import {
   ThinkingLabNote,
   TransferStatus
 } from '../types/curriculum';
+import { computeIndependentStreak, rebuildAdaptiveStatesFromHistory } from './adaptiveState';
 
 export const STORAGE_KEY = 'math_adventure_island_v1';
 /** V2.3.2：schema v4 新增成长世界独立自适应状态与「建议/实际策略」分离字段 */
@@ -410,11 +411,13 @@ export function validateAndMigrateProgress(
   // 兼容 V2.3.0/2.3.1 存档：旧版把成长课（NGxx）完成记录混在 moduleStates 里，这里迁移到 growthModuleStates。
   const rawGrowthModules = isRecord(input.growthModuleStates) ? input.growthModuleStates : {};
   const mergedGrowthModules = { ...base.growthModuleStates };
+  let legacyGrowthMigrated = false;
   for (const modId of VALID_MODULES) {
     const growthRes = validateModuleState(rawGrowthModules[modId], modId, false);
     let growthState = growthRes.ok ? growthRes.value : createDefaultModuleState();
     const legacyGrowthIds = mergedModules[modId].completedLessonIds.filter((id) => id.startsWith('NG'));
     if (legacyGrowthIds.length > 0) {
+      legacyGrowthMigrated = true;
       mergedModules[modId] = {
         ...mergedModules[modId],
         completedLessonIds: mergedModules[modId].completedLessonIds.filter((id) => !id.startsWith('NG'))
@@ -426,6 +429,7 @@ export function validateAndMigrateProgress(
     }
     mergedGrowthModules[modId] = growthState;
   }
+  const hasLegacyGrowthShape = !isRecord(input.growthModuleStates);
 
   const validHistory: LessonCompletionRecord[] = [];
   if (Array.isArray(input.lessonHistory)) {
@@ -448,6 +452,16 @@ export function validateAndMigrateProgress(
         continue;
       }
       validLabNotes.push(res.value);
+    }
+  }
+
+  // V2.3.3：V2.3.0/2.3.1 旧档把两条线的自适应指标混在一起。
+  // 这里按 lessonHistory 按时间回放重建，只重建指标，不发星星/装饰；历史不足则保守回到 L1。
+  if (legacyGrowthMigrated || hasLegacyGrowthShape) {
+    const rebuilt = rebuildAdaptiveStatesFromHistory(validHistory, mergedModules, mergedGrowthModules);
+    for (const modId of VALID_MODULES) {
+      mergedModules[modId] = rebuilt.classic[modId];
+      mergedGrowthModules[modId] = rebuilt.growth[modId];
     }
   }
 
@@ -598,11 +612,19 @@ export function mergeProgressSnapshots(
   for (const modId of VALID_MODULES) {
     const baseG = base.growthModuleStates?.[modId] || createDefaultModuleState();
     const incG = incoming.growthModuleStates?.[modId] || createDefaultModuleState();
+    const hasGrowthHistory = lessonHistory.some(
+      (h) => h.moduleId === modId && h.lessonId.startsWith('NG')
+    );
+    const adaptiveG =
+      incG.completedLessonIds.length >= baseG.completedLessonIds.length ? incG : baseG;
     growthModuleStates[modId] = {
-      ...(incG.completedLessonIds.length >= baseG.completedLessonIds.length ? incG : baseG),
+      ...adaptiveG,
       level: Math.max(baseG.level, incG.level) as AdaptiveLevel,
       completedLessonIds: Array.from(new Set([...baseG.completedLessonIds, ...incG.completedLessonIds])),
-      independentStreak: Math.max(baseG.independentStreak, incG.independentStreak),
+      // V2.3.3：连续独立次数不是单调数据，不能取 max；有历史时按合并后的历史重算。
+      independentStreak: hasGrowthHistory
+        ? computeIndependentStreak(lessonHistory, modId, true)
+        : adaptiveG.independentStreak,
       transferPassedCount: Math.max(baseG.transferPassedCount, incG.transferPassedCount),
       enginesMastered: Array.from(new Set([...baseG.enginesMastered, ...incG.enginesMastered]))
     };

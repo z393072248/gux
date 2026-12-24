@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { FAMILY_WORLDS } from '../data/familyWorlds';
 
 /**
  * V2.3.2 家庭专属角色素材系统（纯本地，绝不上传）
@@ -45,6 +46,15 @@ const STORE = 'character_skins';
 const ENABLED_KEY = 'math_adventure_island_family_skins_v1';
 const MAX_EDGE = 512;
 const MAX_PACK_BYTES = 12 * 1024 * 1024;
+const MAX_PACK_SKINS = 40;
+const MAX_IMAGES_PER_CHARACTER = FAMILY_SKIN_STATES.length;
+const MAX_DATA_URL_CHARS = 900_000;
+
+/** 角色 → 所属世界：角色包只能包含当前角色库里真实存在、且世界匹配的记录 */
+const CHARACTER_WORLD = new Map<string, string>();
+Object.values(FAMILY_WORLDS).forEach((world) => {
+  world.characters.forEach((character) => CHARACTER_WORLD.set(character.id, world.id));
+});
 
 type Cache = Record<string, FamilySkin>;
 let cache: Cache | null = null;
@@ -100,15 +110,26 @@ async function readAll(): Promise<Cache> {
       const tx = db.transaction(STORE, 'readonly');
       const store = tx.objectStore(STORE);
       const req = store.getAll();
+      let out: Cache = {};
       req.onsuccess = () => {
-        const out: Cache = {};
         (req.result as FamilySkin[]).forEach((skin) => {
           if (skin && skin.characterId) out[skin.characterId] = skin;
         });
+      };
+      tx.oncomplete = () => {
+        db.close();
         resolve(out);
       };
-      req.onerror = () => resolve({});
+      tx.onerror = () => {
+        db.close();
+        resolve({});
+      };
+      tx.onabort = () => {
+        db.close();
+        resolve({});
+      };
     } catch {
+      db.close();
       resolve({});
     }
   });
@@ -136,9 +157,20 @@ async function putSkin(skin: FamilySkin): Promise<boolean> {
     try {
       const tx = db.transaction(STORE, 'readwrite');
       tx.objectStore(STORE).put(skin);
-      tx.oncomplete = () => resolve(true);
-      tx.onerror = () => resolve(false);
+      tx.oncomplete = () => {
+        db.close();
+        resolve(true);
+      };
+      tx.onerror = () => {
+        db.close();
+        resolve(false);
+      };
+      tx.onabort = () => {
+        db.close();
+        resolve(false);
+      };
     } catch {
+      db.close();
       resolve(false);
     }
   });
@@ -151,9 +183,20 @@ async function deleteSkinRow(characterId: string): Promise<boolean> {
     try {
       const tx = db.transaction(STORE, 'readwrite');
       tx.objectStore(STORE).delete(characterId);
-      tx.oncomplete = () => resolve(true);
-      tx.onerror = () => resolve(false);
+      tx.oncomplete = () => {
+        db.close();
+        resolve(true);
+      };
+      tx.onerror = () => {
+        db.close();
+        resolve(false);
+      };
+      tx.onabort = () => {
+        db.close();
+        resolve(false);
+      };
     } catch {
+      db.close();
       resolve(false);
     }
   });
@@ -218,11 +261,12 @@ export async function saveFamilySkinImage(
     updatedAt: new Date().toISOString()
   };
   const ok = await putSkin(skin);
-  if (ok) {
-    cache = { ...(cache || {}), [characterId]: skin };
-    setFamilySkinsEnabled(true);
-    notify();
+  if (!ok) {
+    throw new Error('图片没有保存成功，请检查设备存储空间或浏览器权限。');
   }
+  cache = { ...(cache || {}), [characterId]: skin };
+  setFamilySkinsEnabled(true);
+  notify();
 }
 
 export async function removeFamilySkinImage(
@@ -247,15 +291,19 @@ export async function removeFamilySkinImage(
     updatedAt: new Date().toISOString()
   };
   const ok = await putSkin(skin);
-  if (ok) {
-    cache = { ...(cache || {}), [characterId]: skin };
-    notify();
+  if (!ok) {
+    throw new Error('移除图片失败，原图片仍然保留，请重试。');
   }
+  cache = { ...(cache || {}), [characterId]: skin };
+  notify();
 }
 
 /** 恢复该角色的原创 SVG 角色（删除全部家庭素材） */
 export async function resetFamilySkin(characterId: string): Promise<void> {
-  await deleteSkinRow(characterId);
+  const ok = await deleteSkinRow(characterId);
+  if (!ok) {
+    throw new Error('恢复默认角色失败，请重试。');
+  }
   if (cache) {
     const next = { ...cache };
     delete next[characterId];
@@ -266,7 +314,24 @@ export async function resetFamilySkin(characterId: string): Promise<void> {
 
 export async function resetAllFamilySkins(): Promise<void> {
   const all = await loadFamilySkins();
-  await Promise.all(Object.keys(all).map((id) => deleteSkinRow(id)));
+  const results = await Promise.all(
+    Object.keys(all).map(async (id) => ({ id, ok: await deleteSkinRow(id) }))
+  );
+  const failed = results.filter((r) => !r.ok);
+  if (failed.length > 0) {
+    // 不把缓存清空：删除失败的角色必须继续显示，避免“界面说恢复了、实际还在”。
+    results
+      .filter((r) => r.ok)
+      .forEach(({ id }) => {
+        if (cache) {
+          const next = { ...cache };
+          delete next[id];
+          cache = next;
+        }
+      });
+    notify();
+    throw new Error(`有 ${failed.length} 个角色恢复失败，请重试。`);
+  }
   cache = {};
   setFamilySkinsEnabled(false);
   notify();
@@ -328,30 +393,77 @@ export function parseFamilySkinPack(jsonText: string): { ok: true; pack: FamilyS
   if (pack.app !== 'math-adventure-island' || pack.kind !== 'family-character-pack') {
     return { ok: false, error: '这不是《数学探险岛》的家庭角色包。' };
   }
-  if (!Array.isArray(pack.skins)) return { ok: false, error: '角色包缺少 skins 数据。' };
-  const validStates = new Set(FAMILY_SKIN_STATES.map((s) => s.id));
+  if (pack.version !== 1) {
+    return { ok: false, error: `不支持的角色包版本：${String(pack.version)}，请使用当前版本导出的文件。` };
+  }
+  if (!Array.isArray(pack.skins) || pack.skins.length === 0) {
+    return { ok: false, error: '角色包缺少 skins 数据。' };
+  }
+  if (pack.skins.length > MAX_PACK_SKINS) {
+    return { ok: false, error: `角色包角色数超过上限 ${MAX_PACK_SKINS}。` };
+  }
+
+  const validStates = new Set<string>(FAMILY_SKIN_STATES.map((s) => s.id));
   const skins: FamilySkin[] = [];
+  const seenCharacters = new Set<string>();
+  let totalImages = 0;
+
   for (const raw of pack.skins) {
-    if (!raw || typeof raw !== 'object') continue;
-    const item = raw as Partial<FamilySkin>;
-    if (typeof item.characterId !== 'string' || !item.characterId.trim()) continue;
-    const images: Partial<Record<FamilySkinState, string>> = {};
-    const rawImages = (item.images || {}) as Record<string, unknown>;
-    for (const [key, val] of Object.entries(rawImages)) {
-      if (!validStates.has(key as FamilySkinState)) continue;
-      if (typeof val === 'string' && /^data:image\/(png|jpeg|webp);base64,/.test(val)) {
-        images[key as FamilySkinState] = val;
-      }
+    if (!raw || typeof raw !== 'object') {
+      return { ok: false, error: '角色包里有无法识别的角色记录。' };
     }
-    if (Object.keys(images).length === 0) continue;
+    const item = raw as Partial<FamilySkin>;
+    const characterId = typeof item.characterId === 'string' ? item.characterId.trim() : '';
+    if (!characterId || !CHARACTER_WORLD.has(characterId)) {
+      return { ok: false, error: `角色包里包含未知角色：${characterId || '(空)'}。` };
+    }
+    if (seenCharacters.has(characterId)) {
+      return { ok: false, error: `角色包里重复出现角色：${characterId}。` };
+    }
+    seenCharacters.add(characterId);
+
+    const expectedWorld = CHARACTER_WORLD.get(characterId);
+    if (typeof item.worldId !== 'string' || item.worldId !== expectedWorld) {
+      return { ok: false, error: `角色 ${characterId} 的世界不匹配，应为 ${expectedWorld}。` };
+    }
+    if (!item.images || typeof item.images !== 'object' || Array.isArray(item.images)) {
+      return { ok: false, error: `角色 ${characterId} 缺少 images 对象。` };
+    }
+
+    const images: Partial<Record<FamilySkinState, string>> = {};
+    const entries = Object.entries(item.images as Record<string, unknown>);
+    if (entries.length === 0) {
+      return { ok: false, error: `角色 ${characterId} 没有任何图片。` };
+    }
+    if (entries.length > MAX_IMAGES_PER_CHARACTER) {
+      return { ok: false, error: `角色 ${characterId} 的图片状态超过 ${MAX_IMAGES_PER_CHARACTER} 个。` };
+    }
+    for (const [key, val] of entries) {
+      if (!validStates.has(key)) {
+        return { ok: false, error: `角色 ${characterId} 包含未知状态：${key}。` };
+      }
+      if (typeof val !== 'string' || !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(val)) {
+        return { ok: false, error: `角色 ${characterId} 的 ${key} 图片不是合法的 Data URL。` };
+      }
+      if (val.length > MAX_DATA_URL_CHARS) {
+        return { ok: false, error: `角色 ${characterId} 的 ${key} 图片过大，请重新导入压缩后再导出。` };
+      }
+      images[key as FamilySkinState] = val;
+      totalImages += 1;
+    }
+
     skins.push({
-      characterId: item.characterId.trim(),
-      worldId: typeof item.worldId === 'string' ? item.worldId : 'number',
+      characterId,
+      worldId: expectedWorld as string,
       images,
       updatedAt: typeof item.updatedAt === 'string' ? item.updatedAt : new Date().toISOString()
     });
   }
-  if (skins.length === 0) return { ok: false, error: '角色包里没有可用的图片。' };
+
+  if (totalImages > MAX_PACK_SKINS * MAX_IMAGES_PER_CHARACTER) {
+    return { ok: false, error: '角色包图片总数超过上限，请减少角色或状态数量。' };
+  }
+
   return {
     ok: true,
     pack: {
@@ -368,10 +480,15 @@ export async function importFamilySkinPack(pack: FamilySkinPack): Promise<number
   let count = 0;
   for (const skin of pack.skins) {
     const ok = await putSkin(skin);
-    if (ok) {
-      cache = { ...(cache || {}), [skin.characterId]: skin };
-      count += 1;
+    if (!ok) {
+      if (count > 0) {
+        setFamilySkinsEnabled(true);
+        notify();
+      }
+      throw new Error('角色包导入中断：有图片没有写入本机，请检查存储空间后重试。');
     }
+    cache = { ...(cache || {}), [skin.characterId]: skin };
+    count += 1;
   }
   if (count > 0) {
     setFamilySkinsEnabled(true);

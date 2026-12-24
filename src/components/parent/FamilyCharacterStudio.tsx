@@ -72,13 +72,21 @@ export const FamilyCharacterStudio: React.FC = () => {
   };
 
   const handleRemove = async (state: FamilySkinState) => {
-    await removeFamilySkinImage(character.id, worldId, state);
-    setNotice(`已移除「${character.name}」的${FAMILY_SKIN_STATES.find((s) => s.id === state)?.label}图片。`);
+    try {
+      await removeFamilySkinImage(character.id, worldId, state);
+      setNotice(`已移除「${character.name}」的${FAMILY_SKIN_STATES.find((s) => s.id === state)?.label}图片。`);
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : '移除失败，请重试。');
+    }
   };
 
   const handleResetCharacter = async () => {
-    await resetFamilySkin(character.id);
-    setNotice(`已恢复「${character.name}」的原创角色。`);
+    try {
+      await resetFamilySkin(character.id);
+      setNotice(`已恢复「${character.name}」的原创角色。`);
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : '恢复默认角色失败，请重试。');
+    }
   };
 
   const handleExport = async () => {
@@ -110,8 +118,8 @@ export const FamilyCharacterStudio: React.FC = () => {
       }
       const count = await importFamilySkinPack(res.pack);
       setNotice(`已导入 ${count} 个角色的家庭素材（仅存在本机）。`);
-    } catch {
-      setNotice('读取角色包失败，请重试。');
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : '读取角色包失败，请重试。');
     }
   };
 
@@ -192,8 +200,12 @@ export const FamilyCharacterStudio: React.FC = () => {
               className="btn-secondary"
               data-testid="family-studio-reset-all"
               onClick={async () => {
-                await resetAllFamilySkins();
-                setNotice('已恢复全部原创角色。');
+                try {
+                  await resetAllFamilySkins();
+                  setNotice('已恢复全部原创角色。');
+                } catch (err) {
+                  setNotice(err instanceof Error ? err.message : '恢复全部角色失败，请重试。');
+                }
               }}
             >
               🧹 恢复全部默认角色

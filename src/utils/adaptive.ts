@@ -10,6 +10,9 @@ import {
 } from '../types/curriculum';
 import { getLocalDateString } from './storage';
 import { GROWTH_LESSONS, isGrowthLesson } from '../data/growthWorld';
+import { advanceAdaptiveState } from './adaptiveState';
+
+export { advanceAdaptiveState } from './adaptiveState';
 
 export const LEVEL_LABELS: Record<AdaptiveLevel, { name: string; desc: string }> = {
   1: { name: 'L1 感知', desc: '通过动手操作和直观画面建立感受' },
@@ -50,51 +53,7 @@ export function updateProgressAfterLesson(
   const sourceState = growth
     ? prev.growthModuleStates?.[lesson.moduleId] ?? prev.moduleStates[lesson.moduleId]
     : prev.moduleStates[lesson.moduleId];
-  const modState = { ...sourceState };
-  const completedSet = new Set(modState.completedLessonIds);
-  completedSet.add(lesson.id);
-  modState.completedLessonIds = Array.from(completedSet);
-
-  const engineSet = new Set<TaskEngineType>(modState.enginesMastered);
-  record.taskRecords.forEach((tr) => {
-    if (tr.completedIndependently) {
-      engineSet.add(tr.engine);
-    }
-  });
-  modState.enginesMastered = Array.from(engineSet);
-
-  const independenceRatio = record.totalTasks > 0 ? record.independentTasks / record.totalTasks : 0;
-  const heavySupportNeeded =
-    record.hintedTasks >= Math.ceil(record.totalTasks * 0.5) ||
-    record.multiAttemptTasks >= Math.ceil(record.totalTasks * 0.5) ||
-    record.transferStatus === 'needs-practice';
-
-  if (record.transferStatus === 'passed') {
-    modState.transferPassedCount += 1;
-  }
-
-  const qualifiesForStreak =
-    independenceRatio >= 0.75 && record.transferStatus === 'passed';
-
-  if (qualifiesForStreak) {
-    modState.independentStreak += 1;
-    modState.needsConsolidation = false;
-  } else {
-    modState.independentStreak = 0;
-    modState.needsConsolidation = heavySupportNeeded;
-  }
-
-  let nextLevel = modState.level;
-  if (
-    modState.level < 4 &&
-    modState.independentStreak >= 2 &&
-    modState.transferPassedCount >= modState.level &&
-    (modState.enginesMastered.length >= 2 || modState.completedLessonIds.length >= modState.level + 1)
-  ) {
-    nextLevel = (modState.level + 1) as AdaptiveLevel;
-    modState.independentStreak = 0;
-  }
-  modState.level = nextLevel;
+  const modState = advanceAdaptiveState(sourceState, record);
 
   const nextDecorations = Array.from(
     new Set([...prev.unlockedDecorations, lesson.rewardDecoration.id])
@@ -252,7 +211,10 @@ export function getRecommendedLesson(
       }
       const concreteRevisit =
         ordered.find(
-          (l) => l.id !== latest.lessonId && l.recommendedLevel <= latestState.level
+          (l) =>
+            l.id !== latest.lessonId &&
+            l.recommendedLevel <= latestState.level &&
+            l.tasks.some((t) => CONCRETE_ENGINES.includes(t.engine))
         ) || latestLesson;
       return {
         lesson: concreteRevisit,

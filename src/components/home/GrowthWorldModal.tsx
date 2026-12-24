@@ -20,7 +20,8 @@ interface GrowthWorldModalProps {
 
 /**
  * V2.3 数字王国 · 20 以内计算成长世界入口：
- * 8 大主题区域卡片 + 点区域展开 6 关 + 点课直接开始；进度直接读旧档案 completedLessonIds。
+ * 8 大主题区域卡片 + 点区域展开 6 关 + 点课直接开始。
+ * V2.3.3：成长课完成状态统一读取 growthModuleStates，不再读经典 moduleStates。
  */
 export const GrowthWorldModal: React.FC<GrowthWorldModalProps> = ({
   progress,
@@ -28,9 +29,11 @@ export const GrowthWorldModal: React.FC<GrowthWorldModalProps> = ({
   onStartLesson,
   onOpenPlayground
 }) => {
+  const growthCompletedIds =
+    progress.growthModuleStates?.number?.completedLessonIds ?? [];
   const completedSet = useMemo(
-    () => new Set(progress.moduleStates.number.completedLessonIds),
-    [progress.moduleStates.number.completedLessonIds]
+    () => new Set(growthCompletedIds),
+    [growthCompletedIds]
   );
   const initialRegion = useMemo<GrowthRegionId>(() => {
     const firstIncomplete = GROWTH_REGIONS.find((region) =>

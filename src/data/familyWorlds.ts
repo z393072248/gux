@@ -24,7 +24,15 @@ export type CharacterArt =
   | 'ninefox'
   | 'kunpeng'
   | 'dangkang'
-  | 'bifang';
+  | 'bifang'
+  | 'centaur'
+  | 'squirrel'
+  | 'sleipnir'
+  | 'sphinx'
+  | 'scarab'
+  | 'kappa'
+  | 'nessie'
+  | 'mermaid';
 
 export interface CharacterAsset {
   id: string;
@@ -338,6 +346,86 @@ export const FAMILY_WORLDS: Record<ModuleId, FamilyWorld> = {
         secondary: '#fff4e6',
         accent: '#e86666',
         line: '我的九条尾巴上串着宝石项链，你能发现它们排队的秘密吗？'
+      },
+      {
+        id: 'centaur',
+        name: '半人马',
+        art: 'centaur',
+        role: '希腊运动会上的奔跑者',
+        color: '#c98b54',
+        secondary: '#f7e3c4',
+        accent: '#6c9df5',
+        line: '我的四条腿跑得快，两条手臂会数数；一起算算接力赛的步数吧！'
+      },
+      {
+        id: 'squirrel',
+        name: '世界树松鼠',
+        art: 'squirrel',
+        role: '北欧世界树的送信员',
+        color: '#b97a4a',
+        secondary: '#ffe9c7',
+        accent: '#7bc66a',
+        line: '我沿着世界树的枝干送信，每一层都要数清楚，可别漏掉哦。'
+      },
+      {
+        id: 'sleipnir',
+        name: '八足马',
+        art: 'sleipnir',
+        role: '北欧神话里的八条腿骏马',
+        color: '#7d8fa8',
+        secondary: '#eef3f8',
+        accent: '#ffd166',
+        line: '我有八条腿，走一步能留下好多脚印；帮我算算一共走了几步吧。'
+      },
+      {
+        id: 'sphinx',
+        name: '狮身人面像',
+        art: 'sphinx',
+        role: '埃及金字塔前的守门者',
+        color: '#d9a05b',
+        secondary: '#ffe9b8',
+        accent: '#5f9fe0',
+        line: '我守在金字塔前，喜欢用排队和分类的谜题考考路过的小探险家。'
+      },
+      {
+        id: 'scarab',
+        name: '圣甲虫',
+        art: 'scarab',
+        role: '埃及太阳路上推球的小甲虫',
+        color: '#4f8f7a',
+        secondary: '#d9f2e6',
+        accent: '#f2b65a',
+        line: '我推着太阳球一步一步走，滚过的格子都要数一数。'
+      },
+      {
+        id: 'kappa',
+        name: '河童',
+        art: 'kappa',
+        role: '日本河边爱数黄瓜的小妖怪',
+        color: '#6cc5a1',
+        secondary: '#e8fff6',
+        accent: '#f28b82',
+        line: '我最喜欢数黄瓜啦！不过要按大小排好队，再分给大家。'
+      },
+      {
+        id: 'nessie',
+        name: '尼斯湖水怪',
+        art: 'nessie',
+        role: '世界传说海域的长颈朋友',
+        color: '#5f9fb8',
+        secondary: '#dff5fb',
+        accent: '#7bc66a',
+        line: '我从湖面探出长脖子，水波一圈一圈散开；你能看出第几圈最大吗？'
+      },
+      {
+        id: 'mermaid',
+        name: '美人鱼',
+        art: 'mermaid',
+        role: '世界传说海域的珍珠收集者',
+        color: '#f19ab5',
+        secondary: '#ffe8f0',
+        accent: '#6c9df5',
+        line: '我收集了好多珍珠，要平均分给海里的朋友；帮我算算每份几颗吧。'
       }
     ],
     interactions: [
@@ -373,12 +461,33 @@ export function getCharacterById(moduleId: ModuleId, characterId: string): Chara
 }
 
 /**
+ * V2.3.3：万国山海经 10 节世界神话课的专属陪伴角色。
+ * 不再全部回退到小龙向导，也让家长能在工作室里给这些角色导入家庭照片。
+ */
+export const MYTH_COMPANION_IDS: Record<string, string> = {
+  GR01: 'centaur',
+  GR02: 'griffin',
+  NR01: 'squirrel',
+  NR02: 'sleipnir',
+  EG01: 'sphinx',
+  EG02: 'scarab',
+  JP01: 'ninefox',
+  JP02: 'kappa',
+  WS01: 'nessie',
+  WS02: 'mermaid'
+};
+
+/**
  * 课程专属陪伴角色：山海经按课题切换奇兽，猫鼠世界按关卡切换汤姆/杰瑞，
  * 其余世界使用各世界主角色（第一个角色）。
  */
 export function getLessonCompanion(moduleId: ModuleId, lessonId: string): CharacterAsset {
   const world = getFamilyWorld(moduleId);
   if (moduleId === 'shanhai') {
+    const mythId = MYTH_COMPANION_IDS[lessonId.slice(0, 4)];
+    if (mythId) {
+      return getCharacterById('shanhai', mythId) || world.characters[0];
+    }
     const extraArt: Record<string, CharacterAsset> = {
       SH01: defineCharacter('shanhai', {
         id: 'griffin',

@@ -5752,3 +5752,126 @@ button:disabled {
   flex-direction: column;
   gap: 4px;
 }
+
+/* ===== V2.3.3：L1/L2/L3 差异化支架 ===== */
+.adaptive-scaffold {
+  margin: 10px 0 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.5px dashed #c9d8ef;
+  background: #f6f9ff;
+  color: #3a4a63;
+}
+
+.adaptive-scaffold-concrete {
+  border-color: #f2c879;
+  background: #fffaf0;
+}
+
+.adaptive-scaffold-visual {
+  border-color: #9fc4ee;
+  background: #f3f8ff;
+}
+
+.adaptive-scaffold-symbolic {
+  border-color: #c9c2e8;
+  background: #faf8ff;
+}
+
+.adaptive-scaffold-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.adaptive-scaffold-head strong {
+  font-size: 0.95rem;
+}
+
+.adaptive-scaffold-body {
+  margin-top: 8px;
+}
+
+.adaptive-scaffold-body p {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.adaptive-scaffold-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+}
+
+.adaptive-group-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.8rem;
+  color: #65758b;
+}
+
+.adaptive-ten-frame {
+  display: grid;
+  grid-template-columns: repeat(5, 30px);
+  gap: 4px;
+}
+
+.adaptive-ten-frame-small {
+  grid-template-columns: repeat(5, 26px);
+}
+
+.adaptive-cell {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1.5px solid #cfdcef;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.adaptive-ten-frame-small .adaptive-cell {
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
+}
+
+.adaptive-cell.is-filled {
+  border-color: #8db4e6;
+  background: #e8f2ff;
+}
+
+.adaptive-scaffold-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adaptive-scaffold-steps span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #dbe6f6;
+  font-size: 0.8rem;
+}
+
+.adaptive-scaffold-note {
+  color: #7b8aa1;
+  font-size: 0.78rem !important;
+}
+
+.adaptive-scaffold-collapsed {
+  margin: 8px 0 0;
+  color: #7b8aa1;
+  font-size: 0.82rem;
+}
+
+.adaptive-scaffold-toggle {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}

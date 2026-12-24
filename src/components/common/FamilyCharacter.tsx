@@ -543,6 +543,125 @@ const BifangArt: React.FC<{ c: CharacterAsset; mood: CharacterMood }> = ({ c, mo
   </g>
 );
 
+const MythCreatureArt: React.FC<{ c: CharacterAsset; mood: CharacterMood }> = ({ c, mood }) => {
+  switch (c.art) {
+    case 'centaur':
+      return (
+        <g>
+          <ellipse cx="66" cy="82" rx="31" ry="17" fill={c.color} stroke="#ffffff" strokeWidth="2.5" />
+          <path d="M 45 94 L 43 106 M 58 97 L 57 107 M 76 96 L 77 107 M 88 92 L 91 104" stroke={c.color} strokeWidth="6" strokeLinecap="round" />
+          <path d="M 92 76 Q 108 70 108 58" fill="none" stroke={c.accent} strokeWidth="6" strokeLinecap="round" />
+          <path d="M 54 70 Q 48 56 54 48 L 66 48 Q 72 60 66 70 Z" fill={c.secondary} stroke="#ffffff" strokeWidth="2.2" />
+          <circle cx="58" cy="38" r="17" fill={c.secondary} stroke="#ffffff" strokeWidth="2.4" />
+          <path d="M 44 30 Q 50 16 62 20" fill="none" stroke={c.color} strokeWidth="5" strokeLinecap="round" />
+          <FaceEyes mood={mood} cx={58} cy={37} gap={7} />
+          <FaceMouth mood={mood} cx={52} cy={48} />
+          <Cheeks cx={58} cy={45} gap={12} />
+        </g>
+      );
+    case 'squirrel':
+      return (
+        <g>
+          <path d="M 78 76 Q 108 62 102 38 Q 96 20 82 30 Q 96 38 92 54 Q 88 66 72 66 Z" fill={c.accent} stroke="#ffffff" strokeWidth="2.2" />
+          <ellipse cx="56" cy="82" rx="22" ry="24" fill={c.color} stroke="#ffffff" strokeWidth="2.4" />
+          <ellipse cx="52" cy="87" rx="13" ry="15" fill={c.secondary} />
+          <ellipse cx="44" cy="104" rx="8" ry="4.5" fill="#8f6230" />
+          <ellipse cx="66" cy="104" rx="8" ry="4.5" fill="#8f6230" />
+          <circle cx="54" cy="45" r="21" fill={c.color} stroke="#ffffff" strokeWidth="2.4" />
+          <path d="M 38 31 L 34 16 Q 44 20 46 28 Z" fill={c.color} stroke="#ffffff" strokeWidth="2" />
+          <path d="M 68 31 L 74 16 Q 62 20 60 28 Z" fill={c.color} stroke="#ffffff" strokeWidth="2" />
+          <ellipse cx="54" cy="54" rx="12" ry="9" fill={c.secondary} />
+          <FaceEyes mood={mood} cx={54} cy={42} gap={8} />
+          <path d="M 51 50 L 57 50 L 54 54 Z" fill="#7a4b3a" />
+          <FaceMouth mood={mood} cx={54} cy={60} />
+        </g>
+      );
+    case 'sleipnir':
+      return (
+        <g>
+          <ellipse cx="62" cy="74" rx="32" ry="17" fill={c.color} stroke="#ffffff" strokeWidth="2.5" />
+          <g stroke={c.color} strokeWidth="5.5" strokeLinecap="round">
+            <path d="M 40 88 L 36 106" /><path d="M 48 90 L 45 108" />
+            <path d="M 58 91 L 55 108" /><path d="M 68 90 L 67 108" />
+            <path d="M 78 88 L 80 106" /><path d="M 86 85 L 90 102" />
+          </g>
+          <path d="M 92 66 Q 100 48 92 34" fill="none" stroke={c.color} strokeWidth="13" strokeLinecap="round" />
+          <ellipse cx="88" cy="38" rx="15" ry="12" fill={c.secondary} stroke="#ffffff" strokeWidth="2.2" />
+          <path d="M 96 26 L 100 14 L 104 28 Z" fill={c.accent} stroke="#ffffff" strokeWidth="1.8" />
+          <FaceEyes mood={mood} cx={88} cy={36} gap={6} />
+          <FaceMouth mood={mood} cx={96} cy={44} />
+          <path d="M 30 72 Q 14 62 18 48" fill="none" stroke={c.accent} strokeWidth="5" strokeLinecap="round" />
+        </g>
+      );
+    case 'sphinx':
+      return (
+        <g>
+          <ellipse cx="68" cy="84" rx="30" ry="17" fill={c.color} stroke="#ffffff" strokeWidth="2.4" />
+          <path d="M 46 94 L 45 106 M 62 97 L 61 107 M 82 95 L 84 106" stroke={c.color} strokeWidth="6" strokeLinecap="round" />
+          <path d="M 92 80 Q 104 72 102 60" fill="none" stroke={c.accent} strokeWidth="5" strokeLinecap="round" />
+          <circle cx="52" cy="44" r="21" fill={c.secondary} stroke="#ffffff" strokeWidth="2.4" />
+          <path d="M 31 38 Q 28 22 40 20 L 64 20 Q 76 22 73 38 L 68 34 L 64 46 L 56 34 L 46 46 L 40 34 Z" fill={c.accent} stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M 38 30 L 66 30 M 40 24 L 64 24" stroke={c.secondary} strokeWidth="2.5" />
+          <FaceEyes mood={mood} cx={52} cy={43} gap={8} />
+          <FaceMouth mood={mood} cx={52} cy={56} />
+        </g>
+      );
+    case 'scarab':
+      return (
+        <g>
+          <ellipse cx="58" cy="76" rx="30" ry="26" fill={c.color} stroke="#ffffff" strokeWidth="2.5" />
+          <path d="M 58 50 L 58 102" stroke={c.secondary} strokeWidth="3" />
+          <path d="M 58 60 Q 38 50 30 62 M 58 60 Q 78 50 86 62" fill="none" stroke={c.accent} strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="58" cy="42" r="16" fill={c.secondary} stroke="#ffffff" strokeWidth="2.2" />
+          <path d="M 48 28 Q 44 16 36 12 M 68 28 Q 72 16 80 12" fill="none" stroke={c.accent} strokeWidth="3" strokeLinecap="round" />
+          <FaceEyes mood={mood} cx={58} cy={41} gap={6} />
+          <FaceMouth mood={mood} cx={58} cy={50} />
+        </g>
+      );
+    case 'kappa':
+      return (
+        <g>
+          <ellipse cx="60" cy="80" rx="26" ry="23" fill={c.color} stroke="#ffffff" strokeWidth="2.4" />
+          <ellipse cx="60" cy="82" rx="18" ry="16" fill={c.secondary} opacity="0.7" />
+          <ellipse cx="48" cy="103" rx="8" ry="4.5" fill={c.accent} />
+          <ellipse cx="72" cy="103" rx="8" ry="4.5" fill={c.accent} />
+          <circle cx="58" cy="44" r="19" fill={c.color} stroke="#ffffff" strokeWidth="2.4" />
+          <ellipse cx="58" cy="52" rx="9" ry="6" fill={c.accent} />
+          <ellipse cx="58" cy="25" rx="13" ry="4" fill={c.secondary} stroke={c.color} strokeWidth="2" />
+          <FaceEyes mood={mood} cx={58} cy={40} gap={8} />
+          <FaceMouth mood={mood} cx={58} cy={56} />
+        </g>
+      );
+    case 'nessie':
+      return (
+        <g>
+          <path d="M 12 102 Q 34 86 58 96 Q 82 106 108 92" fill="none" stroke={c.accent} strokeWidth="4" strokeLinecap="round" />
+          <path d="M 72 92 Q 66 62 58 46 Q 52 32 60 24" fill="none" stroke={c.color} strokeWidth="18" strokeLinecap="round" />
+          <ellipse cx="56" cy="30" rx="18" ry="13" fill={c.secondary} stroke="#ffffff" strokeWidth="2.2" />
+          <path d="M 40 22 L 34 12 M 72 22 L 78 12" stroke={c.accent} strokeWidth="3.5" strokeLinecap="round" />
+          <FaceEyes mood={mood} cx={56} cy={28} gap={7} />
+          <FaceMouth mood={mood} cx={48} cy={36} />
+          <ellipse cx="30" cy="98" rx="14" ry="6" fill={c.color} opacity="0.6" />
+        </g>
+      );
+    case 'mermaid':
+      return (
+        <g>
+          <path d="M 62 82 Q 82 92 92 108 Q 72 108 58 98 Q 46 108 26 108 Q 40 90 58 82 Z" fill={c.accent} stroke="#ffffff" strokeWidth="2.2" />
+          <path d="M 60 58 Q 44 70 48 86 L 72 86 Q 76 68 60 58 Z" fill={c.color} stroke="#ffffff" strokeWidth="2.2" />
+          <circle cx="60" cy="42" r="20" fill={c.secondary} stroke="#ffffff" strokeWidth="2.4" />
+          <path d="M 40 40 Q 38 18 58 18 Q 80 18 80 42 Q 72 30 62 32 Q 50 34 40 40 Z" fill={c.color} />
+          <FaceEyes mood={mood} cx={60} cy={41} gap={8} />
+          <FaceMouth mood={mood} cx={60} cy={53} />
+          <Cheeks cx={60} cy={49} gap={13} />
+          <path d="M 46 74 Q 60 82 74 74" fill="none" stroke={c.secondary} strokeWidth="3" />
+        </g>
+      );
+    default:
+      return null;
+  }
+};
+
 function OriginalArt({ character, mood }: { character: CharacterAsset; mood: CharacterMood }) {
   switch (character.art) {
     case 'pig':
@@ -571,6 +690,15 @@ function OriginalArt({ character, mood }: { character: CharacterAsset; mood: Cha
       return <DangkangArt c={character} mood={mood} />;
     case 'bifang':
       return <BifangArt c={character} mood={mood} />;
+    case 'centaur':
+    case 'squirrel':
+    case 'sleipnir':
+    case 'sphinx':
+    case 'scarab':
+    case 'kappa':
+    case 'nessie':
+    case 'mermaid':
+      return <MythCreatureArt c={character} mood={mood} />;
     default:
       return <PigArt c={character} mood={mood} />;
   }

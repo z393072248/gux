@@ -71,42 +71,70 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
   const targetTotal = isAdd ? task.leftCount + task.rightCount : task.totalCount - subtractCount;
   // V2.3.1 去剧透：未答对前最终得数一律掩码为「?」，答对后才揭晓
   const answerSlot = solved ? targetTotal : '?';
+
+  /**
+   * V2.3.3：策略必须看「操作顺序」，不能只看两边最终拿了多少。
+   * - 破十：所有拿走动作都发生在整十组；
+   * - 平十：先把散数全部拿完，再拿整十组；
+   * - 其余完成方式：混合拆分。
+   */
+  const isBreakTenSequence =
+    subtractCount > 0 &&
+    takeHistory.length === subtractCount &&
+    takeHistory.every((side) => side === 'left');
+
+  const isFlatTenSequence =
+    subtractCount > 0 &&
+    task.rightCount > 0 &&
+    takeHistory.length === subtractCount &&
+    takeHistory.slice(0, task.rightCount).every((side) => side === 'right') &&
+    takeHistory.slice(task.rightCount).every((side) => side === 'left');
+
   const stepEquation = useMemo(() => {
     if (isAdd) {
       return `${task.leftCount} + ${neededForTen} = 10，10 + ${Math.max(0, task.rightCount - neededForTen)} = ${answerSlot}`;
     }
-    // 退位减：按孩子的实际操作动态换算式，让算式与手上的拿法一致
-    if (task.rightCount > 0 && takenRight >= task.rightCount) {
-      // 先把散的拿完，再从整十拿 → 平十法
-      return takenLeft > 0
-        ? `${task.totalCount} - ${takenRight} - ${takenLeft} = ${answerSlot}`
-        : `${task.totalCount} - ${takenRight} = ${answerSlot}`;
+    // 退位减：算式严格跟随孩子刚才的拿取顺序
+    if (isFlatTenSequence) {
+      const fromTen = subtractCount - task.rightCount;
+      return `${task.totalCount} - ${task.rightCount} - ${fromTen} = ${answerSlot}`;
     }
-    if (takenLeft === subtractCount && takenRight === 0) {
-      // 全部从整十组拿 → 破十法
+    if (isBreakTenSequence) {
       const leftAfter = 10 - subtractCount;
       return `10 - ${subtractCount} = ${leftAfter}，${leftAfter} + ${task.rightCount} = ${answerSlot}`;
     }
-    // 两边混合拿 → 直接数剩下
+    // 其余混合拿法 → 直接数剩下
     return `剩余 ${leftNow} + ${rightNow} = ${answerSlot}`;
-  }, [isAdd, task.leftCount, task.rightCount, task.totalCount, neededForTen, subtractCount, takenRight, takenLeft, leftNow, rightNow, answerSlot]);
+  }, [
+    isAdd,
+    task.leftCount,
+    task.rightCount,
+    task.totalCount,
+    neededForTen,
+    subtractCount,
+    leftNow,
+    rightNow,
+    answerSlot,
+    isFlatTenSequence,
+    isBreakTenSequence
+  ]);
 
   /**
-   * V2.3.2 策略观察（只记录有操作证据的结论）：
+   * V2.3.3 策略观察（只记录有操作证据的结论）：
    * - 加法：把右组刚好搬够 10-leftCount 个 → 凑十法；
-   * - 退位减：先拿完散的再从整十拿 → 平十法；全从整十拿 → 破十法；两边混着拿 → 混合拆分；
-   * - 只从散的里拿够（不碰整十）→ 直接数；步骤未完成 → 未知。
+   * - 退位减：全部从整十拿 → 破十法；先拿完散数再拿整十 → 平十法；其余交错 → 混合拆分；
+   * - 步骤未完成 → 未知。
+   * 本引擎的退位减题要求 subtractCount > rightCount，因此「只拿散数」不可达，不再产生 direct-count 分支。
    */
   const observedStrategy = useMemo<ObservedStrategy>(() => {
     if (isAdd) {
       return addStepDone ? 'make-ten' : 'unknown';
     }
     if (!subtractStepDone) return 'unknown';
-    if (takenLeft === subtractCount && takenRight === 0) return 'break-ten';
-    if (takenRight === subtractCount && takenLeft === 0) return 'direct-count';
-    if (takenRight >= task.rightCount && takenLeft > 0) return 'flat-ten';
+    if (isBreakTenSequence) return 'break-ten';
+    if (isFlatTenSequence) return 'flat-ten';
     return 'mixed-split';
-  }, [isAdd, addStepDone, subtractStepDone, takenLeft, takenRight, subtractCount, task.rightCount]);
+  }, [isAdd, addStepDone, subtractStepDone, isBreakTenSequence, isFlatTenSequence]);
 
   useEffect(() => {
     if (observedStrategy === 'unknown') return;
@@ -328,6 +356,7 @@ export const MakeTenEngine: React.FC<MakeTenEngineProps> = ({
       className="engine-stage make-ten-stage"
       data-testid="make-ten-engine"
       data-observed-strategy={observedStrategy}
+      data-take-history={takeHistory.join(',')}
     >
       <div className="make-ten-board">
         {isAdd ? (
