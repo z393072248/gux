@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CharacterAsset, CharacterMood, familySkinsEnabled } from '../../data/familyWorlds';
+import { CharacterAsset, CharacterMood } from '../../data/familyWorlds';
 import { resolveFamilySkinSrc, useFamilySkin } from '../../utils/familyAssets';
 
 interface FamilyCharacterProps {
@@ -584,17 +584,16 @@ export const FamilyCharacter: React.FC<FamilyCharacterProps> = ({
   className = ''
 }) => {
   const [customFailed, setCustomFailed] = useState(false);
-  const skinsOn = familySkinsEnabled();
-  // V2.3.2：家庭角色素材来自本机 IndexedDB（家长面板导入），优先于旧的 public/family-assets 路径
+  // V2.3.2：家庭角色素材只来自本机 IndexedDB（家长面板导入）。
+  // 旧的 public/family-assets 路径在公开构建中不存在，若继续探测会产生 404 与破图，已彻底移除。
   const familySkin = useFamilySkin(character.id);
 
   useEffect(() => {
     setCustomFailed(false);
   }, [character.id, mood, familySkin?.updatedAt]);
 
-  const legacySrc = mood === 'think' ? character.idle : character[mood] || character.portrait;
   const skinSrc = resolveFamilySkinSrc(familySkin || undefined, mood);
-  const customSrc = skinSrc || (skinsOn ? legacySrc : null);
+  const customSrc = skinSrc;
   const useCustom = !customFailed && Boolean(customSrc);
 
   return (
