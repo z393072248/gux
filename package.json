@@ -1,6 +1,6 @@
 {
   "name": "math-adventure-island",
-  "version": "2.3.5",
+  "version": "2.4.0-en01.1",
   "private": true,
   "description": "数学探险岛：小小思维家 — 面向6岁儿童的数学思维启蒙PWA应用",
   "type": "module",
@@ -9,9 +9,12 @@
     "build": "tsc && vite build",
     "preview": "vite preview --host",
     "validate": "node scripts/run_validate.mjs",
+    "validate:strict": "node scripts/run_validate.mjs --strict-audio",
+    "validate:english": "node scripts/validate_english_island.mjs",
+    "test:english": "node scripts/test_v24_english_unit.mjs",
+    "verify:english": "npm run validate:english && npm run test:english",
     "build:single": "tsc && vite build --config vite.config.single.ts && node scripts/finalize_single.mjs",
-    "build:release": "npm run validate && npm run build && npm run build:single",
-    "validate:strict": "node scripts/run_validate.mjs --strict-audio"
+    "build:release": "npm run validate && npm run build && npm run build:single"
   },
   "dependencies": {
     "react": "^18.3.1",

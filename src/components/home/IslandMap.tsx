@@ -21,6 +21,8 @@ interface IslandMapProps {
   onOpenGrowthWorld?: () => void;
   /** V2.3 自由数学游乐场入口 */
   onOpenPlayground?: () => void;
+  /** V2.4 独立英语奇遇岛入口；不并入六座数学岛计数 */
+  onOpenEnglishIsland?: () => void;
 }
 
 interface Point {
@@ -111,7 +113,8 @@ export const IslandMap: React.FC<IslandMapProps> = ({
   onSelectIsland,
   onOpenLab,
   onOpenGrowthWorld,
-  onOpenPlayground
+  onOpenPlayground,
+  onOpenEnglishIsland
 }) => {
   // V2.3.4：神话课不并入 ALL_LESSONS，但它们的装饰也必须出现在海图与收藏馆；
   // 仅用于装饰展示，不影响经典课 x / 6 关与成长 48 关的计数口径。
@@ -200,6 +203,33 @@ export const IslandMap: React.FC<IslandMapProps> = ({
                   🎨 自由数学游乐场
                 </button>
               )}
+            </div>
+          </div>
+        )}
+
+        {onOpenEnglishIsland && (
+          <div className="english-entry-card" data-testid="english-island-entry">
+            <div className="english-entry-orbit" aria-hidden="true">EN</div>
+            <div className="english-entry-copy">
+              <div className="english-entry-kicker">NEW · A separate little island</div>
+              <h3>English Adventure Island · 英语奇遇岛</h3>
+              <p>Listen, look, and respond. EN01 is open now — 6 games, one friendly voice, no timer.</p>
+              <div className="english-entry-meta">
+                <span>🌞 EN01 open</span>
+                <span>🗺️ 12-place map preview</span>
+                <span>🔊 Streaming audio</span>
+              </div>
+              <button
+                type="button"
+                className="btn-primary english-entry-btn"
+                data-testid="english-island-open"
+                onClick={() => {
+                  soundEngine.playPop();
+                  onOpenEnglishIsland();
+                }}
+              >
+                🏝️ Visit English Island
+              </button>
             </div>
           </div>
         )}

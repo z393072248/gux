@@ -37,10 +37,13 @@ function pwaPrecacheManifestPlugin(): Plugin {
           if (entry.isDirectory()) {
             // Skip audio/ directory so install-time precache stays tiny & reliable
             if (rel === 'audio' || rel.startsWith('audio/')) continue;
+            // V2.4: English Island scene/object images are runtime-cached, never install-time precached.
+            if (rel === 'english-island' || rel.startsWith('english-island/')) continue;
             walk(full);
           } else {
             if (rel === 'sw.js' || rel.endsWith('.map')) continue;
             if (rel.startsWith('audio/')) continue;
+            if (rel.startsWith('english-island/')) continue;
             assets.add('./' + rel);
             hash.update(rel);
             hash.update(fs.readFileSync(full));
@@ -51,7 +54,7 @@ function pwaPrecacheManifestPlugin(): Plugin {
       walk(distPath);
 
       const buildDigest = hash.digest('hex').slice(0, 10);
-      const cacheName = `math-adventure-island-v2.3.5-${buildDigest}`;
+      const cacheName = `math-adventure-island-v2.4.0-en01.1-${buildDigest}`;
       const manifestJson = JSON.stringify(Array.from(assets).sort(), null, 2);
 
       let swContent = fs.readFileSync(swPath, 'utf-8');

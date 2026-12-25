@@ -931,7 +931,7 @@ def main():
         or "skipNextSaveRef" not in app_txt
         or "buildRangeResponse" not in sw_txt
         or "labNotesByChallenge" not in storage_txt
-        or "V2.3.5 全量 English Voice Mode" not in pp_txt
+        or "V2.4 全量 English Voice Mode" not in pp_txt
         or "72 节原有正式课" not in voice_txt
     ):
         fail("V2.2.3 regression guards missing (in-app banner / range slice / lab note dedupe / echo skip / version copy)")
@@ -948,7 +948,7 @@ def main():
         or "stage === 'reflect'" in task_txt
         or "getNextLesson" not in idx_txt
         or "getNextLesson(view.lesson.id)" not in app_txt
-        or "V2.3.5" not in app_txt
+        or "V2.4" not in app_txt
     ):
         fail("V2.2.4 regression guards missing (next-lesson button / getNextLesson / reflection removed / version copy)")
     else:
@@ -1096,23 +1096,23 @@ def main():
             and "'number-jump'" in storage_txt
             and "'code-lock'" in storage_txt
         )
-        v23_version_ok = (
-            pkg_json.get("version") == "2.3.5"
-            and lock_json.get("version") == "2.3.5"
-            and lock_json.get("packages", {}).get("", {}).get("version") == "2.3.5"
-            and "V2.3.5" in index_txt
-            and "V2.3.5" in app_txt
-            and "V2.3.5 全量 English Voice Mode" in pp_txt
-            and "math-adventure-island-v2.3.5-" in vc_txt_23
-            and "math-adventure-island-dev-v2.3.5" in sw_txt
-            and "math-adventure-island-v2.3.5.html" in fs_txt
+        v24_version_ok = (
+            pkg_json.get("version") == "2.4.0-en01.1"
+            and lock_json.get("version") == "2.4.0-en01.1"
+            and lock_json.get("packages", {}).get("", {}).get("version") == "2.4.0-en01.1"
+            and "V2.4" in index_txt
+            and "V2.4" in app_txt
+            and "V2.4 全量 English Voice Mode" in pp_txt
+            and "math-adventure-island-v2.4.0-en01.1-" in vc_txt_23
+            and "math-adventure-island-dev-v2.4.0-en01.1" in sw_txt
+            and "math-adventure-island-v2.4.0-en01.1" in fs_txt
         )
         if not v23_markers_ok:
             fail("V2.3 integration markers missing (growth map/entry/modal, playground, engines, TaskRunner strategy, storage engines)")
-        elif not v23_version_ok:
-            fail("V2.3 version sync missing (2.3.5 package/lock/index/App/ParentPanel/vite/sw/finalize)")
+        elif not v24_version_ok:
+            fail("V2.4 EN01 version sync missing (package/lock/index/App/vite/sw; math voice note retained)")
         else:
-            ok("V2.3 guards verified (growth map + 3 engines + playground + version sync 2.3.5 + no progress writes in playground)")
+            ok("V2.3/V2.4 guards verified (growth map + 3 engines + playground + EN01 version sync)")
 
     # V2.3.1: teaching spoiler fixes + growth/classic line isolation + voice rate + child-friendly jump copy
     speech_txt = (ROOT / "src/utils/speech.ts").read_text(encoding="utf-8")

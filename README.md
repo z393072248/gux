@@ -1,17 +1,33 @@
-# 数学探险岛：小小思维家（Math Adventure Island）V2.3.5
+# 数学探险岛：小小思维家（Math Adventure Island）V2.4 EN01
 
 面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在主题角色、图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
 
 - 🌐 **在线体验（GitHub Pages 自动部署）**：<https://z393072248.github.io/gux/>
-- 🏷️ **当前版本**：`2.3.5` / V2.3.5（全量白盒走读精修：NG03/NG05 固定数字格修复、全引擎缺字 Emoji 兜底、游乐场计数与提示修正、家长面板神话选课与拖拽家庭头像一致）
+- 🏷️ **当前版本**：`2.4.0-en01.1` / V2.4 EN01（新增完全独立的「英语奇遇岛」原型：EN01 六个听说小游戏、统一 Ana 声线、独立进度与按需音频缓存；数学岛 130 课、972 条 MP3、星星装饰与学习记录保持不变）
 - 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`，schema v4 自动迁移旧档）。
-- 🧩 **完整规模**：6 大世界 72 节正式课 + 12 项思考实验室（972 条英文 MP3 原样保留）+ 20 以内成长世界 8 区域 × 6 关 = 48 节 / 240 任务 + 世界神话探索 5 区域 × 2 节 = 10 节 / 30 任务（**共 130 节正式课**，神话线单独成图，不影响原 72 课与 SH 岛进度）。
+- 🧩 **完整规模**：6 大世界 72 节正式课 + 12 项思考实验室（972 条英文 MP3 原样保留）+ 20 以内成长世界 8 区域 × 6 关 = 48 节 / 240 任务 + 世界神话探索 5 区域 × 2 节 = 10 节 / 30 任务（**数学岛共 130 节正式课**，神话线单独成图，不影响原 72 课与 SH 岛进度）。V2.4 另有**独立英语奇遇岛** 12 关地图，当前开放 EN01 六个游戏，不计入数学 130 课。
 
 ## 📌 当前维护范围
 
 - 只维护 GitHub 仓库源码与 GitHub Pages 网页版。
 - 单文件 HTML 预览版暂停维护，不再生成或作为交付物；独立的 HTML 成品已清理（历史备份快照中的 HTML 作为记录保留）。
 - 开发需求文档、评审记录、历史版本归档包保留，不随清理删除。
+
+---
+
+## 🏝️ V2.4 EN01 英语奇遇岛原型（0→1）
+
+**开发原则**：不重写数学岛、不重置孩子学习数据、不改数学题库、不重录 972 条数学 MP3；英语岛使用独立入口、独立存档、独立音频清单和独立缓存桶，与六座数学岛互不覆盖。
+
+- **12 关世界地图**：EN01《Hello, New Friend!》开放，EN02–EN12 只做课程预告，不伪造完成度，也不并入数学岛计数。
+- **EN01 六种机制**：Listen & Find、Watch & Do、Choose Your Reply、Build the Talk、Speak & Play、Mini Role-play；完成 4/6 点亮 EN01，6/6 可重玩。
+- **不强制开口**：Speak & Play 可以只听、只选名字卡；录音完全可选，不上传、不评分；全部游戏无倒计时。
+- **统一声线**：30 条原创英文 MP3，全部使用 `en-US-AnaNeural`（voiceId `ana`，rate `+0%`，pitch `+0Hz`），共 361,008 字节；没有改动 `public/audio/en/` 的 972 条数学音频。
+- **默认按需联网播放**：不自动缓存整座英语岛；只有点「Download this level」才把本关 30 条音频写入独立 Cache `math-adventure-island-english-audio-v1`，家长可随时清理。
+- **独立基础设施**：英语存档 `math_adventure_island_english_v1`（schema v1）；数学存档 `math_adventure_island_v1` 与数学音频桶 `math-adventure-island-audio-v1` 完全不动；Service Worker 对 `/audio/en-island/` 单独分支，数学 `/audio/` 分支保持原样。
+- **PWA 体积控制**：`english-island/` 目录不进入安装预缓存，避免后续 72 关图片撑爆 PWA 安装包；当前 EN01 全部使用原创内联 SVG，无第三方图片素材。
+- **布局适配**：iPad 横屏 1194×834 一屏内无滚动，安卓手机 390×844 无横向溢出；桌面端 Build the Talk 支持点击排序与拖拽。
+- **验证结果**：`npm run validate:strict` 67/67；`npm run validate:english` 35/35；`npm run test:english` 26/26；`npm run build` 通过；EN01 六关 E2E 22/22；数学回归 24/24 + 22/22。详见 [`docs/V2.4_EN01_PROTOTYPE_REPORT.md`](docs/V2.4_EN01_PROTOTYPE_REPORT.md) 与 [`docs/V2.4_EN01_RESOURCE_MANIFEST.md`](docs/V2.4_EN01_RESOURCE_MANIFEST.md)。
 
 ---
 

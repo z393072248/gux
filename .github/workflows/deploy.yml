@@ -33,6 +33,12 @@ jobs:
       - name: Validate curriculum & assets (strict)
         run: npm run validate:strict
 
+      - name: Validate English island structure & audio isolation
+        run: npm run validate:english
+
+      - name: Test English island progress & audio contracts
+        run: npm run test:english
+
       - name: Build production site
         run: npm run build
 

@@ -12,6 +12,8 @@ interface HeaderProps {
   onOpenParent: () => void;
   onGoHome?: () => void;
   showHomeButton?: boolean;
+  showMathStats?: boolean;
+  subtitle?: string;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -23,7 +25,9 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleSpeech,
   onOpenParent,
   onGoHome,
-  showHomeButton
+  showHomeButton,
+  showMathStats = true,
+  subtitle
 }) => {
   return (
     <header className="top-bar">
@@ -45,29 +49,33 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="brand-logo" aria-hidden="true">🧭</div>
             <div>
               <h1 className="brand-title">数学探险岛</h1>
-              <div className="brand-sub">小小思维家 · 观察 · 动手 · 发现</div>
+              <div className="brand-sub">{subtitle ?? '小小思维家 · 观察 · 动手 · 发现'}</div>
             </div>
           </div>
         )}
       </div>
 
       <div className="status-pills">
-        <div className="stat-pill star-pill" title="已获得星星">
-          <span>⭐</span>
-          <strong>{stars}</strong>
-        </div>
-        <div className="stat-pill deco-pill" title="已解锁岛屿装饰">
-          <span>🏝️</span>
-          <strong>{decorationsCount}</strong>
-        </div>
-        <button
-          className="btn-icon-pill"
-          onClick={onToggleSpeech}
-          aria-label={speechEnabled ? '关闭语音读题' : '开启语音读题'}
-          title={speechEnabled ? '语音读题已开启' : '语音读题已关闭'}
-        >
-          {speechEnabled ? '🗣️ 读题开' : '🗣️ 读题关'}
-        </button>
+        {showMathStats && (
+          <>
+            <div className="stat-pill star-pill" title="已获得星星">
+              <span>⭐</span>
+              <strong>{stars}</strong>
+            </div>
+            <div className="stat-pill deco-pill" title="已解锁岛屿装饰">
+              <span>🏝️</span>
+              <strong>{decorationsCount}</strong>
+            </div>
+            <button
+              className="btn-icon-pill"
+              onClick={onToggleSpeech}
+              aria-label={speechEnabled ? '关闭语音读题' : '开启语音读题'}
+              title={speechEnabled ? '语音读题已开启' : '语音读题已关闭'}
+            >
+              {speechEnabled ? '🗣️ 读题开' : '🗣️ 读题关'}
+            </button>
+          </>
+        )}
         <button
           className="btn-icon-pill"
           onClick={onToggleSound}

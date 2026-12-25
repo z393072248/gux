@@ -1,0 +1,221 @@
+{
+  "voice": {
+    "name": "小甜豆 Ana（英语岛统一声线）",
+    "shortName": "en-US-AnaNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "volume": "+0%"
+  },
+  "entries": [
+    {
+      "id": "en_instruction_listen_find",
+      "src": "./audio/en-island/common/instruction_listen_find.mp3",
+      "text": "Listen and find.",
+      "voiceId": "ana",
+      "category": "instruction"
+    },
+    {
+      "id": "en_instruction_watch_do",
+      "src": "./audio/en-island/common/instruction_watch_do.mp3",
+      "text": "Watch and do.",
+      "voiceId": "ana",
+      "category": "instruction"
+    },
+    {
+      "id": "en_instruction_choose_reply",
+      "src": "./audio/en-island/common/instruction_choose_reply.mp3",
+      "text": "Choose your reply.",
+      "voiceId": "ana",
+      "category": "instruction"
+    },
+    {
+      "id": "en_instruction_build_talk",
+      "src": "./audio/en-island/common/instruction_build_talk.mp3",
+      "text": "Build the talk.",
+      "voiceId": "ana",
+      "category": "instruction"
+    },
+    {
+      "id": "en_instruction_speak_play",
+      "src": "./audio/en-island/common/instruction_speak_play.mp3",
+      "text": "Your turn. Listen and say.",
+      "voiceId": "ana",
+      "category": "instruction"
+    },
+    {
+      "id": "en_instruction_role_play",
+      "src": "./audio/en-island/common/instruction_role_play.mp3",
+      "text": "Let's play a story.",
+      "voiceId": "ana",
+      "category": "instruction"
+    },
+    {
+      "id": "en_feedback_great_listening",
+      "src": "./audio/en-island/common/feedback_great_listening.mp3",
+      "text": "Great listening!",
+      "voiceId": "ana",
+      "category": "feedback"
+    },
+    {
+      "id": "en_feedback_nice_choice",
+      "src": "./audio/en-island/common/feedback_nice_choice.mp3",
+      "text": "Nice choice!",
+      "voiceId": "ana",
+      "category": "feedback"
+    },
+    {
+      "id": "en_feedback_you_did_it",
+      "src": "./audio/en-island/common/feedback_you_did_it.mp3",
+      "text": "You did it!",
+      "voiceId": "ana",
+      "category": "feedback"
+    },
+    {
+      "id": "en_feedback_try_again",
+      "src": "./audio/en-island/common/feedback_try_again.mp3",
+      "text": "Almost! Let's listen one more time.",
+      "voiceId": "ana",
+      "category": "feedback"
+    },
+    {
+      "id": "en_feedback_sticker",
+      "src": "./audio/en-island/common/feedback_sticker.mp3",
+      "text": "You earned a new sticker!",
+      "voiceId": "ana",
+      "category": "feedback"
+    },
+    {
+      "id": "l01_hello",
+      "src": "./audio/en-island/level-01/l01_hello.mp3",
+      "text": "Hello!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_hi",
+      "src": "./audio/en-island/level-01/l01_hi.mp3",
+      "text": "Hi!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_goodbye",
+      "src": "./audio/en-island/level-01/l01_goodbye.mp3",
+      "text": "Goodbye!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_see_you",
+      "src": "./audio/en-island/level-01/l01_see_you.mp3",
+      "text": "See you!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_name_question",
+      "src": "./audio/en-island/level-01/l01_name_question.mp3",
+      "text": "What's your name?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_name_answer_mia",
+      "src": "./audio/en-island/level-01/l01_name_answer_mia.mp3",
+      "text": "My name is Mia.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_name_answer_ollie",
+      "src": "./audio/en-island/level-01/l01_name_answer_ollie.mp3",
+      "text": "My name is Ollie.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_how_are_you",
+      "src": "./audio/en-island/level-01/l01_how_are_you.mp3",
+      "text": "How are you?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_im_happy",
+      "src": "./audio/en-island/level-01/l01_im_happy.mp3",
+      "text": "I'm happy.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_im_sad",
+      "src": "./audio/en-island/level-01/l01_im_sad.mp3",
+      "text": "I'm sad.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_wave",
+      "src": "./audio/en-island/level-01/l01_wave.mp3",
+      "text": "Wave hello!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_clap",
+      "src": "./audio/en-island/level-01/l01_clap.mp3",
+      "text": "Clap your hands!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_touch_nose",
+      "src": "./audio/en-island/level-01/l01_touch_nose.mp3",
+      "text": "Touch your nose!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_good_night",
+      "src": "./audio/en-island/level-01/l01_good_night.mp3",
+      "text": "Good night!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_thank_you",
+      "src": "./audio/en-island/level-01/l01_thank_you.mp3",
+      "text": "Thank you!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_im_six",
+      "src": "./audio/en-island/level-01/l01_im_six.mp3",
+      "text": "I'm six.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_im_a_cat",
+      "src": "./audio/en-island/level-01/l01_im_a_cat.mp3",
+      "text": "I'm a cat.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_apple",
+      "src": "./audio/en-island/level-01/l01_apple.mp3",
+      "text": "Apple.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "l01_cat",
+      "src": "./audio/en-island/level-01/l01_cat.mp3",
+      "text": "Cat.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    }
+  ]
+}

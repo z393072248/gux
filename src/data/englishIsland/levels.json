@@ -1,0 +1,389 @@
+[
+  {
+    "id": "EN01",
+    "order": 1,
+    "title": "Hello, New Friend!",
+    "chineseTitle": "你好，新朋友",
+    "scene": "plaza",
+    "sceneEmoji": "🌞",
+    "sceneColor": "#ffe7a8",
+    "companionId": "ollie",
+    "goals": ["Understand greetings", "Say your name", "Say goodbye"],
+    "keyPhrases": ["Hello!", "What's your name?", "My name is Mia.", "How are you?", "I'm happy.", "Goodbye!"],
+    "sticker": { "emoji": "🌻", "name": "Sunny Hello" },
+    "status": "playable",
+    "games": [
+      {
+        "id": "EN01-G1",
+        "type": "listen-find",
+        "title": "Listen & Find",
+        "instructionAudioId": "en_instruction_listen_find",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN01-G1-R1",
+            "audioId": "l01_hello",
+            "lineText": "Hello!",
+            "speakerId": "mia",
+            "options": [
+              { "id": "hello-wave", "label": "Hello!", "art": "hello", "audioId": "l01_hello", "isCorrect": true },
+              { "id": "goodbye-wave", "label": "Goodbye!", "art": "goodbye", "audioId": "l01_goodbye" },
+              { "id": "sleep", "label": "Sleep", "art": "sleep", "audioId": "l01_good_night" }
+            ]
+          },
+          {
+            "id": "EN01-G1-R2",
+            "audioId": "l01_goodbye",
+            "lineText": "Goodbye!",
+            "speakerId": "ollie",
+            "options": [
+              { "id": "hello-wave-2", "label": "Hello!", "art": "hello", "audioId": "l01_hello" },
+              { "id": "goodbye-wave-2", "label": "Goodbye!", "art": "goodbye", "audioId": "l01_goodbye", "isCorrect": true },
+              { "id": "eat", "label": "Eat", "art": "eat", "audioId": "l01_apple" }
+            ]
+          },
+          {
+            "id": "EN01-G1-R3",
+            "audioId": "l01_name_question",
+            "lineText": "What's your name?",
+            "speakerId": "ollie",
+            "options": [
+              { "id": "name-card", "label": "Mia", "art": "name", "audioId": "l01_name_answer_mia", "isCorrect": true },
+              { "id": "apple", "label": "Apple", "art": "apple", "audioId": "l01_apple" },
+              { "id": "cat", "label": "Cat", "art": "cat", "audioId": "l01_cat" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN01-G2",
+        "type": "watch-do",
+        "title": "Watch & Do",
+        "instructionAudioId": "en_instruction_watch_do",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN01-G2-R1",
+            "audioId": "l01_wave",
+            "lineText": "Wave hello!",
+            "speakerId": "ollie",
+            "options": [
+              { "id": "action-wave", "label": "Wave", "emoji": "👋", "audioId": "l01_wave", "isCorrect": true },
+              { "id": "action-clap", "label": "Clap", "emoji": "👏", "audioId": "l01_clap" },
+              { "id": "action-nose", "label": "Nose", "emoji": "👃", "audioId": "l01_touch_nose" }
+            ]
+          },
+          {
+            "id": "EN01-G2-R2",
+            "audioId": "l01_clap",
+            "lineText": "Clap your hands!",
+            "speakerId": "pip",
+            "options": [
+              { "id": "action-wave-2", "label": "Wave", "emoji": "👋", "audioId": "l01_wave" },
+              { "id": "action-clap-2", "label": "Clap", "emoji": "👏", "audioId": "l01_clap", "isCorrect": true },
+              { "id": "action-nose-2", "label": "Nose", "emoji": "👃", "audioId": "l01_touch_nose" }
+            ]
+          },
+          {
+            "id": "EN01-G2-R3",
+            "audioId": "l01_touch_nose",
+            "lineText": "Touch your nose!",
+            "speakerId": "robo",
+            "options": [
+              { "id": "action-wave-3", "label": "Wave", "emoji": "👋", "audioId": "l01_wave" },
+              { "id": "action-clap-3", "label": "Clap", "emoji": "👏", "audioId": "l01_clap" },
+              { "id": "action-nose-3", "label": "Nose", "emoji": "👃", "audioId": "l01_touch_nose", "isCorrect": true }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN01-G3",
+        "type": "choose-reply",
+        "title": "Choose Your Reply",
+        "instructionAudioId": "en_instruction_choose_reply",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN01-G3-R1",
+            "audioId": "l01_hello",
+            "lineText": "Hello!",
+            "speakerId": "mia",
+            "options": [
+              { "id": "reply-hi", "label": "Hi!", "emoji": "👋", "audioId": "l01_hi", "isCorrect": true },
+              { "id": "reply-night", "label": "Good night!", "emoji": "🌙", "audioId": "l01_good_night" },
+              { "id": "reply-thanks", "label": "Thank you!", "emoji": "🙏", "audioId": "l01_thank_you" }
+            ]
+          },
+          {
+            "id": "EN01-G3-R2",
+            "audioId": "l01_name_question",
+            "lineText": "What's your name?",
+            "speakerId": "ollie",
+            "options": [
+              { "id": "reply-name", "label": "My name is Mia.", "emoji": "🪪", "audioId": "l01_name_answer_mia", "isCorrect": true },
+              { "id": "reply-six", "label": "I'm six.", "emoji": "6️⃣", "audioId": "l01_im_six" },
+              { "id": "reply-see-you", "label": "See you!", "emoji": "👋", "audioId": "l01_see_you" }
+            ]
+          },
+          {
+            "id": "EN01-G3-R3",
+            "audioId": "l01_how_are_you",
+            "lineText": "How are you?",
+            "speakerId": "mia",
+            "options": [
+              { "id": "reply-happy", "label": "I'm happy.", "emoji": "😊", "audioId": "l01_im_happy", "isCorrect": true },
+              { "id": "reply-cat", "label": "I'm a cat.", "emoji": "🐱", "audioId": "l01_im_a_cat" },
+              { "id": "reply-goodbye", "label": "Goodbye!", "emoji": "👋", "audioId": "l01_goodbye" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN01-G4",
+        "type": "build-talk",
+        "title": "Build the Talk",
+        "instructionAudioId": "en_instruction_build_talk",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "lines": [
+          { "id": "talk-hello", "speakerId": "ollie", "text": "Hello!", "audioId": "l01_hello", "order": 1 },
+          { "id": "talk-question", "speakerId": "ollie", "text": "What's your name?", "audioId": "l01_name_question", "order": 2 },
+          { "id": "talk-answer", "speakerId": "mia", "text": "My name is Mia.", "audioId": "l01_name_answer_mia", "order": 3 }
+        ]
+      },
+      {
+        "id": "EN01-G5",
+        "type": "speak-play",
+        "title": "Your Turn!",
+        "instructionAudioId": "en_instruction_speak_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "promptAudioId": "l01_name_question",
+        "promptText": "What's your name?",
+        "choices": [
+          { "id": "name-mia", "label": "Mia", "emoji": "👧", "audioId": "l01_name_answer_mia" },
+          { "id": "name-ollie", "label": "Ollie", "emoji": "🧒", "audioId": "l01_name_answer_ollie" }
+        ]
+      },
+      {
+        "id": "EN01-G6",
+        "type": "mini-role-play",
+        "title": "Meet a New Friend",
+        "instructionAudioId": "en_instruction_role_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "turns": [
+          {
+            "id": "EN01-G6-T1",
+            "speakerId": "ollie",
+            "text": "Hello!",
+            "audioId": "l01_hello",
+            "options": [
+              { "id": "role-hi", "label": "Hi!", "emoji": "👋", "audioId": "l01_hi", "isCorrect": true },
+              { "id": "role-goodbye", "label": "Goodbye!", "emoji": "👋", "audioId": "l01_goodbye" }
+            ]
+          },
+          {
+            "id": "EN01-G6-T2",
+            "speakerId": "ollie",
+            "text": "What's your name?",
+            "audioId": "l01_name_question",
+            "options": [
+              { "id": "role-name", "label": "My name is Mia.", "emoji": "🪪", "audioId": "l01_name_answer_mia", "isCorrect": true },
+              { "id": "role-six", "label": "I'm six.", "emoji": "6️⃣", "audioId": "l01_im_six" }
+            ]
+          },
+          {
+            "id": "EN01-G6-T3",
+            "speakerId": "ollie",
+            "text": "How are you?",
+            "audioId": "l01_how_are_you",
+            "options": [
+              { "id": "role-happy", "label": "I'm happy.", "emoji": "😊", "audioId": "l01_im_happy", "isCorrect": true },
+              { "id": "role-sad", "label": "I'm sad.", "emoji": "😢", "audioId": "l01_im_sad" }
+            ]
+          },
+          {
+            "id": "EN01-G6-T4",
+            "speakerId": "mia",
+            "text": "Goodbye!",
+            "audioId": "l01_goodbye",
+            "options": [
+              { "id": "role-hello-again", "label": "Hello!", "emoji": "👋", "audioId": "l01_hello" },
+              { "id": "role-see-you", "label": "See you!", "emoji": "👋", "audioId": "l01_see_you", "isCorrect": true }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "EN02",
+    "order": 2,
+    "title": "All About Me",
+    "chineseTitle": "关于我",
+    "scene": "room",
+    "sceneEmoji": "🏠",
+    "sceneColor": "#ffd6e2",
+    "companionId": "mia",
+    "goals": ["Talk about age", "Talk about likes", "Introduce yourself"],
+    "keyPhrases": ["I'm six.", "I like cats.", "What do you like?"],
+    "sticker": { "emoji": "🎈", "name": "All About Me" },
+    "status": "coming-soon",
+    "games": []
+  },
+  {
+    "id": "EN03",
+    "order": 3,
+    "title": "My Family",
+    "chineseTitle": "我的家人",
+    "scene": "home",
+    "sceneEmoji": "🏡",
+    "sceneColor": "#ffe2bd",
+    "companionId": "ollie",
+    "goals": ["Name family members", "Introduce family", "Invite someone in"],
+    "keyPhrases": ["This is my mum.", "Who is this?", "Come here!"],
+    "sticker": { "emoji": "🏡", "name": "Family Hug" },
+    "status": "coming-soon",
+    "games": []
+  },
+  {
+    "id": "EN04",
+    "order": 4,
+    "title": "Colors & Toys",
+    "chineseTitle": "颜色和玩具",
+    "scene": "toys",
+    "sceneEmoji": "🧸",
+    "sceneColor": "#d9f0ff",
+    "companionId": "pip",
+    "goals": ["Name colors", "Ask for a toy", "Say thank you"],
+    "keyPhrases": ["What color is it?", "I want the ball.", "Here you are."],
+    "sticker": { "emoji": "🪁", "name": "Toy Box" },
+    "status": "coming-soon",
+    "games": []
+  },
+  {
+    "id": "EN05",
+    "order": 5,
+    "title": "Numbers & Snacks",
+    "chineseTitle": "数字和点心",
+    "scene": "picnic",
+    "sceneEmoji": "🍎",
+    "sceneColor": "#e5f7cf",
+    "companionId": "pip",
+    "goals": ["Count snacks", "Ask for more", "Say enough"],
+    "keyPhrases": ["How many?", "Three apples.", "One more, please."],
+    "sticker": { "emoji": "🧺", "name": "Picnic Basket" },
+    "status": "coming-soon",
+    "games": []
+  },
+  {
+    "id": "EN06",
+    "order": 6,
+    "title": "At the Café",
+    "chineseTitle": "在小咖啡馆",
+    "scene": "cafe",
+    "sceneEmoji": "☕",
+    "sceneColor": "#ffe6c7",
+    "companionId": "mia",
+    "goals": ["Order food", "Ask for more", "Finish politely"],
+    "keyPhrases": ["Can I have a sandwich, please?", "Anything else?", "That's all, thank you."],
+    "sticker": { "emoji": "🥪", "name": "Café Friend" },
+    "status": "coming-soon",
+    "games": []
+  },
+  {
+    "id": "EN07",
+    "order": 7,
+    "title": "Let's Go Shopping",
+    "chineseTitle": "一起去购物",
+    "scene": "shop",
+    "sceneEmoji": "🛒",
+    "sceneColor": "#ffe0d2",
+    "companionId": "ollie",
+    "goals": ["Ask for an item", "Choose a color", "Say thank you"],
+    "keyPhrases": ["How much is it?", "I want this one.", "Do you have a red one?"],
+    "sticker": { "emoji": "🛍️", "name": "Little Shopper" },
+    "status": "coming-soon",
+    "games": []
+  },
+  {
+    "id": "EN08",
+    "order": 8,
+    "title": "Clothes & Weather",
+    "chineseTitle": "衣服和天气",
+    "scene": "weather",
+    "sceneEmoji": "🌦️",
+    "sceneColor": "#d9ecff",
+    "companionId": "robo",
+    "goals": ["Talk about weather", "Choose clothes", "Give a simple instruction"],
+    "keyPhrases": ["What's the weather like?", "It's sunny.", "Put on your hat."],
+    "sticker": { "emoji": "🧥", "name": "Weather Helper" },
+    "status": "coming-soon",
+    "games": []
+  },
+  {
+    "id": "EN09",
+    "order": 9,
+    "title": "At Home",
+    "chineseTitle": "在家里",
+    "scene": "house",
+    "sceneEmoji": "🌙",
+    "sceneColor": "#f2e0ff",
+    "companionId": "pip",
+    "goals": ["Follow daily routines", "Find an object", "Say good night"],
+    "keyPhrases": ["Brush your teeth.", "Where is my toy?", "Good night."],
+    "sticker": { "emoji": "🌙", "name": "Cozy Home" },
+    "status": "coming-soon",
+    "games": []
+  },
+  {
+    "id": "EN10",
+    "order": 10,
+    "title": "At the Playground",
+    "chineseTitle": "在游乐场",
+    "scene": "playground",
+    "sceneEmoji": "⚽",
+    "sceneColor": "#d9f7df",
+    "companionId": "ollie",
+    "goals": ["Invite a friend", "Take turns", "Ask if someone is okay"],
+    "keyPhrases": ["Let's play!", "Can I join?", "Your turn."],
+    "sticker": { "emoji": "⚽", "name": "Playground Pal" },
+    "status": "coming-soon",
+    "games": []
+  },
+  {
+    "id": "EN11",
+    "order": 11,
+    "title": "Around Town",
+    "chineseTitle": "在城市里",
+    "scene": "town",
+    "sceneEmoji": "🚌",
+    "sceneColor": "#e3e8ff",
+    "companionId": "robo",
+    "goals": ["Ask where a place is", "Follow directions", "Take the bus"],
+    "keyPhrases": ["Where is the park?", "Go straight.", "Turn left."],
+    "sticker": { "emoji": "🗺️", "name": "Town Explorer" },
+    "status": "coming-soon",
+    "games": []
+  },
+  {
+    "id": "EN12",
+    "order": 12,
+    "title": "I Need Help!",
+    "chineseTitle": "我需要帮助",
+    "scene": "help",
+    "sceneEmoji": "🤝",
+    "sceneColor": "#ffe7d6",
+    "companionId": "mia",
+    "goals": ["Ask for help", "Say how you feel", "Thank a helper"],
+    "keyPhrases": ["Help, please!", "I can't find my mum.", "Thank you for helping me."],
+    "sticker": { "emoji": "💛", "name": "Helping Heart" },
+    "status": "coming-soon",
+    "games": []
+  }
+]

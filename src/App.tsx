@@ -40,13 +40,16 @@ import { TaskRunner } from './components/engines/TaskRunner';
 import { ThinkingLabEngine } from './components/engines/ThinkingLabEngine';
 import { ParentGate } from './components/parent/ParentGate';
 import { ParentPanel } from './components/parent/ParentPanel';
+import { EnglishIsland } from './components/englishIsland/EnglishIsland';
+import { englishAudioManager } from './utils/englishIsland/englishAudio';
 
 type ViewState =
   | { kind: 'home' }
   | { kind: 'lesson'; lesson: Lesson }
   | { kind: 'lab'; challenge: ThinkingLabTask }
   | { kind: 'playground' }
-  | { kind: 'parent' };
+  | { kind: 'parent' }
+  | { kind: 'english' };
 
 interface LessonToastState {
   lessonTitle: string;
@@ -113,6 +116,10 @@ export const App: React.FC = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [view]);
+
+  useEffect(() => {
+    if (view.kind !== 'english') englishAudioManager.stop();
+  }, [view.kind]);
 
   // V2.2.7：通关轻喜报约 3.5 秒自动消失
   useEffect(() => {
@@ -207,9 +214,12 @@ export const App: React.FC = () => {
           if (view.kind === 'parent') return;
           setShowParentGate(true);
         }}
-        showHomeButton={view.kind !== 'home'}
+        showHomeButton={view.kind !== 'home' && view.kind !== 'english'}
+        showMathStats={view.kind !== 'english'}
+        subtitle={view.kind === 'english' ? '英语奇遇岛 · Listen · Look · Play' : undefined}
         onGoHome={() => {
           speechEngine.stop();
+          englishAudioManager.stop();
           setLessonToast(null);
           setSelectedIsland(null);
           setGrowthWorldOpen(false);
@@ -290,7 +300,23 @@ export const App: React.FC = () => {
             setMythWorldOpen(false);
             setView({ kind: 'playground' });
           }}
+          onOpenEnglishIsland={() => {
+            speechEngine.stop();
+            englishAudioManager.stop();
+            setLessonToast(null);
+            setGrowthWorldOpen(false);
+            setMythWorldOpen(false);
+            setSelectedIsland(null);
+            setView({ kind: 'english' });
+          }}
         />
+      )}
+
+      {view.kind === 'english' && (
+        <EnglishIsland onBack={() => {
+          englishAudioManager.stop();
+          setView({ kind: 'home' });
+        }} />
       )}
 
       {view.kind === 'playground' && (
@@ -433,7 +459,7 @@ export const App: React.FC = () => {
       )}
 
       <footer className="app-footer">
-        数学探险岛 · 小小思维家 V2.3.5 完整版（20 以内成长世界 + English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
+        数学探险岛 · 小小思维家 V2.4 EN01 英语奇遇岛原型（独立进度 / 统一声线 / 按需联网播放）· 数学岛与英语岛数据互不覆盖
       </footer>
     </div>
   );

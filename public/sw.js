@@ -1,5 +1,7 @@
 const CACHE_PREFIX = 'math-adventure-island-';
 const AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1';
+// V2.4：英语岛独立按需缓存；默认不自动缓存，只有页面点“Download this level”才写入。
+const ENGLISH_AUDIO_CACHE_NAME = 'math-adventure-island-english-audio-v1';
 const CACHE_NAME = '__BUILD_CACHE_NAME__';
 const audioBackfillPending = new Set();
 
@@ -14,7 +16,7 @@ const PRECACHE_ASSETS = /* __PRECACHE_MANIFEST__ */ [
 ];
 
 const RESOLVED_CACHE_NAME = CACHE_NAME.startsWith('__')
-  ? 'math-adventure-island-dev-v2.3.5'
+  ? 'math-adventure-island-dev-v2.4.0-en01.1'
   : CACHE_NAME;
 
 function rangeNotSatisfiable(total) {
@@ -91,7 +93,8 @@ self.addEventListener('activate', (event) => {
               (key) =>
                 key.startsWith(CACHE_PREFIX) &&
                 key !== RESOLVED_CACHE_NAME &&
-                key !== AUDIO_CACHE_NAME
+                key !== AUDIO_CACHE_NAME &&
+                key !== ENGLISH_AUDIO_CACHE_NAME
             )
             .map((key) => caches.delete(key))
         )
@@ -105,6 +108,26 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  // 1a. English Island audio: optional cache-first, otherwise network stream.
+  // Default is NOT cached automatically; this keeps the English island from growing forever.
+  if (url.pathname.includes('/audio/en-island/')) {
+    event.respondWith(
+      caches.open(ENGLISH_AUDIO_CACHE_NAME).then((englishCache) =>
+        englishCache.match(event.request, { ignoreVary: true }).then((cached) => {
+          if (cached) {
+            const rangeHeader = event.request.headers.get('range');
+            if (rangeHeader) {
+              return buildRangeResponse(cached.clone(), rangeHeader).catch(() => cached);
+            }
+            return cached;
+          }
+          return fetch(event.request);
+        })
+      )
+    );
+    return;
+  }
 
   // 1. Audio MP3s: independent persistent Cache-First bucket (survives app shell updates)
   if (url.pathname.includes('/audio/')) {
