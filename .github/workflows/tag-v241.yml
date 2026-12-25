@@ -1,0 +1,23 @@
+name: Tag V2.4.1
+
+on:
+  push:
+    paths:
+      - '.github/workflows/tag-v241.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create and push tag
+        run: |
+          git tag -f v2.4.1 592955fc6af73f1a118ff273f9a31ededd1bc5ed
+          git push origin refs/tags/v2.4.1 --force
