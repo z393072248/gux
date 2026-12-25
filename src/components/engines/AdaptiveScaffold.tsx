@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { LessonTask } from '../../types/curriculum';
 import { EmojiGlyph } from '../common/EmojiGlyph';
+import { RichText } from '../common/RichText';
 
 type ScaffoldLevel = 'concrete' | 'visual' | 'symbolic';
 
@@ -62,7 +63,7 @@ export const AdaptiveScaffold: React.FC<AdaptiveScaffoldProps> = ({ task, scaffo
           <strong>🧱 先动手试试</strong>
         </div>
         <div className="adaptive-scaffold-body">
-          <p>{task.concreteTip}</p>
+          <p><RichText text={task.concreteTip} /></p>
         </div>
       </section>
     );
@@ -109,7 +110,7 @@ export const AdaptiveScaffold: React.FC<AdaptiveScaffoldProps> = ({ task, scaffo
       </div>
       {open && (
         <div className="adaptive-scaffold-body" data-testid="adaptive-scaffold-body">
-          {showIntro && <p>{intro}</p>}
+          {showIntro && <p><RichText text={intro} /></p>}
           {groups ? (
             <div className="adaptive-scaffold-groups" aria-label="分组图示">
               <div className="adaptive-group adaptive-group-ten">

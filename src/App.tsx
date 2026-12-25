@@ -152,6 +152,9 @@ export const App: React.FC = () => {
 
   const handleOpenLab = (challenge: ThinkingLabTask) => {
     setLessonToast(null);
+    setSelectedIsland(null);
+    setGrowthWorldOpen(false);
+    setMythWorldOpen(false);
     const lv = getLabEnglishVoice(challenge.id);
     if (lv && progress.speechEnabled) {
       speechEngine.playEnglish(lv.prompt.audio, lv.prompt.text);
@@ -210,6 +213,7 @@ export const App: React.FC = () => {
           setLessonToast(null);
           setSelectedIsland(null);
           setGrowthWorldOpen(false);
+          setMythWorldOpen(false);
           setView({ kind: 'home' });
         }}
       />
@@ -266,16 +270,24 @@ export const App: React.FC = () => {
           recommendation={recommendation}
           onStartLesson={(lesson) => {
             setLessonToast(null);
+            setGrowthWorldOpen(false);
+            setMythWorldOpen(false);
             setView({ kind: 'lesson', lesson });
           }}
           onSelectIsland={(modId) => {
             setGrowthWorldOpen(false);
+            setMythWorldOpen(false);
             setSelectedIsland(modId);
           }}
           onOpenLab={handleOpenLab}
-          onOpenGrowthWorld={() => setGrowthWorldOpen(true)}
+          onOpenGrowthWorld={() => {
+            setMythWorldOpen(false);
+            setGrowthWorldOpen(true);
+          }}
           onOpenPlayground={() => {
             setLessonToast(null);
+            setGrowthWorldOpen(false);
+            setMythWorldOpen(false);
             setView({ kind: 'playground' });
           }}
         />
@@ -411,6 +423,9 @@ export const App: React.FC = () => {
           onPass={() => {
             setShowParentGate(false);
             setLessonToast(null);
+            setSelectedIsland(null);
+            setGrowthWorldOpen(false);
+            setMythWorldOpen(false);
             setView({ kind: 'parent' });
           }}
           onCancel={() => setShowParentGate(false)}
@@ -418,7 +433,7 @@ export const App: React.FC = () => {
       )}
 
       <footer className="app-footer">
-        数学探险岛 · 小小思维家 V2.3.4 完整版（20 以内成长世界 + English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
+        数学探险岛 · 小小思维家 V2.3.5 完整版（20 以内成长世界 + English Voice Mode）· 支持离线 PWA · 数据仅保存在本机
       </footer>
     </div>
   );

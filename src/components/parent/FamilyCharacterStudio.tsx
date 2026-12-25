@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { CharacterMood, FAMILY_WORLDS } from '../../data/familyWorlds';
 import { ModuleId } from '../../types/curriculum';
 import { FamilyCharacter } from '../common/FamilyCharacter';
+import { getLocalDateString } from '../../utils/storage';
 import {
   FAMILY_SKIN_STATES,
   FamilySkinState,
@@ -99,7 +100,7 @@ export const FamilyCharacterStudio: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `数学探险岛-家庭角色包-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `数学探险岛-家庭角色包-${getLocalDateString()}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

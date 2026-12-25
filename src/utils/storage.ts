@@ -553,13 +553,23 @@ export function mergeProgressSnapshots(
 ): AppProgressData {
   const baseHistoryKeys = new Set(base.lessonHistory.map(historyRecordKey));
   const historyMap = new Map<string, LessonCompletionRecord>();
-  base.lessonHistory.forEach((rec) => historyMap.set(historyRecordKey(rec), rec));
+  let oldestBaseTs = Infinity;
+  base.lessonHistory.forEach((rec) => {
+    historyMap.set(historyRecordKey(rec), rec);
+    const ts = Date.parse(rec.completedAt);
+    if (Number.isFinite(ts) && ts < oldestBaseTs) oldestBaseTs = ts;
+  });
+  const baseAtCap = base.lessonHistory.length >= 200 && Number.isFinite(oldestBaseTs);
   let addedStars = 0;
   incoming.lessonHistory.forEach((rec) => {
     const key = historyRecordKey(rec);
-    if (!baseHistoryKeys.has(key)) {
+    if (!baseHistoryKeys.has(key) && !historyMap.has(key)) {
       historyMap.set(key, rec);
-      addedStars += rec.starsEarned;
+      const recTs = Date.parse(rec.completedAt);
+      const evictedFromTail = baseAtCap && Number.isFinite(recTs) && recTs < oldestBaseTs;
+      if (!evictedFromTail) {
+        addedStars += rec.starsEarned;
+      }
     }
   });
   const lessonHistory = Array.from(historyMap.values())

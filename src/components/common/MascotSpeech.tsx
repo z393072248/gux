@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { RichText } from './RichText';
+import { EmojiGlyph } from './EmojiGlyph';
 import { speechEngine } from '../../utils/speech';
 
 interface MascotSpeechProps {
@@ -38,7 +39,7 @@ export const MascotSpeech: React.FC<MascotSpeechProps> = ({
   return (
     <div className={`mascot-speech tone-${tone}`} role="status" aria-live="polite">
       <div className="mascot-avatar" aria-hidden="true">
-        {avatar ?? mascot}
+        {avatar ?? <EmojiGlyph emoji={mascot} />}
       </div>
       <div className="speech-bubble">
         <p><RichText text={message} /></p>

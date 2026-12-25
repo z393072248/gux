@@ -303,17 +303,27 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
   const createMethods = useMemo(() => {
     if (createChecked !== 'ok') return [] as string[];
     if (createOp === 'add') {
-      const need = 10 - createA;
-      if (need > 0 && createB > need) {
+      if (createResult === 10) {
         return [
-          `凑十法：${createA} + ${need} = 10，10 + ${createB - need} = ${createResult}`,
-          `拆数法：把 ${createB} 拆成 ${need} 和 ${createB - need}，先凑十再加剩下的。`
+          `凑十好朋友：${createA} 和 ${createB} 手拉手正好凑成 10！`,
+          `数一数：从 ${Math.max(createA, createB)} 接着往后数 ${Math.min(createA, createB)} 个，得到 10。`
         ];
       }
-      return [`数一数：从 ${createA} 开始，往后数 ${createB} 个，得到 ${createResult}。`];
+      if (createResult > 10) {
+        const larger = Math.max(createA, createB);
+        const smaller = Math.min(createA, createB);
+        const need = 10 - larger;
+        if (need > 0 && smaller > need) {
+          return [
+            `看大数拆小数：把 ${smaller} 拆成 ${need} 和 ${smaller - need}，${larger} + ${need} = 10，10 + ${smaller - need} = ${createResult}`,
+            `接着数：从 ${larger} 开始，往后数 ${smaller} 个，也能验证是 ${createResult}。`
+          ];
+        }
+      }
+      return [`数一数：从 ${Math.max(createA, createB)} 开始，往后数 ${Math.min(createA, createB)} 个，得到 ${createResult}。`];
     }
     return [
-      `倒着数：从 ${createA} 往前数 ${createB} 个，得到 ${createResult}。`,
+      `分步想：${buildSubtractionHint(createA, createB)}`,
       `想加法：${createResult} + ${createB} = ${createA}，所以 ${createA} - ${createB} = ${createResult}。`
     ];
   }, [createChecked, createOp, createA, createB, createResult]);
@@ -322,7 +332,8 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
   const [askQuestion, setAskQuestion] = useState<AskQuestion>(() => buildAskQuestion());
   const [askAnswer, setAskAnswer] = useState('');
   const [askChecked, setAskChecked] = useState<null | 'ok' | 'wrong'>(null);
-  const [askCount, setAskCount] = useState(0);
+  const [askSolvedCount, setAskSolvedCount] = useState(0);
+  const [askCurrentSolved, setAskCurrentSolved] = useState(false);
   const askCharacter = getWorldLeadCharacter('number');
 
   const checkAsk = () => {
@@ -331,6 +342,10 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
     if (n === askQuestion.answer) {
       soundEngine.playSuccess();
       setAskChecked('ok');
+      if (!askCurrentSolved) {
+        setAskCurrentSolved(true);
+        setAskSolvedCount((c) => c + 1);
+      }
     } else {
       soundEngine.playGentleNudge();
       setAskChecked('wrong');
@@ -342,7 +357,7 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
     setAskQuestion(buildAskQuestion());
     setAskAnswer('');
     setAskChecked(null);
-    setAskCount((c) => c + 1);
+    setAskCurrentSolved(false);
   };
 
   // ---------- 分合表 ----------
@@ -703,7 +718,7 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
                   </button>
                 </div>
               </div>
-              <small>{createOp === 'add' ? '两数相加不超过 20 也没关系，先试着自己算' : '减法要保证第一个数不小于第二个数'}</small>
+              <small>{createOp === 'add' ? '两数相加控制在 20 以内，先试着自己算一算' : '减法要保证第一个数不小于第二个数'}</small>
             </div>
           </div>
 
@@ -772,7 +787,7 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
             )}
             {createChecked === 'wrong' && (
               <div className="playground-answer-wrong" data-testid="create-feedback">
-                🌱 再想一想：可以看着上面的实物，一个一个数，也可以先凑十。
+                🌱 再想一想：{createOp === 'add' ? buildAdditionHint(createA, createB) : buildSubtractionHint(createA, createB)}
               </div>
             )}
             {createChecked === 'empty' && (
@@ -817,7 +832,7 @@ export const MathPlayground: React.FC<MathPlaygroundProps> = ({ onClose }) => {
           </div>
           {askChecked === 'ok' && (
             <p className="playground-answer-ok" data-testid="ask-feedback">
-              🎉 答对啦！{askQuestion.prompt.replace('几', String(askQuestion.answer))} 你已经答对 {askCount + 1} 题。
+              🎉 答对啦！{askQuestion.prompt.replace('几', String(askQuestion.answer))} 你已经答对 {askSolvedCount} 题。
             </p>
           )}
           {askChecked === 'wrong' && (

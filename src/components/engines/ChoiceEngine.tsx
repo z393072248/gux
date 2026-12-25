@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { EmojiGlyph } from '../common/EmojiGlyph';
+import { RichText } from '../common/RichText';
 import { ChoiceTask } from '../../types/curriculum';
 import { SvgVisual } from '../common/SvgVisual';
 import { soundEngine } from '../../utils/sound';
@@ -80,7 +81,7 @@ export const ChoiceEngine: React.FC<ChoiceEngineProps> = ({
               onClick={() => handleSelect(opt.id)}
             >
               {opt.emoji && <span className="choice-emoji" aria-hidden="true"><EmojiGlyph emoji={opt.emoji} /></span>}
-              <span className="choice-label">{opt.label}</span>
+              <span className="choice-label"><RichText text={opt.label} /></span>
               {solved && isValid && !isSelected && (
                 <span className="also-badge">也对哦</span>
               )}

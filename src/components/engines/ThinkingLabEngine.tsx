@@ -260,18 +260,18 @@ export const ThinkingLabEngine: React.FC<ThinkingLabEngineProps> = ({
         {challenge.labMode === 'split-items' && (
           <div>
             <p className="interact-tip">
-              还剩 <strong>{splitTotal - splitUsed}</strong> 个 {String(challenge.config.itemEmoji || '🍎')} 待分配
+              还剩 <strong>{splitTotal - splitUsed}</strong> 个 <EmojiGlyph emoji={String(challenge.config.itemEmoji || '🍎')} /> 待分配
             </p>
             <div className="buckets-grid cols-3">
               {splitBuckets.map((b) => (
                 <div key={b.id} className="bucket-box">
                   <div className="bucket-top">
-                    <span>{b.emoji} {b.label}</span>
+                    <span><EmojiGlyph emoji={b.emoji} /> {b.label}</span>
                     <span className="bucket-count">{splitCounts[b.id] || 0}</span>
                   </div>
                   <div className="bucket-items">
                     {Array.from({ length: splitCounts[b.id] || 0 }).map((_, idx) => (
-                      <span key={idx} className="manip-item">{String(challenge.config.itemEmoji || '🍎')}</span>
+                      <span key={idx} className="manip-item"><EmojiGlyph emoji={String(challenge.config.itemEmoji || '🍎')} /></span>
                     ))}
                   </div>
                   <div className="bucket-mini-btns">

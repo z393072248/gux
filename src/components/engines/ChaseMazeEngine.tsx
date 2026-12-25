@@ -1164,7 +1164,7 @@ export const ChaseMazeEngine: React.FC<ChaseMazeEngineProps> = ({
             style={{ left: dragGhost.x, top: dragGhost.y }}
             aria-hidden="true"
           >
-            {dragGhost.kind === 'jerry' ? <JerrySvg /> : dragGhost.kind === 'box' ? <BoxSvg /> : <CheeseSvg bait />}
+            {dragGhost.kind === 'jerry' ? <JerrySprite mood={jerryMood} /> : dragGhost.kind === 'box' ? <BoxSvg /> : <CheeseSvg bait />}
           </div>,
           document.body
         )}

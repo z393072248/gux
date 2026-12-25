@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.3.4
+Automated QA & Mathematical Rigor Validator for Math Adventure Island (数学探险岛) V2.3.5
 Covers:
   - All 72 legacy formal lessons ... + 12 Thinking Lab challenges
   - V2.3 Growth World: 8 regions x 6 = 48 lessons / 240 tasks / 3 new engines / mathCheck truth / 48 unique deco
@@ -931,7 +931,7 @@ def main():
         or "skipNextSaveRef" not in app_txt
         or "buildRangeResponse" not in sw_txt
         or "labNotesByChallenge" not in storage_txt
-        or "V2.3.4 全量 English Voice Mode" not in pp_txt
+        or "V2.3.5 全量 English Voice Mode" not in pp_txt
         or "72 节原有正式课" not in voice_txt
     ):
         fail("V2.2.3 regression guards missing (in-app banner / range slice / lab note dedupe / echo skip / version copy)")
@@ -948,7 +948,7 @@ def main():
         or "stage === 'reflect'" in task_txt
         or "getNextLesson" not in idx_txt
         or "getNextLesson(view.lesson.id)" not in app_txt
-        or "V2.3.4" not in app_txt
+        or "V2.3.5" not in app_txt
     ):
         fail("V2.2.4 regression guards missing (next-lesson button / getNextLesson / reflection removed / version copy)")
     else:
@@ -1097,22 +1097,22 @@ def main():
             and "'code-lock'" in storage_txt
         )
         v23_version_ok = (
-            pkg_json.get("version") == "2.3.4"
-            and lock_json.get("version") == "2.3.4"
-            and lock_json.get("packages", {}).get("", {}).get("version") == "2.3.4"
-            and "V2.3.4" in index_txt
-            and "V2.3.4" in app_txt
-            and "V2.3.4 全量 English Voice Mode" in pp_txt
-            and "math-adventure-island-v2.3.4-" in vc_txt_23
-            and "math-adventure-island-dev-v2.3.4" in sw_txt
-            and "math-adventure-island-v2.3.4.html" in fs_txt
+            pkg_json.get("version") == "2.3.5"
+            and lock_json.get("version") == "2.3.5"
+            and lock_json.get("packages", {}).get("", {}).get("version") == "2.3.5"
+            and "V2.3.5" in index_txt
+            and "V2.3.5" in app_txt
+            and "V2.3.5 全量 English Voice Mode" in pp_txt
+            and "math-adventure-island-v2.3.5-" in vc_txt_23
+            and "math-adventure-island-dev-v2.3.5" in sw_txt
+            and "math-adventure-island-v2.3.5.html" in fs_txt
         )
         if not v23_markers_ok:
             fail("V2.3 integration markers missing (growth map/entry/modal, playground, engines, TaskRunner strategy, storage engines)")
         elif not v23_version_ok:
-            fail("V2.3 version sync missing (2.3.4 package/lock/index/App/ParentPanel/vite/sw/finalize)")
+            fail("V2.3 version sync missing (2.3.5 package/lock/index/App/ParentPanel/vite/sw/finalize)")
         else:
-            ok("V2.3 guards verified (growth map + 3 engines + playground + version sync 2.3.4 + no progress writes in playground)")
+            ok("V2.3 guards verified (growth map + 3 engines + playground + version sync 2.3.5 + no progress writes in playground)")
 
     # V2.3.1: teaching spoiler fixes + growth/classic line isolation + voice rate + child-friendly jump copy
     speech_txt = (ROOT / "src/utils/speech.ts").read_text(encoding="utf-8")
@@ -1296,6 +1296,60 @@ def main():
     else:
         ok("V2.3.4 review guards verified (three growth surfaces, split-line replay merge, L1-L3 scaffolds, subtraction hints, 4-character myth stage, myth decor/voice, unknown-strategy undo, 14-character shanhai cast)")
 
+    # V2.3.5 white-box audit & review fixes: sort-order token referential integrity across all 130 lessons,
+    # complete EmojiGlyph/RichText coverage, playground askSolvedCount & op-specific hints,
+    # parent myth picker & myth consolidation fallback, Jerry drag ghost family skin, storage/SW polish.
+    sort_txt = (ROOT / "src/components/engines/SortOrderEngine.tsx").read_text(encoding="utf-8")
+    mascot_txt = (ROOT / "src/components/common/MascotSpeech.tsx").read_text(encoding="utf-8")
+    token_ref_errors = []
+    for l in list(lessons) + list(myth_lessons):
+        for t in l.get("tasks", []):
+            if t.get("engine") == "sort-order":
+                tid_map = {tok["id"] for tok in t.get("tokens", [])}
+                mode = t.get("mode")
+                if mode == "fill-blanks":
+                    for sl in t.get("slots", []):
+                        if sl.get("fixedTokenId") and sl["fixedTokenId"] not in tid_map:
+                            token_ref_errors.append(f"{t['id']}: fixedTokenId {sl['fixedTokenId']} missing in tokens")
+                        for eid in sl.get("expectedTokenIds", []):
+                            if eid not in tid_map:
+                                token_ref_errors.append(f"{t['id']}: expectedTokenId {eid} missing in tokens")
+                elif mode == "matrix-fill":
+                    for mc in t.get("matrixCells", []):
+                        if mc.get("fixedTokenId") and mc["fixedTokenId"] not in tid_map:
+                            token_ref_errors.append(f"{t['id']}: matrix fixedTokenId {mc['fixedTokenId']} missing in tokens")
+                        for eid in mc.get("expectedTokenIds", []):
+                            if eid not in tid_map:
+                                token_ref_errors.append(f"{t['id']}: matrix expectedTokenId {eid} missing in tokens")
+                elif mode == "fix-one":
+                    for sid in t.get("sequence", []):
+                        if sid not in tid_map:
+                            token_ref_errors.append(f"{t['id']}: sequence token {sid} missing in tokens")
+                    for eid in t.get("expectedReplacementIds", []):
+                        if eid not in tid_map:
+                            token_ref_errors.append(f"{t['id']}: expectedReplacementId {eid} missing in tokens")
+    v235_markers_ok = (
+        not token_ref_errors
+        and "EmojiGlyph" in sort_txt
+        and "<RichText text={opt.label} />" in choice_txt
+        and "<EmojiGlyph emoji={mascot} />" in mascot_txt
+        and "<RichText text={task.concreteTip} />" in scaffold_txt
+        and "dragGhost.kind === 'jerry' ? <JerrySprite mood={jerryMood} />" in chase_txt
+        and "askSolvedCount" in pg_txt
+        and "askCurrentSolved" in pg_txt
+        and "createOp === 'add' ? buildAdditionHint(createA, createB) : buildSubtractionHint(createA, createB)" in pg_txt
+        and "data-testid=\"parent-myth-lessons\"" in pp_txt
+        and app_txt.count("setMythWorldOpen(false)") >= 6
+        and "progress.moduleStates[latest.moduleId]" in adaptive_txt
+        and "evictedFromTail" in storage_txt
+        and "getLocalDateString()" in family_studio_txt
+        and "if (cachedIndex) {" in sw_txt
+    )
+    if not v235_markers_ok:
+        fail(f"V2.3.5 white-box review guards missing (token_ref_errors={token_ref_errors[:5]})")
+    else:
+        ok("V2.3.5 white-box review guards verified (130-lesson sort-order token integrity, SortOrder/Choice/Mascot/Scaffold glyphs, playground solved counter & op hints, parent myth picker + consolidation, Jerry drag family skin, storage/SW polish)")
+
     # Static TS/TSX import check
     src_dir = ROOT / "src"
     ts_files = list(src_dir.rglob("*.ts")) + list(src_dir.rglob("*.tsx"))
@@ -1318,7 +1372,7 @@ def main():
         for e in errors:
             print("ERROR:", e)
         sys.exit(1)
-    print("ALL V2.3.4 CURRICULUM, GROWTH WORLD (48 LESSONS / 240 TASKS), NEW ENGINES, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, EMOJI GLYPH FALLBACK, AND SOURCE CHECKS PASSED!")
+    print("ALL V2.3.5 CURRICULUM, GROWTH WORLD (48 LESSONS / 240 TASKS), NEW ENGINES, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, EMOJI GLYPH FALLBACK, AND SOURCE CHECKS PASSED!")
 
 if __name__ == "__main__":
     main()

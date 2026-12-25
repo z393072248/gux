@@ -194,8 +194,12 @@ export function getRecommendedLesson(
 
   if (latest) {
     const latestLesson = ordered.find((l) => l.id === latest.lessonId);
-    const latestState = latestLesson ? stateFor(latestLesson) : null;
-    if (latestLesson && latestState?.needsConsolidation) {
+    const latestState = latestLesson
+      ? stateFor(latestLesson)
+      : scope === 'classic'
+        ? progress.moduleStates[latest.moduleId]
+        : null;
+    if (latestState?.needsConsolidation) {
       const concreteUnfinished = ordered.find(
         (l) =>
           !completedIds.has(l.id) &&
@@ -215,7 +219,9 @@ export function getRecommendedLesson(
             l.id !== latest.lessonId &&
             l.recommendedLevel <= latestState.level &&
             l.tasks.some((t) => CONCRETE_ENGINES.includes(t.engine))
-        ) || latestLesson;
+        ) ||
+        latestLesson ||
+        ordered[0];
       return {
         lesson: concreteRevisit,
         strategy: 'consolidation',

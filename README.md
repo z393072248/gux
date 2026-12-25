@@ -1,9 +1,9 @@
-# 数学探险岛：小小思维家（Math Adventure Island）V2.3.4
+# 数学探险岛：小小思维家（Math Adventure Island）V2.3.5
 
 面向 6–7 岁儿童（幼儿园大班至幼小衔接）的数学思维启蒙 Web / PWA 应用。坚持 **实物操作 → 图形表达 → 数字符号 → 语言解释** 教学路径，全量配备 **English Voice Mode（小甜豆 Ana 神经语音陪伴）**，让孩子在主题角色、图画与互动操作中自然建立英文声音与思维的链接，同时在答题页保留家长可控的「🀄 中文帮助」。
 
 - 🌐 **在线体验（GitHub Pages 自动部署）**：<https://z393072248.github.io/gux/>
-- 🏷️ **当前版本**：`2.3.4` / V2.3.4（代码评审整改收口：成长进度三处补全、双线回放合并、L1/L2/L3 支架、减法提示、山海经布局与角色库）
+- 🏷️ **当前版本**：`2.3.5` / V2.3.5（全量白盒走读精修：NG03/NG05 固定数字格修复、全引擎缺字 Emoji 兜底、游乐场计数与提示修正、家长面板神话选课与拖拽家庭头像一致）
 - 📱 **使用方式**：纯前端 PWA，无后端、无账号、无统计埋点；学习记录仅保存在本机 `localStorage`（键名 `math_adventure_island_v1`，schema v4 自动迁移旧档）。
 - 🧩 **完整规模**：6 大世界 72 节正式课 + 12 项思考实验室（972 条英文 MP3 原样保留）+ 20 以内成长世界 8 区域 × 6 关 = 48 节 / 240 任务 + 世界神话探索 5 区域 × 2 节 = 10 节 / 30 任务（**共 130 节正式课**，神话线单独成图，不影响原 72 课与 SH 岛进度）。
 
@@ -15,7 +15,20 @@
 
 ---
 
-## 🛠️ V2.3.4 代码评审整改版（基于 V2.3.3）
+## 🛠️ V2.3.5 全量白盒走读精修版（基于 V2.3.4）
+
+**开发原则**：不重写项目、不重置孩子学习数据、不改既有正确题库答案、不重录 972 条 MP3、不新增课程；`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 保持不变。
+
+- **[P0] 修复 `NG03-T4` 与 `NG05-T5` 固定数字槽位漏配**：补齐两道填空题在 `tokens` 中缺失的固定数字积木，并在 `SortOrderEngine` 增加固定格兜底与 `validate_curriculum.py` 全量 130 课槽位引用完整性校验（第 67 项），彻底消除题板全部显示为空问号格的问题。
+- **[P1] 补齐排序引擎、选择题文字与吉祥物缺字 Emoji 原创 SVG 兜底**：`SortOrderEngine` 全部 5 种模式、`ChoiceEngine` 选项标签、`MascotSpeech` 默认头像、`AdaptiveScaffold` 提示文本与 `ThinkingLabEngine` 分物沙盒全部接入 `EmojiGlyph` / `RichText`，解决 `GR01` / `GR02` / `EG02` / `WS02` 在 Windows 10 上的缺字方框风险。
+- **[P1] 修正自由数学游乐场答对计数与加减法提示**：「🤖 角色出题」点击“换一题”跳过不再虚增已答对题数；「✍️ 我出题」答错时按加法/减法分别给出对应引导（减法不再误提示“先凑十”），并完善“看大数拆小数”与“凑十好朋友”多解法展示。
+- **[P1] 补全世界神话课手动选课、巩固推荐与弹窗清理**：家长面板「手动选择课程」新增 10 节世界神话探索课直达专区（保持 `ALL_LESSONS = 120` 口径不变）；修复神话课触发巩固标记后 `getRecommendedLesson` 漏进巩固模式的问题；统一清理 `mythWorldOpen` / `growthWorldOpen` 防止弹窗幽灵重开。
+- **[P1/P2] 细节体验与多标签并发加固**：猫和老鼠迷宫拖拽杰瑞时浮动虚影保持家庭照片头像一致；`mergeProgressSnapshots` 防止重复 incoming 记录或 200 条历史满额淘汰尾记录虚增星星；家庭角色包导出改用本地日期；`public/sw.js` 导航缓存刷新补齐 `event.waitUntil`。
+- **自动化验证**：`npm run validate:strict` **67/67** 全绿；本地纯函数单测 `scripts/test_v235_unit.mjs` **19/19** + 5 套 Chromium Playwright E2E **89/89** = **108/108 全部通过**。详见 [`docs/V2.3.5_REVIEW_REPORT.md`](docs/V2.3.5_REVIEW_REPORT.md) 与 [`docs/V2.3.5_RESOURCE_MANIFEST.md`](docs/V2.3.5_RESOURCE_MANIFEST.md)。
+
+---
+
+## 🛠️ 历史版本：V2.3.4 代码评审整改版（基于 V2.3.3）
 
 **开发原则**：不重写项目、不重置孩子学习数据、不改课程题库答案、不重录 972 条 MP3、不新增课程；原有 72 经典课 / 48 成长课 240 题 / 12 实验室 / 六世界 / 学习记录 / 星星装饰 / 现有引擎 / PWA 与音频缓存全部保留。`AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'` 保持不变。
 
@@ -470,7 +483,7 @@
 
 - **前端**：React 18 + TypeScript 5.6（strict）+ Vite 5 + 原生 CSS
 - **PWA**：手写 `public/sw.js`（不引入 Workbox），两个缓存桶：
-  - 壳缓存 `math-adventure-island-v2.3.4-<buildHash>`：仅预缓存核心资源（0 条 audio）
+  - 壳缓存 `math-adventure-island-v2.3.5-<buildHash>`：仅预缓存核心资源（0 条 audio）
   - 音频桶 `math-adventure-island-audio-v1`：按需缓存 972 条英文 MP3，应用壳升级时自动保留
   - 版本更新采用「发现新版本 → 用户点击『立即更新』→ 跳过等待并刷新」流程，不打断答题
 - **数据与引擎解耦**：课程数据全部位于 `src/data/lessons/*.json`，`TaskRunner` 统一调度 6 大引擎（`ChoiceEngine` / `QuantityEngine` / `SortOrderEngine` / `ShapePuzzleEngine` / `GridPathEngine` / `ChaseMazeEngine`）与 `ThinkingLabEngine`
@@ -493,9 +506,9 @@
 │   ├── manifest.webmanifest
 │   └── sw.js                      # Service Worker 源码（构建时注入缓存名与预缓存清单）
 ├── scripts/
-│   ├── validate_curriculum.py     # 66 项题库 / 角色系统 / 逻辑穷举 / BFS / 语音 / 版权 / 源码校验
+│   ├── validate_curriculum.py     # 67 项题库 / 槽位引用 / 角色系统 / 逻辑穷举 / BFS / 语音 / 版权 / 源码校验
 │   ├── run_validate.mjs           # 跨平台校验入口（Windows→python，Linux→python3）
-│   ├── test_v234_unit.mjs         # V2.3.4 纯函数回归（旧档迁移 / 双线回放 / 支架 / 角色库）
+│   ├── test_v235_unit.mjs         # V2.3.5 纯函数回归（19 项：迁移 / 双线回放 / 神话巩固 / 槽位完整性 / 合并防虚增星）
 │   ├── generate_voice_en.py       # 重新生成 972 条英文 MP3（仅补缺失）
 │   └── finalize_single.mjs        # 单文件预览版收尾脚本（当前暂停使用，不再生成 HTML 交付）
 ├── src/
@@ -527,13 +540,13 @@
 # 安装依赖（严格按 package-lock.json）
 npm ci
 
-# 66 项题库/角色/逻辑/Chase-Maze BFS/语音/版权/源码校验（严格模式，0 error / 0 warning）
+# 67 项题库/角色/逻辑/Chase-Maze BFS/语音/版权/源码校验（严格模式，0 error / 0 warning）
 npm run validate:strict
 
 # 开发调试（不注册 Service Worker）
 npm run dev
 
-# 生产构建 → dist/（PWA 壳缓存名自动注入 math-adventure-island-v2.3.4-<hash>）
+# 生产构建 → dist/（PWA 壳缓存名自动注入 math-adventure-island-v2.3.5-<hash>）
 npm run build
 
 # 单文件 HTML 预览已暂停维护；网页版请使用 GitHub Pages / npm run dev
@@ -565,8 +578,8 @@ npm run validate:strict
 版本发布建议：
 
 ```bash
-git tag v2.3.4
-git push origin v2.3.4
+git tag v2.3.5
+git push origin v2.3.5
 ```
 
 ---
@@ -587,6 +600,8 @@ git push origin v2.3.4
 | :--- | :--- |
 | [`docs/DEPLOY_AND_TABLET_GUIDE.md`](docs/DEPLOY_AND_TABLET_GUIDE.md) | GitHub Actions 自动部署、iPad / 安卓安装、离线验收、版本更新机制 |
 | [`docs/CURRICULUM_JSON_GUIDE.md`](docs/CURRICULUM_JSON_GUIDE.md) | 题库 JSON 配置与扩展指南 |
+| [`docs/V2.3.5_REVIEW_REPORT.md`](docs/V2.3.5_REVIEW_REPORT.md) | V2.3.5 全量白盒走读评审与整改报告（67 项校验 + 108 项本地自动化测试） |
+| [`docs/V2.3.5_RESOURCE_MANIFEST.md`](docs/V2.3.5_RESOURCE_MANIFEST.md) | V2.3.5 资源清单（130 课、972 条 MP3、角色、交付包与测试资源） |
 | [`docs/V2.3.4_REVIEW_REPORT.md`](docs/V2.3.4_REVIEW_REPORT.md) | V2.3.4 代码评审整改报告（三处成长进度、双线回放、支架、山海经布局与 100 项自动化） |
 | [`docs/V2.3.4_RESOURCE_MANIFEST.md`](docs/V2.3.4_RESOURCE_MANIFEST.md) | V2.3.4 资源清单（课程、972 条 MP3、角色、交付包与测试资源） |
 | [`docs/V2.3.1_REVIEW_REPORT.md`](docs/V2.3.1_REVIEW_REPORT.md) | V2.3.1 精修版验收与测试报告（2 个 P0 教学穿帮 Bug + 5 处工程细节） |

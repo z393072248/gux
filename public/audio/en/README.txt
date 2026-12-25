@@ -3,9 +3,9 @@
 主讲人：小甜豆 Ana（en-US-AnaNeural）。
 
 重要：代码包与完整语音包是两种交付物
-- 源码包（math-adventure-island-v2.3.4-code.zip，*.zip 不含 MP3）：运行 `npm run validate` 会通过（音频缺失仅作为 warning）；
+- 源码包（math-adventure-island-v2.3.5-code.zip，*.zip 不含 MP3）：运行 `npm run validate` 会通过（音频缺失仅作为 warning）；
   此时**不能**声称「完整语音交付已通过」，`npm run validate:strict` 会按设计失败。
-- 完整语音包（math-adventure-island-v2.3.4-complete.zip，含本目录 972 条 MP3）：`npm run validate:strict` 应全部检查项全绿。
+- 完整语音包（math-adventure-island-v2.3.5-complete.zip，含本目录 972 条 MP3）：`npm run validate:strict` 应全部检查项全绿。
 - 如需自行生成：`pip install edge-tts` 后运行 `python3 scripts/generate_voice_en.py`（默认只补齐缺失文件，`--force` 全部重生成）。
 
 生成完成后：

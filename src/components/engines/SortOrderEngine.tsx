@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { SortOrderTask, SortToken } from '../../types/curriculum';
 import { guessChildPattern, PatternGuessResult } from '../../utils/patternGuesser';
 import { soundEngine } from '../../utils/sound';
+import { EmojiGlyph } from '../common/EmojiGlyph';
 
 interface SortOrderEngineProps {
   task: SortOrderTask;
@@ -222,7 +223,7 @@ export const SortOrderEngine: React.FC<SortOrderEngineProps> = ({
                 className={`sort-card ${selectedIdx === idx ? 'sort-selected' : ''} ${isDraggingOrigin ? 'sort-placeholder' : ''} ${isDropTarget ? 'sort-drop-target' : ''} ${solved ? 'opt-correct' : ''}`}
               >
                 <span className="sort-pos">{isDropTarget ? '放到这里' : `第 ${idx + 1}`}</span>
-                <span className="sort-emoji">{isDraggingOrigin ? '✋' : tok.emoji}</span>
+                <span className="sort-emoji">{isDraggingOrigin ? '✋' : <EmojiGlyph emoji={tok.emoji} />}</span>
                 <span className="sort-label">{tok.label}</span>
               </div>
             );
@@ -237,7 +238,7 @@ export const SortOrderEngine: React.FC<SortOrderEngineProps> = ({
               aria-hidden="true"
               style={{ left: dragState.pointerX, top: dragState.pointerY }}
             >
-              <span className="sort-emoji">{draggingTok.emoji}</span>
+              <span className="sort-emoji"><EmojiGlyph emoji={draggingTok.emoji} /></span>
               <span className="sort-label">{draggingTok.label}</span>
             </div>,
             document.body
@@ -295,7 +296,13 @@ export const SortOrderEngine: React.FC<SortOrderEngineProps> = ({
       <div className="engine-stage">
         <div className="slot-track">
           {slots.map((slot) => {
-            const fixed = slot.fixedTokenId ? tokenMap.get(slot.fixedTokenId) : null;
+            const fixed = slot.fixedTokenId
+              ? tokenMap.get(slot.fixedTokenId) ?? {
+                  id: slot.fixedTokenId,
+                  label: slot.fixedTokenId,
+                  emoji: '🔢'
+                }
+              : null;
             const filled = filledMap[slot.id] ? tokenMap.get(filledMap[slot.id]) : null;
             const isActive = !fixed && activeSlotId === slot.id;
             return (
@@ -310,7 +317,7 @@ export const SortOrderEngine: React.FC<SortOrderEngineProps> = ({
                 className={`track-cell ${fixed ? 'cell-fixed' : 'cell-blank'} ${isActive ? 'cell-active' : ''} ${solved ? 'opt-correct' : ''}`}
               >
                 <span className="track-emoji">
-                  {fixed ? fixed.emoji : filled ? filled.emoji : '❓'}
+                  {fixed ? <EmojiGlyph emoji={fixed.emoji} /> : filled ? <EmojiGlyph emoji={filled.emoji} /> : '❓'}
                 </span>
                 <small>{fixed ? fixed.label : filled ? filled.label : '点这里填'}</small>
               </button>
@@ -328,7 +335,7 @@ export const SortOrderEngine: React.FC<SortOrderEngineProps> = ({
                   className="tray-token"
                   onClick={() => placeToken(tok.id)}
                 >
-                  <span>{tok.emoji}</span>
+                  <span><EmojiGlyph emoji={tok.emoji} /></span>
                   <small>{tok.label}</small>
                 </button>
               ))}
@@ -387,7 +394,7 @@ export const SortOrderEngine: React.FC<SortOrderEngineProps> = ({
                 }}
                 className={`track-cell cell-editable ${isPicked ? 'cell-active' : ''} ${solved ? 'opt-correct' : ''}`}
               >
-                <span className="track-emoji">{tok?.emoji}</span>
+                <span className="track-emoji">{tok ? <EmojiGlyph emoji={tok.emoji} /> : null}</span>
                 <small>第 {idx + 1} 块</small>
               </button>
             );
@@ -404,7 +411,7 @@ export const SortOrderEngine: React.FC<SortOrderEngineProps> = ({
                   disabled={pickedFixIdx === null}
                   onClick={() => replaceSelectedWith(tok.id)}
                 >
-                  <span>{tok.emoji}</span>
+                  <span><EmojiGlyph emoji={tok.emoji} /></span>
                   <small>换成{tok.label}</small>
                 </button>
               ))}
@@ -521,7 +528,13 @@ export const SortOrderEngine: React.FC<SortOrderEngineProps> = ({
               {Array.from({ length: gCols }).map((__, c) => {
                 const key = `${r}-${c}`;
                 const spec = cellMap.get(key);
-                const fixed = spec?.fixedTokenId ? tokenMap.get(spec.fixedTokenId) : null;
+                const fixed = spec?.fixedTokenId
+                  ? tokenMap.get(spec.fixedTokenId) ?? {
+                      id: spec.fixedTokenId,
+                      label: spec.fixedTokenId,
+                      emoji: '🔢'
+                    }
+                  : null;
                 const filled = matrixFilled[key] ? tokenMap.get(matrixFilled[key]) : null;
                 const isActive = !fixed && activeMatrixKey === key;
                 return (
@@ -537,7 +550,7 @@ export const SortOrderEngine: React.FC<SortOrderEngineProps> = ({
                     aria-label={`第${r + 1}行第${c + 1}列`}
                   >
                     <span className="matrix-emoji">
-                      {fixed ? fixed.emoji : filled ? filled.emoji : '❓'}
+                      {fixed ? <EmojiGlyph emoji={fixed.emoji} /> : filled ? <EmojiGlyph emoji={filled.emoji} /> : '❓'}
                     </span>
                   </button>
                 );
@@ -556,7 +569,7 @@ export const SortOrderEngine: React.FC<SortOrderEngineProps> = ({
                   className="tray-token"
                   onClick={() => placeMatrixToken(tok.id)}
                 >
-                  <span>{tok.emoji}</span>
+                  <span><EmojiGlyph emoji={tok.emoji} /></span>
                   <small>{tok.label}</small>
                 </button>
               ))}
@@ -601,7 +614,7 @@ export const SortOrderEngine: React.FC<SortOrderEngineProps> = ({
           <span className="empty-hint">点下面的彩色积木，开始摆出你的秘密规律（至少 {minLen} 个）</span>
         ) : (
           createdSeq.map((sym, idx) => (
-            <span key={idx} className="creator-bead pop-in">{sym}</span>
+            <span key={idx} className="creator-bead pop-in"><EmojiGlyph emoji={sym} /></span>
           ))
         )}
       </div>
@@ -619,7 +632,7 @@ export const SortOrderEngine: React.FC<SortOrderEngineProps> = ({
                 setGuessResult(null);
               }}
             >
-              <span>{tok.emoji}</span>
+              <span><EmojiGlyph emoji={tok.emoji} /></span>
               <small>{tok.label}</small>
             </button>
           ))}

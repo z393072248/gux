@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * 把 vite-plugin-singlefile 产出的 dist-single/index.html 同步为上一级目录的
- * math-adventure-island-v2.3.4.html（独立预览文件，由同一份 React 源码构建）。
+ * math-adventure-island-v2.3.5.html（独立预览文件，由同一份 React 源码构建）。
  * 同时剥离 PWA 专用的 manifest / 外部图标链接，保证 file:// 双击打开零报错。
  */
 import fs from 'node:fs';
@@ -27,7 +27,7 @@ if (/(?:src|href)="\.\/(?:manifest|icons)\//.test(html)) {
   process.exit(1);
 }
 
-const target = path.resolve(ROOT, '..', 'math-adventure-island-v2.3.4.html');
+const target = path.resolve(ROOT, '..', 'math-adventure-island-v2.3.5.html');
 fs.writeFileSync(target, html, 'utf8');
 console.log(`✓ 已由主工程生成单文件预览版: ${target} (${(Buffer.byteLength(html) / 1024).toFixed(1)} KB)`);
 
