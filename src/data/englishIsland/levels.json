@@ -8,9 +8,23 @@
     "sceneEmoji": "🌞",
     "sceneColor": "#ffe7a8",
     "companionId": "ollie",
-    "goals": ["Understand greetings", "Say your name", "Say goodbye"],
-    "keyPhrases": ["Hello!", "What's your name?", "My name is Mia.", "How are you?", "I'm happy.", "Goodbye!"],
-    "sticker": { "emoji": "🌻", "name": "Sunny Hello" },
+    "goals": [
+      "Understand greetings",
+      "Say your name",
+      "Say goodbye"
+    ],
+    "keyPhrases": [
+      "Hello!",
+      "What's your name?",
+      "My name is Mia.",
+      "How are you?",
+      "I'm happy.",
+      "Goodbye!"
+    ],
+    "sticker": {
+      "emoji": "🌻",
+      "name": "Sunny Hello"
+    },
     "status": "playable",
     "games": [
       {
@@ -27,9 +41,25 @@
             "lineText": "Hello!",
             "speakerId": "mia",
             "options": [
-              { "id": "hello-wave", "label": "Hello!", "art": "hello", "audioId": "l01_hello", "isCorrect": true },
-              { "id": "goodbye-wave", "label": "Goodbye!", "art": "goodbye", "audioId": "l01_goodbye" },
-              { "id": "sleep", "label": "Sleep", "art": "sleep", "audioId": "l01_good_night" }
+              {
+                "id": "hello-wave",
+                "label": "Hello!",
+                "art": "hello",
+                "audioId": "l01_hello",
+                "isCorrect": true
+              },
+              {
+                "id": "goodbye-wave",
+                "label": "Goodbye!",
+                "art": "goodbye",
+                "audioId": "l01_goodbye"
+              },
+              {
+                "id": "sleep",
+                "label": "Sleep",
+                "art": "sleep",
+                "audioId": "l01_good_night"
+              }
             ]
           },
           {
@@ -38,9 +68,25 @@
             "lineText": "Goodbye!",
             "speakerId": "ollie",
             "options": [
-              { "id": "hello-wave-2", "label": "Hello!", "art": "hello", "audioId": "l01_hello" },
-              { "id": "goodbye-wave-2", "label": "Goodbye!", "art": "goodbye", "audioId": "l01_goodbye", "isCorrect": true },
-              { "id": "eat", "label": "Eat", "art": "eat", "audioId": "l01_apple" }
+              {
+                "id": "hello-wave-2",
+                "label": "Hello!",
+                "art": "hello",
+                "audioId": "l01_hello"
+              },
+              {
+                "id": "goodbye-wave-2",
+                "label": "Goodbye!",
+                "art": "goodbye",
+                "audioId": "l01_goodbye",
+                "isCorrect": true
+              },
+              {
+                "id": "eat",
+                "label": "Eat",
+                "art": "eat",
+                "audioId": "l01_apple"
+              }
             ]
           },
           {
@@ -49,9 +95,25 @@
             "lineText": "What's your name?",
             "speakerId": "ollie",
             "options": [
-              { "id": "name-card", "label": "Mia", "art": "name", "audioId": "l01_name_answer_mia", "isCorrect": true },
-              { "id": "apple", "label": "Apple", "art": "apple", "audioId": "l01_apple" },
-              { "id": "cat", "label": "Cat", "art": "cat", "audioId": "l01_cat" }
+              {
+                "id": "name-card",
+                "label": "Mia",
+                "art": "name",
+                "audioId": "l01_name_answer_mia",
+                "isCorrect": true
+              },
+              {
+                "id": "apple",
+                "label": "Apple",
+                "art": "apple",
+                "audioId": "l01_apple"
+              },
+              {
+                "id": "cat",
+                "label": "Cat",
+                "art": "cat",
+                "audioId": "l01_cat"
+              }
             ]
           }
         ]
@@ -70,9 +132,25 @@
             "lineText": "Wave hello!",
             "speakerId": "ollie",
             "options": [
-              { "id": "action-wave", "label": "Wave", "emoji": "👋", "audioId": "l01_wave", "isCorrect": true },
-              { "id": "action-clap", "label": "Clap", "emoji": "👏", "audioId": "l01_clap" },
-              { "id": "action-nose", "label": "Nose", "emoji": "👃", "audioId": "l01_touch_nose" }
+              {
+                "id": "action-wave",
+                "label": "Wave",
+                "emoji": "👋",
+                "audioId": "l01_wave",
+                "isCorrect": true
+              },
+              {
+                "id": "action-clap",
+                "label": "Clap",
+                "emoji": "👏",
+                "audioId": "l01_clap"
+              },
+              {
+                "id": "action-nose",
+                "label": "Nose",
+                "emoji": "👃",
+                "audioId": "l01_touch_nose"
+              }
             ]
           },
           {
@@ -81,9 +159,25 @@
             "lineText": "Clap your hands!",
             "speakerId": "pip",
             "options": [
-              { "id": "action-wave-2", "label": "Wave", "emoji": "👋", "audioId": "l01_wave" },
-              { "id": "action-clap-2", "label": "Clap", "emoji": "👏", "audioId": "l01_clap", "isCorrect": true },
-              { "id": "action-nose-2", "label": "Nose", "emoji": "👃", "audioId": "l01_touch_nose" }
+              {
+                "id": "action-wave-2",
+                "label": "Wave",
+                "emoji": "👋",
+                "audioId": "l01_wave"
+              },
+              {
+                "id": "action-clap-2",
+                "label": "Clap",
+                "emoji": "👏",
+                "audioId": "l01_clap",
+                "isCorrect": true
+              },
+              {
+                "id": "action-nose-2",
+                "label": "Nose",
+                "emoji": "👃",
+                "audioId": "l01_touch_nose"
+              }
             ]
           },
           {
@@ -92,9 +186,25 @@
             "lineText": "Touch your nose!",
             "speakerId": "robo",
             "options": [
-              { "id": "action-wave-3", "label": "Wave", "emoji": "👋", "audioId": "l01_wave" },
-              { "id": "action-clap-3", "label": "Clap", "emoji": "👏", "audioId": "l01_clap" },
-              { "id": "action-nose-3", "label": "Nose", "emoji": "👃", "audioId": "l01_touch_nose", "isCorrect": true }
+              {
+                "id": "action-wave-3",
+                "label": "Wave",
+                "emoji": "👋",
+                "audioId": "l01_wave"
+              },
+              {
+                "id": "action-clap-3",
+                "label": "Clap",
+                "emoji": "👏",
+                "audioId": "l01_clap"
+              },
+              {
+                "id": "action-nose-3",
+                "label": "Nose",
+                "emoji": "👃",
+                "audioId": "l01_touch_nose",
+                "isCorrect": true
+              }
             ]
           }
         ]
@@ -113,9 +223,25 @@
             "lineText": "Hello!",
             "speakerId": "mia",
             "options": [
-              { "id": "reply-hi", "label": "Hi!", "emoji": "👋", "audioId": "l01_hi", "isCorrect": true },
-              { "id": "reply-night", "label": "Good night!", "emoji": "🌙", "audioId": "l01_good_night" },
-              { "id": "reply-thanks", "label": "Thank you!", "emoji": "🙏", "audioId": "l01_thank_you" }
+              {
+                "id": "reply-hi",
+                "label": "Hi!",
+                "emoji": "👋",
+                "audioId": "l01_hi",
+                "isCorrect": true
+              },
+              {
+                "id": "reply-night",
+                "label": "Good night!",
+                "emoji": "🌙",
+                "audioId": "l01_good_night"
+              },
+              {
+                "id": "reply-thanks",
+                "label": "Thank you!",
+                "emoji": "🙏",
+                "audioId": "l01_thank_you"
+              }
             ]
           },
           {
@@ -124,9 +250,25 @@
             "lineText": "What's your name?",
             "speakerId": "ollie",
             "options": [
-              { "id": "reply-name", "label": "My name is Mia.", "emoji": "🪪", "audioId": "l01_name_answer_mia", "isCorrect": true },
-              { "id": "reply-six", "label": "I'm six.", "emoji": "6️⃣", "audioId": "l01_im_six" },
-              { "id": "reply-see-you", "label": "See you!", "emoji": "👋", "audioId": "l01_see_you" }
+              {
+                "id": "reply-name",
+                "label": "My name is Mia.",
+                "emoji": "🪪",
+                "audioId": "l01_name_answer_mia",
+                "isCorrect": true
+              },
+              {
+                "id": "reply-six",
+                "label": "I'm six.",
+                "emoji": "6️⃣",
+                "audioId": "l01_im_six"
+              },
+              {
+                "id": "reply-see-you",
+                "label": "See you!",
+                "emoji": "👋",
+                "audioId": "l01_see_you"
+              }
             ]
           },
           {
@@ -135,9 +277,25 @@
             "lineText": "How are you?",
             "speakerId": "mia",
             "options": [
-              { "id": "reply-happy", "label": "I'm happy.", "emoji": "😊", "audioId": "l01_im_happy", "isCorrect": true },
-              { "id": "reply-cat", "label": "I'm a cat.", "emoji": "🐱", "audioId": "l01_im_a_cat" },
-              { "id": "reply-goodbye", "label": "Goodbye!", "emoji": "👋", "audioId": "l01_goodbye" }
+              {
+                "id": "reply-happy",
+                "label": "I'm happy.",
+                "emoji": "😊",
+                "audioId": "l01_im_happy",
+                "isCorrect": true
+              },
+              {
+                "id": "reply-cat",
+                "label": "I'm a cat.",
+                "emoji": "🐱",
+                "audioId": "l01_im_a_cat"
+              },
+              {
+                "id": "reply-goodbye",
+                "label": "Goodbye!",
+                "emoji": "👋",
+                "audioId": "l01_goodbye"
+              }
             ]
           }
         ]
@@ -150,9 +308,27 @@
         "successAudioId": "en_feedback_nice_choice",
         "retryAudioId": "en_feedback_try_again",
         "lines": [
-          { "id": "talk-hello", "speakerId": "ollie", "text": "Hello!", "audioId": "l01_hello", "order": 1 },
-          { "id": "talk-question", "speakerId": "ollie", "text": "What's your name?", "audioId": "l01_name_question", "order": 2 },
-          { "id": "talk-answer", "speakerId": "mia", "text": "My name is Mia.", "audioId": "l01_name_answer_mia", "order": 3 }
+          {
+            "id": "talk-hello",
+            "speakerId": "ollie",
+            "text": "Hello!",
+            "audioId": "l01_hello",
+            "order": 1
+          },
+          {
+            "id": "talk-question",
+            "speakerId": "ollie",
+            "text": "What's your name?",
+            "audioId": "l01_name_question",
+            "order": 2
+          },
+          {
+            "id": "talk-answer",
+            "speakerId": "mia",
+            "text": "My name is Mia.",
+            "audioId": "l01_name_answer_mia",
+            "order": 3
+          }
         ]
       },
       {
@@ -165,8 +341,18 @@
         "promptAudioId": "l01_name_question",
         "promptText": "What's your name?",
         "choices": [
-          { "id": "name-mia", "label": "Mia", "emoji": "👧", "audioId": "l01_name_answer_mia" },
-          { "id": "name-ollie", "label": "Ollie", "emoji": "🧒", "audioId": "l01_name_answer_ollie" }
+          {
+            "id": "name-mia",
+            "label": "Mia",
+            "emoji": "👧",
+            "audioId": "l01_name_answer_mia"
+          },
+          {
+            "id": "name-ollie",
+            "label": "Ollie",
+            "emoji": "🧒",
+            "audioId": "l01_name_answer_ollie"
+          }
         ]
       },
       {
@@ -183,8 +369,19 @@
             "text": "Hello!",
             "audioId": "l01_hello",
             "options": [
-              { "id": "role-hi", "label": "Hi!", "emoji": "👋", "audioId": "l01_hi", "isCorrect": true },
-              { "id": "role-goodbye", "label": "Goodbye!", "emoji": "👋", "audioId": "l01_goodbye" }
+              {
+                "id": "role-hi",
+                "label": "Hi!",
+                "emoji": "👋",
+                "audioId": "l01_hi",
+                "isCorrect": true
+              },
+              {
+                "id": "role-goodbye",
+                "label": "Goodbye!",
+                "emoji": "👋",
+                "audioId": "l01_goodbye"
+              }
             ]
           },
           {
@@ -193,8 +390,19 @@
             "text": "What's your name?",
             "audioId": "l01_name_question",
             "options": [
-              { "id": "role-name", "label": "My name is Mia.", "emoji": "🪪", "audioId": "l01_name_answer_mia", "isCorrect": true },
-              { "id": "role-six", "label": "I'm six.", "emoji": "6️⃣", "audioId": "l01_im_six" }
+              {
+                "id": "role-name",
+                "label": "My name is Mia.",
+                "emoji": "🪪",
+                "audioId": "l01_name_answer_mia",
+                "isCorrect": true
+              },
+              {
+                "id": "role-six",
+                "label": "I'm six.",
+                "emoji": "6️⃣",
+                "audioId": "l01_im_six"
+              }
             ]
           },
           {
@@ -203,8 +411,19 @@
             "text": "How are you?",
             "audioId": "l01_how_are_you",
             "options": [
-              { "id": "role-happy", "label": "I'm happy.", "emoji": "😊", "audioId": "l01_im_happy", "isCorrect": true },
-              { "id": "role-sad", "label": "I'm sad.", "emoji": "😢", "audioId": "l01_im_sad" }
+              {
+                "id": "role-happy",
+                "label": "I'm happy.",
+                "emoji": "😊",
+                "audioId": "l01_im_happy",
+                "isCorrect": true
+              },
+              {
+                "id": "role-sad",
+                "label": "I'm sad.",
+                "emoji": "😢",
+                "audioId": "l01_im_sad"
+              }
             ]
           },
           {
@@ -213,8 +432,19 @@
             "text": "Goodbye!",
             "audioId": "l01_goodbye",
             "options": [
-              { "id": "role-hello-again", "label": "Hello!", "emoji": "👋", "audioId": "l01_hello" },
-              { "id": "role-see-you", "label": "See you!", "emoji": "👋", "audioId": "l01_see_you", "isCorrect": true }
+              {
+                "id": "role-hello-again",
+                "label": "Hello!",
+                "emoji": "👋",
+                "audioId": "l01_hello"
+              },
+              {
+                "id": "role-see-you",
+                "label": "See you!",
+                "emoji": "👋",
+                "audioId": "l01_see_you",
+                "isCorrect": true
+              }
             ]
           }
         ]
@@ -230,11 +460,445 @@
     "sceneEmoji": "🏠",
     "sceneColor": "#ffd6e2",
     "companionId": "mia",
-    "goals": ["Talk about age", "Talk about likes", "Introduce yourself"],
-    "keyPhrases": ["I'm six.", "I like cats.", "What do you like?"],
-    "sticker": { "emoji": "🎈", "name": "All About Me" },
-    "status": "coming-soon",
-    "games": []
+    "goals": [
+      "Talk about age",
+      "Talk about likes",
+      "Introduce yourself"
+    ],
+    "keyPhrases": [
+      "I'm six.",
+      "I like cats.",
+      "What do you like?"
+    ],
+    "sticker": {
+      "emoji": "🎈",
+      "name": "All About Me"
+    },
+    "status": "playable",
+    "games": [
+      {
+        "id": "EN02-G1",
+        "type": "listen-find",
+        "title": "Listen & Find",
+        "instructionAudioId": "en_instruction_listen_find",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN02-G1-R1",
+            "audioId": "l01_im_six",
+            "lineText": "I'm six.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "six",
+                "label": "Six",
+                "emoji": "6️⃣",
+                "audioId": "p_six",
+                "isCorrect": true
+              },
+              {
+                "id": "seven",
+                "label": "Seven",
+                "emoji": "7️⃣",
+                "audioId": "p_seven"
+              },
+              {
+                "id": "ten",
+                "label": "Ten",
+                "emoji": "🔟",
+                "audioId": "p_ten"
+              }
+            ]
+          },
+          {
+            "id": "EN02-G1-R2",
+            "audioId": "p_i_like_cats",
+            "lineText": "I like cats.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "cats",
+                "label": "Cats",
+                "emoji": "🐱",
+                "audioId": "p_cats",
+                "isCorrect": true
+              },
+              {
+                "id": "dogs",
+                "label": "Dogs",
+                "emoji": "🐶",
+                "audioId": "p_dogs"
+              },
+              {
+                "id": "fish",
+                "label": "Fish",
+                "emoji": "🐟",
+                "audioId": "p_fish"
+              }
+            ]
+          },
+          {
+            "id": "EN02-G1-R3",
+            "audioId": "p_i_like_blue",
+            "lineText": "I like blue.",
+            "speakerId": "pip",
+            "options": [
+              {
+                "id": "blue",
+                "label": "Blue",
+                "emoji": "🔵",
+                "audioId": "p_blue",
+                "isCorrect": true
+              },
+              {
+                "id": "red",
+                "label": "Red",
+                "emoji": "🔴",
+                "audioId": "p_red"
+              },
+              {
+                "id": "green",
+                "label": "Green",
+                "emoji": "🟢",
+                "audioId": "p_green"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN02-G2",
+        "type": "watch-do",
+        "title": "Watch & Do",
+        "instructionAudioId": "en_instruction_watch_do",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN02-G2-R1",
+            "audioId": "p_clap_three_times",
+            "lineText": "Clap three times!",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "clap",
+                "label": "Clap",
+                "emoji": "👏",
+                "audioId": "p_clap",
+                "isCorrect": true
+              },
+              {
+                "id": "jump",
+                "label": "Jump",
+                "emoji": "🦘",
+                "audioId": "p_jump"
+              },
+              {
+                "id": "stomp",
+                "label": "Stomp",
+                "emoji": "👣",
+                "audioId": "p_stomp"
+              }
+            ]
+          },
+          {
+            "id": "EN02-G2-R2",
+            "audioId": "p_jump_two_times",
+            "lineText": "Jump two times!",
+            "speakerId": "pip",
+            "options": [
+              {
+                "id": "jump-2",
+                "label": "Jump",
+                "emoji": "🦘",
+                "audioId": "p_jump",
+                "isCorrect": true
+              },
+              {
+                "id": "clap-2",
+                "label": "Clap",
+                "emoji": "👏",
+                "audioId": "p_clap"
+              },
+              {
+                "id": "wave-2",
+                "label": "Wave",
+                "emoji": "👋",
+                "audioId": "p_wave"
+              }
+            ]
+          },
+          {
+            "id": "EN02-G2-R3",
+            "audioId": "l01_touch_nose",
+            "lineText": "Touch your nose!",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "nose",
+                "label": "Nose",
+                "emoji": "👃",
+                "audioId": "p_nose",
+                "isCorrect": true
+              },
+              {
+                "id": "ears",
+                "label": "Ears",
+                "emoji": "👂",
+                "audioId": "p_ears"
+              },
+              {
+                "id": "toes",
+                "label": "Toes",
+                "emoji": "🦶",
+                "audioId": "p_toes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN02-G3",
+        "type": "choose-reply",
+        "title": "Choose Your Reply",
+        "instructionAudioId": "en_instruction_choose_reply",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN02-G3-R1",
+            "audioId": "p_how_old_are_you",
+            "lineText": "How old are you?",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "six",
+                "label": "I'm six.",
+                "emoji": "6️⃣",
+                "audioId": "l01_im_six",
+                "isCorrect": true
+              },
+              {
+                "id": "seven",
+                "label": "I'm seven.",
+                "emoji": "7️⃣",
+                "audioId": "p_i_m_seven"
+              },
+              {
+                "id": "ten",
+                "label": "I'm ten.",
+                "emoji": "🔟",
+                "audioId": "p_i_m_ten"
+              }
+            ]
+          },
+          {
+            "id": "EN02-G3-R2",
+            "audioId": "p_what_do_you_like",
+            "lineText": "What do you like?",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "cats",
+                "label": "I like cats.",
+                "emoji": "🐱",
+                "audioId": "p_i_like_cats",
+                "isCorrect": true
+              },
+              {
+                "id": "dogs",
+                "label": "I like dogs.",
+                "emoji": "🐶",
+                "audioId": "p_i_like_dogs"
+              },
+              {
+                "id": "fish",
+                "label": "I like fish.",
+                "emoji": "🐟",
+                "audioId": "p_i_like_fish"
+              }
+            ]
+          },
+          {
+            "id": "EN02-G3-R3",
+            "audioId": "l01_name_question",
+            "lineText": "What's your name?",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "name",
+                "label": "My name is Mia.",
+                "emoji": "🪪",
+                "audioId": "l01_name_answer_mia",
+                "isCorrect": true
+              },
+              {
+                "id": "six",
+                "label": "I'm six.",
+                "emoji": "6️⃣",
+                "audioId": "l01_im_six"
+              },
+              {
+                "id": "blue",
+                "label": "I like blue.",
+                "emoji": "🔵",
+                "audioId": "p_i_like_blue"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN02-G4",
+        "type": "build-talk",
+        "title": "Build the Talk",
+        "instructionAudioId": "en_instruction_build_talk",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "lines": [
+          {
+            "id": "EN02-G4-L1",
+            "speakerId": "ollie",
+            "text": "Hello!",
+            "audioId": "l01_hello",
+            "order": 1
+          },
+          {
+            "id": "EN02-G4-L2",
+            "speakerId": "ollie",
+            "text": "How old are you?",
+            "audioId": "p_how_old_are_you",
+            "order": 2
+          },
+          {
+            "id": "EN02-G4-L3",
+            "speakerId": "mia",
+            "text": "I'm six.",
+            "audioId": "l01_im_six",
+            "order": 3
+          }
+        ]
+      },
+      {
+        "id": "EN02-G5",
+        "type": "speak-play",
+        "title": "Your Turn!",
+        "instructionAudioId": "en_instruction_speak_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "promptAudioId": "p_what_do_you_like",
+        "promptText": "What do you like?",
+        "choices": [
+          {
+            "id": "cats",
+            "label": "I like cats.",
+            "emoji": "🐱",
+            "audioId": "p_i_like_cats"
+          },
+          {
+            "id": "dogs",
+            "label": "I like dogs.",
+            "emoji": "🐶",
+            "audioId": "p_i_like_dogs"
+          }
+        ]
+      },
+      {
+        "id": "EN02-G6",
+        "type": "mini-role-play",
+        "title": "Mini Role-play",
+        "instructionAudioId": "en_instruction_role_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "turns": [
+          {
+            "id": "EN02-G6-T1",
+            "speakerId": "ollie",
+            "text": "Hello!",
+            "audioId": "l01_hello",
+            "options": [
+              {
+                "id": "hi",
+                "label": "Hi!",
+                "emoji": "👋",
+                "audioId": "l01_hi",
+                "isCorrect": true
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye!",
+                "emoji": "👋",
+                "audioId": "l01_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN02-G6-T2",
+            "speakerId": "ollie",
+            "text": "How old are you?",
+            "audioId": "p_how_old_are_you",
+            "options": [
+              {
+                "id": "six",
+                "label": "I'm six.",
+                "emoji": "6️⃣",
+                "audioId": "l01_im_six",
+                "isCorrect": true
+              },
+              {
+                "id": "ten",
+                "label": "I'm ten.",
+                "emoji": "🔟",
+                "audioId": "p_i_m_ten"
+              }
+            ]
+          },
+          {
+            "id": "EN02-G6-T3",
+            "speakerId": "ollie",
+            "text": "What do you like?",
+            "audioId": "p_what_do_you_like",
+            "options": [
+              {
+                "id": "cats",
+                "label": "I like cats.",
+                "emoji": "🐱",
+                "audioId": "p_i_like_cats",
+                "isCorrect": true
+              },
+              {
+                "id": "fish",
+                "label": "I like fish.",
+                "emoji": "🐟",
+                "audioId": "p_i_like_fish"
+              }
+            ]
+          },
+          {
+            "id": "EN02-G6-T4",
+            "speakerId": "mia",
+            "text": "Me too! Goodbye!",
+            "audioId": "p_me_too_goodbye",
+            "options": [
+              {
+                "id": "see-you",
+                "label": "See you!",
+                "emoji": "👋",
+                "audioId": "l01_see_you",
+                "isCorrect": true
+              },
+              {
+                "id": "hello",
+                "label": "Hello!",
+                "emoji": "👋",
+                "audioId": "l01_hello"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "EN03",
@@ -245,11 +909,445 @@
     "sceneEmoji": "🏡",
     "sceneColor": "#ffe2bd",
     "companionId": "ollie",
-    "goals": ["Name family members", "Introduce family", "Invite someone in"],
-    "keyPhrases": ["This is my mum.", "Who is this?", "Come here!"],
-    "sticker": { "emoji": "🏡", "name": "Family Hug" },
-    "status": "coming-soon",
-    "games": []
+    "goals": [
+      "Name family members",
+      "Introduce family",
+      "Invite someone in"
+    ],
+    "keyPhrases": [
+      "This is my mum.",
+      "Who is this?",
+      "Come here!"
+    ],
+    "sticker": {
+      "emoji": "🏡",
+      "name": "Family Hug"
+    },
+    "status": "playable",
+    "games": [
+      {
+        "id": "EN03-G1",
+        "type": "listen-find",
+        "title": "Listen & Find",
+        "instructionAudioId": "en_instruction_listen_find",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN03-G1-R1",
+            "audioId": "p_this_is_my_mum",
+            "lineText": "This is my mum.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "mum",
+                "label": "Mum",
+                "emoji": "👩",
+                "audioId": "p_mum",
+                "isCorrect": true
+              },
+              {
+                "id": "dad",
+                "label": "Dad",
+                "emoji": "👨",
+                "audioId": "p_dad"
+              },
+              {
+                "id": "baby",
+                "label": "Baby",
+                "emoji": "👶",
+                "audioId": "p_baby"
+              }
+            ]
+          },
+          {
+            "id": "EN03-G1-R2",
+            "audioId": "p_this_is_my_dad",
+            "lineText": "This is my dad.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "dad",
+                "label": "Dad",
+                "emoji": "👨",
+                "audioId": "p_dad",
+                "isCorrect": true
+              },
+              {
+                "id": "mum",
+                "label": "Mum",
+                "emoji": "👩",
+                "audioId": "p_mum"
+              },
+              {
+                "id": "sister",
+                "label": "Sister",
+                "emoji": "👧",
+                "audioId": "p_sister"
+              }
+            ]
+          },
+          {
+            "id": "EN03-G1-R3",
+            "audioId": "p_this_is_my_grandma",
+            "lineText": "This is my grandma.",
+            "speakerId": "pip",
+            "options": [
+              {
+                "id": "grandma",
+                "label": "Grandma",
+                "emoji": "👵",
+                "audioId": "p_grandma",
+                "isCorrect": true
+              },
+              {
+                "id": "grandpa",
+                "label": "Grandpa",
+                "emoji": "👴",
+                "audioId": "p_grandpa"
+              },
+              {
+                "id": "brother",
+                "label": "Brother",
+                "emoji": "🧒",
+                "audioId": "p_brother"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN03-G2",
+        "type": "watch-do",
+        "title": "Watch & Do",
+        "instructionAudioId": "en_instruction_watch_do",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN03-G2-R1",
+            "audioId": "p_wave_to_grandma",
+            "lineText": "Wave to Grandma!",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "wave",
+                "label": "Wave",
+                "emoji": "👋",
+                "audioId": "p_wave",
+                "isCorrect": true
+              },
+              {
+                "id": "hug",
+                "label": "Hug",
+                "emoji": "🤗",
+                "audioId": "p_hug"
+              },
+              {
+                "id": "clap",
+                "label": "Clap",
+                "emoji": "👏",
+                "audioId": "p_clap"
+              }
+            ]
+          },
+          {
+            "id": "EN03-G2-R2",
+            "audioId": "p_give_mum_a_hug",
+            "lineText": "Give Mum a hug!",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "hug",
+                "label": "Hug",
+                "emoji": "🤗",
+                "audioId": "p_hug",
+                "isCorrect": true
+              },
+              {
+                "id": "wave",
+                "label": "Wave",
+                "emoji": "👋",
+                "audioId": "p_wave"
+              },
+              {
+                "id": "jump",
+                "label": "Jump",
+                "emoji": "🦘",
+                "audioId": "p_jump"
+              }
+            ]
+          },
+          {
+            "id": "EN03-G2-R3",
+            "audioId": "p_clap_for_dad",
+            "lineText": "Clap for Dad!",
+            "speakerId": "pip",
+            "options": [
+              {
+                "id": "clap",
+                "label": "Clap",
+                "emoji": "👏",
+                "audioId": "p_clap",
+                "isCorrect": true
+              },
+              {
+                "id": "wave",
+                "label": "Wave",
+                "emoji": "👋",
+                "audioId": "p_wave"
+              },
+              {
+                "id": "nose",
+                "label": "Nose",
+                "emoji": "👃",
+                "audioId": "p_nose"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN03-G3",
+        "type": "choose-reply",
+        "title": "Choose Your Reply",
+        "instructionAudioId": "en_instruction_choose_reply",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN03-G3-R1",
+            "audioId": "p_who_is_this",
+            "lineText": "Who is this?",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "mum",
+                "label": "This is my mum.",
+                "emoji": "👩",
+                "audioId": "p_this_is_my_mum",
+                "isCorrect": true
+              },
+              {
+                "id": "dad",
+                "label": "This is my dad.",
+                "emoji": "👨",
+                "audioId": "p_this_is_my_dad"
+              },
+              {
+                "id": "baby",
+                "label": "This is my baby.",
+                "emoji": "👶",
+                "audioId": "p_this_is_my_baby"
+              }
+            ]
+          },
+          {
+            "id": "EN03-G3-R2",
+            "audioId": "p_is_this_your_dad",
+            "lineText": "Is this your dad?",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "yes-dad",
+                "label": "Yes, it's my dad.",
+                "emoji": "👨",
+                "audioId": "p_yes_it_s_my_dad",
+                "isCorrect": true
+              },
+              {
+                "id": "no-mum",
+                "label": "No, it's my mum.",
+                "emoji": "👩",
+                "audioId": "p_no_it_s_my_mum"
+              },
+              {
+                "id": "yes-grandma",
+                "label": "Yes, it's my grandma.",
+                "emoji": "👵",
+                "audioId": "p_yes_it_s_my_grandma"
+              }
+            ]
+          },
+          {
+            "id": "EN03-G3-R3",
+            "audioId": "p_where_is_your_family",
+            "lineText": "Where is your family?",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "home",
+                "label": "They are at home.",
+                "emoji": "🏡",
+                "audioId": "p_they_are_at_home",
+                "isCorrect": true
+              },
+              {
+                "id": "school",
+                "label": "They are at school.",
+                "emoji": "🏫",
+                "audioId": "p_they_are_at_school"
+              },
+              {
+                "id": "park",
+                "label": "They are at the park.",
+                "emoji": "🌳",
+                "audioId": "p_they_are_at_the_park"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN03-G4",
+        "type": "build-talk",
+        "title": "Build the Talk",
+        "instructionAudioId": "en_instruction_build_talk",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "lines": [
+          {
+            "id": "EN03-G4-L1",
+            "speakerId": "ollie",
+            "text": "Hello!",
+            "audioId": "l01_hello",
+            "order": 1
+          },
+          {
+            "id": "EN03-G4-L2",
+            "speakerId": "ollie",
+            "text": "Who is this?",
+            "audioId": "p_who_is_this",
+            "order": 2
+          },
+          {
+            "id": "EN03-G4-L3",
+            "speakerId": "mia",
+            "text": "This is my mum.",
+            "audioId": "p_this_is_my_mum",
+            "order": 3
+          }
+        ]
+      },
+      {
+        "id": "EN03-G5",
+        "type": "speak-play",
+        "title": "Your Turn!",
+        "instructionAudioId": "en_instruction_speak_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "promptAudioId": "p_who_is_this",
+        "promptText": "Who is this?",
+        "choices": [
+          {
+            "id": "mum",
+            "label": "This is my mum.",
+            "emoji": "👩",
+            "audioId": "p_this_is_my_mum"
+          },
+          {
+            "id": "dad",
+            "label": "This is my dad.",
+            "emoji": "👨",
+            "audioId": "p_this_is_my_dad"
+          }
+        ]
+      },
+      {
+        "id": "EN03-G6",
+        "type": "mini-role-play",
+        "title": "Mini Role-play",
+        "instructionAudioId": "en_instruction_role_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "turns": [
+          {
+            "id": "EN03-G6-T1",
+            "speakerId": "ollie",
+            "text": "Hello! Who is this?",
+            "audioId": "p_hello_who_is_this",
+            "options": [
+              {
+                "id": "mum",
+                "label": "This is my mum.",
+                "emoji": "👩",
+                "audioId": "p_this_is_my_mum",
+                "isCorrect": true
+              },
+              {
+                "id": "dad",
+                "label": "This is my dad.",
+                "emoji": "👨",
+                "audioId": "p_this_is_my_dad"
+              }
+            ]
+          },
+          {
+            "id": "EN03-G6-T2",
+            "speakerId": "mia",
+            "text": "Hello, Mum!",
+            "audioId": "p_hello_mum",
+            "options": [
+              {
+                "id": "hello",
+                "label": "Hello!",
+                "emoji": "👋",
+                "audioId": "l01_hello",
+                "isCorrect": true
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye!",
+                "emoji": "👋",
+                "audioId": "l01_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN03-G6-T3",
+            "speakerId": "ollie",
+            "text": "Come here!",
+            "audioId": "p_come_here",
+            "options": [
+              {
+                "id": "coming",
+                "label": "Coming!",
+                "emoji": "🏃",
+                "audioId": "p_coming",
+                "isCorrect": true
+              },
+              {
+                "id": "night",
+                "label": "Good night!",
+                "emoji": "🌙",
+                "audioId": "l01_good_night"
+              }
+            ]
+          },
+          {
+            "id": "EN03-G6-T4",
+            "speakerId": "mia",
+            "text": "Goodbye!",
+            "audioId": "l01_goodbye",
+            "options": [
+              {
+                "id": "see-you",
+                "label": "See you!",
+                "emoji": "👋",
+                "audioId": "l01_see_you",
+                "isCorrect": true
+              },
+              {
+                "id": "hello",
+                "label": "Hello!",
+                "emoji": "👋",
+                "audioId": "l01_hello"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "EN04",
@@ -260,11 +1358,445 @@
     "sceneEmoji": "🧸",
     "sceneColor": "#d9f0ff",
     "companionId": "pip",
-    "goals": ["Name colors", "Ask for a toy", "Say thank you"],
-    "keyPhrases": ["What color is it?", "I want the ball.", "Here you are."],
-    "sticker": { "emoji": "🪁", "name": "Toy Box" },
-    "status": "coming-soon",
-    "games": []
+    "goals": [
+      "Name colors",
+      "Ask for a toy",
+      "Say thank you"
+    ],
+    "keyPhrases": [
+      "What color is it?",
+      "I want the ball.",
+      "Here you are."
+    ],
+    "sticker": {
+      "emoji": "🪁",
+      "name": "Toy Box"
+    },
+    "status": "playable",
+    "games": [
+      {
+        "id": "EN04-G1",
+        "type": "listen-find",
+        "title": "Listen & Find",
+        "instructionAudioId": "en_instruction_listen_find",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN04-G1-R1",
+            "audioId": "p_it_s_red",
+            "lineText": "It's red.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "red",
+                "label": "Red",
+                "emoji": "🔴",
+                "audioId": "p_red",
+                "isCorrect": true
+              },
+              {
+                "id": "blue",
+                "label": "Blue",
+                "emoji": "🔵",
+                "audioId": "p_blue"
+              },
+              {
+                "id": "yellow",
+                "label": "Yellow",
+                "emoji": "🟡",
+                "audioId": "p_yellow"
+              }
+            ]
+          },
+          {
+            "id": "EN04-G1-R2",
+            "audioId": "p_it_s_blue",
+            "lineText": "It's blue.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "blue",
+                "label": "Blue",
+                "emoji": "🔵",
+                "audioId": "p_blue",
+                "isCorrect": true
+              },
+              {
+                "id": "red",
+                "label": "Red",
+                "emoji": "🔴",
+                "audioId": "p_red"
+              },
+              {
+                "id": "green",
+                "label": "Green",
+                "emoji": "🟢",
+                "audioId": "p_green"
+              }
+            ]
+          },
+          {
+            "id": "EN04-G1-R3",
+            "audioId": "p_it_s_a_yellow_ball",
+            "lineText": "It's a yellow ball.",
+            "speakerId": "pip",
+            "options": [
+              {
+                "id": "yellow-ball",
+                "label": "Yellow ball",
+                "emoji": "🟡",
+                "audioId": "p_yellow_ball",
+                "isCorrect": true
+              },
+              {
+                "id": "red-ball",
+                "label": "Red ball",
+                "emoji": "🔴",
+                "audioId": "p_red_ball"
+              },
+              {
+                "id": "blue-ball",
+                "label": "Blue ball",
+                "emoji": "🔵",
+                "audioId": "p_blue_ball"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN04-G2",
+        "type": "watch-do",
+        "title": "Watch & Do",
+        "instructionAudioId": "en_instruction_watch_do",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN04-G2-R1",
+            "audioId": "p_pick_up_the_ball",
+            "lineText": "Pick up the ball.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "ball",
+                "label": "Ball",
+                "emoji": "⚽",
+                "audioId": "p_ball",
+                "isCorrect": true
+              },
+              {
+                "id": "car",
+                "label": "Car",
+                "emoji": "🚗",
+                "audioId": "p_car"
+              },
+              {
+                "id": "teddy",
+                "label": "Teddy",
+                "emoji": "🧸",
+                "audioId": "p_teddy"
+              }
+            ]
+          },
+          {
+            "id": "EN04-G2-R2",
+            "audioId": "p_touch_something_red",
+            "lineText": "Touch something red.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "red",
+                "label": "Red",
+                "emoji": "🔴",
+                "audioId": "p_red",
+                "isCorrect": true
+              },
+              {
+                "id": "blue",
+                "label": "Blue",
+                "emoji": "🔵",
+                "audioId": "p_blue"
+              },
+              {
+                "id": "yellow",
+                "label": "Yellow",
+                "emoji": "🟡",
+                "audioId": "p_yellow"
+              }
+            ]
+          },
+          {
+            "id": "EN04-G2-R3",
+            "audioId": "p_put_the_toy_in_the_box",
+            "lineText": "Put the toy in the box.",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "box",
+                "label": "Box",
+                "emoji": "📦",
+                "audioId": "p_box",
+                "isCorrect": true
+              },
+              {
+                "id": "bag",
+                "label": "Bag",
+                "emoji": "🛍️",
+                "audioId": "p_bag"
+              },
+              {
+                "id": "bed",
+                "label": "Bed",
+                "emoji": "🛏️",
+                "audioId": "p_bed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN04-G3",
+        "type": "choose-reply",
+        "title": "Choose Your Reply",
+        "instructionAudioId": "en_instruction_choose_reply",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN04-G3-R1",
+            "audioId": "p_what_color_is_it",
+            "lineText": "What color is it?",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "red",
+                "label": "It's red.",
+                "emoji": "🔴",
+                "audioId": "p_it_s_red",
+                "isCorrect": true
+              },
+              {
+                "id": "blue",
+                "label": "It's blue.",
+                "emoji": "🔵",
+                "audioId": "p_it_s_blue"
+              },
+              {
+                "id": "yellow",
+                "label": "It's yellow.",
+                "emoji": "🟡",
+                "audioId": "p_it_s_yellow"
+              }
+            ]
+          },
+          {
+            "id": "EN04-G3-R2",
+            "audioId": "p_can_i_have_the_ball",
+            "lineText": "Can I have the ball?",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "here",
+                "label": "Here you are.",
+                "emoji": "🤲",
+                "audioId": "p_here_you_are",
+                "isCorrect": true
+              },
+              {
+                "id": "thanks",
+                "label": "Thank you.",
+                "emoji": "🙏",
+                "audioId": "p_thank_you"
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye.",
+                "emoji": "👋",
+                "audioId": "p_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN04-G3-R3",
+            "audioId": "l01_thank_you",
+            "lineText": "Thank you!",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "welcome",
+                "label": "You're welcome.",
+                "emoji": "😊",
+                "audioId": "p_you_re_welcome",
+                "isCorrect": true
+              },
+              {
+                "id": "here",
+                "label": "Here you are.",
+                "emoji": "🤲",
+                "audioId": "p_here_you_are"
+              },
+              {
+                "id": "see",
+                "label": "See you.",
+                "emoji": "👋",
+                "audioId": "p_see_you"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN04-G4",
+        "type": "build-talk",
+        "title": "Build the Talk",
+        "instructionAudioId": "en_instruction_build_talk",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "lines": [
+          {
+            "id": "EN04-G4-L1",
+            "speakerId": "ollie",
+            "text": "What color is it?",
+            "audioId": "p_what_color_is_it",
+            "order": 1
+          },
+          {
+            "id": "EN04-G4-L2",
+            "speakerId": "mia",
+            "text": "It's red.",
+            "audioId": "p_it_s_red",
+            "order": 2
+          },
+          {
+            "id": "EN04-G4-L3",
+            "speakerId": "mia",
+            "text": "I like red!",
+            "audioId": "p_i_like_red",
+            "order": 3
+          }
+        ]
+      },
+      {
+        "id": "EN04-G5",
+        "type": "speak-play",
+        "title": "Your Turn!",
+        "instructionAudioId": "en_instruction_speak_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "promptAudioId": "p_what_color_do_you_like",
+        "promptText": "What color do you like?",
+        "choices": [
+          {
+            "id": "red",
+            "label": "I like red.",
+            "emoji": "🔴",
+            "audioId": "p_i_like_red_2"
+          },
+          {
+            "id": "blue",
+            "label": "I like blue.",
+            "emoji": "🔵",
+            "audioId": "p_i_like_blue"
+          }
+        ]
+      },
+      {
+        "id": "EN04-G6",
+        "type": "mini-role-play",
+        "title": "Mini Role-play",
+        "instructionAudioId": "en_instruction_role_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "turns": [
+          {
+            "id": "EN04-G6-T1",
+            "speakerId": "ollie",
+            "text": "Hello! What color is it?",
+            "audioId": "p_hello_what_color_is_it",
+            "options": [
+              {
+                "id": "red",
+                "label": "It's red.",
+                "emoji": "🔴",
+                "audioId": "p_it_s_red",
+                "isCorrect": true
+              },
+              {
+                "id": "blue",
+                "label": "It's blue.",
+                "emoji": "🔵",
+                "audioId": "p_it_s_blue"
+              }
+            ]
+          },
+          {
+            "id": "EN04-G6-T2",
+            "speakerId": "mia",
+            "text": "Can I have the ball?",
+            "audioId": "p_can_i_have_the_ball",
+            "options": [
+              {
+                "id": "here",
+                "label": "Here you are.",
+                "emoji": "🤲",
+                "audioId": "p_here_you_are",
+                "isCorrect": true
+              },
+              {
+                "id": "thanks",
+                "label": "Thank you.",
+                "emoji": "🙏",
+                "audioId": "p_thank_you"
+              }
+            ]
+          },
+          {
+            "id": "EN04-G6-T3",
+            "speakerId": "ollie",
+            "text": "Thank you!",
+            "audioId": "l01_thank_you",
+            "options": [
+              {
+                "id": "welcome",
+                "label": "You're welcome.",
+                "emoji": "😊",
+                "audioId": "p_you_re_welcome",
+                "isCorrect": true
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye.",
+                "emoji": "👋",
+                "audioId": "p_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN04-G6-T4",
+            "speakerId": "mia",
+            "text": "Let's play!",
+            "audioId": "p_let_s_play",
+            "options": [
+              {
+                "id": "okay",
+                "label": "Okay!",
+                "emoji": "✅",
+                "audioId": "p_okay",
+                "isCorrect": true
+              },
+              {
+                "id": "night",
+                "label": "Good night!",
+                "emoji": "🌙",
+                "audioId": "l01_good_night"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "EN05",
@@ -275,11 +1807,445 @@
     "sceneEmoji": "🍎",
     "sceneColor": "#e5f7cf",
     "companionId": "pip",
-    "goals": ["Count snacks", "Ask for more", "Say enough"],
-    "keyPhrases": ["How many?", "Three apples.", "One more, please."],
-    "sticker": { "emoji": "🧺", "name": "Picnic Basket" },
-    "status": "coming-soon",
-    "games": []
+    "goals": [
+      "Count snacks",
+      "Ask for more",
+      "Say enough"
+    ],
+    "keyPhrases": [
+      "How many?",
+      "Three apples.",
+      "One more, please."
+    ],
+    "sticker": {
+      "emoji": "🧺",
+      "name": "Picnic Basket"
+    },
+    "status": "playable",
+    "games": [
+      {
+        "id": "EN05-G1",
+        "type": "listen-find",
+        "title": "Listen & Find",
+        "instructionAudioId": "en_instruction_listen_find",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN05-G1-R1",
+            "audioId": "p_three_apples",
+            "lineText": "Three apples.",
+            "speakerId": "pip",
+            "options": [
+              {
+                "id": "three",
+                "label": "Three apples",
+                "emoji": "🍎🍎🍎",
+                "audioId": "p_three_apples",
+                "isCorrect": true
+              },
+              {
+                "id": "two",
+                "label": "Two apples",
+                "emoji": "🍎🍎",
+                "audioId": "p_two_apples"
+              },
+              {
+                "id": "four",
+                "label": "Four apples",
+                "emoji": "🍎🍎🍎🍎",
+                "audioId": "p_four_apples"
+              }
+            ]
+          },
+          {
+            "id": "EN05-G1-R2",
+            "audioId": "p_five_cookies",
+            "lineText": "Five cookies.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "five",
+                "label": "Five cookies",
+                "emoji": "🍪🍪🍪🍪🍪",
+                "audioId": "p_five_cookies",
+                "isCorrect": true
+              },
+              {
+                "id": "three",
+                "label": "Three cookies",
+                "emoji": "🍪🍪🍪",
+                "audioId": "p_three_cookies"
+              },
+              {
+                "id": "four",
+                "label": "Four cookies",
+                "emoji": "🍪🍪🍪🍪",
+                "audioId": "p_four_cookies"
+              }
+            ]
+          },
+          {
+            "id": "EN05-G1-R3",
+            "audioId": "p_two_bananas",
+            "lineText": "Two bananas.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "two",
+                "label": "Two bananas",
+                "emoji": "🍌🍌",
+                "audioId": "p_two_bananas",
+                "isCorrect": true
+              },
+              {
+                "id": "three",
+                "label": "Three bananas",
+                "emoji": "🍌🍌🍌",
+                "audioId": "p_three_bananas"
+              },
+              {
+                "id": "one",
+                "label": "One banana",
+                "emoji": "🍌",
+                "audioId": "p_one_banana"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN05-G2",
+        "type": "watch-do",
+        "title": "Watch & Do",
+        "instructionAudioId": "en_instruction_watch_do",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN05-G2-R1",
+            "audioId": "p_clap_four_times",
+            "lineText": "Clap four times.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "clap",
+                "label": "Clap",
+                "emoji": "👏",
+                "audioId": "p_clap",
+                "isCorrect": true
+              },
+              {
+                "id": "jump",
+                "label": "Jump",
+                "emoji": "🦘",
+                "audioId": "p_jump"
+              },
+              {
+                "id": "wave",
+                "label": "Wave",
+                "emoji": "👋",
+                "audioId": "p_wave"
+              }
+            ]
+          },
+          {
+            "id": "EN05-G2-R2",
+            "audioId": "p_jump_three_times",
+            "lineText": "Jump three times.",
+            "speakerId": "pip",
+            "options": [
+              {
+                "id": "jump",
+                "label": "Jump",
+                "emoji": "🦘",
+                "audioId": "p_jump",
+                "isCorrect": true
+              },
+              {
+                "id": "clap",
+                "label": "Clap",
+                "emoji": "👏",
+                "audioId": "p_clap"
+              },
+              {
+                "id": "nose",
+                "label": "Nose",
+                "emoji": "👃",
+                "audioId": "p_nose"
+              }
+            ]
+          },
+          {
+            "id": "EN05-G2-R3",
+            "audioId": "p_touch_two_apples",
+            "lineText": "Touch two apples.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "two",
+                "label": "Two apples",
+                "emoji": "🍎🍎",
+                "audioId": "p_two_apples",
+                "isCorrect": true
+              },
+              {
+                "id": "three",
+                "label": "Three apples",
+                "emoji": "🍎🍎🍎",
+                "audioId": "p_three_apples"
+              },
+              {
+                "id": "one",
+                "label": "One apple",
+                "emoji": "🍎",
+                "audioId": "p_one_apple"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN05-G3",
+        "type": "choose-reply",
+        "title": "Choose Your Reply",
+        "instructionAudioId": "en_instruction_choose_reply",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN05-G3-R1",
+            "audioId": "p_how_many_apples",
+            "lineText": "How many apples?",
+            "speakerId": "pip",
+            "options": [
+              {
+                "id": "three",
+                "label": "Three apples.",
+                "emoji": "3️⃣",
+                "audioId": "p_three_apples",
+                "isCorrect": true
+              },
+              {
+                "id": "two",
+                "label": "Two apples.",
+                "emoji": "2️⃣",
+                "audioId": "p_two_apples"
+              },
+              {
+                "id": "five",
+                "label": "Five apples.",
+                "emoji": "5️⃣",
+                "audioId": "p_five_apples"
+              }
+            ]
+          },
+          {
+            "id": "EN05-G3-R2",
+            "audioId": "p_one_more",
+            "lineText": "One more?",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "yes",
+                "label": "Yes, please.",
+                "emoji": "😊",
+                "audioId": "p_yes_please",
+                "isCorrect": true
+              },
+              {
+                "id": "no",
+                "label": "No, thank you.",
+                "emoji": "🙅",
+                "audioId": "p_no_thank_you"
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye.",
+                "emoji": "👋",
+                "audioId": "p_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN05-G3-R3",
+            "audioId": "p_are_you_hungry",
+            "lineText": "Are you hungry?",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "yes",
+                "label": "Yes, I am.",
+                "emoji": "🍽️",
+                "audioId": "p_yes_i_am",
+                "isCorrect": true
+              },
+              {
+                "id": "no",
+                "label": "No, I'm not.",
+                "emoji": "🙅",
+                "audioId": "p_no_i_m_not"
+              },
+              {
+                "id": "six",
+                "label": "I'm six.",
+                "emoji": "6️⃣",
+                "audioId": "l01_im_six"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN05-G4",
+        "type": "build-talk",
+        "title": "Build the Talk",
+        "instructionAudioId": "en_instruction_build_talk",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "lines": [
+          {
+            "id": "EN05-G4-L1",
+            "speakerId": "pip",
+            "text": "How many apples?",
+            "audioId": "p_how_many_apples",
+            "order": 1
+          },
+          {
+            "id": "EN05-G4-L2",
+            "speakerId": "mia",
+            "text": "Three apples.",
+            "audioId": "p_three_apples",
+            "order": 2
+          },
+          {
+            "id": "EN05-G4-L3",
+            "speakerId": "mia",
+            "text": "One more, please.",
+            "audioId": "p_one_more_please",
+            "order": 3
+          }
+        ]
+      },
+      {
+        "id": "EN05-G5",
+        "type": "speak-play",
+        "title": "Your Turn!",
+        "instructionAudioId": "en_instruction_speak_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "promptAudioId": "p_how_many_cookies",
+        "promptText": "How many cookies?",
+        "choices": [
+          {
+            "id": "four",
+            "label": "Four cookies.",
+            "emoji": "4️⃣",
+            "audioId": "p_four_cookies"
+          },
+          {
+            "id": "five",
+            "label": "Five cookies.",
+            "emoji": "5️⃣",
+            "audioId": "p_five_cookies"
+          }
+        ]
+      },
+      {
+        "id": "EN05-G6",
+        "type": "mini-role-play",
+        "title": "Mini Role-play",
+        "instructionAudioId": "en_instruction_role_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "turns": [
+          {
+            "id": "EN05-G6-T1",
+            "speakerId": "pip",
+            "text": "I'm hungry.",
+            "audioId": "p_i_m_hungry",
+            "options": [
+              {
+                "id": "me-too",
+                "label": "Me too!",
+                "emoji": "😊",
+                "audioId": "p_me_too",
+                "isCorrect": true
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye!",
+                "emoji": "👋",
+                "audioId": "l01_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN05-G6-T2",
+            "speakerId": "pip",
+            "text": "How many apples?",
+            "audioId": "p_how_many_apples",
+            "options": [
+              {
+                "id": "three",
+                "label": "Three apples.",
+                "emoji": "3️⃣",
+                "audioId": "p_three_apples",
+                "isCorrect": true
+              },
+              {
+                "id": "five",
+                "label": "Five apples.",
+                "emoji": "5️⃣",
+                "audioId": "p_five_apples"
+              }
+            ]
+          },
+          {
+            "id": "EN05-G6-T3",
+            "speakerId": "mia",
+            "text": "One more, please.",
+            "audioId": "p_one_more_please",
+            "options": [
+              {
+                "id": "here",
+                "label": "Here you are.",
+                "emoji": "🤲",
+                "audioId": "p_here_you_are",
+                "isCorrect": true
+              },
+              {
+                "id": "thanks",
+                "label": "Thank you.",
+                "emoji": "🙏",
+                "audioId": "p_thank_you"
+              }
+            ]
+          },
+          {
+            "id": "EN05-G6-T4",
+            "speakerId": "pip",
+            "text": "Thank you!",
+            "audioId": "l01_thank_you",
+            "options": [
+              {
+                "id": "welcome",
+                "label": "You're welcome.",
+                "emoji": "😊",
+                "audioId": "p_you_re_welcome",
+                "isCorrect": true
+              },
+              {
+                "id": "see",
+                "label": "See you.",
+                "emoji": "👋",
+                "audioId": "p_see_you"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "EN06",
@@ -290,11 +2256,445 @@
     "sceneEmoji": "☕",
     "sceneColor": "#ffe6c7",
     "companionId": "mia",
-    "goals": ["Order food", "Ask for more", "Finish politely"],
-    "keyPhrases": ["Can I have a sandwich, please?", "Anything else?", "That's all, thank you."],
-    "sticker": { "emoji": "🥪", "name": "Café Friend" },
-    "status": "coming-soon",
-    "games": []
+    "goals": [
+      "Order food",
+      "Ask for more",
+      "Finish politely"
+    ],
+    "keyPhrases": [
+      "Can I have a sandwich, please?",
+      "Anything else?",
+      "That's all, thank you."
+    ],
+    "sticker": {
+      "emoji": "🥪",
+      "name": "Café Friend"
+    },
+    "status": "playable",
+    "games": [
+      {
+        "id": "EN06-G1",
+        "type": "listen-find",
+        "title": "Listen & Find",
+        "instructionAudioId": "en_instruction_listen_find",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN06-G1-R1",
+            "audioId": "p_a_sandwich_please",
+            "lineText": "A sandwich, please.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "sandwich",
+                "label": "Sandwich",
+                "emoji": "🥪",
+                "audioId": "p_sandwich",
+                "isCorrect": true
+              },
+              {
+                "id": "cake",
+                "label": "Cake",
+                "emoji": "🍰",
+                "audioId": "p_cake"
+              },
+              {
+                "id": "milk",
+                "label": "Milk",
+                "emoji": "🥛",
+                "audioId": "p_milk"
+              }
+            ]
+          },
+          {
+            "id": "EN06-G1-R2",
+            "audioId": "p_a_glass_of_milk",
+            "lineText": "A glass of milk.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "milk",
+                "label": "Milk",
+                "emoji": "🥛",
+                "audioId": "p_milk",
+                "isCorrect": true
+              },
+              {
+                "id": "juice",
+                "label": "Juice",
+                "emoji": "🧃",
+                "audioId": "p_juice"
+              },
+              {
+                "id": "water",
+                "label": "Water",
+                "emoji": "💧",
+                "audioId": "p_water"
+              }
+            ]
+          },
+          {
+            "id": "EN06-G1-R3",
+            "audioId": "p_a_cake_please",
+            "lineText": "A cake, please.",
+            "speakerId": "pip",
+            "options": [
+              {
+                "id": "cake",
+                "label": "Cake",
+                "emoji": "🍰",
+                "audioId": "p_cake",
+                "isCorrect": true
+              },
+              {
+                "id": "sandwich",
+                "label": "Sandwich",
+                "emoji": "🥪",
+                "audioId": "p_sandwich"
+              },
+              {
+                "id": "cookie",
+                "label": "Cookie",
+                "emoji": "🍪",
+                "audioId": "p_cookie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN06-G2",
+        "type": "watch-do",
+        "title": "Watch & Do",
+        "instructionAudioId": "en_instruction_watch_do",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN06-G2-R1",
+            "audioId": "p_pick_up_the_cup",
+            "lineText": "Pick up the cup.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "cup",
+                "label": "Cup",
+                "emoji": "☕",
+                "audioId": "p_cup",
+                "isCorrect": true
+              },
+              {
+                "id": "plate",
+                "label": "Plate",
+                "emoji": "🍽️",
+                "audioId": "p_plate"
+              },
+              {
+                "id": "menu",
+                "label": "Menu",
+                "emoji": "📋",
+                "audioId": "p_menu"
+              }
+            ]
+          },
+          {
+            "id": "EN06-G2-R2",
+            "audioId": "p_open_the_menu",
+            "lineText": "Open the menu.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "menu",
+                "label": "Menu",
+                "emoji": "📋",
+                "audioId": "p_menu",
+                "isCorrect": true
+              },
+              {
+                "id": "cup",
+                "label": "Cup",
+                "emoji": "☕",
+                "audioId": "p_cup"
+              },
+              {
+                "id": "cake",
+                "label": "Cake",
+                "emoji": "🍰",
+                "audioId": "p_cake"
+              }
+            ]
+          },
+          {
+            "id": "EN06-G2-R3",
+            "audioId": "p_wipe_your_mouth",
+            "lineText": "Wipe your mouth.",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "napkin",
+                "label": "Napkin",
+                "emoji": "🧻",
+                "audioId": "p_napkin",
+                "isCorrect": true
+              },
+              {
+                "id": "cup",
+                "label": "Cup",
+                "emoji": "☕",
+                "audioId": "p_cup"
+              },
+              {
+                "id": "plate",
+                "label": "Plate",
+                "emoji": "🍽️",
+                "audioId": "p_plate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN06-G3",
+        "type": "choose-reply",
+        "title": "Choose Your Reply",
+        "instructionAudioId": "en_instruction_choose_reply",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN06-G3-R1",
+            "audioId": "p_can_i_have_a_sandwich_please",
+            "lineText": "Can I have a sandwich, please?",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "here",
+                "label": "Here you are.",
+                "emoji": "🤲",
+                "audioId": "p_here_you_are",
+                "isCorrect": true
+              },
+              {
+                "id": "thanks",
+                "label": "Thank you.",
+                "emoji": "🙏",
+                "audioId": "p_thank_you"
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye.",
+                "emoji": "👋",
+                "audioId": "p_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN06-G3-R2",
+            "audioId": "p_anything_else",
+            "lineText": "Anything else?",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "all",
+                "label": "That's all, thank you.",
+                "emoji": "✅",
+                "audioId": "p_that_s_all_thank_you",
+                "isCorrect": true
+              },
+              {
+                "id": "cake",
+                "label": "A cake, please.",
+                "emoji": "🍰",
+                "audioId": "p_a_cake_please"
+              },
+              {
+                "id": "night",
+                "label": "Good night.",
+                "emoji": "🌙",
+                "audioId": "p_good_night"
+              }
+            ]
+          },
+          {
+            "id": "EN06-G3-R3",
+            "audioId": "p_how_much_is_it",
+            "lineText": "How much is it?",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "five",
+                "label": "Five coins, please.",
+                "emoji": "💰",
+                "audioId": "p_five_coins_please",
+                "isCorrect": true
+              },
+              {
+                "id": "here",
+                "label": "Here you are.",
+                "emoji": "🤲",
+                "audioId": "p_here_you_are"
+              },
+              {
+                "id": "welcome",
+                "label": "You're welcome.",
+                "emoji": "😊",
+                "audioId": "p_you_re_welcome"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN06-G4",
+        "type": "build-talk",
+        "title": "Build the Talk",
+        "instructionAudioId": "en_instruction_build_talk",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "lines": [
+          {
+            "id": "EN06-G4-L1",
+            "speakerId": "mia",
+            "text": "Can I have a sandwich, please?",
+            "audioId": "p_can_i_have_a_sandwich_please",
+            "order": 1
+          },
+          {
+            "id": "EN06-G4-L2",
+            "speakerId": "ollie",
+            "text": "Here you are.",
+            "audioId": "p_here_you_are",
+            "order": 2
+          },
+          {
+            "id": "EN06-G4-L3",
+            "speakerId": "mia",
+            "text": "Thank you!",
+            "audioId": "l01_thank_you",
+            "order": 3
+          }
+        ]
+      },
+      {
+        "id": "EN06-G5",
+        "type": "speak-play",
+        "title": "Your Turn!",
+        "instructionAudioId": "en_instruction_speak_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "promptAudioId": "p_what_would_you_like",
+        "promptText": "What would you like?",
+        "choices": [
+          {
+            "id": "sandwich",
+            "label": "A sandwich, please.",
+            "emoji": "🥪",
+            "audioId": "p_a_sandwich_please"
+          },
+          {
+            "id": "cake",
+            "label": "A cake, please.",
+            "emoji": "🍰",
+            "audioId": "p_a_cake_please"
+          }
+        ]
+      },
+      {
+        "id": "EN06-G6",
+        "type": "mini-role-play",
+        "title": "Mini Role-play",
+        "instructionAudioId": "en_instruction_role_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "turns": [
+          {
+            "id": "EN06-G6-T1",
+            "speakerId": "ollie",
+            "text": "Hello! What would you like?",
+            "audioId": "p_hello_what_would_you_like",
+            "options": [
+              {
+                "id": "sandwich",
+                "label": "A sandwich, please.",
+                "emoji": "🥪",
+                "audioId": "p_a_sandwich_please",
+                "isCorrect": true
+              },
+              {
+                "id": "cake",
+                "label": "A cake, please.",
+                "emoji": "🍰",
+                "audioId": "p_a_cake_please"
+              }
+            ]
+          },
+          {
+            "id": "EN06-G6-T2",
+            "speakerId": "ollie",
+            "text": "Anything else?",
+            "audioId": "p_anything_else",
+            "options": [
+              {
+                "id": "milk",
+                "label": "A glass of milk, please.",
+                "emoji": "🥛",
+                "audioId": "p_a_glass_of_milk_please",
+                "isCorrect": true
+              },
+              {
+                "id": "all",
+                "label": "That's all, thank you.",
+                "emoji": "✅",
+                "audioId": "p_that_s_all_thank_you"
+              }
+            ]
+          },
+          {
+            "id": "EN06-G6-T3",
+            "speakerId": "ollie",
+            "text": "Here you are.",
+            "audioId": "p_here_you_are",
+            "options": [
+              {
+                "id": "thanks",
+                "label": "Thank you!",
+                "emoji": "🙏",
+                "audioId": "l01_thank_you",
+                "isCorrect": true
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye!",
+                "emoji": "👋",
+                "audioId": "l01_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN06-G6-T4",
+            "speakerId": "ollie",
+            "text": "That's all?",
+            "audioId": "p_that_s_all",
+            "options": [
+              {
+                "id": "yes",
+                "label": "Yes, that's all.",
+                "emoji": "✅",
+                "audioId": "p_yes_that_s_all",
+                "isCorrect": true
+              },
+              {
+                "id": "no",
+                "label": "No, thank you.",
+                "emoji": "🙅",
+                "audioId": "p_no_thank_you"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "EN07",
@@ -305,11 +2705,445 @@
     "sceneEmoji": "🛒",
     "sceneColor": "#ffe0d2",
     "companionId": "ollie",
-    "goals": ["Ask for an item", "Choose a color", "Say thank you"],
-    "keyPhrases": ["How much is it?", "I want this one.", "Do you have a red one?"],
-    "sticker": { "emoji": "🛍️", "name": "Little Shopper" },
-    "status": "coming-soon",
-    "games": []
+    "goals": [
+      "Ask for an item",
+      "Choose a color",
+      "Say thank you"
+    ],
+    "keyPhrases": [
+      "How much is it?",
+      "I want this one.",
+      "Do you have a red one?"
+    ],
+    "sticker": {
+      "emoji": "🛍️",
+      "name": "Little Shopper"
+    },
+    "status": "playable",
+    "games": [
+      {
+        "id": "EN07-G1",
+        "type": "listen-find",
+        "title": "Listen & Find",
+        "instructionAudioId": "en_instruction_listen_find",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN07-G1-R1",
+            "audioId": "p_a_red_hat",
+            "lineText": "A red hat.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "red-hat",
+                "label": "Red hat",
+                "emoji": "🔴🧢",
+                "audioId": "p_red_hat",
+                "isCorrect": true
+              },
+              {
+                "id": "blue-hat",
+                "label": "Blue hat",
+                "emoji": "🔵🧢",
+                "audioId": "p_blue_hat"
+              },
+              {
+                "id": "green-hat",
+                "label": "Green hat",
+                "emoji": "🟢🧢",
+                "audioId": "p_green_hat"
+              }
+            ]
+          },
+          {
+            "id": "EN07-G1-R2",
+            "audioId": "p_five_coins",
+            "lineText": "Five coins.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "five",
+                "label": "Five coins",
+                "emoji": "5️⃣💰",
+                "audioId": "p_five_coins",
+                "isCorrect": true
+              },
+              {
+                "id": "three",
+                "label": "Three coins",
+                "emoji": "3️⃣💰",
+                "audioId": "p_three_coins"
+              },
+              {
+                "id": "ten",
+                "label": "Ten coins",
+                "emoji": "🔟💰",
+                "audioId": "p_ten_coins"
+              }
+            ]
+          },
+          {
+            "id": "EN07-G1-R3",
+            "audioId": "p_i_want_this_one",
+            "lineText": "I want this one.",
+            "speakerId": "pip",
+            "options": [
+              {
+                "id": "this",
+                "label": "This one",
+                "emoji": "👉",
+                "audioId": "p_this_one",
+                "isCorrect": true
+              },
+              {
+                "id": "bag",
+                "label": "Bag",
+                "emoji": "🛍️",
+                "audioId": "p_bag"
+              },
+              {
+                "id": "coin",
+                "label": "Coin",
+                "emoji": "💰",
+                "audioId": "p_coin"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN07-G2",
+        "type": "watch-do",
+        "title": "Watch & Do",
+        "instructionAudioId": "en_instruction_watch_do",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN07-G2-R1",
+            "audioId": "p_pick_up_the_red_hat",
+            "lineText": "Pick up the red hat.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "red-hat",
+                "label": "Red hat",
+                "emoji": "🔴🧢",
+                "audioId": "p_red_hat",
+                "isCorrect": true
+              },
+              {
+                "id": "blue-hat",
+                "label": "Blue hat",
+                "emoji": "🔵🧢",
+                "audioId": "p_blue_hat"
+              },
+              {
+                "id": "bag",
+                "label": "Bag",
+                "emoji": "🛍️",
+                "audioId": "p_bag"
+              }
+            ]
+          },
+          {
+            "id": "EN07-G2-R2",
+            "audioId": "p_put_it_in_the_bag",
+            "lineText": "Put it in the bag.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "bag",
+                "label": "Bag",
+                "emoji": "🛍️",
+                "audioId": "p_bag",
+                "isCorrect": true
+              },
+              {
+                "id": "hat",
+                "label": "Hat",
+                "emoji": "🧢",
+                "audioId": "p_hat"
+              },
+              {
+                "id": "box",
+                "label": "Box",
+                "emoji": "📦",
+                "audioId": "p_box"
+              }
+            ]
+          },
+          {
+            "id": "EN07-G2-R3",
+            "audioId": "p_give_me_the_blue_one",
+            "lineText": "Give me the blue one.",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "blue-hat",
+                "label": "Blue hat",
+                "emoji": "🔵🧢",
+                "audioId": "p_blue_hat",
+                "isCorrect": true
+              },
+              {
+                "id": "red-hat",
+                "label": "Red hat",
+                "emoji": "🔴🧢",
+                "audioId": "p_red_hat"
+              },
+              {
+                "id": "green-hat",
+                "label": "Green hat",
+                "emoji": "🟢🧢",
+                "audioId": "p_green_hat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN07-G3",
+        "type": "choose-reply",
+        "title": "Choose Your Reply",
+        "instructionAudioId": "en_instruction_choose_reply",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN07-G3-R1",
+            "audioId": "p_can_i_help_you",
+            "lineText": "Can I help you?",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "this",
+                "label": "I want this one, please.",
+                "emoji": "👉",
+                "audioId": "p_i_want_this_one_please",
+                "isCorrect": true
+              },
+              {
+                "id": "five",
+                "label": "Five coins.",
+                "emoji": "💰",
+                "audioId": "p_five_coins"
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye.",
+                "emoji": "👋",
+                "audioId": "p_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN07-G3-R2",
+            "audioId": "p_how_much_is_it",
+            "lineText": "How much is it?",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "five",
+                "label": "Five coins.",
+                "emoji": "💰",
+                "audioId": "p_five_coins",
+                "isCorrect": true
+              },
+              {
+                "id": "here",
+                "label": "Here you are.",
+                "emoji": "🤲",
+                "audioId": "p_here_you_are"
+              },
+              {
+                "id": "thanks",
+                "label": "Thank you.",
+                "emoji": "🙏",
+                "audioId": "p_thank_you"
+              }
+            ]
+          },
+          {
+            "id": "EN07-G3-R3",
+            "audioId": "p_do_you_have_a_red_one",
+            "lineText": "Do you have a red one?",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "yes",
+                "label": "Yes, here you are.",
+                "emoji": "🔴🧢",
+                "audioId": "p_yes_here_you_are",
+                "isCorrect": true
+              },
+              {
+                "id": "no",
+                "label": "No, thank you.",
+                "emoji": "🙅",
+                "audioId": "p_no_thank_you"
+              },
+              {
+                "id": "night",
+                "label": "Good night.",
+                "emoji": "🌙",
+                "audioId": "p_good_night"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN07-G4",
+        "type": "build-talk",
+        "title": "Build the Talk",
+        "instructionAudioId": "en_instruction_build_talk",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "lines": [
+          {
+            "id": "EN07-G4-L1",
+            "speakerId": "ollie",
+            "text": "Can I help you?",
+            "audioId": "p_can_i_help_you",
+            "order": 1
+          },
+          {
+            "id": "EN07-G4-L2",
+            "speakerId": "mia",
+            "text": "I want this one, please.",
+            "audioId": "p_i_want_this_one_please",
+            "order": 2
+          },
+          {
+            "id": "EN07-G4-L3",
+            "speakerId": "ollie",
+            "text": "Five coins, please.",
+            "audioId": "p_five_coins_please",
+            "order": 3
+          }
+        ]
+      },
+      {
+        "id": "EN07-G5",
+        "type": "speak-play",
+        "title": "Your Turn!",
+        "instructionAudioId": "en_instruction_speak_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "promptAudioId": "p_which_one_do_you_want",
+        "promptText": "Which one do you want?",
+        "choices": [
+          {
+            "id": "red",
+            "label": "The red one, please.",
+            "emoji": "🔴",
+            "audioId": "p_the_red_one_please"
+          },
+          {
+            "id": "blue",
+            "label": "The blue one, please.",
+            "emoji": "🔵",
+            "audioId": "p_the_blue_one_please"
+          }
+        ]
+      },
+      {
+        "id": "EN07-G6",
+        "type": "mini-role-play",
+        "title": "Mini Role-play",
+        "instructionAudioId": "en_instruction_role_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "turns": [
+          {
+            "id": "EN07-G6-T1",
+            "speakerId": "ollie",
+            "text": "Hello! Can I help you?",
+            "audioId": "p_hello_can_i_help_you",
+            "options": [
+              {
+                "id": "this",
+                "label": "I want this one, please.",
+                "emoji": "👉",
+                "audioId": "p_i_want_this_one_please",
+                "isCorrect": true
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye.",
+                "emoji": "👋",
+                "audioId": "p_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN07-G6-T2",
+            "speakerId": "mia",
+            "text": "Do you have a red one?",
+            "audioId": "p_do_you_have_a_red_one",
+            "options": [
+              {
+                "id": "yes",
+                "label": "Yes, here you are.",
+                "emoji": "🔴🧢",
+                "audioId": "p_yes_here_you_are",
+                "isCorrect": true
+              },
+              {
+                "id": "no",
+                "label": "No, thank you.",
+                "emoji": "🙅",
+                "audioId": "p_no_thank_you"
+              }
+            ]
+          },
+          {
+            "id": "EN07-G6-T3",
+            "speakerId": "ollie",
+            "text": "How much is it?",
+            "audioId": "p_how_much_is_it",
+            "options": [
+              {
+                "id": "five",
+                "label": "Five coins.",
+                "emoji": "💰",
+                "audioId": "p_five_coins",
+                "isCorrect": true
+              },
+              {
+                "id": "three",
+                "label": "Three coins.",
+                "emoji": "3️⃣💰",
+                "audioId": "p_three_coins"
+              }
+            ]
+          },
+          {
+            "id": "EN07-G6-T4",
+            "speakerId": "mia",
+            "text": "Thank you!",
+            "audioId": "l01_thank_you",
+            "options": [
+              {
+                "id": "welcome",
+                "label": "You're welcome.",
+                "emoji": "😊",
+                "audioId": "p_you_re_welcome",
+                "isCorrect": true
+              },
+              {
+                "id": "see",
+                "label": "See you.",
+                "emoji": "👋",
+                "audioId": "p_see_you"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "EN08",
@@ -320,11 +3154,445 @@
     "sceneEmoji": "🌦️",
     "sceneColor": "#d9ecff",
     "companionId": "robo",
-    "goals": ["Talk about weather", "Choose clothes", "Give a simple instruction"],
-    "keyPhrases": ["What's the weather like?", "It's sunny.", "Put on your hat."],
-    "sticker": { "emoji": "🧥", "name": "Weather Helper" },
-    "status": "coming-soon",
-    "games": []
+    "goals": [
+      "Talk about weather",
+      "Choose clothes",
+      "Give a simple instruction"
+    ],
+    "keyPhrases": [
+      "What's the weather like?",
+      "It's sunny.",
+      "Put on your hat."
+    ],
+    "sticker": {
+      "emoji": "🧥",
+      "name": "Weather Helper"
+    },
+    "status": "playable",
+    "games": [
+      {
+        "id": "EN08-G1",
+        "type": "listen-find",
+        "title": "Listen & Find",
+        "instructionAudioId": "en_instruction_listen_find",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN08-G1-R1",
+            "audioId": "p_it_s_sunny",
+            "lineText": "It's sunny.",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "sunny",
+                "label": "Sunny",
+                "emoji": "☀️",
+                "audioId": "p_sunny",
+                "isCorrect": true
+              },
+              {
+                "id": "rainy",
+                "label": "Rainy",
+                "emoji": "🌧️",
+                "audioId": "p_rainy"
+              },
+              {
+                "id": "snowy",
+                "label": "Snowy",
+                "emoji": "❄️",
+                "audioId": "p_snowy"
+              }
+            ]
+          },
+          {
+            "id": "EN08-G1-R2",
+            "audioId": "p_it_s_rainy",
+            "lineText": "It's rainy.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "rainy",
+                "label": "Rainy",
+                "emoji": "🌧️",
+                "audioId": "p_rainy",
+                "isCorrect": true
+              },
+              {
+                "id": "sunny",
+                "label": "Sunny",
+                "emoji": "☀️",
+                "audioId": "p_sunny"
+              },
+              {
+                "id": "windy",
+                "label": "Windy",
+                "emoji": "🌬️",
+                "audioId": "p_windy"
+              }
+            ]
+          },
+          {
+            "id": "EN08-G1-R3",
+            "audioId": "p_it_s_cold",
+            "lineText": "It's cold.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "cold",
+                "label": "Cold",
+                "emoji": "❄️",
+                "audioId": "p_cold",
+                "isCorrect": true
+              },
+              {
+                "id": "hot",
+                "label": "Hot",
+                "emoji": "🔥",
+                "audioId": "p_hot"
+              },
+              {
+                "id": "warm",
+                "label": "Warm",
+                "emoji": "🌤️",
+                "audioId": "p_warm"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN08-G2",
+        "type": "watch-do",
+        "title": "Watch & Do",
+        "instructionAudioId": "en_instruction_watch_do",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN08-G2-R1",
+            "audioId": "p_put_on_your_hat",
+            "lineText": "Put on your hat.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "hat",
+                "label": "Hat",
+                "emoji": "🧢",
+                "audioId": "p_hat",
+                "isCorrect": true
+              },
+              {
+                "id": "coat",
+                "label": "Coat",
+                "emoji": "🧥",
+                "audioId": "p_coat"
+              },
+              {
+                "id": "umbrella",
+                "label": "Umbrella",
+                "emoji": "☂️",
+                "audioId": "p_umbrella"
+              }
+            ]
+          },
+          {
+            "id": "EN08-G2-R2",
+            "audioId": "p_take_off_your_coat",
+            "lineText": "Take off your coat.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "coat",
+                "label": "Coat",
+                "emoji": "🧥",
+                "audioId": "p_coat",
+                "isCorrect": true
+              },
+              {
+                "id": "hat",
+                "label": "Hat",
+                "emoji": "🧢",
+                "audioId": "p_hat"
+              },
+              {
+                "id": "boots",
+                "label": "Boots",
+                "emoji": "👢",
+                "audioId": "p_boots"
+              }
+            ]
+          },
+          {
+            "id": "EN08-G2-R3",
+            "audioId": "p_open_your_umbrella",
+            "lineText": "Open your umbrella.",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "umbrella",
+                "label": "Umbrella",
+                "emoji": "☂️",
+                "audioId": "p_umbrella",
+                "isCorrect": true
+              },
+              {
+                "id": "hat",
+                "label": "Hat",
+                "emoji": "🧢",
+                "audioId": "p_hat"
+              },
+              {
+                "id": "coat",
+                "label": "Coat",
+                "emoji": "🧥",
+                "audioId": "p_coat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN08-G3",
+        "type": "choose-reply",
+        "title": "Choose Your Reply",
+        "instructionAudioId": "en_instruction_choose_reply",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN08-G3-R1",
+            "audioId": "p_what_s_the_weather_like",
+            "lineText": "What's the weather like?",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "sunny",
+                "label": "It's sunny.",
+                "emoji": "☀️",
+                "audioId": "p_it_s_sunny",
+                "isCorrect": true
+              },
+              {
+                "id": "rainy",
+                "label": "It's rainy.",
+                "emoji": "🌧️",
+                "audioId": "p_it_s_rainy"
+              },
+              {
+                "id": "cold",
+                "label": "It's cold.",
+                "emoji": "❄️",
+                "audioId": "p_it_s_cold"
+              }
+            ]
+          },
+          {
+            "id": "EN08-G3-R2",
+            "audioId": "p_put_on_your_hat",
+            "lineText": "Put on your hat.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "okay",
+                "label": "Okay!",
+                "emoji": "✅",
+                "audioId": "p_okay",
+                "isCorrect": true
+              },
+              {
+                "id": "night",
+                "label": "Good night.",
+                "emoji": "🌙",
+                "audioId": "p_good_night"
+              },
+              {
+                "id": "thanks",
+                "label": "Thank you.",
+                "emoji": "🙏",
+                "audioId": "p_thank_you"
+              }
+            ]
+          },
+          {
+            "id": "EN08-G3-R3",
+            "audioId": "p_is_it_rainy",
+            "lineText": "Is it rainy?",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "yes",
+                "label": "Yes, it is.",
+                "emoji": "🌧️",
+                "audioId": "p_yes_it_is",
+                "isCorrect": true
+              },
+              {
+                "id": "no",
+                "label": "No, it's sunny.",
+                "emoji": "☀️",
+                "audioId": "p_no_it_s_sunny"
+              },
+              {
+                "id": "six",
+                "label": "I'm six.",
+                "emoji": "6️⃣",
+                "audioId": "l01_im_six"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN08-G4",
+        "type": "build-talk",
+        "title": "Build the Talk",
+        "instructionAudioId": "en_instruction_build_talk",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "lines": [
+          {
+            "id": "EN08-G4-L1",
+            "speakerId": "robo",
+            "text": "What's the weather like?",
+            "audioId": "p_what_s_the_weather_like",
+            "order": 1
+          },
+          {
+            "id": "EN08-G4-L2",
+            "speakerId": "mia",
+            "text": "It's rainy.",
+            "audioId": "p_it_s_rainy",
+            "order": 2
+          },
+          {
+            "id": "EN08-G4-L3",
+            "speakerId": "robo",
+            "text": "Put on your coat.",
+            "audioId": "p_put_on_your_coat",
+            "order": 3
+          }
+        ]
+      },
+      {
+        "id": "EN08-G5",
+        "type": "speak-play",
+        "title": "Your Turn!",
+        "instructionAudioId": "en_instruction_speak_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "promptAudioId": "p_what_s_the_weather_like",
+        "promptText": "What's the weather like?",
+        "choices": [
+          {
+            "id": "sunny",
+            "label": "It's sunny.",
+            "emoji": "☀️",
+            "audioId": "p_it_s_sunny"
+          },
+          {
+            "id": "rainy",
+            "label": "It's rainy.",
+            "emoji": "🌧️",
+            "audioId": "p_it_s_rainy"
+          }
+        ]
+      },
+      {
+        "id": "EN08-G6",
+        "type": "mini-role-play",
+        "title": "Mini Role-play",
+        "instructionAudioId": "en_instruction_role_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "turns": [
+          {
+            "id": "EN08-G6-T1",
+            "speakerId": "robo",
+            "text": "Let's go outside!",
+            "audioId": "p_let_s_go_outside",
+            "options": [
+              {
+                "id": "okay",
+                "label": "Okay!",
+                "emoji": "✅",
+                "audioId": "p_okay",
+                "isCorrect": true
+              },
+              {
+                "id": "night",
+                "label": "Good night!",
+                "emoji": "🌙",
+                "audioId": "l01_good_night"
+              }
+            ]
+          },
+          {
+            "id": "EN08-G6-T2",
+            "speakerId": "robo",
+            "text": "What's the weather like?",
+            "audioId": "p_what_s_the_weather_like",
+            "options": [
+              {
+                "id": "sunny",
+                "label": "It's sunny.",
+                "emoji": "☀️",
+                "audioId": "p_it_s_sunny",
+                "isCorrect": true
+              },
+              {
+                "id": "rainy",
+                "label": "It's rainy.",
+                "emoji": "🌧️",
+                "audioId": "p_it_s_rainy"
+              }
+            ]
+          },
+          {
+            "id": "EN08-G6-T3",
+            "speakerId": "robo",
+            "text": "Put on your hat.",
+            "audioId": "p_put_on_your_hat",
+            "options": [
+              {
+                "id": "okay",
+                "label": "Okay!",
+                "emoji": "✅",
+                "audioId": "p_okay",
+                "isCorrect": true
+              },
+              {
+                "id": "thanks",
+                "label": "Thank you.",
+                "emoji": "🙏",
+                "audioId": "p_thank_you"
+              }
+            ]
+          },
+          {
+            "id": "EN08-G6-T4",
+            "speakerId": "robo",
+            "text": "Let's go!",
+            "audioId": "p_let_s_go",
+            "options": [
+              {
+                "id": "go",
+                "label": "Yes, let's go!",
+                "emoji": "🏃",
+                "audioId": "p_yes_let_s_go",
+                "isCorrect": true
+              },
+              {
+                "id": "see",
+                "label": "See you!",
+                "emoji": "👋",
+                "audioId": "l01_see_you"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "EN09",
@@ -335,11 +3603,445 @@
     "sceneEmoji": "🌙",
     "sceneColor": "#f2e0ff",
     "companionId": "pip",
-    "goals": ["Follow daily routines", "Find an object", "Say good night"],
-    "keyPhrases": ["Brush your teeth.", "Where is my toy?", "Good night."],
-    "sticker": { "emoji": "🌙", "name": "Cozy Home" },
-    "status": "coming-soon",
-    "games": []
+    "goals": [
+      "Follow daily routines",
+      "Find an object",
+      "Say good night"
+    ],
+    "keyPhrases": [
+      "Brush your teeth.",
+      "Where is my toy?",
+      "Good night."
+    ],
+    "sticker": {
+      "emoji": "🌙",
+      "name": "Cozy Home"
+    },
+    "status": "playable",
+    "games": [
+      {
+        "id": "EN09-G1",
+        "type": "listen-find",
+        "title": "Listen & Find",
+        "instructionAudioId": "en_instruction_listen_find",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN09-G1-R1",
+            "audioId": "p_brush_your_teeth",
+            "lineText": "Brush your teeth.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "teeth",
+                "label": "Teeth",
+                "emoji": "🦷",
+                "audioId": "p_teeth",
+                "isCorrect": true
+              },
+              {
+                "id": "hands",
+                "label": "Hands",
+                "emoji": "🖐️",
+                "audioId": "p_hands"
+              },
+              {
+                "id": "bed",
+                "label": "Bed",
+                "emoji": "🛏️",
+                "audioId": "p_bed"
+              }
+            ]
+          },
+          {
+            "id": "EN09-G1-R2",
+            "audioId": "p_wash_your_hands",
+            "lineText": "Wash your hands.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "hands",
+                "label": "Hands",
+                "emoji": "🖐️",
+                "audioId": "p_hands",
+                "isCorrect": true
+              },
+              {
+                "id": "teeth",
+                "label": "Teeth",
+                "emoji": "🦷",
+                "audioId": "p_teeth"
+              },
+              {
+                "id": "light",
+                "label": "Light",
+                "emoji": "💡",
+                "audioId": "p_light"
+              }
+            ]
+          },
+          {
+            "id": "EN09-G1-R3",
+            "audioId": "p_go_to_bed",
+            "lineText": "Go to bed.",
+            "speakerId": "pip",
+            "options": [
+              {
+                "id": "bed",
+                "label": "Bed",
+                "emoji": "🛏️",
+                "audioId": "p_bed",
+                "isCorrect": true
+              },
+              {
+                "id": "book",
+                "label": "Book",
+                "emoji": "📖",
+                "audioId": "p_book"
+              },
+              {
+                "id": "toy",
+                "label": "Toy",
+                "emoji": "🧸",
+                "audioId": "p_toy"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN09-G2",
+        "type": "watch-do",
+        "title": "Watch & Do",
+        "instructionAudioId": "en_instruction_watch_do",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN09-G2-R1",
+            "audioId": "p_brush_your_teeth",
+            "lineText": "Brush your teeth.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "teeth",
+                "label": "Teeth",
+                "emoji": "🦷",
+                "audioId": "p_teeth",
+                "isCorrect": true
+              },
+              {
+                "id": "hands",
+                "label": "Hands",
+                "emoji": "🖐️",
+                "audioId": "p_hands"
+              },
+              {
+                "id": "bed",
+                "label": "Bed",
+                "emoji": "🛏️",
+                "audioId": "p_bed"
+              }
+            ]
+          },
+          {
+            "id": "EN09-G2-R2",
+            "audioId": "p_wash_your_hands",
+            "lineText": "Wash your hands.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "hands",
+                "label": "Hands",
+                "emoji": "🖐️",
+                "audioId": "p_hands",
+                "isCorrect": true
+              },
+              {
+                "id": "teeth",
+                "label": "Teeth",
+                "emoji": "🦷",
+                "audioId": "p_teeth"
+              },
+              {
+                "id": "light",
+                "label": "Light",
+                "emoji": "💡",
+                "audioId": "p_light"
+              }
+            ]
+          },
+          {
+            "id": "EN09-G2-R3",
+            "audioId": "p_turn_off_the_light",
+            "lineText": "Turn off the light.",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "light",
+                "label": "Light",
+                "emoji": "💡",
+                "audioId": "p_light",
+                "isCorrect": true
+              },
+              {
+                "id": "bed",
+                "label": "Bed",
+                "emoji": "🛏️",
+                "audioId": "p_bed"
+              },
+              {
+                "id": "book",
+                "label": "Book",
+                "emoji": "📖",
+                "audioId": "p_book"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN09-G3",
+        "type": "choose-reply",
+        "title": "Choose Your Reply",
+        "instructionAudioId": "en_instruction_choose_reply",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN09-G3-R1",
+            "audioId": "p_where_is_my_toy",
+            "lineText": "Where is my toy?",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "under",
+                "label": "It's under the bed.",
+                "emoji": "🛏️",
+                "audioId": "p_it_s_under_the_bed",
+                "isCorrect": true
+              },
+              {
+                "id": "table",
+                "label": "It's on the table.",
+                "emoji": "🪑",
+                "audioId": "p_it_s_on_the_table"
+              },
+              {
+                "id": "box",
+                "label": "It's in the box.",
+                "emoji": "📦",
+                "audioId": "p_it_s_in_the_box"
+              }
+            ]
+          },
+          {
+            "id": "EN09-G3-R2",
+            "audioId": "p_what_time_is_it",
+            "lineText": "What time is it?",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "bedtime",
+                "label": "It's bedtime.",
+                "emoji": "🌙",
+                "audioId": "p_it_s_bedtime",
+                "isCorrect": true
+              },
+              {
+                "id": "lunch",
+                "label": "It's lunchtime.",
+                "emoji": "🍽️",
+                "audioId": "p_it_s_lunchtime"
+              },
+              {
+                "id": "play",
+                "label": "It's playtime.",
+                "emoji": "⚽",
+                "audioId": "p_it_s_playtime"
+              }
+            ]
+          },
+          {
+            "id": "EN09-G3-R3",
+            "audioId": "l01_good_night",
+            "lineText": "Good night!",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "night",
+                "label": "Good night!",
+                "emoji": "🌙",
+                "audioId": "l01_good_night",
+                "isCorrect": true
+              },
+              {
+                "id": "morning",
+                "label": "Good morning!",
+                "emoji": "☀️",
+                "audioId": "p_good_morning"
+              },
+              {
+                "id": "hello",
+                "label": "Hello!",
+                "emoji": "👋",
+                "audioId": "l01_hello"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN09-G4",
+        "type": "build-talk",
+        "title": "Build the Talk",
+        "instructionAudioId": "en_instruction_build_talk",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "lines": [
+          {
+            "id": "EN09-G4-L1",
+            "speakerId": "mia",
+            "text": "Where is my toy?",
+            "audioId": "p_where_is_my_toy",
+            "order": 1
+          },
+          {
+            "id": "EN09-G4-L2",
+            "speakerId": "ollie",
+            "text": "It's under the bed.",
+            "audioId": "p_it_s_under_the_bed",
+            "order": 2
+          },
+          {
+            "id": "EN09-G4-L3",
+            "speakerId": "mia",
+            "text": "Good night!",
+            "audioId": "l01_good_night",
+            "order": 3
+          }
+        ]
+      },
+      {
+        "id": "EN09-G5",
+        "type": "speak-play",
+        "title": "Your Turn!",
+        "instructionAudioId": "en_instruction_speak_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "promptAudioId": "p_what_do_you_do_at_night",
+        "promptText": "What do you do at night?",
+        "choices": [
+          {
+            "id": "teeth",
+            "label": "Brush my teeth.",
+            "emoji": "🦷",
+            "audioId": "p_brush_my_teeth"
+          },
+          {
+            "id": "bed",
+            "label": "Go to bed.",
+            "emoji": "🛏️",
+            "audioId": "p_go_to_bed"
+          }
+        ]
+      },
+      {
+        "id": "EN09-G6",
+        "type": "mini-role-play",
+        "title": "Mini Role-play",
+        "instructionAudioId": "en_instruction_role_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "turns": [
+          {
+            "id": "EN09-G6-T1",
+            "speakerId": "ollie",
+            "text": "It's time for bed.",
+            "audioId": "p_it_s_time_for_bed",
+            "options": [
+              {
+                "id": "okay",
+                "label": "Okay.",
+                "emoji": "✅",
+                "audioId": "p_okay_2",
+                "isCorrect": true
+              },
+              {
+                "id": "morning",
+                "label": "Good morning.",
+                "emoji": "☀️",
+                "audioId": "p_good_morning_2"
+              }
+            ]
+          },
+          {
+            "id": "EN09-G6-T2",
+            "speakerId": "mia",
+            "text": "Where is my toy?",
+            "audioId": "p_where_is_my_toy",
+            "options": [
+              {
+                "id": "under",
+                "label": "It's under the bed.",
+                "emoji": "🛏️",
+                "audioId": "p_it_s_under_the_bed",
+                "isCorrect": true
+              },
+              {
+                "id": "table",
+                "label": "It's on the table.",
+                "emoji": "🪑",
+                "audioId": "p_it_s_on_the_table"
+              }
+            ]
+          },
+          {
+            "id": "EN09-G6-T3",
+            "speakerId": "ollie",
+            "text": "Brush your teeth.",
+            "audioId": "p_brush_your_teeth",
+            "options": [
+              {
+                "id": "done",
+                "label": "All done!",
+                "emoji": "✅",
+                "audioId": "p_all_done",
+                "isCorrect": true
+              },
+              {
+                "id": "night",
+                "label": "Good night.",
+                "emoji": "🌙",
+                "audioId": "p_good_night"
+              }
+            ]
+          },
+          {
+            "id": "EN09-G6-T4",
+            "speakerId": "mia",
+            "text": "Good night!",
+            "audioId": "l01_good_night",
+            "options": [
+              {
+                "id": "night",
+                "label": "Good night!",
+                "emoji": "🌙",
+                "audioId": "l01_good_night",
+                "isCorrect": true
+              },
+              {
+                "id": "hello",
+                "label": "Hello!",
+                "emoji": "👋",
+                "audioId": "l01_hello"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "EN10",
@@ -350,11 +4052,445 @@
     "sceneEmoji": "⚽",
     "sceneColor": "#d9f7df",
     "companionId": "ollie",
-    "goals": ["Invite a friend", "Take turns", "Ask if someone is okay"],
-    "keyPhrases": ["Let's play!", "Can I join?", "Your turn."],
-    "sticker": { "emoji": "⚽", "name": "Playground Pal" },
-    "status": "coming-soon",
-    "games": []
+    "goals": [
+      "Invite a friend",
+      "Take turns",
+      "Ask if someone is okay"
+    ],
+    "keyPhrases": [
+      "Let's play!",
+      "Can I join?",
+      "Your turn."
+    ],
+    "sticker": {
+      "emoji": "⚽",
+      "name": "Playground Pal"
+    },
+    "status": "playable",
+    "games": [
+      {
+        "id": "EN10-G1",
+        "type": "listen-find",
+        "title": "Listen & Find",
+        "instructionAudioId": "en_instruction_listen_find",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN10-G1-R1",
+            "audioId": "p_kick_the_ball",
+            "lineText": "Kick the ball.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "kick",
+                "label": "Kick",
+                "emoji": "🦵",
+                "audioId": "p_kick",
+                "isCorrect": true
+              },
+              {
+                "id": "throw",
+                "label": "Throw",
+                "emoji": "🤾",
+                "audioId": "p_throw"
+              },
+              {
+                "id": "catch",
+                "label": "Catch",
+                "emoji": "🤲",
+                "audioId": "p_catch"
+              }
+            ]
+          },
+          {
+            "id": "EN10-G1-R2",
+            "audioId": "p_throw_the_ball",
+            "lineText": "Throw the ball.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "throw",
+                "label": "Throw",
+                "emoji": "🤾",
+                "audioId": "p_throw",
+                "isCorrect": true
+              },
+              {
+                "id": "kick",
+                "label": "Kick",
+                "emoji": "🦵",
+                "audioId": "p_kick"
+              },
+              {
+                "id": "catch",
+                "label": "Catch",
+                "emoji": "🤲",
+                "audioId": "p_catch"
+              }
+            ]
+          },
+          {
+            "id": "EN10-G1-R3",
+            "audioId": "p_catch_the_ball",
+            "lineText": "Catch the ball.",
+            "speakerId": "pip",
+            "options": [
+              {
+                "id": "catch",
+                "label": "Catch",
+                "emoji": "🤲",
+                "audioId": "p_catch",
+                "isCorrect": true
+              },
+              {
+                "id": "kick",
+                "label": "Kick",
+                "emoji": "🦵",
+                "audioId": "p_kick"
+              },
+              {
+                "id": "throw",
+                "label": "Throw",
+                "emoji": "🤾",
+                "audioId": "p_throw"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN10-G2",
+        "type": "watch-do",
+        "title": "Watch & Do",
+        "instructionAudioId": "en_instruction_watch_do",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN10-G2-R1",
+            "audioId": "p_kick_the_ball",
+            "lineText": "Kick the ball.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "kick",
+                "label": "Kick",
+                "emoji": "🦵",
+                "audioId": "p_kick",
+                "isCorrect": true
+              },
+              {
+                "id": "throw",
+                "label": "Throw",
+                "emoji": "🤾",
+                "audioId": "p_throw"
+              },
+              {
+                "id": "catch",
+                "label": "Catch",
+                "emoji": "🤲",
+                "audioId": "p_catch"
+              }
+            ]
+          },
+          {
+            "id": "EN10-G2-R2",
+            "audioId": "p_throw_the_ball",
+            "lineText": "Throw the ball.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "throw",
+                "label": "Throw",
+                "emoji": "🤾",
+                "audioId": "p_throw",
+                "isCorrect": true
+              },
+              {
+                "id": "kick",
+                "label": "Kick",
+                "emoji": "🦵",
+                "audioId": "p_kick"
+              },
+              {
+                "id": "catch",
+                "label": "Catch",
+                "emoji": "🤲",
+                "audioId": "p_catch"
+              }
+            ]
+          },
+          {
+            "id": "EN10-G2-R3",
+            "audioId": "p_clap_your_hands",
+            "lineText": "Clap your hands.",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "clap",
+                "label": "Clap",
+                "emoji": "👏",
+                "audioId": "p_clap",
+                "isCorrect": true
+              },
+              {
+                "id": "kick",
+                "label": "Kick",
+                "emoji": "🦵",
+                "audioId": "p_kick"
+              },
+              {
+                "id": "throw",
+                "label": "Throw",
+                "emoji": "🤾",
+                "audioId": "p_throw"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN10-G3",
+        "type": "choose-reply",
+        "title": "Choose Your Reply",
+        "instructionAudioId": "en_instruction_choose_reply",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN10-G3-R1",
+            "audioId": "p_let_s_play",
+            "lineText": "Let's play!",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "okay",
+                "label": "Okay!",
+                "emoji": "✅",
+                "audioId": "p_okay",
+                "isCorrect": true
+              },
+              {
+                "id": "night",
+                "label": "Good night!",
+                "emoji": "🌙",
+                "audioId": "l01_good_night"
+              },
+              {
+                "id": "thanks",
+                "label": "Thank you!",
+                "emoji": "🙏",
+                "audioId": "l01_thank_you"
+              }
+            ]
+          },
+          {
+            "id": "EN10-G3-R2",
+            "audioId": "p_can_i_join",
+            "lineText": "Can I join?",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "yes",
+                "label": "Yes, come and play!",
+                "emoji": "🙋",
+                "audioId": "p_yes_come_and_play",
+                "isCorrect": true
+              },
+              {
+                "id": "no",
+                "label": "No, thank you.",
+                "emoji": "🙅",
+                "audioId": "p_no_thank_you"
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye.",
+                "emoji": "👋",
+                "audioId": "p_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN10-G3-R3",
+            "audioId": "p_are_you_okay",
+            "lineText": "Are you okay?",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "yes",
+                "label": "Yes, I'm okay.",
+                "emoji": "😊",
+                "audioId": "p_yes_i_m_okay",
+                "isCorrect": true
+              },
+              {
+                "id": "no",
+                "label": "No, I'm hurt.",
+                "emoji": "🤕",
+                "audioId": "p_no_i_m_hurt"
+              },
+              {
+                "id": "six",
+                "label": "I'm six.",
+                "emoji": "6️⃣",
+                "audioId": "l01_im_six"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN10-G4",
+        "type": "build-talk",
+        "title": "Build the Talk",
+        "instructionAudioId": "en_instruction_build_talk",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "lines": [
+          {
+            "id": "EN10-G4-L1",
+            "speakerId": "ollie",
+            "text": "Let's play!",
+            "audioId": "p_let_s_play",
+            "order": 1
+          },
+          {
+            "id": "EN10-G4-L2",
+            "speakerId": "mia",
+            "text": "Can I join?",
+            "audioId": "p_can_i_join",
+            "order": 2
+          },
+          {
+            "id": "EN10-G4-L3",
+            "speakerId": "ollie",
+            "text": "Yes, come and play!",
+            "audioId": "p_yes_come_and_play",
+            "order": 3
+          }
+        ]
+      },
+      {
+        "id": "EN10-G5",
+        "type": "speak-play",
+        "title": "Your Turn!",
+        "instructionAudioId": "en_instruction_speak_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "promptAudioId": "p_can_i_join",
+        "promptText": "Can I join?",
+        "choices": [
+          {
+            "id": "yes",
+            "label": "Yes, come and play!",
+            "emoji": "🙋",
+            "audioId": "p_yes_come_and_play"
+          },
+          {
+            "id": "turn",
+            "label": "Your turn!",
+            "emoji": "🔁",
+            "audioId": "p_your_turn"
+          }
+        ]
+      },
+      {
+        "id": "EN10-G6",
+        "type": "mini-role-play",
+        "title": "Mini Role-play",
+        "instructionAudioId": "en_instruction_role_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "turns": [
+          {
+            "id": "EN10-G6-T1",
+            "speakerId": "ollie",
+            "text": "Hello! Let's play!",
+            "audioId": "p_hello_let_s_play",
+            "options": [
+              {
+                "id": "okay",
+                "label": "Okay!",
+                "emoji": "✅",
+                "audioId": "p_okay",
+                "isCorrect": true
+              },
+              {
+                "id": "night",
+                "label": "Good night!",
+                "emoji": "🌙",
+                "audioId": "l01_good_night"
+              }
+            ]
+          },
+          {
+            "id": "EN10-G6-T2",
+            "speakerId": "mia",
+            "text": "Can I join?",
+            "audioId": "p_can_i_join",
+            "options": [
+              {
+                "id": "yes",
+                "label": "Yes, come and play!",
+                "emoji": "🙋",
+                "audioId": "p_yes_come_and_play",
+                "isCorrect": true
+              },
+              {
+                "id": "no",
+                "label": "No, thank you.",
+                "emoji": "🙅",
+                "audioId": "p_no_thank_you"
+              }
+            ]
+          },
+          {
+            "id": "EN10-G6-T3",
+            "speakerId": "ollie",
+            "text": "Your turn!",
+            "audioId": "p_your_turn",
+            "options": [
+              {
+                "id": "thanks",
+                "label": "Thank you!",
+                "emoji": "🙏",
+                "audioId": "l01_thank_you",
+                "isCorrect": true
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye!",
+                "emoji": "👋",
+                "audioId": "l01_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN10-G6-T4",
+            "speakerId": "mia",
+            "text": "Are you okay?",
+            "audioId": "p_are_you_okay",
+            "options": [
+              {
+                "id": "okay",
+                "label": "Yes, I'm okay.",
+                "emoji": "😊",
+                "audioId": "p_yes_i_m_okay",
+                "isCorrect": true
+              },
+              {
+                "id": "hurt",
+                "label": "No, I'm hurt.",
+                "emoji": "🤕",
+                "audioId": "p_no_i_m_hurt"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "EN11",
@@ -365,11 +4501,445 @@
     "sceneEmoji": "🚌",
     "sceneColor": "#e3e8ff",
     "companionId": "robo",
-    "goals": ["Ask where a place is", "Follow directions", "Take the bus"],
-    "keyPhrases": ["Where is the park?", "Go straight.", "Turn left."],
-    "sticker": { "emoji": "🗺️", "name": "Town Explorer" },
-    "status": "coming-soon",
-    "games": []
+    "goals": [
+      "Ask where a place is",
+      "Follow directions",
+      "Take the bus"
+    ],
+    "keyPhrases": [
+      "Where is the park?",
+      "Go straight.",
+      "Turn left."
+    ],
+    "sticker": {
+      "emoji": "🗺️",
+      "name": "Town Explorer"
+    },
+    "status": "playable",
+    "games": [
+      {
+        "id": "EN11-G1",
+        "type": "listen-find",
+        "title": "Listen & Find",
+        "instructionAudioId": "en_instruction_listen_find",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN11-G1-R1",
+            "audioId": "p_go_straight",
+            "lineText": "Go straight.",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "straight",
+                "label": "Straight",
+                "emoji": "⬆️",
+                "audioId": "p_straight",
+                "isCorrect": true
+              },
+              {
+                "id": "left",
+                "label": "Left",
+                "emoji": "⬅️",
+                "audioId": "p_left"
+              },
+              {
+                "id": "right",
+                "label": "Right",
+                "emoji": "➡️",
+                "audioId": "p_right"
+              }
+            ]
+          },
+          {
+            "id": "EN11-G1-R2",
+            "audioId": "p_turn_left",
+            "lineText": "Turn left.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "left",
+                "label": "Left",
+                "emoji": "⬅️",
+                "audioId": "p_left",
+                "isCorrect": true
+              },
+              {
+                "id": "right",
+                "label": "Right",
+                "emoji": "➡️",
+                "audioId": "p_right"
+              },
+              {
+                "id": "straight",
+                "label": "Straight",
+                "emoji": "⬆️",
+                "audioId": "p_straight"
+              }
+            ]
+          },
+          {
+            "id": "EN11-G1-R3",
+            "audioId": "p_take_the_bus",
+            "lineText": "Take the bus.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "bus",
+                "label": "Bus",
+                "emoji": "🚌",
+                "audioId": "p_bus",
+                "isCorrect": true
+              },
+              {
+                "id": "bike",
+                "label": "Bike",
+                "emoji": "🚲",
+                "audioId": "p_bike"
+              },
+              {
+                "id": "car",
+                "label": "Car",
+                "emoji": "🚗",
+                "audioId": "p_car"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN11-G2",
+        "type": "watch-do",
+        "title": "Watch & Do",
+        "instructionAudioId": "en_instruction_watch_do",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN11-G2-R1",
+            "audioId": "p_go_straight",
+            "lineText": "Go straight.",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "straight",
+                "label": "Straight",
+                "emoji": "⬆️",
+                "audioId": "p_straight",
+                "isCorrect": true
+              },
+              {
+                "id": "left",
+                "label": "Left",
+                "emoji": "⬅️",
+                "audioId": "p_left"
+              },
+              {
+                "id": "right",
+                "label": "Right",
+                "emoji": "➡️",
+                "audioId": "p_right"
+              }
+            ]
+          },
+          {
+            "id": "EN11-G2-R2",
+            "audioId": "p_turn_left",
+            "lineText": "Turn left.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "left",
+                "label": "Left",
+                "emoji": "⬅️",
+                "audioId": "p_left",
+                "isCorrect": true
+              },
+              {
+                "id": "right",
+                "label": "Right",
+                "emoji": "➡️",
+                "audioId": "p_right"
+              },
+              {
+                "id": "straight",
+                "label": "Straight",
+                "emoji": "⬆️",
+                "audioId": "p_straight"
+              }
+            ]
+          },
+          {
+            "id": "EN11-G2-R3",
+            "audioId": "p_stop_at_the_park",
+            "lineText": "Stop at the park.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "park",
+                "label": "Park",
+                "emoji": "🌳",
+                "audioId": "p_park",
+                "isCorrect": true
+              },
+              {
+                "id": "bus",
+                "label": "Bus",
+                "emoji": "🚌",
+                "audioId": "p_bus"
+              },
+              {
+                "id": "shop",
+                "label": "Shop",
+                "emoji": "🏪",
+                "audioId": "p_shop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN11-G3",
+        "type": "choose-reply",
+        "title": "Choose Your Reply",
+        "instructionAudioId": "en_instruction_choose_reply",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN11-G3-R1",
+            "audioId": "p_where_is_the_park",
+            "lineText": "Where is the park?",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "straight-left",
+                "label": "Go straight, then turn left.",
+                "emoji": "🗺️",
+                "audioId": "p_go_straight_then_turn_left",
+                "isCorrect": true
+              },
+              {
+                "id": "right",
+                "label": "Turn right.",
+                "emoji": "➡️",
+                "audioId": "p_turn_right"
+              },
+              {
+                "id": "bus",
+                "label": "Take the bus.",
+                "emoji": "🚌",
+                "audioId": "p_take_the_bus"
+              }
+            ]
+          },
+          {
+            "id": "EN11-G3-R2",
+            "audioId": "p_which_bus",
+            "lineText": "Which bus?",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "five",
+                "label": "Bus number five.",
+                "emoji": "5️⃣🚌",
+                "audioId": "p_bus_number_five",
+                "isCorrect": true
+              },
+              {
+                "id": "two",
+                "label": "Bus number two.",
+                "emoji": "2️⃣🚌",
+                "audioId": "p_bus_number_two"
+              },
+              {
+                "id": "ten",
+                "label": "Bus number ten.",
+                "emoji": "🔟🚌",
+                "audioId": "p_bus_number_ten"
+              }
+            ]
+          },
+          {
+            "id": "EN11-G3-R3",
+            "audioId": "l01_thank_you",
+            "lineText": "Thank you!",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "welcome",
+                "label": "You're welcome.",
+                "emoji": "😊",
+                "audioId": "p_you_re_welcome",
+                "isCorrect": true
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye.",
+                "emoji": "👋",
+                "audioId": "p_goodbye"
+              },
+              {
+                "id": "straight",
+                "label": "Go straight.",
+                "emoji": "⬆️",
+                "audioId": "p_go_straight"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN11-G4",
+        "type": "build-talk",
+        "title": "Build the Talk",
+        "instructionAudioId": "en_instruction_build_talk",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "lines": [
+          {
+            "id": "EN11-G4-L1",
+            "speakerId": "robo",
+            "text": "Where is the park?",
+            "audioId": "p_where_is_the_park",
+            "order": 1
+          },
+          {
+            "id": "EN11-G4-L2",
+            "speakerId": "mia",
+            "text": "Go straight, then turn left.",
+            "audioId": "p_go_straight_then_turn_left",
+            "order": 2
+          },
+          {
+            "id": "EN11-G4-L3",
+            "speakerId": "robo",
+            "text": "Thank you!",
+            "audioId": "l01_thank_you",
+            "order": 3
+          }
+        ]
+      },
+      {
+        "id": "EN11-G5",
+        "type": "speak-play",
+        "title": "Your Turn!",
+        "instructionAudioId": "en_instruction_speak_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "promptAudioId": "p_where_is_the_park",
+        "promptText": "Where is the park?",
+        "choices": [
+          {
+            "id": "straight",
+            "label": "Go straight.",
+            "emoji": "⬆️",
+            "audioId": "p_go_straight"
+          },
+          {
+            "id": "left",
+            "label": "Turn left.",
+            "emoji": "⬅️",
+            "audioId": "p_turn_left"
+          }
+        ]
+      },
+      {
+        "id": "EN11-G6",
+        "type": "mini-role-play",
+        "title": "Mini Role-play",
+        "instructionAudioId": "en_instruction_role_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "turns": [
+          {
+            "id": "EN11-G6-T1",
+            "speakerId": "robo",
+            "text": "Excuse me, where is the park?",
+            "audioId": "p_excuse_me_where_is_the_park",
+            "options": [
+              {
+                "id": "straight-left",
+                "label": "Go straight, then turn left.",
+                "emoji": "🗺️",
+                "audioId": "p_go_straight_then_turn_left",
+                "isCorrect": true
+              },
+              {
+                "id": "right",
+                "label": "Turn right.",
+                "emoji": "➡️",
+                "audioId": "p_turn_right"
+              }
+            ]
+          },
+          {
+            "id": "EN11-G6-T2",
+            "speakerId": "mia",
+            "text": "Is it far?",
+            "audioId": "p_is_it_far",
+            "options": [
+              {
+                "id": "near",
+                "label": "No, it's near.",
+                "emoji": "📍",
+                "audioId": "p_no_it_s_near",
+                "isCorrect": true
+              },
+              {
+                "id": "far",
+                "label": "Yes, it's far.",
+                "emoji": "🛣️",
+                "audioId": "p_yes_it_s_far"
+              }
+            ]
+          },
+          {
+            "id": "EN11-G6-T3",
+            "speakerId": "robo",
+            "text": "Which bus?",
+            "audioId": "p_which_bus",
+            "options": [
+              {
+                "id": "five",
+                "label": "Bus number five.",
+                "emoji": "5️⃣🚌",
+                "audioId": "p_bus_number_five",
+                "isCorrect": true
+              },
+              {
+                "id": "two",
+                "label": "Bus number two.",
+                "emoji": "2️⃣🚌",
+                "audioId": "p_bus_number_two"
+              }
+            ]
+          },
+          {
+            "id": "EN11-G6-T4",
+            "speakerId": "mia",
+            "text": "Thank you!",
+            "audioId": "l01_thank_you",
+            "options": [
+              {
+                "id": "welcome",
+                "label": "You're welcome.",
+                "emoji": "😊",
+                "audioId": "p_you_re_welcome",
+                "isCorrect": true
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye.",
+                "emoji": "👋",
+                "audioId": "p_goodbye"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "EN12",
@@ -380,10 +4950,444 @@
     "sceneEmoji": "🤝",
     "sceneColor": "#ffe7d6",
     "companionId": "mia",
-    "goals": ["Ask for help", "Say how you feel", "Thank a helper"],
-    "keyPhrases": ["Help, please!", "I can't find my mum.", "Thank you for helping me."],
-    "sticker": { "emoji": "💛", "name": "Helping Heart" },
-    "status": "coming-soon",
-    "games": []
+    "goals": [
+      "Ask for help",
+      "Say how you feel",
+      "Thank a helper"
+    ],
+    "keyPhrases": [
+      "Help, please!",
+      "I can't find my mum.",
+      "Thank you for helping me."
+    ],
+    "sticker": {
+      "emoji": "💛",
+      "name": "Helping Heart"
+    },
+    "status": "playable",
+    "games": [
+      {
+        "id": "EN12-G1",
+        "type": "listen-find",
+        "title": "Listen & Find",
+        "instructionAudioId": "en_instruction_listen_find",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN12-G1-R1",
+            "audioId": "p_i_can_t_find_my_mum",
+            "lineText": "I can't find my mum.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "lost",
+                "label": "Lost child",
+                "emoji": "🧒❓",
+                "audioId": "p_i_can_t_find_my_mum",
+                "isCorrect": true
+              },
+              {
+                "id": "hungry",
+                "label": "Hungry",
+                "emoji": "🍽️",
+                "audioId": "p_i_m_hungry"
+              },
+              {
+                "id": "happy",
+                "label": "Happy",
+                "emoji": "😊",
+                "audioId": "l01_im_happy"
+              }
+            ]
+          },
+          {
+            "id": "EN12-G1-R2",
+            "audioId": "p_help_please",
+            "lineText": "Help, please!",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "help",
+                "label": "Helping hand",
+                "emoji": "🤝",
+                "audioId": "p_help_please",
+                "isCorrect": true
+              },
+              {
+                "id": "night",
+                "label": "Good night",
+                "emoji": "🌙",
+                "audioId": "l01_good_night"
+              },
+              {
+                "id": "thanks",
+                "label": "Thank you",
+                "emoji": "🙏",
+                "audioId": "l01_thank_you"
+              }
+            ]
+          },
+          {
+            "id": "EN12-G1-R3",
+            "audioId": "p_i_need_a_doctor",
+            "lineText": "I need a doctor.",
+            "speakerId": "pip",
+            "options": [
+              {
+                "id": "doctor",
+                "label": "Doctor",
+                "emoji": "🩺",
+                "audioId": "p_doctor",
+                "isCorrect": true
+              },
+              {
+                "id": "teacher",
+                "label": "Teacher",
+                "emoji": "🧑‍🏫",
+                "audioId": "p_teacher"
+              },
+              {
+                "id": "driver",
+                "label": "Bus driver",
+                "emoji": "🚌",
+                "audioId": "p_bus_driver"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN12-G2",
+        "type": "watch-do",
+        "title": "Watch & Do",
+        "instructionAudioId": "en_instruction_watch_do",
+        "successAudioId": "en_feedback_great_listening",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN12-G2-R1",
+            "audioId": "p_raise_your_hand",
+            "lineText": "Raise your hand.",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "hand",
+                "label": "Hand",
+                "emoji": "🙋",
+                "audioId": "p_hand",
+                "isCorrect": true
+              },
+              {
+                "id": "foot",
+                "label": "Foot",
+                "emoji": "🦶",
+                "audioId": "p_foot"
+              },
+              {
+                "id": "head",
+                "label": "Head",
+                "emoji": "🧠",
+                "audioId": "p_head"
+              }
+            ]
+          },
+          {
+            "id": "EN12-G2-R2",
+            "audioId": "p_stay_here",
+            "lineText": "Stay here.",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "stay",
+                "label": "Stay",
+                "emoji": "🧍",
+                "audioId": "p_stay",
+                "isCorrect": true
+              },
+              {
+                "id": "run",
+                "label": "Run",
+                "emoji": "🏃",
+                "audioId": "p_run"
+              },
+              {
+                "id": "home",
+                "label": "Go home",
+                "emoji": "🏠",
+                "audioId": "p_go_home"
+              }
+            ]
+          },
+          {
+            "id": "EN12-G2-R3",
+            "audioId": "p_take_my_hand",
+            "lineText": "Take my hand.",
+            "speakerId": "robo",
+            "options": [
+              {
+                "id": "hand",
+                "label": "Hand",
+                "emoji": "🤝",
+                "audioId": "p_hand",
+                "isCorrect": true
+              },
+              {
+                "id": "bag",
+                "label": "Bag",
+                "emoji": "🎒",
+                "audioId": "p_bag"
+              },
+              {
+                "id": "hat",
+                "label": "Hat",
+                "emoji": "🧢",
+                "audioId": "p_hat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN12-G3",
+        "type": "choose-reply",
+        "title": "Choose Your Reply",
+        "instructionAudioId": "en_instruction_choose_reply",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "rounds": [
+          {
+            "id": "EN12-G3-R1",
+            "audioId": "p_what_s_wrong",
+            "lineText": "What's wrong?",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "lost",
+                "label": "I can't find my mum.",
+                "emoji": "🧒❓",
+                "audioId": "p_i_can_t_find_my_mum",
+                "isCorrect": true
+              },
+              {
+                "id": "six",
+                "label": "I'm six.",
+                "emoji": "6️⃣",
+                "audioId": "l01_im_six"
+              },
+              {
+                "id": "cats",
+                "label": "I like cats.",
+                "emoji": "🐱",
+                "audioId": "p_i_like_cats"
+              }
+            ]
+          },
+          {
+            "id": "EN12-G3-R2",
+            "audioId": "p_can_i_help_you",
+            "lineText": "Can I help you?",
+            "speakerId": "mia",
+            "options": [
+              {
+                "id": "yes",
+                "label": "Yes, please. Help me.",
+                "emoji": "🤝",
+                "audioId": "p_yes_please_help_me",
+                "isCorrect": true
+              },
+              {
+                "id": "no",
+                "label": "No, thank you.",
+                "emoji": "🙅",
+                "audioId": "p_no_thank_you"
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye.",
+                "emoji": "👋",
+                "audioId": "p_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN12-G3-R3",
+            "audioId": "p_are_you_hurt",
+            "lineText": "Are you hurt?",
+            "speakerId": "ollie",
+            "options": [
+              {
+                "id": "okay",
+                "label": "No, I'm okay.",
+                "emoji": "😊",
+                "audioId": "p_no_i_m_okay",
+                "isCorrect": true
+              },
+              {
+                "id": "hurt",
+                "label": "Yes, I'm hurt.",
+                "emoji": "🤕",
+                "audioId": "p_yes_i_m_hurt"
+              },
+              {
+                "id": "six",
+                "label": "I'm six.",
+                "emoji": "6️⃣",
+                "audioId": "l01_im_six"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EN12-G4",
+        "type": "build-talk",
+        "title": "Build the Talk",
+        "instructionAudioId": "en_instruction_build_talk",
+        "successAudioId": "en_feedback_nice_choice",
+        "retryAudioId": "en_feedback_try_again",
+        "lines": [
+          {
+            "id": "EN12-G4-L1",
+            "speakerId": "mia",
+            "text": "What's wrong?",
+            "audioId": "p_what_s_wrong",
+            "order": 1
+          },
+          {
+            "id": "EN12-G4-L2",
+            "speakerId": "ollie",
+            "text": "I can't find my mum.",
+            "audioId": "p_i_can_t_find_my_mum",
+            "order": 2
+          },
+          {
+            "id": "EN12-G4-L3",
+            "speakerId": "mia",
+            "text": "Let's find her together.",
+            "audioId": "p_let_s_find_her_together",
+            "order": 3
+          }
+        ]
+      },
+      {
+        "id": "EN12-G5",
+        "type": "speak-play",
+        "title": "Your Turn!",
+        "instructionAudioId": "en_instruction_speak_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "promptAudioId": "p_what_s_wrong",
+        "promptText": "What's wrong?",
+        "choices": [
+          {
+            "id": "lost",
+            "label": "I can't find my mum.",
+            "emoji": "🧒❓",
+            "audioId": "p_i_can_t_find_my_mum"
+          },
+          {
+            "id": "help",
+            "label": "I need help, please.",
+            "emoji": "🤝",
+            "audioId": "p_i_need_help_please"
+          }
+        ]
+      },
+      {
+        "id": "EN12-G6",
+        "type": "mini-role-play",
+        "title": "Mini Role-play",
+        "instructionAudioId": "en_instruction_role_play",
+        "successAudioId": "en_feedback_you_did_it",
+        "retryAudioId": "en_feedback_try_again",
+        "turns": [
+          {
+            "id": "EN12-G6-T1",
+            "speakerId": "ollie",
+            "text": "Hello, what's wrong?",
+            "audioId": "p_hello_what_s_wrong",
+            "options": [
+              {
+                "id": "lost",
+                "label": "I can't find my mum.",
+                "emoji": "🧒❓",
+                "audioId": "p_i_can_t_find_my_mum",
+                "isCorrect": true
+              },
+              {
+                "id": "happy",
+                "label": "I'm happy.",
+                "emoji": "😊",
+                "audioId": "l01_im_happy"
+              }
+            ]
+          },
+          {
+            "id": "EN12-G6-T2",
+            "speakerId": "ollie",
+            "text": "Don't worry. I can help.",
+            "audioId": "p_don_t_worry_i_can_help",
+            "options": [
+              {
+                "id": "thanks",
+                "label": "Thank you!",
+                "emoji": "🙏",
+                "audioId": "l01_thank_you",
+                "isCorrect": true
+              },
+              {
+                "id": "bye",
+                "label": "Goodbye!",
+                "emoji": "👋",
+                "audioId": "l01_goodbye"
+              }
+            ]
+          },
+          {
+            "id": "EN12-G6-T3",
+            "speakerId": "ollie",
+            "text": "Is this your mum?",
+            "audioId": "p_is_this_your_mum",
+            "options": [
+              {
+                "id": "yes",
+                "label": "Yes! Mum!",
+                "emoji": "👩",
+                "audioId": "p_yes_mum",
+                "isCorrect": true
+              },
+              {
+                "id": "no",
+                "label": "No, it's my dad.",
+                "emoji": "👨",
+                "audioId": "p_no_it_s_my_dad"
+              }
+            ]
+          },
+          {
+            "id": "EN12-G6-T4",
+            "speakerId": "mia",
+            "text": "Thank you for helping me.",
+            "audioId": "p_thank_you_for_helping_me",
+            "options": [
+              {
+                "id": "welcome",
+                "label": "You're welcome.",
+                "emoji": "😊",
+                "audioId": "p_you_re_welcome",
+                "isCorrect": true
+              },
+              {
+                "id": "see",
+                "label": "See you.",
+                "emoji": "👋",
+                "audioId": "p_see_you"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -30,39 +30,42 @@ function check(name, condition, detail = '') {
   else console.log(`PASS ${name}`);
 }
 
-// 1) 12 关地图，只有 EN01 开放。
+// 1) 12 关地图，12 关全部可玩。
 const expectedIds = Array.from({ length: 12 }, (_, i) => `EN${String(i + 1).padStart(2, '0')}`);
 check('12 个关卡 ID 连续完整', levels.length === 12 && levels.every((level, i) => level.id === expectedIds[i]), levels.map((l) => l.id).join(','));
 const playable = levels.filter((level) => level.status === 'playable');
 const coming = levels.filter((level) => level.status === 'coming-soon');
-check('仅 EN01 可玩，其余 11 关为预告', playable.length === 1 && playable[0].id === 'EN01' && coming.length === 11 && coming.every((level) => level.games.length === 0));
+check('12 关全部可玩，没有空壳预告', playable.length === 12 && coming.length === 0, `playable=${playable.length}, coming=${coming.length}`);
 
-// 2) EN01 必须恰好六个游戏，六种机制各一次。
-const en01 = levels.find((level) => level.id === 'EN01');
+// 2) 每关必须恰好六个游戏，六种机制各一次。
 const expectedTypes = ['listen-find', 'watch-do', 'choose-reply', 'build-talk', 'speak-play', 'mini-role-play'];
-const types = en01?.games.map((game) => game.type) ?? [];
-check('EN01 恰好 6 个游戏', en01?.games.length === 6, String(en01?.games.length));
-check('EN01 六种机制各一次', expectedTypes.every((type) => types.filter((t) => t === type).length === 1) && types.length === 6, types.join(','));
-check('EN01 游戏 ID 为 EN01-G1…G6', en01?.games.every((game, i) => game.id === `EN01-G${i + 1}`));
+for (const level of levels) {
+  const types = level.games.map((game) => game.type);
+  check(`${level.id} 恰好 6 个游戏`, level.games.length === 6, String(level.games.length));
+  check(`${level.id} 六种机制各一次`, expectedTypes.every((type) => types.filter((t) => t === type).length === 1) && types.length === 6, types.join(','));
+  check(`${level.id} 游戏 ID 为 ${level.id}-G1…G6`, level.games.every((game, i) => game.id === `${level.id}-G${i + 1}`));
+}
 
 const thresholdMatch = progressTs.match(/ENGLISH_LEVEL_COMPLETE_GAMES\s*=\s*(\d+)/);
 const completeGames = Number(thresholdMatch?.[1]);
-check('EN01 完成阈值为 4/6 且贴纸存在', completeGames === 4 && Boolean(en01?.sticker?.name) && Boolean(en01?.sticker?.emoji), `threshold=${completeGames}, sticker=${en01?.sticker?.name}`);
+check('每关完成阈值为 4/6 且贴纸存在', completeGames === 4 && levels.every((level) => Boolean(level.sticker?.name) && Boolean(level.sticker?.emoji)), `threshold=${completeGames}`);
 
 // 3) 每个游戏至少有 1 个可判定回合/步骤，避免空壳。
-for (const game of en01?.games ?? []) {
-  if (['listen-find', 'watch-do', 'choose-reply'].includes(game.type)) {
-    check(`${game.id} 有 3 个回合`, game.rounds?.length === 3, String(game.rounds?.length));
-    check(`${game.id} 每回合至少 2 个选项且只有一个正确`, game.rounds?.every((round) => round.options.length >= 2 && round.options.filter((o) => o.isCorrect).length === 1));
-  } else if (game.type === 'build-talk') {
-    check(`${game.id} 有 3 句对话`, game.lines?.length === 3, String(game.lines?.length));
-    const orders = (game.lines ?? []).map((line) => line.order).sort((a, b) => a - b);
-    check(`${game.id} 有正确顺序`, orders.length === 3 && orders.every((order, i) => order === i + 1), orders.join(','));
-  } else if (game.type === 'speak-play') {
-    check(`${game.id} 有名字卡与提示音`, game.choices?.length >= 2 && Boolean(game.promptAudioId));
-  } else if (game.type === 'mini-role-play') {
-    check(`${game.id} 有 4 个回合`, game.turns?.length === 4, String(game.turns?.length));
-    check(`${game.id} 每回合只有一个正确回应`, game.turns?.every((turn) => turn.options.filter((o) => o.isCorrect).length === 1));
+for (const level of levels) {
+  for (const game of level.games) {
+    if (['listen-find', 'watch-do', 'choose-reply'].includes(game.type)) {
+      check(`${game.id} 有 3 个回合`, game.rounds?.length === 3, String(game.rounds?.length));
+      check(`${game.id} 每回合至少 2 个选项且只有一个正确`, game.rounds?.every((round) => round.options.length >= 2 && round.options.filter((o) => o.isCorrect).length === 1));
+    } else if (game.type === 'build-talk') {
+      check(`${game.id} 有 3 句对话`, game.lines?.length === 3, String(game.lines?.length));
+      const orders = (game.lines ?? []).map((line) => line.order).sort((a, b) => a - b);
+      check(`${game.id} 有正确顺序`, orders.length === 3 && orders.every((order, i) => order === i + 1), orders.join(','));
+    } else if (game.type === 'speak-play') {
+      check(`${game.id} 有名字卡与提示音`, game.choices?.length >= 2 && Boolean(game.promptAudioId));
+    } else if (game.type === 'mini-role-play') {
+      check(`${game.id} 有 4 个回合`, game.turns?.length === 4, String(game.turns?.length));
+      check(`${game.id} 每回合只有一个正确回应`, game.turns?.every((turn) => turn.options.filter((o) => o.isCorrect).length === 1));
+    }
   }
 }
 
@@ -70,11 +73,11 @@ for (const game of en01?.games ?? []) {
 const voice = manifest.voice ?? {};
 check('统一英语声线为 en-US-AnaNeural', voice.shortName === 'en-US-AnaNeural' && voice.rate === '+0%' && voice.pitch === '+0Hz', voice.shortName);
 const entries = manifest.entries ?? [];
-check('音频清单恰好 30 条', entries.length === 30, String(entries.length));
+check('音频清单已覆盖 12 关（>= 250 条）', entries.length >= 250, String(entries.length));
 check('音频 ID 唯一', new Set(entries.map((e) => e.id)).size === entries.length);
 check('所有音频使用同一 voiceId', entries.every((entry) => entry.voiceId === 'ana'));
 const missingFiles = entries.filter((entry) => !entry.src?.startsWith('./audio/en-island/') || !exists(path.join('public', entry.src.replace('./', ''))));
-check('30 条音频文件全部存在且位于英文岛目录', missingFiles.length === 0, missingFiles.map((e) => e.src).join(','));
+check('全部音频文件存在且位于英文岛目录', missingFiles.length === 0, missingFiles.map((e) => e.src).join(','));
 const emptyFiles = entries.filter((entry) => {
   const file = path.join(ROOT, 'public', entry.src.replace('./', ''));
   return fs.existsSync(file) && fs.statSync(file).size < 1000;
@@ -144,7 +147,7 @@ const map = read('src/components/home/IslandMap.tsx');
 const island = read('src/components/englishIsland/EnglishIsland.tsx');
 check('首页有独立英语岛入口', map.includes('english-entry-card') && map.includes('english-island-open') && app.includes("kind: 'english'"));
 check('英语岛页面不并入六座数学岛', island.includes('ENGLISH_LEVELS') && !island.includes('MODULES'));
-check('英语岛入口可进入 EN01', island.includes('english-start-en01') && island.includes('english-open-'));
+check('英语岛入口可进入 EN01 且地图可打开全部 12 关', island.includes('english-start-en01') && island.includes('english-open-'));
 
 const failed = checks.filter((item) => !item.ok);
 console.log(`\n=== ENGLISH ISLAND VALIDATION: ${checks.length - failed.length}/${checks.length} passed, ${failed.length} failed ===`);

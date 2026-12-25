@@ -55,6 +55,7 @@ export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
     );
   }
 
+  const completedLevels = progress.completedLevelIds.length;
   const en01 = ENGLISH_LEVELS.find((level) => level.id === 'EN01');
   const en01Ids = en01 ? getLevelGameIds(en01) : [];
   const en01Done = en01 ? countCompletedGames(progress, en01Ids) : 0;
@@ -66,14 +67,14 @@ export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
         <div className="en-brand">
           <span className="en-brand-badge">EN</span>
           <div>
-            <div className="en-brand-kicker">V2.4 · EN01 prototype</div>
+            <div className="en-brand-kicker">V2.4.1 · 12 levels · 72 games</div>
             <h1>English Adventure Island</h1>
             <p>英语奇遇岛 · 听见、看见、回应</p>
           </div>
         </div>
         <div className="en-top-progress">
-          <span>{en01Done}/6</span>
-          <small>EN01 games</small>
+          <span>{completedLevels}/12</span>
+          <small>levels complete</small>
         </div>
       </header>
 
@@ -89,11 +90,12 @@ export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
           />
         </div>
         <div className="en-hero-copy">
-          <div className="en-hero-tag">A little island. A lot of listening.</div>
+          <div className="en-hero-tag">A little island. Twelve little adventures.</div>
           <h2>Hello, new friend!</h2>
           <p>
-            Listen to the English, look at the picture, and choose what happens next.
-            You can replay every line. No timer. No score. No need to speak.
+            Twelve short levels, six playful games in each. Listen to the English,
+            look at the picture, and choose what happens next. You can replay every
+            line. No timer. No score. No need to speak.
           </p>
           <div className="en-hero-actions">
             <button
@@ -105,7 +107,7 @@ export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
               }}
               data-testid="english-start-en01"
             >
-              Start EN01 →
+              {en01Done > 0 ? `Continue EN01 · ${en01Done}/6 →` : 'Start EN01 →'}
             </button>
             <EnglishAudioButton audioId="l01_hello" label="Hear a hello" testId="english-hero-audio" />
           </div>
@@ -122,8 +124,7 @@ export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
             <h2 id="en-level-heading">12 little places to explore</h2>
           </div>
           <div className="en-map-legend">
-            <span className="en-legend-dot is-open" /> Open now
-            <span className="en-legend-dot is-soon" /> Preview
+            <span className="en-legend-dot is-open" /> 12 levels open
           </div>
         </div>
 
@@ -131,6 +132,7 @@ export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
           {ENGLISH_LEVELS.map((level) => {
             const playable = level.status === 'playable';
             const isComplete = progress.completedLevelIds.includes(level.id);
+            const levelTotal = playable ? getLevelGameIds(level).length : 0;
             const done = playable ? countCompletedGames(progress, getLevelGameIds(level)) : 0;
             return (
               <article
@@ -149,7 +151,7 @@ export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
                 <div className="en-level-card-progress">
                   {playable ? (
                     <>
-                      <div className="en-level-mini-track"><i style={{ width: `${Math.round((done / 6) * 100)}%` }} /></div>
+                      <div className="en-level-mini-track"><i style={{ width: `${levelTotal ? Math.round((done / levelTotal) * 100) : 0}%` }} /></div>
                       <span>{levelProgressLabel(progress, level)}</span>
                     </>
                   ) : (
@@ -181,8 +183,9 @@ export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
         <div>
           <strong>给家长的一句话</strong>
           <p>
-            这一版只开放 EN01，其余 11 关是课程地图预览，不是已经完成的课程。
-            英语岛使用独立进度和独立语音，不写入数学岛的星星、装饰或学习记录。
+            这一版 12 关全部可玩，每关 6 个小游戏，共 72 个。孩子可以按地图顺序走，
+            也可以反复进入任何一关；英语岛使用独立进度和独立语音，不写入数学岛的星星、
+            装饰或学习记录。
           </p>
         </div>
         <div>
@@ -195,8 +198,8 @@ export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
       </section>
 
       <footer className="en-footer">
-        <span>English Adventure Island · EN01 vertical slice</span>
-        <span>Independent progress · {ENGLISH_LEVELS.length} map cards · 6 games open</span>
+        <span>English Adventure Island · 12 levels · 72 games</span>
+        <span>Independent progress · one voice · audio streams on demand</span>
       </footer>
     </main>
   );

@@ -84,7 +84,7 @@ export const MiniRolePlayGameView: React.FC<MiniRolePlayGameProps> = ({ game, on
   };
 
   return (
-    <EnglishGameFrame game={game} gameNumber={6} totalGames={6} hint="Help Mia meet a new friend. Choose what she can say.">
+    <EnglishGameFrame game={game} gameNumber={6} totalGames={6} hint="Help the friends act out a little story. Choose what to say next.">
       <div className="en-role-panel">
         <div className="en-role-stage">
           <EnglishCharacter id="ollie" mood={turn.speakerId === 'ollie' ? mood : 'idle'} size={120} speaking={turn.speakerId === 'ollie' && !locked} />

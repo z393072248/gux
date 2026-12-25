@@ -1,6 +1,6 @@
 {
   "name": "math-adventure-island",
-  "version": "2.4.0-en01.1",
+  "version": "2.4.1",
   "private": true,
   "description": "数学探险岛：小小思维家 — 面向6岁儿童的数学思维启蒙PWA应用",
   "type": "module",

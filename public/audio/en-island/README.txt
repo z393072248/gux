@@ -1,10 +1,11 @@
 English Adventure Island · Audio
 
-V2.4 EN01 原型：30 条英文 MP3（common 11 条 + level-01 19 条）。
+V2.4.1 12 关完整英语岛：301 条英文 MP3（common 11 条 + level-01 19 条 + phrases 271 条）。
 
 声音策略
-- 统一使用一个小甜豆 Ana 声线（en-US-AnaNeural），不是四个角色各生成一套声音。
+- 全岛统一使用一个小甜豆 Ana 声线（en-US-AnaNeural），不是四个角色各生成一套声音。
 - 由 scripts/generate_english_audio.py 读取 src/data/englishIsland/audioManifest.json 生成。
+- 12 关共用同一句英文时只保留一条音频，避免重复体积。
 - 只写入本目录，不触碰 public/audio/en/ 的数学岛 972 条 MP3。
 
 联网与缓存

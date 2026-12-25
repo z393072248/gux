@@ -216,6 +216,1903 @@
       "text": "Cat.",
       "voiceId": "ana",
       "category": "dialogue"
+    },
+    {
+      "id": "p_six",
+      "src": "./audio/en-island/phrases/p_six.mp3",
+      "text": "Six.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_seven",
+      "src": "./audio/en-island/phrases/p_seven.mp3",
+      "text": "Seven.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_ten",
+      "src": "./audio/en-island/phrases/p_ten.mp3",
+      "text": "Ten.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_like_cats",
+      "src": "./audio/en-island/phrases/p_i_like_cats.mp3",
+      "text": "I like cats.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_cats",
+      "src": "./audio/en-island/phrases/p_cats.mp3",
+      "text": "Cats.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_dogs",
+      "src": "./audio/en-island/phrases/p_dogs.mp3",
+      "text": "Dogs.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_fish",
+      "src": "./audio/en-island/phrases/p_fish.mp3",
+      "text": "Fish.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_like_blue",
+      "src": "./audio/en-island/phrases/p_i_like_blue.mp3",
+      "text": "I like blue.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_blue",
+      "src": "./audio/en-island/phrases/p_blue.mp3",
+      "text": "Blue.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_red",
+      "src": "./audio/en-island/phrases/p_red.mp3",
+      "text": "Red.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_green",
+      "src": "./audio/en-island/phrases/p_green.mp3",
+      "text": "Green.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_clap_three_times",
+      "src": "./audio/en-island/phrases/p_clap_three_times.mp3",
+      "text": "Clap three times!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_clap",
+      "src": "./audio/en-island/phrases/p_clap.mp3",
+      "text": "Clap.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_jump",
+      "src": "./audio/en-island/phrases/p_jump.mp3",
+      "text": "Jump.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_stomp",
+      "src": "./audio/en-island/phrases/p_stomp.mp3",
+      "text": "Stomp.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_jump_two_times",
+      "src": "./audio/en-island/phrases/p_jump_two_times.mp3",
+      "text": "Jump two times!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_wave",
+      "src": "./audio/en-island/phrases/p_wave.mp3",
+      "text": "Wave.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_nose",
+      "src": "./audio/en-island/phrases/p_nose.mp3",
+      "text": "Nose.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_ears",
+      "src": "./audio/en-island/phrases/p_ears.mp3",
+      "text": "Ears.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_toes",
+      "src": "./audio/en-island/phrases/p_toes.mp3",
+      "text": "Toes.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_how_old_are_you",
+      "src": "./audio/en-island/phrases/p_how_old_are_you.mp3",
+      "text": "How old are you?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_m_seven",
+      "src": "./audio/en-island/phrases/p_i_m_seven.mp3",
+      "text": "I'm seven.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_m_ten",
+      "src": "./audio/en-island/phrases/p_i_m_ten.mp3",
+      "text": "I'm ten.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_what_do_you_like",
+      "src": "./audio/en-island/phrases/p_what_do_you_like.mp3",
+      "text": "What do you like?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_like_dogs",
+      "src": "./audio/en-island/phrases/p_i_like_dogs.mp3",
+      "text": "I like dogs.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_like_fish",
+      "src": "./audio/en-island/phrases/p_i_like_fish.mp3",
+      "text": "I like fish.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_me_too_goodbye",
+      "src": "./audio/en-island/phrases/p_me_too_goodbye.mp3",
+      "text": "Me too! Goodbye!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_this_is_my_mum",
+      "src": "./audio/en-island/phrases/p_this_is_my_mum.mp3",
+      "text": "This is my mum.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_mum",
+      "src": "./audio/en-island/phrases/p_mum.mp3",
+      "text": "Mum.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_dad",
+      "src": "./audio/en-island/phrases/p_dad.mp3",
+      "text": "Dad.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_baby",
+      "src": "./audio/en-island/phrases/p_baby.mp3",
+      "text": "Baby.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_this_is_my_dad",
+      "src": "./audio/en-island/phrases/p_this_is_my_dad.mp3",
+      "text": "This is my dad.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_sister",
+      "src": "./audio/en-island/phrases/p_sister.mp3",
+      "text": "Sister.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_this_is_my_grandma",
+      "src": "./audio/en-island/phrases/p_this_is_my_grandma.mp3",
+      "text": "This is my grandma.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_grandma",
+      "src": "./audio/en-island/phrases/p_grandma.mp3",
+      "text": "Grandma.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_grandpa",
+      "src": "./audio/en-island/phrases/p_grandpa.mp3",
+      "text": "Grandpa.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_brother",
+      "src": "./audio/en-island/phrases/p_brother.mp3",
+      "text": "Brother.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_wave_to_grandma",
+      "src": "./audio/en-island/phrases/p_wave_to_grandma.mp3",
+      "text": "Wave to Grandma!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_hug",
+      "src": "./audio/en-island/phrases/p_hug.mp3",
+      "text": "Hug.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_give_mum_a_hug",
+      "src": "./audio/en-island/phrases/p_give_mum_a_hug.mp3",
+      "text": "Give Mum a hug!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_clap_for_dad",
+      "src": "./audio/en-island/phrases/p_clap_for_dad.mp3",
+      "text": "Clap for Dad!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_who_is_this",
+      "src": "./audio/en-island/phrases/p_who_is_this.mp3",
+      "text": "Who is this?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_this_is_my_baby",
+      "src": "./audio/en-island/phrases/p_this_is_my_baby.mp3",
+      "text": "This is my baby.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_is_this_your_dad",
+      "src": "./audio/en-island/phrases/p_is_this_your_dad.mp3",
+      "text": "Is this your dad?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_it_s_my_dad",
+      "src": "./audio/en-island/phrases/p_yes_it_s_my_dad.mp3",
+      "text": "Yes, it's my dad.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_no_it_s_my_mum",
+      "src": "./audio/en-island/phrases/p_no_it_s_my_mum.mp3",
+      "text": "No, it's my mum.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_it_s_my_grandma",
+      "src": "./audio/en-island/phrases/p_yes_it_s_my_grandma.mp3",
+      "text": "Yes, it's my grandma.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_where_is_your_family",
+      "src": "./audio/en-island/phrases/p_where_is_your_family.mp3",
+      "text": "Where is your family?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_they_are_at_home",
+      "src": "./audio/en-island/phrases/p_they_are_at_home.mp3",
+      "text": "They are at home.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_they_are_at_school",
+      "src": "./audio/en-island/phrases/p_they_are_at_school.mp3",
+      "text": "They are at school.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_they_are_at_the_park",
+      "src": "./audio/en-island/phrases/p_they_are_at_the_park.mp3",
+      "text": "They are at the park.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_hello_who_is_this",
+      "src": "./audio/en-island/phrases/p_hello_who_is_this.mp3",
+      "text": "Hello! Who is this?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_hello_mum",
+      "src": "./audio/en-island/phrases/p_hello_mum.mp3",
+      "text": "Hello, Mum!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_come_here",
+      "src": "./audio/en-island/phrases/p_come_here.mp3",
+      "text": "Come here!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_coming",
+      "src": "./audio/en-island/phrases/p_coming.mp3",
+      "text": "Coming!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_red",
+      "src": "./audio/en-island/phrases/p_it_s_red.mp3",
+      "text": "It's red.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yellow",
+      "src": "./audio/en-island/phrases/p_yellow.mp3",
+      "text": "Yellow.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_blue",
+      "src": "./audio/en-island/phrases/p_it_s_blue.mp3",
+      "text": "It's blue.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_a_yellow_ball",
+      "src": "./audio/en-island/phrases/p_it_s_a_yellow_ball.mp3",
+      "text": "It's a yellow ball.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yellow_ball",
+      "src": "./audio/en-island/phrases/p_yellow_ball.mp3",
+      "text": "Yellow ball.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_red_ball",
+      "src": "./audio/en-island/phrases/p_red_ball.mp3",
+      "text": "Red ball.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_blue_ball",
+      "src": "./audio/en-island/phrases/p_blue_ball.mp3",
+      "text": "Blue ball.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_pick_up_the_ball",
+      "src": "./audio/en-island/phrases/p_pick_up_the_ball.mp3",
+      "text": "Pick up the ball.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_ball",
+      "src": "./audio/en-island/phrases/p_ball.mp3",
+      "text": "Ball.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_car",
+      "src": "./audio/en-island/phrases/p_car.mp3",
+      "text": "Car.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_teddy",
+      "src": "./audio/en-island/phrases/p_teddy.mp3",
+      "text": "Teddy.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_touch_something_red",
+      "src": "./audio/en-island/phrases/p_touch_something_red.mp3",
+      "text": "Touch something red.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_put_the_toy_in_the_box",
+      "src": "./audio/en-island/phrases/p_put_the_toy_in_the_box.mp3",
+      "text": "Put the toy in the box.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_box",
+      "src": "./audio/en-island/phrases/p_box.mp3",
+      "text": "Box.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_bag",
+      "src": "./audio/en-island/phrases/p_bag.mp3",
+      "text": "Bag.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_bed",
+      "src": "./audio/en-island/phrases/p_bed.mp3",
+      "text": "Bed.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_what_color_is_it",
+      "src": "./audio/en-island/phrases/p_what_color_is_it.mp3",
+      "text": "What color is it?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_yellow",
+      "src": "./audio/en-island/phrases/p_it_s_yellow.mp3",
+      "text": "It's yellow.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_can_i_have_the_ball",
+      "src": "./audio/en-island/phrases/p_can_i_have_the_ball.mp3",
+      "text": "Can I have the ball?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_here_you_are",
+      "src": "./audio/en-island/phrases/p_here_you_are.mp3",
+      "text": "Here you are.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_thank_you",
+      "src": "./audio/en-island/phrases/p_thank_you.mp3",
+      "text": "Thank you.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_goodbye",
+      "src": "./audio/en-island/phrases/p_goodbye.mp3",
+      "text": "Goodbye.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_you_re_welcome",
+      "src": "./audio/en-island/phrases/p_you_re_welcome.mp3",
+      "text": "You're welcome.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_see_you",
+      "src": "./audio/en-island/phrases/p_see_you.mp3",
+      "text": "See you.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_like_red",
+      "src": "./audio/en-island/phrases/p_i_like_red.mp3",
+      "text": "I like red!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_what_color_do_you_like",
+      "src": "./audio/en-island/phrases/p_what_color_do_you_like.mp3",
+      "text": "What color do you like?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_like_red_2",
+      "src": "./audio/en-island/phrases/p_i_like_red_2.mp3",
+      "text": "I like red.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_hello_what_color_is_it",
+      "src": "./audio/en-island/phrases/p_hello_what_color_is_it.mp3",
+      "text": "Hello! What color is it?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_let_s_play",
+      "src": "./audio/en-island/phrases/p_let_s_play.mp3",
+      "text": "Let's play!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_okay",
+      "src": "./audio/en-island/phrases/p_okay.mp3",
+      "text": "Okay!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_three_apples",
+      "src": "./audio/en-island/phrases/p_three_apples.mp3",
+      "text": "Three apples.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_two_apples",
+      "src": "./audio/en-island/phrases/p_two_apples.mp3",
+      "text": "Two apples.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_four_apples",
+      "src": "./audio/en-island/phrases/p_four_apples.mp3",
+      "text": "Four apples.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_five_cookies",
+      "src": "./audio/en-island/phrases/p_five_cookies.mp3",
+      "text": "Five cookies.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_three_cookies",
+      "src": "./audio/en-island/phrases/p_three_cookies.mp3",
+      "text": "Three cookies.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_four_cookies",
+      "src": "./audio/en-island/phrases/p_four_cookies.mp3",
+      "text": "Four cookies.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_two_bananas",
+      "src": "./audio/en-island/phrases/p_two_bananas.mp3",
+      "text": "Two bananas.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_three_bananas",
+      "src": "./audio/en-island/phrases/p_three_bananas.mp3",
+      "text": "Three bananas.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_one_banana",
+      "src": "./audio/en-island/phrases/p_one_banana.mp3",
+      "text": "One banana.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_clap_four_times",
+      "src": "./audio/en-island/phrases/p_clap_four_times.mp3",
+      "text": "Clap four times.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_jump_three_times",
+      "src": "./audio/en-island/phrases/p_jump_three_times.mp3",
+      "text": "Jump three times.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_touch_two_apples",
+      "src": "./audio/en-island/phrases/p_touch_two_apples.mp3",
+      "text": "Touch two apples.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_one_apple",
+      "src": "./audio/en-island/phrases/p_one_apple.mp3",
+      "text": "One apple.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_how_many_apples",
+      "src": "./audio/en-island/phrases/p_how_many_apples.mp3",
+      "text": "How many apples?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_five_apples",
+      "src": "./audio/en-island/phrases/p_five_apples.mp3",
+      "text": "Five apples.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_one_more",
+      "src": "./audio/en-island/phrases/p_one_more.mp3",
+      "text": "One more?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_please",
+      "src": "./audio/en-island/phrases/p_yes_please.mp3",
+      "text": "Yes, please.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_no_thank_you",
+      "src": "./audio/en-island/phrases/p_no_thank_you.mp3",
+      "text": "No, thank you.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_are_you_hungry",
+      "src": "./audio/en-island/phrases/p_are_you_hungry.mp3",
+      "text": "Are you hungry?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_i_am",
+      "src": "./audio/en-island/phrases/p_yes_i_am.mp3",
+      "text": "Yes, I am.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_no_i_m_not",
+      "src": "./audio/en-island/phrases/p_no_i_m_not.mp3",
+      "text": "No, I'm not.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_one_more_please",
+      "src": "./audio/en-island/phrases/p_one_more_please.mp3",
+      "text": "One more, please.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_how_many_cookies",
+      "src": "./audio/en-island/phrases/p_how_many_cookies.mp3",
+      "text": "How many cookies?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_m_hungry",
+      "src": "./audio/en-island/phrases/p_i_m_hungry.mp3",
+      "text": "I'm hungry.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_me_too",
+      "src": "./audio/en-island/phrases/p_me_too.mp3",
+      "text": "Me too!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_a_sandwich_please",
+      "src": "./audio/en-island/phrases/p_a_sandwich_please.mp3",
+      "text": "A sandwich, please.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_sandwich",
+      "src": "./audio/en-island/phrases/p_sandwich.mp3",
+      "text": "Sandwich.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_cake",
+      "src": "./audio/en-island/phrases/p_cake.mp3",
+      "text": "Cake.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_milk",
+      "src": "./audio/en-island/phrases/p_milk.mp3",
+      "text": "Milk.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_a_glass_of_milk",
+      "src": "./audio/en-island/phrases/p_a_glass_of_milk.mp3",
+      "text": "A glass of milk.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_juice",
+      "src": "./audio/en-island/phrases/p_juice.mp3",
+      "text": "Juice.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_water",
+      "src": "./audio/en-island/phrases/p_water.mp3",
+      "text": "Water.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_a_cake_please",
+      "src": "./audio/en-island/phrases/p_a_cake_please.mp3",
+      "text": "A cake, please.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_cookie",
+      "src": "./audio/en-island/phrases/p_cookie.mp3",
+      "text": "Cookie.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_pick_up_the_cup",
+      "src": "./audio/en-island/phrases/p_pick_up_the_cup.mp3",
+      "text": "Pick up the cup.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_cup",
+      "src": "./audio/en-island/phrases/p_cup.mp3",
+      "text": "Cup.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_plate",
+      "src": "./audio/en-island/phrases/p_plate.mp3",
+      "text": "Plate.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_menu",
+      "src": "./audio/en-island/phrases/p_menu.mp3",
+      "text": "Menu.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_open_the_menu",
+      "src": "./audio/en-island/phrases/p_open_the_menu.mp3",
+      "text": "Open the menu.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_wipe_your_mouth",
+      "src": "./audio/en-island/phrases/p_wipe_your_mouth.mp3",
+      "text": "Wipe your mouth.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_napkin",
+      "src": "./audio/en-island/phrases/p_napkin.mp3",
+      "text": "Napkin.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_can_i_have_a_sandwich_please",
+      "src": "./audio/en-island/phrases/p_can_i_have_a_sandwich_please.mp3",
+      "text": "Can I have a sandwich, please?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_anything_else",
+      "src": "./audio/en-island/phrases/p_anything_else.mp3",
+      "text": "Anything else?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_that_s_all_thank_you",
+      "src": "./audio/en-island/phrases/p_that_s_all_thank_you.mp3",
+      "text": "That's all, thank you.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_good_night",
+      "src": "./audio/en-island/phrases/p_good_night.mp3",
+      "text": "Good night.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_how_much_is_it",
+      "src": "./audio/en-island/phrases/p_how_much_is_it.mp3",
+      "text": "How much is it?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_five_coins_please",
+      "src": "./audio/en-island/phrases/p_five_coins_please.mp3",
+      "text": "Five coins, please.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_what_would_you_like",
+      "src": "./audio/en-island/phrases/p_what_would_you_like.mp3",
+      "text": "What would you like?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_hello_what_would_you_like",
+      "src": "./audio/en-island/phrases/p_hello_what_would_you_like.mp3",
+      "text": "Hello! What would you like?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_a_glass_of_milk_please",
+      "src": "./audio/en-island/phrases/p_a_glass_of_milk_please.mp3",
+      "text": "A glass of milk, please.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_that_s_all",
+      "src": "./audio/en-island/phrases/p_that_s_all.mp3",
+      "text": "That's all?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_that_s_all",
+      "src": "./audio/en-island/phrases/p_yes_that_s_all.mp3",
+      "text": "Yes, that's all.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_a_red_hat",
+      "src": "./audio/en-island/phrases/p_a_red_hat.mp3",
+      "text": "A red hat.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_red_hat",
+      "src": "./audio/en-island/phrases/p_red_hat.mp3",
+      "text": "Red hat.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_blue_hat",
+      "src": "./audio/en-island/phrases/p_blue_hat.mp3",
+      "text": "Blue hat.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_green_hat",
+      "src": "./audio/en-island/phrases/p_green_hat.mp3",
+      "text": "Green hat.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_five_coins",
+      "src": "./audio/en-island/phrases/p_five_coins.mp3",
+      "text": "Five coins.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_three_coins",
+      "src": "./audio/en-island/phrases/p_three_coins.mp3",
+      "text": "Three coins.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_ten_coins",
+      "src": "./audio/en-island/phrases/p_ten_coins.mp3",
+      "text": "Ten coins.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_want_this_one",
+      "src": "./audio/en-island/phrases/p_i_want_this_one.mp3",
+      "text": "I want this one.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_this_one",
+      "src": "./audio/en-island/phrases/p_this_one.mp3",
+      "text": "This one.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_coin",
+      "src": "./audio/en-island/phrases/p_coin.mp3",
+      "text": "Coin.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_pick_up_the_red_hat",
+      "src": "./audio/en-island/phrases/p_pick_up_the_red_hat.mp3",
+      "text": "Pick up the red hat.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_put_it_in_the_bag",
+      "src": "./audio/en-island/phrases/p_put_it_in_the_bag.mp3",
+      "text": "Put it in the bag.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_hat",
+      "src": "./audio/en-island/phrases/p_hat.mp3",
+      "text": "Hat.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_give_me_the_blue_one",
+      "src": "./audio/en-island/phrases/p_give_me_the_blue_one.mp3",
+      "text": "Give me the blue one.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_can_i_help_you",
+      "src": "./audio/en-island/phrases/p_can_i_help_you.mp3",
+      "text": "Can I help you?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_want_this_one_please",
+      "src": "./audio/en-island/phrases/p_i_want_this_one_please.mp3",
+      "text": "I want this one, please.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_do_you_have_a_red_one",
+      "src": "./audio/en-island/phrases/p_do_you_have_a_red_one.mp3",
+      "text": "Do you have a red one?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_here_you_are",
+      "src": "./audio/en-island/phrases/p_yes_here_you_are.mp3",
+      "text": "Yes, here you are.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_which_one_do_you_want",
+      "src": "./audio/en-island/phrases/p_which_one_do_you_want.mp3",
+      "text": "Which one do you want?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_the_red_one_please",
+      "src": "./audio/en-island/phrases/p_the_red_one_please.mp3",
+      "text": "The red one, please.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_the_blue_one_please",
+      "src": "./audio/en-island/phrases/p_the_blue_one_please.mp3",
+      "text": "The blue one, please.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_hello_can_i_help_you",
+      "src": "./audio/en-island/phrases/p_hello_can_i_help_you.mp3",
+      "text": "Hello! Can I help you?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_sunny",
+      "src": "./audio/en-island/phrases/p_it_s_sunny.mp3",
+      "text": "It's sunny.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_sunny",
+      "src": "./audio/en-island/phrases/p_sunny.mp3",
+      "text": "Sunny.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_rainy",
+      "src": "./audio/en-island/phrases/p_rainy.mp3",
+      "text": "Rainy.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_snowy",
+      "src": "./audio/en-island/phrases/p_snowy.mp3",
+      "text": "Snowy.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_rainy",
+      "src": "./audio/en-island/phrases/p_it_s_rainy.mp3",
+      "text": "It's rainy.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_windy",
+      "src": "./audio/en-island/phrases/p_windy.mp3",
+      "text": "Windy.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_cold",
+      "src": "./audio/en-island/phrases/p_it_s_cold.mp3",
+      "text": "It's cold.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_cold",
+      "src": "./audio/en-island/phrases/p_cold.mp3",
+      "text": "Cold.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_hot",
+      "src": "./audio/en-island/phrases/p_hot.mp3",
+      "text": "Hot.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_warm",
+      "src": "./audio/en-island/phrases/p_warm.mp3",
+      "text": "Warm.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_put_on_your_hat",
+      "src": "./audio/en-island/phrases/p_put_on_your_hat.mp3",
+      "text": "Put on your hat.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_coat",
+      "src": "./audio/en-island/phrases/p_coat.mp3",
+      "text": "Coat.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_umbrella",
+      "src": "./audio/en-island/phrases/p_umbrella.mp3",
+      "text": "Umbrella.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_take_off_your_coat",
+      "src": "./audio/en-island/phrases/p_take_off_your_coat.mp3",
+      "text": "Take off your coat.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_boots",
+      "src": "./audio/en-island/phrases/p_boots.mp3",
+      "text": "Boots.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_open_your_umbrella",
+      "src": "./audio/en-island/phrases/p_open_your_umbrella.mp3",
+      "text": "Open your umbrella.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_what_s_the_weather_like",
+      "src": "./audio/en-island/phrases/p_what_s_the_weather_like.mp3",
+      "text": "What's the weather like?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_is_it_rainy",
+      "src": "./audio/en-island/phrases/p_is_it_rainy.mp3",
+      "text": "Is it rainy?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_it_is",
+      "src": "./audio/en-island/phrases/p_yes_it_is.mp3",
+      "text": "Yes, it is.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_no_it_s_sunny",
+      "src": "./audio/en-island/phrases/p_no_it_s_sunny.mp3",
+      "text": "No, it's sunny.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_put_on_your_coat",
+      "src": "./audio/en-island/phrases/p_put_on_your_coat.mp3",
+      "text": "Put on your coat.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_let_s_go_outside",
+      "src": "./audio/en-island/phrases/p_let_s_go_outside.mp3",
+      "text": "Let's go outside!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_let_s_go",
+      "src": "./audio/en-island/phrases/p_let_s_go.mp3",
+      "text": "Let's go!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_let_s_go",
+      "src": "./audio/en-island/phrases/p_yes_let_s_go.mp3",
+      "text": "Yes, let's go!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_brush_your_teeth",
+      "src": "./audio/en-island/phrases/p_brush_your_teeth.mp3",
+      "text": "Brush your teeth.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_teeth",
+      "src": "./audio/en-island/phrases/p_teeth.mp3",
+      "text": "Teeth.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_hands",
+      "src": "./audio/en-island/phrases/p_hands.mp3",
+      "text": "Hands.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_wash_your_hands",
+      "src": "./audio/en-island/phrases/p_wash_your_hands.mp3",
+      "text": "Wash your hands.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_light",
+      "src": "./audio/en-island/phrases/p_light.mp3",
+      "text": "Light.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_go_to_bed",
+      "src": "./audio/en-island/phrases/p_go_to_bed.mp3",
+      "text": "Go to bed.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_book",
+      "src": "./audio/en-island/phrases/p_book.mp3",
+      "text": "Book.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_toy",
+      "src": "./audio/en-island/phrases/p_toy.mp3",
+      "text": "Toy.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_turn_off_the_light",
+      "src": "./audio/en-island/phrases/p_turn_off_the_light.mp3",
+      "text": "Turn off the light.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_where_is_my_toy",
+      "src": "./audio/en-island/phrases/p_where_is_my_toy.mp3",
+      "text": "Where is my toy?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_under_the_bed",
+      "src": "./audio/en-island/phrases/p_it_s_under_the_bed.mp3",
+      "text": "It's under the bed.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_on_the_table",
+      "src": "./audio/en-island/phrases/p_it_s_on_the_table.mp3",
+      "text": "It's on the table.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_in_the_box",
+      "src": "./audio/en-island/phrases/p_it_s_in_the_box.mp3",
+      "text": "It's in the box.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_what_time_is_it",
+      "src": "./audio/en-island/phrases/p_what_time_is_it.mp3",
+      "text": "What time is it?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_bedtime",
+      "src": "./audio/en-island/phrases/p_it_s_bedtime.mp3",
+      "text": "It's bedtime.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_lunchtime",
+      "src": "./audio/en-island/phrases/p_it_s_lunchtime.mp3",
+      "text": "It's lunchtime.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_playtime",
+      "src": "./audio/en-island/phrases/p_it_s_playtime.mp3",
+      "text": "It's playtime.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_good_morning",
+      "src": "./audio/en-island/phrases/p_good_morning.mp3",
+      "text": "Good morning!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_what_do_you_do_at_night",
+      "src": "./audio/en-island/phrases/p_what_do_you_do_at_night.mp3",
+      "text": "What do you do at night?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_brush_my_teeth",
+      "src": "./audio/en-island/phrases/p_brush_my_teeth.mp3",
+      "text": "Brush my teeth.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_it_s_time_for_bed",
+      "src": "./audio/en-island/phrases/p_it_s_time_for_bed.mp3",
+      "text": "It's time for bed.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_okay_2",
+      "src": "./audio/en-island/phrases/p_okay_2.mp3",
+      "text": "Okay.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_good_morning_2",
+      "src": "./audio/en-island/phrases/p_good_morning_2.mp3",
+      "text": "Good morning.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_all_done",
+      "src": "./audio/en-island/phrases/p_all_done.mp3",
+      "text": "All done!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_kick_the_ball",
+      "src": "./audio/en-island/phrases/p_kick_the_ball.mp3",
+      "text": "Kick the ball.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_kick",
+      "src": "./audio/en-island/phrases/p_kick.mp3",
+      "text": "Kick.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_throw",
+      "src": "./audio/en-island/phrases/p_throw.mp3",
+      "text": "Throw.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_catch",
+      "src": "./audio/en-island/phrases/p_catch.mp3",
+      "text": "Catch.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_throw_the_ball",
+      "src": "./audio/en-island/phrases/p_throw_the_ball.mp3",
+      "text": "Throw the ball.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_catch_the_ball",
+      "src": "./audio/en-island/phrases/p_catch_the_ball.mp3",
+      "text": "Catch the ball.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_clap_your_hands",
+      "src": "./audio/en-island/phrases/p_clap_your_hands.mp3",
+      "text": "Clap your hands.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_can_i_join",
+      "src": "./audio/en-island/phrases/p_can_i_join.mp3",
+      "text": "Can I join?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_come_and_play",
+      "src": "./audio/en-island/phrases/p_yes_come_and_play.mp3",
+      "text": "Yes, come and play!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_are_you_okay",
+      "src": "./audio/en-island/phrases/p_are_you_okay.mp3",
+      "text": "Are you okay?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_i_m_okay",
+      "src": "./audio/en-island/phrases/p_yes_i_m_okay.mp3",
+      "text": "Yes, I'm okay.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_no_i_m_hurt",
+      "src": "./audio/en-island/phrases/p_no_i_m_hurt.mp3",
+      "text": "No, I'm hurt.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_your_turn",
+      "src": "./audio/en-island/phrases/p_your_turn.mp3",
+      "text": "Your turn!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_hello_let_s_play",
+      "src": "./audio/en-island/phrases/p_hello_let_s_play.mp3",
+      "text": "Hello! Let's play!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_go_straight",
+      "src": "./audio/en-island/phrases/p_go_straight.mp3",
+      "text": "Go straight.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_straight",
+      "src": "./audio/en-island/phrases/p_straight.mp3",
+      "text": "Straight.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_left",
+      "src": "./audio/en-island/phrases/p_left.mp3",
+      "text": "Left.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_right",
+      "src": "./audio/en-island/phrases/p_right.mp3",
+      "text": "Right.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_turn_left",
+      "src": "./audio/en-island/phrases/p_turn_left.mp3",
+      "text": "Turn left.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_take_the_bus",
+      "src": "./audio/en-island/phrases/p_take_the_bus.mp3",
+      "text": "Take the bus.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_bus",
+      "src": "./audio/en-island/phrases/p_bus.mp3",
+      "text": "Bus.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_bike",
+      "src": "./audio/en-island/phrases/p_bike.mp3",
+      "text": "Bike.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_stop_at_the_park",
+      "src": "./audio/en-island/phrases/p_stop_at_the_park.mp3",
+      "text": "Stop at the park.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_park",
+      "src": "./audio/en-island/phrases/p_park.mp3",
+      "text": "Park.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_shop",
+      "src": "./audio/en-island/phrases/p_shop.mp3",
+      "text": "Shop.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_where_is_the_park",
+      "src": "./audio/en-island/phrases/p_where_is_the_park.mp3",
+      "text": "Where is the park?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_go_straight_then_turn_left",
+      "src": "./audio/en-island/phrases/p_go_straight_then_turn_left.mp3",
+      "text": "Go straight, then turn left.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_turn_right",
+      "src": "./audio/en-island/phrases/p_turn_right.mp3",
+      "text": "Turn right.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_which_bus",
+      "src": "./audio/en-island/phrases/p_which_bus.mp3",
+      "text": "Which bus?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_bus_number_five",
+      "src": "./audio/en-island/phrases/p_bus_number_five.mp3",
+      "text": "Bus number five.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_bus_number_two",
+      "src": "./audio/en-island/phrases/p_bus_number_two.mp3",
+      "text": "Bus number two.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_bus_number_ten",
+      "src": "./audio/en-island/phrases/p_bus_number_ten.mp3",
+      "text": "Bus number ten.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_excuse_me_where_is_the_park",
+      "src": "./audio/en-island/phrases/p_excuse_me_where_is_the_park.mp3",
+      "text": "Excuse me, where is the park?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_is_it_far",
+      "src": "./audio/en-island/phrases/p_is_it_far.mp3",
+      "text": "Is it far?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_no_it_s_near",
+      "src": "./audio/en-island/phrases/p_no_it_s_near.mp3",
+      "text": "No, it's near.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_it_s_far",
+      "src": "./audio/en-island/phrases/p_yes_it_s_far.mp3",
+      "text": "Yes, it's far.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_can_t_find_my_mum",
+      "src": "./audio/en-island/phrases/p_i_can_t_find_my_mum.mp3",
+      "text": "I can't find my mum.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_help_please",
+      "src": "./audio/en-island/phrases/p_help_please.mp3",
+      "text": "Help, please!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_need_a_doctor",
+      "src": "./audio/en-island/phrases/p_i_need_a_doctor.mp3",
+      "text": "I need a doctor.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_doctor",
+      "src": "./audio/en-island/phrases/p_doctor.mp3",
+      "text": "Doctor.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_teacher",
+      "src": "./audio/en-island/phrases/p_teacher.mp3",
+      "text": "Teacher.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_bus_driver",
+      "src": "./audio/en-island/phrases/p_bus_driver.mp3",
+      "text": "Bus driver.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_raise_your_hand",
+      "src": "./audio/en-island/phrases/p_raise_your_hand.mp3",
+      "text": "Raise your hand.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_hand",
+      "src": "./audio/en-island/phrases/p_hand.mp3",
+      "text": "Hand.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_foot",
+      "src": "./audio/en-island/phrases/p_foot.mp3",
+      "text": "Foot.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_head",
+      "src": "./audio/en-island/phrases/p_head.mp3",
+      "text": "Head.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_stay_here",
+      "src": "./audio/en-island/phrases/p_stay_here.mp3",
+      "text": "Stay here.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_stay",
+      "src": "./audio/en-island/phrases/p_stay.mp3",
+      "text": "Stay.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_run",
+      "src": "./audio/en-island/phrases/p_run.mp3",
+      "text": "Run.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_go_home",
+      "src": "./audio/en-island/phrases/p_go_home.mp3",
+      "text": "Go home.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_take_my_hand",
+      "src": "./audio/en-island/phrases/p_take_my_hand.mp3",
+      "text": "Take my hand.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_what_s_wrong",
+      "src": "./audio/en-island/phrases/p_what_s_wrong.mp3",
+      "text": "What's wrong?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_please_help_me",
+      "src": "./audio/en-island/phrases/p_yes_please_help_me.mp3",
+      "text": "Yes, please. Help me.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_are_you_hurt",
+      "src": "./audio/en-island/phrases/p_are_you_hurt.mp3",
+      "text": "Are you hurt?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_no_i_m_okay",
+      "src": "./audio/en-island/phrases/p_no_i_m_okay.mp3",
+      "text": "No, I'm okay.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_i_m_hurt",
+      "src": "./audio/en-island/phrases/p_yes_i_m_hurt.mp3",
+      "text": "Yes, I'm hurt.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_let_s_find_her_together",
+      "src": "./audio/en-island/phrases/p_let_s_find_her_together.mp3",
+      "text": "Let's find her together.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_need_help_please",
+      "src": "./audio/en-island/phrases/p_i_need_help_please.mp3",
+      "text": "I need help, please.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_hello_what_s_wrong",
+      "src": "./audio/en-island/phrases/p_hello_what_s_wrong.mp3",
+      "text": "Hello, what's wrong?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_don_t_worry_i_can_help",
+      "src": "./audio/en-island/phrases/p_don_t_worry_i_can_help.mp3",
+      "text": "Don't worry. I can help.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_is_this_your_mum",
+      "src": "./audio/en-island/phrases/p_is_this_your_mum.mp3",
+      "text": "Is this your mum?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_yes_mum",
+      "src": "./audio/en-island/phrases/p_yes_mum.mp3",
+      "text": "Yes! Mum!",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_no_it_s_my_dad",
+      "src": "./audio/en-island/phrases/p_no_it_s_my_dad.mp3",
+      "text": "No, it's my dad.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_thank_you_for_helping_me",
+      "src": "./audio/en-island/phrases/p_thank_you_for_helping_me.mp3",
+      "text": "Thank you for helping me.",
+      "voiceId": "ana",
+      "category": "dialogue"
     }
   ]
 }

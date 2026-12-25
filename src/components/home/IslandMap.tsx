@@ -213,9 +213,9 @@ export const IslandMap: React.FC<IslandMapProps> = ({
             <div className="english-entry-copy">
               <div className="english-entry-kicker">NEW · A separate little island</div>
               <h3>English Adventure Island · 英语奇遇岛</h3>
-              <p>Listen, look, and respond. EN01 is open now — 6 games, one friendly voice, no timer.</p>
+              <p>Listen, look, and respond. 12 levels, 72 little games, one friendly voice, no timer.</p>
               <div className="english-entry-meta">
-                <span>🌞 EN01 open</span>
+                <span>🌞 12 levels open</span>
                 <span>🗺️ 12-place map preview</span>
                 <span>🔊 Streaming audio</span>
               </div>

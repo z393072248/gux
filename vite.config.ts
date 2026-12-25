@@ -54,7 +54,7 @@ function pwaPrecacheManifestPlugin(): Plugin {
       walk(distPath);
 
       const buildDigest = hash.digest('hex').slice(0, 10);
-      const cacheName = `math-adventure-island-v2.4.0-en01.1-${buildDigest}`;
+      const cacheName = `math-adventure-island-v2.4.1-${buildDigest}`;
       const manifestJson = JSON.stringify(Array.from(assets).sort(), null, 2);
 
       let swContent = fs.readFileSync(swPath, 'utf-8');

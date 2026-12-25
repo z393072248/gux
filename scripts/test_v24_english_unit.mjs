@@ -52,12 +52,13 @@ try {
   } = progress;
   const { ENGLISH_AUDIO_CACHE_NAME } = audio;
 
-  // 1) 地图与 EN01 结构
+  // 1) 地图与 12 关结构
   expect('12 关地图齐全', ENGLISH_LEVELS.length === 12, String(ENGLISH_LEVELS.length));
-  expect('只有 EN01 可玩', ENGLISH_LEVELS.filter((level) => level.status === 'playable').length === 1 && ENGLISH_LEVELS[0].id === 'EN01');
+  expect('12 关全部可玩', ENGLISH_LEVELS.every((level) => level.status === 'playable' && level.games.length === 6), String(ENGLISH_LEVELS.filter((level) => level.status === 'playable').length));
+  expect('12 关共 72 个游戏', ENGLISH_LEVELS.reduce((sum, level) => sum + level.games.length, 0) === 72);
+  expect('每关六种游戏机制各一次', ENGLISH_LEVELS.every((level) => new Set(level.games.map((game) => game.type)).size === 6));
   const en01 = ENGLISH_LEVELS[0];
   expect('EN01 六个游戏', en01.games.length === 6, String(en01.games.length));
-  expect('EN01 六种游戏机制各一次', new Set(en01.games.map((game) => game.type)).size === 6);
   expect('完成阈值为 4/6', ENGLISH_LEVEL_COMPLETE_GAMES === 4, String(ENGLISH_LEVEL_COMPLETE_GAMES));
 
   // 2) 独立存档
@@ -79,6 +80,14 @@ try {
     lastPlayedLevelId: 'EN01'
   });
   expect('旧/脏存档被规范化且不崩溃', dirty.completedLevelIds.length === 1 && dirty.gameStates['EN01-G1'].playCount === 0 && dirty.gameStates['EN01-G2'].playCount === 3 && dirty.phraseExposure.hello.listenCount === 0 && dirty.phraseExposure.hello.choiceCount === 1);
+  const legacy = normalizeEnglishProgress({
+    schemaVersion: 1,
+    completedLevelIds: ['EN01'],
+    gameStates: { 'EN01-G1': { playCount: 2, completed: true } },
+    phraseExposure: {}
+  });
+  expect('V2.4 EN01 旧存档升级后仍保留', legacy.completedLevelIds.includes('EN01') && legacy.gameStates['EN01-G1'].completed && !legacy.completedLevelIds.includes('EN02'));
+  expect('旧存档不会把新关卡误标为完成', ENGLISH_LEVELS.slice(1).every((level) => !legacy.completedLevelIds.includes(level.id)));
 
   // 3) 4/6 点亮与重复游玩
   const levelGameIds = en01.games.map((game) => game.id);
@@ -103,12 +112,14 @@ try {
   expect('短语曝光按听/选/角色扮演分别计数', exposure.phraseExposure.hello.listenCount === 2 && exposure.phraseExposure.hello.choiceCount === 1 && exposure.phraseExposure.hello.rolePlayCount === 1);
 
   // 5) 音频清单、统一声线与独立缓存
-  expect('音频清单 30 条', ENGLISH_AUDIO_ENTRIES.length === 30, String(ENGLISH_AUDIO_ENTRIES.length));
+  expect('音频清单覆盖 12 关（>= 250 条）', ENGLISH_AUDIO_ENTRIES.length >= 250, String(ENGLISH_AUDIO_ENTRIES.length));
   expect('全部统一 Ana 声线', ENGLISH_AUDIO_MANIFEST.voice.shortName === 'en-US-AnaNeural' && ENGLISH_AUDIO_ENTRIES.every((entry) => entry.voiceId === 'ana'));
   expect('英语音频缓存桶独立', ENGLISH_AUDIO_CACHE_NAME === 'math-adventure-island-english-audio-v1' && ENGLISH_AUDIO_CACHE_NAME !== 'math-adventure-island-audio-v1');
   const levelAudioIds = getLevelAudioIds('EN01');
   expect('EN01 下载本关包含 30 条音频', levelAudioIds.length === 30, String(levelAudioIds.length));
   expect('EN01 下载清单包含完成贴纸语音', levelAudioIds.includes('en_feedback_sticker'));
+  const everyLevelAudio = ENGLISH_LEVELS.map((level) => getLevelAudioIds(level.id));
+  expect('12 关每关都有本关音频清单', everyLevelAudio.every((ids) => ids.length >= 20), everyLevelAudio.map((ids) => ids.length).join(','));
   expect('课程音频引用 0 缺失', getMissingAudioIds().length === 0, JSON.stringify(getMissingAudioIds()));
   const noLevel = getLevelAudioIds('EN99');
   expect('不存在的关卡返回空音频清单', Array.isArray(noLevel) && noLevel.length === 0);
@@ -116,10 +127,10 @@ try {
   // 6) 内容边界：不强制录音、不设倒计时、不出现四选一霸屏。
   const speak = en01.games.find((game) => game.type === 'speak-play');
   expect('Speak & Play 可只选名字卡、不强制录音', Boolean(speak) && speak.choices.length >= 2);
-  const allGamesText = JSON.stringify(en01);
-  expect('EN01 课文不出现倒计时字段', !/countdown|timer|timeLimit/i.test(allGamesText));
-  const maxOptions = Math.max(...en01.games.flatMap((game) => (game.rounds ?? game.turns ?? []).map((round) => round.options.length)));
-  expect('题型不全是四选一（最多 3 个选项）', maxOptions <= 3, String(maxOptions));
+  const allGamesText = JSON.stringify(ENGLISH_LEVELS);
+  expect('12 关课文不出现倒计时字段', !/countdown|timer|timeLimit/i.test(allGamesText));
+  const allOptionCounts = ENGLISH_LEVELS.flatMap((level) => level.games.flatMap((game) => (game.rounds ?? game.turns ?? []).map((round) => round.options.length)));
+  expect('题型不全是四选一（最多 3 个选项）', Math.max(...allOptionCounts) <= 3, String(Math.max(...allOptionCounts)));
 } catch (error) {
   console.error(error);
   log('测试套件未抛异常', false, String(error?.message ?? error));

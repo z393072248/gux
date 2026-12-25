@@ -907,8 +907,14 @@
 }
 
 .en-card-emoji {
-  font-size: 56px;
+  font-size: clamp(28px, 3.4vw, 44px);
   line-height: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
   filter: drop-shadow(0 4px 4px rgba(40, 60, 80, 0.1));
 }
 
@@ -1395,6 +1401,52 @@
   padding: 8px 12px;
   font-size: 12px;
   border-radius: 11px;
+}
+
+/* V2.4.1：iPad 横屏首页保留一屏可见；英语岛入口压成单行胶囊，不挤压六岛地图 */
+@media (min-width: 900px) and (orientation: landscape) {
+  .english-entry-card {
+    padding: 4px 9px;
+    margin: 0;
+    gap: 8px;
+    min-height: 38px;
+    border-radius: 14px;
+  }
+  .english-entry-orbit {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 11px;
+  }
+  .english-entry-copy {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .english-entry-kicker,
+  .english-entry-copy p,
+  .english-entry-meta {
+    display: none;
+  }
+  .english-entry-copy h3 {
+    flex: 1;
+    margin: 0;
+    min-width: 0;
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .english-entry-btn {
+    flex: 0 0 auto;
+    min-height: 30px;
+    padding: 4px 8px;
+    border-radius: 9px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
 }
 
 /* Character motion */

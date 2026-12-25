@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-V2.4 English Adventure Island · EN01 统一声线音频生成
+V2.4.1 English Adventure Island · 12 关统一声线音频生成
 
 只读取 src/data/englishIsland/audioManifest.json，只写入
 public/audio/en-island/；不会触碰数学岛 public/audio/en/ 的 972 条 MP3。

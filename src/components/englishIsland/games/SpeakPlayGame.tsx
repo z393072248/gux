@@ -98,7 +98,7 @@ export const SpeakPlayGameView: React.FC<SpeakPlayGameProps> = ({ game, onComple
   const selected = game.choices.find((choice) => choice.id === selectedChoiceId);
 
   return (
-    <EnglishGameFrame game={game} gameNumber={5} totalGames={6} hint="Listen, choose a name, or try saying it. Speaking is always optional.">
+    <EnglishGameFrame game={game} gameNumber={5} totalGames={6} hint="Listen, choose a reply, or try saying it. Speaking is always optional.">
       <div className="en-speak-panel">
         <div className="en-speak-hero">
           <EnglishCharacter id="mia" mood={selected ? 'happy' : 'idle'} size={142} speaking={recordState === 'recording'} />
