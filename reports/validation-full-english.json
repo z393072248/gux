@@ -1,0 +1,1262 @@
+{
+  "mode": "full",
+  "generatedAt": "2026-12-28T08:48:07.750Z",
+  "summary": {
+    "total": 250,
+    "pass": 250,
+    "fail": 0,
+    "skip": 0
+  },
+  "checks": [
+    {
+      "name": "12 个关卡 ID 连续完整",
+      "status": "PASS",
+      "detail": "EN01,EN02,EN03,EN04,EN05,EN06,EN07,EN08,EN09,EN10,EN11,EN12"
+    },
+    {
+      "name": "12 关全部可玩，没有空壳预告",
+      "status": "PASS",
+      "detail": "playable=12, coming=0"
+    },
+    {
+      "name": "EN01 恰好 6 个游戏",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "name": "EN01 六种机制各一次",
+      "status": "PASS",
+      "detail": "listen-find,watch-do,choose-reply,build-talk,speak-play,mini-role-play"
+    },
+    {
+      "name": "EN01 游戏 ID 为 EN01-G1…G6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN02 恰好 6 个游戏",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "name": "EN02 六种机制各一次",
+      "status": "PASS",
+      "detail": "listen-find,watch-do,choose-reply,build-talk,speak-play,mini-role-play"
+    },
+    {
+      "name": "EN02 游戏 ID 为 EN02-G1…G6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN03 恰好 6 个游戏",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "name": "EN03 六种机制各一次",
+      "status": "PASS",
+      "detail": "listen-find,watch-do,choose-reply,build-talk,speak-play,mini-role-play"
+    },
+    {
+      "name": "EN03 游戏 ID 为 EN03-G1…G6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN04 恰好 6 个游戏",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "name": "EN04 六种机制各一次",
+      "status": "PASS",
+      "detail": "listen-find,watch-do,choose-reply,build-talk,speak-play,mini-role-play"
+    },
+    {
+      "name": "EN04 游戏 ID 为 EN04-G1…G6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN05 恰好 6 个游戏",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "name": "EN05 六种机制各一次",
+      "status": "PASS",
+      "detail": "listen-find,watch-do,choose-reply,build-talk,speak-play,mini-role-play"
+    },
+    {
+      "name": "EN05 游戏 ID 为 EN05-G1…G6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN06 恰好 6 个游戏",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "name": "EN06 六种机制各一次",
+      "status": "PASS",
+      "detail": "listen-find,watch-do,choose-reply,build-talk,speak-play,mini-role-play"
+    },
+    {
+      "name": "EN06 游戏 ID 为 EN06-G1…G6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN07 恰好 6 个游戏",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "name": "EN07 六种机制各一次",
+      "status": "PASS",
+      "detail": "listen-find,watch-do,choose-reply,build-talk,speak-play,mini-role-play"
+    },
+    {
+      "name": "EN07 游戏 ID 为 EN07-G1…G6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN08 恰好 6 个游戏",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "name": "EN08 六种机制各一次",
+      "status": "PASS",
+      "detail": "listen-find,watch-do,choose-reply,build-talk,speak-play,mini-role-play"
+    },
+    {
+      "name": "EN08 游戏 ID 为 EN08-G1…G6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN09 恰好 6 个游戏",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "name": "EN09 六种机制各一次",
+      "status": "PASS",
+      "detail": "listen-find,watch-do,choose-reply,build-talk,speak-play,mini-role-play"
+    },
+    {
+      "name": "EN09 游戏 ID 为 EN09-G1…G6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN10 恰好 6 个游戏",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "name": "EN10 六种机制各一次",
+      "status": "PASS",
+      "detail": "listen-find,watch-do,choose-reply,build-talk,speak-play,mini-role-play"
+    },
+    {
+      "name": "EN10 游戏 ID 为 EN10-G1…G6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN11 恰好 6 个游戏",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "name": "EN11 六种机制各一次",
+      "status": "PASS",
+      "detail": "listen-find,watch-do,choose-reply,build-talk,speak-play,mini-role-play"
+    },
+    {
+      "name": "EN11 游戏 ID 为 EN11-G1…G6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 恰好 6 个游戏",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "name": "EN12 六种机制各一次",
+      "status": "PASS",
+      "detail": "listen-find,watch-do,choose-reply,build-talk,speak-play,mini-role-play"
+    },
+    {
+      "name": "EN12 游戏 ID 为 EN12-G1…G6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "每关完成阈值为 4/6 且贴纸存在",
+      "status": "PASS",
+      "detail": "threshold=4"
+    },
+    {
+      "name": "英语岛存档 schema 升级到 2 且兼容 schema 1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN01-G1 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN01-G1 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN01-G1 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN01-G2 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN01-G2 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN01-G2 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN01-G3 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN01-G3 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN01-G3 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN01-G4 有 3 句对话",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN01-G4 有正确顺序",
+      "status": "PASS",
+      "detail": "1,2,3"
+    },
+    {
+      "name": "EN01-G5 有名字卡与提示音",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN01-G6 有 4 个回合",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN01-G6 每回合只有一个正确回应",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN02-G1 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN02-G1 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN02-G1 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN02-G2 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN02-G2 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN02-G2 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN02-G3 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN02-G3 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN02-G3 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN02-G4 有 3 句对话",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN02-G4 有正确顺序",
+      "status": "PASS",
+      "detail": "1,2,3"
+    },
+    {
+      "name": "EN02-G5 有名字卡与提示音",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN02-G6 有 4 个回合",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN02-G6 每回合只有一个正确回应",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN03-G1 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN03-G1 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN03-G1 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN03-G2 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN03-G2 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN03-G2 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN03-G3 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN03-G3 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN03-G3 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN03-G4 有 3 句对话",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN03-G4 有正确顺序",
+      "status": "PASS",
+      "detail": "1,2,3"
+    },
+    {
+      "name": "EN03-G5 有名字卡与提示音",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN03-G6 有 4 个回合",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN03-G6 每回合只有一个正确回应",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN04-G1 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN04-G1 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN04-G1 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN04-G2 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN04-G2 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN04-G2 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN04-G3 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN04-G3 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN04-G3 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN04-G4 有 3 句对话",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN04-G4 有正确顺序",
+      "status": "PASS",
+      "detail": "1,2,3"
+    },
+    {
+      "name": "EN04-G5 有名字卡与提示音",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN04-G6 有 4 个回合",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN04-G6 每回合只有一个正确回应",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN05-G1 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN05-G1 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN05-G1 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN05-G2 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN05-G2 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN05-G2 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN05-G3 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN05-G3 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN05-G3 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN05-G4 有 3 句对话",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN05-G4 有正确顺序",
+      "status": "PASS",
+      "detail": "1,2,3"
+    },
+    {
+      "name": "EN05-G5 有名字卡与提示音",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN05-G6 有 4 个回合",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN05-G6 每回合只有一个正确回应",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN06-G1 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "5"
+    },
+    {
+      "name": "EN06-G1 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN06-G1 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN06-G2 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN06-G2 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN06-G2 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN06-G3 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN06-G3 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN06-G3 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN06-G4 有 3 句对话",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN06-G4 有正确顺序",
+      "status": "PASS",
+      "detail": "1,2,3"
+    },
+    {
+      "name": "EN06-G5 有名字卡与提示音",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN06-G6 有 4 个回合",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN06-G6 每回合只有一个正确回应",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN07-G1 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN07-G1 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN07-G1 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN07-G2 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN07-G2 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN07-G2 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN07-G3 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN07-G3 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN07-G3 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN07-G4 有 3 句对话",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN07-G4 有正确顺序",
+      "status": "PASS",
+      "detail": "1,2,3"
+    },
+    {
+      "name": "EN07-G5 有名字卡与提示音",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN07-G6 有 4 个回合",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN07-G6 每回合只有一个正确回应",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN08-G1 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN08-G1 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN08-G1 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN08-G2 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN08-G2 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN08-G2 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN08-G3 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN08-G3 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN08-G3 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN08-G4 有 3 句对话",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN08-G4 有正确顺序",
+      "status": "PASS",
+      "detail": "1,2,3"
+    },
+    {
+      "name": "EN08-G5 有名字卡与提示音",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN08-G6 有 4 个回合",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN08-G6 每回合只有一个正确回应",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN09-G1 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN09-G1 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN09-G1 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN09-G2 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN09-G2 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN09-G2 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN09-G3 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN09-G3 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN09-G3 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN09-G4 有 3 句对话",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN09-G4 有正确顺序",
+      "status": "PASS",
+      "detail": "1,2,3"
+    },
+    {
+      "name": "EN09-G5 有名字卡与提示音",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN09-G6 有 4 个回合",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN09-G6 每回合只有一个正确回应",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN10-G1 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN10-G1 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN10-G1 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN10-G2 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN10-G2 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN10-G2 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN10-G3 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN10-G3 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN10-G3 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN10-G4 有 3 句对话",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN10-G4 有正确顺序",
+      "status": "PASS",
+      "detail": "1,2,3"
+    },
+    {
+      "name": "EN10-G5 有名字卡与提示音",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN10-G6 有 4 个回合",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN10-G6 每回合只有一个正确回应",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN11-G1 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN11-G1 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN11-G1 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN11-G2 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN11-G2 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN11-G2 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN11-G3 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN11-G3 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN11-G3 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN11-G4 有 3 句对话",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN11-G4 有正确顺序",
+      "status": "PASS",
+      "detail": "1,2,3"
+    },
+    {
+      "name": "EN11-G5 有名字卡与提示音",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN11-G6 有 4 个回合",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN11-G6 每回合只有一个正确回应",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12-G1 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN12-G1 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12-G1 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12-G2 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN12-G2 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12-G2 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12-G3 核心 3 个回合 + 可选复现",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN12-G3 每回合至少 2 个选项且只有一个正确",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12-G3 复现回合必须带 reviewOf 来源",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12-G4 有 3 句对话",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "name": "EN12-G4 有正确顺序",
+      "status": "PASS",
+      "detail": "1,2,3"
+    },
+    {
+      "name": "EN12-G5 有名字卡与提示音",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12-G6 有 4 个回合",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "name": "EN12-G6 每回合只有一个正确回应",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "每条英语表达都有稳定 phraseId",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "phraseId 使用音频/结构 ID 而非完整句子",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "phraseId 与音频 ID 一一对应（同句复用同 ID）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "跨关复现至少 3 个真实案例",
+      "status": "PASS",
+      "detail": "[{\"levelId\":\"EN06\",\"gameId\":\"EN06-G1\",\"phraseId\":\"phrase_l01_hello\",\"fromLevelId\":\"EN01\"},{\"levelId\":\"EN06\",\"gameId\":\"EN06-G1\",\"phraseId\":\"phrase_p_three_apples\",\"fromLevelId\":\"EN05\"},{\"levelId\":\"EN07\",\"gameId\":\"EN07-G1\",\"phraseId\":\"phrase_p_it_s_red\",\"fromLevelId\":\"EN04\"},{\"levelId\":\"EN09\",\"gameId\":\"EN09-G3\",\"phraseId\":\"phrase_l01_how_are_you\",\"fromLevelId\":\"EN01\"}]"
+    },
+    {
+      "name": "跨关复现来源关卡存在",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "跨关复现 phraseId 都能在 registry 找到",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "至少 3 个不同来源关卡",
+      "status": "PASS",
+      "detail": "EN01,EN05,EN04"
+    },
+    {
+      "name": "统一英语声线为 en-US-AnaNeural",
+      "status": "PASS",
+      "detail": "en-US-AnaNeural"
+    },
+    {
+      "name": "音频清单已覆盖 12 关（>= 300 条）",
+      "status": "PASS",
+      "detail": "307"
+    },
+    {
+      "name": "音频 ID 唯一",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "所有音频使用同一 voiceId",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "全部音频文件存在且位于英文岛目录",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "音频文件均非空壳（>1KB）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "课程引用的音频 ID 全部能在清单找到",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "下载本关语音会包含完成贴纸音频",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "英文岛音频总量已统计且非 0",
+      "status": "PASS",
+      "detail": "3626352 bytes"
+    },
+    {
+      "name": "英语岛使用独立存档 key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "英语岛使用独立音频缓存桶",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "数学音频缓存名未被改名",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Service Worker 对英语音频单独分支",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "英语图片目录不进入安装预缓存",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "记录 heard/selected/used 三种真实行为",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "短语记录含关卡/游戏/时间/次数",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "真实游戏调用短语记录",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Listen & Find 作答前不显示完整台词",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "字幕设置独立持久化且默认关闭",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "家长面板有字幕辅助开关",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "音频失败有重试提示",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 包含安全求助完整小剧场",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 明确留在安全公共场所",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 明确不跟陌生人走",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 错误选项不是“跟陌生人走”",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 有家长安全提示",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Build the Talk 使用独立随机排序",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "随机排序不在 render 中直接调用",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "家长面板有英语缓存状态/按关清理/全部清理",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "英语缓存清理有二次确认",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "英语岛源码未导入数学岛存档/语音/课程引擎",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "首页有独立英语岛入口",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "英语岛页面不并入六座数学岛",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "英语岛入口可进入 EN01 且地图可打开全部 12 关",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "英语岛与数学重组件按需加载",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

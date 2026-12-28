@@ -5918,3 +5918,46 @@ button:disabled {
   font-size: 0.8rem;
   font-weight: 700;
 }
+
+.lazy-view-fallback {
+  min-height: 48vh;
+  display: grid;
+  place-items: center;
+  color: #5f6f6a;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 28px;
+}
+
+.english-cache-levels {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0;
+}
+
+.english-cache-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid #e7ece8;
+  border-radius: 10px;
+  background: #fbfdfc;
+  font-size: 0.82rem;
+}
+
+.english-cache-row > span:first-child {
+  min-width: 160px;
+}
+
+.english-cache-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.english-cache-row > button {
+  margin-left: auto;
+}

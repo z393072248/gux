@@ -44,6 +44,8 @@ export type EnglishSceneKey = 'plaza' | 'room' | 'home' | 'toys' | 'picnic' | 'c
 
 export interface EnglishLine {
   id: string;
+  /** 稳定短语 ID；由音频 ID 派生，不依赖句子文本。 */
+  phraseId?: string;
   speakerId: EnglishCharacterId;
   text: string;
   audioId: string;
@@ -52,21 +54,31 @@ export interface EnglishLine {
 
 export interface EnglishOption {
   id: string;
+  /** 没有音频的选项也会得到稳定的结构型 phraseId。 */
+  phraseId?: string;
   /** 屏幕上的短英文；不是通关必读条件，所有关键句都有音频。 */
   label?: string;
   emoji?: string;
   art?: EnglishArtKey;
   audioId?: string;
   isCorrect?: boolean;
+  /** 选错后的温和提示；不展示逐句中文翻译。 */
+  gentleFeedback?: string;
 }
 
 export interface EnglishRound {
   id: string;
+  phraseId?: string;
   audioId: string;
   /** 角色台词；用于气泡展示，可为空。 */
   lineText?: string;
   speakerId?: EnglishCharacterId;
   options: EnglishOption[];
+  /** 跨关复现题：记录来自哪一关的哪条表达，便于校验与家长观察。 */
+  reviewOf?: {
+    phraseId: string;
+    fromLevelId: string;
+  };
 }
 
 export interface ListenFindGame {
@@ -124,16 +136,24 @@ export interface SpeakPlayGame {
   successAudioId: string;
   retryAudioId: string;
   promptAudioId: string;
+  promptPhraseId?: string;
   promptText: string;
   choices: SpeakPlayChoice[];
 }
 
 export interface MiniRolePlayTurn {
   id: string;
+  phraseId?: string;
   speakerId: EnglishCharacterId;
   text: string;
   audioId: string;
   options: EnglishOption[];
+}
+
+export interface SafetyPhrase {
+  phraseId?: string;
+  audioId: string;
+  text: string;
 }
 
 export interface MiniRolePlayGame {
@@ -144,6 +164,9 @@ export interface MiniRolePlayGame {
   successAudioId: string;
   retryAudioId: string;
   turns: MiniRolePlayTurn[];
+  /** EN12 等安全情境的简短行动原则；不替代家长的现实教育。 */
+  safetyNote?: string;
+  safetyPhrases?: SafetyPhrase[];
 }
 
 export type EnglishGame =
@@ -180,15 +203,36 @@ export interface EnglishGameState {
   lastPlayedAt?: string;
 }
 
+export type EnglishPhraseBehavior = 'heard' | 'selected' | 'used';
+
+export interface EnglishPhraseEvent {
+  phraseId: string;
+  levelId: string;
+  gameId: string;
+  behavior: EnglishPhraseBehavior;
+  at: string;
+  /** 记录后的累计行为次数，便于家长面板只读展示。 */
+  count: number;
+}
+
 export interface EnglishPhraseExposure {
+  /** V2.4 旧字段：分别对应 heard / selected / used。 */
   listenCount: number;
   choiceCount: number;
   rolePlayCount: number;
+  heardCount?: number;
+  selectedCount?: number;
+  usedCount?: number;
   lastSeenAt?: string;
+  lastLevelId?: string;
+  lastGameId?: string;
+  lastBehavior?: EnglishPhraseBehavior;
+  /** 只保留最近若干条上下文事件，避免存档无限增长。 */
+  events?: EnglishPhraseEvent[];
 }
 
 export interface EnglishIslandProgress {
-  schemaVersion: 1;
+  schemaVersion: 2;
   completedLevelIds: string[];
   gameStates: Record<string, EnglishGameState>;
   phraseExposure: Record<string, EnglishPhraseExposure>;

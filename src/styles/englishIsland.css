@@ -1708,3 +1708,171 @@
     margin-top: 7px;
   }
 }
+
+/* V2.4.2 声音优先、安全情境与咖啡馆场景 */
+.en-speech-bubble.is-caption-hidden {
+  color: transparent;
+  text-shadow: none;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.38) 0 14px, transparent 14px 24px);
+  background-size: 48px 2px;
+  background-position: 0 calc(100% - 10px);
+  background-repeat: repeat-x;
+  min-height: 1.4em;
+}
+
+.en-speech-bubble.is-caption-hidden::after {
+  content: "Listen first…";
+  color: #6b5a42;
+  text-shadow: none;
+  opacity: 0.78;
+  font-size: 0.9em;
+}
+
+.en-audio-error-note {
+  display: block;
+  margin-top: 6px;
+  color: #9a4f2f;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.en-gentle-note {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff6df;
+  color: #7a5a20;
+  font-size: 0.84rem;
+}
+
+.en-safety-panel {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid #ead9ae;
+  border-radius: 14px;
+  background: #fffaf0;
+}
+
+.en-safety-note {
+  margin: 0 0 7px;
+  font-weight: 700;
+  color: #5d4a26;
+}
+
+.en-safety-phrases {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.en-safety-phrase .en-audio-btn {
+  font-size: 0.78rem;
+}
+
+.en-cafe-order {
+  display: grid;
+  gap: 12px;
+}
+
+.en-cafe-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.en-cafe-ticket {
+  display: grid;
+  gap: 2px;
+  min-width: 136px;
+  padding: 10px 14px;
+  border: 2px dashed #c9a76b;
+  border-radius: 12px;
+  background: #fffdf5;
+  color: #5d4a26;
+  transform: rotate(-1deg);
+}
+
+.en-cafe-ticket-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+  color: #b06f3b;
+}
+
+.en-cafe-tray {
+  flex: 1;
+  min-height: 62px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #f3e8d2;
+  border: 1px solid #ddc7a1;
+}
+
+.en-cafe-tray-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #8b6738;
+}
+
+.en-cafe-tray-empty {
+  color: #9b8564;
+  font-size: 0.82rem;
+}
+
+.en-cafe-tray-item {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e0cba7;
+  font-size: 0.78rem;
+  box-shadow: 0 2px 0 rgba(120, 85, 40, 0.08);
+}
+
+.en-cafe-counter {
+  padding: 12px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff8ea, #f8ead2);
+  border: 1px solid #e3cba3;
+}
+
+.en-cafe-helper {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.en-cafe-speech {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+}
+
+.en-cafe-menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.en-cafe-menu .en-option-card {
+  background: #fffdf8;
+  border-color: #e7d6b8;
+}
+
+@media (max-width: 620px) {
+  .en-cafe-menu {
+    grid-template-columns: 1fr;
+  }
+
+  .en-cafe-helper {
+    align-items: center;
+  }
+}

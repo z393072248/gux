@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALL_LESSONS,
   MODULES,
@@ -32,16 +32,18 @@ import { Header } from './components/common/Header';
 import { UpdateBanner } from './components/common/UpdateBanner';
 import { EmojiGlyph } from './components/common/EmojiGlyph';
 import { IslandMap } from './components/home/IslandMap';
-import { LessonListModal } from './components/home/LessonListModal';
-import { GrowthWorldModal } from './components/home/GrowthWorldModal';
-import { MythWorldModal } from './components/home/MythWorldModal';
-import { MathPlayground } from './components/common/MathPlayground';
-import { TaskRunner } from './components/engines/TaskRunner';
-import { ThinkingLabEngine } from './components/engines/ThinkingLabEngine';
 import { ParentGate } from './components/parent/ParentGate';
-import { ParentPanel } from './components/parent/ParentPanel';
-import { EnglishIsland } from './components/englishIsland/EnglishIsland';
 import { englishAudioManager } from './utils/englishIsland/englishAudio';
+
+// 按需加载：数学引擎和英语岛都不进入首屏主包。
+const LessonListModal = lazy(() => import('./components/home/LessonListModal').then((m) => ({ default: m.LessonListModal })));
+const GrowthWorldModal = lazy(() => import('./components/home/GrowthWorldModal').then((m) => ({ default: m.GrowthWorldModal })));
+const MythWorldModal = lazy(() => import('./components/home/MythWorldModal').then((m) => ({ default: m.MythWorldModal })));
+const MathPlayground = lazy(() => import('./components/common/MathPlayground').then((m) => ({ default: m.MathPlayground })));
+const TaskRunner = lazy(() => import('./components/engines/TaskRunner').then((m) => ({ default: m.TaskRunner })));
+const ThinkingLabEngine = lazy(() => import('./components/engines/ThinkingLabEngine').then((m) => ({ default: m.ThinkingLabEngine })));
+const ParentPanel = lazy(() => import('./components/parent/ParentPanel').then((m) => ({ default: m.ParentPanel })));
+const EnglishIsland = lazy(() => import('./components/englishIsland/EnglishIsland'));
 
 type ViewState =
   | { kind: 'home' }
@@ -313,18 +315,23 @@ export const App: React.FC = () => {
       )}
 
       {view.kind === 'english' && (
-        <EnglishIsland onBack={() => {
-          englishAudioManager.stop();
-          setView({ kind: 'home' });
-        }} />
+        <Suspense fallback={<div className="lazy-view-fallback" role="status">Loading English Island…</div>}>
+          <EnglishIsland onBack={() => {
+            englishAudioManager.stop();
+            setView({ kind: 'home' });
+          }} />
+        </Suspense>
       )}
 
       {view.kind === 'playground' && (
-        <MathPlayground onClose={() => setView({ kind: 'home' })} />
+        <Suspense fallback={<div className="lazy-view-fallback" role="status">Loading math playground…</div>}>
+          <MathPlayground onClose={() => setView({ kind: 'home' })} />
+        </Suspense>
       )}
 
       {view.kind === 'lesson' && (
-        <TaskRunner
+        <Suspense fallback={<div className="lazy-view-fallback" role="status">Loading lesson…</div>}>
+          <TaskRunner
           key={view.lesson.id}
           lesson={view.lesson}
           moduleState={getAdaptiveStateForLesson(progress, view.lesson)}
@@ -347,10 +354,12 @@ export const App: React.FC = () => {
             setView({ kind: 'home' });
           }}
         />
+        </Suspense>
       )}
 
       {view.kind === 'lab' && (
-        <ThinkingLabEngine
+        <Suspense fallback={<div className="lazy-view-fallback" role="status">Loading thinking lab…</div>}>
+          <ThinkingLabEngine
           key={view.challenge.id}
           challenge={view.challenge}
           speechEnabled={progress.speechEnabled}
@@ -359,10 +368,12 @@ export const App: React.FC = () => {
           onSaveNote={handleSaveLabNote}
           onBack={() => setView({ kind: 'home' })}
         />
+        </Suspense>
       )}
 
       {view.kind === 'parent' && (
-        <ParentPanel
+        <Suspense fallback={<div className="lazy-view-fallback" role="status">Loading parent panel…</div>}>
+          <ParentPanel
           modules={MODULES}
           allLessons={ALL_LESSONS}
           labChallenges={THINKING_LAB_CHALLENGES}
@@ -386,10 +397,12 @@ export const App: React.FC = () => {
           }}
           onClose={() => setView({ kind: 'home' })}
         />
+        </Suspense>
       )}
 
       {selectedIsland && (
-        <LessonListModal
+        <Suspense fallback={<div className="lazy-view-fallback" role="status">Loading lessons…</div>}>
+          <LessonListModal
           moduleMeta={getModuleMeta(selectedIsland)}
           lessons={getLessonsByModule(selectedIsland)}
           progress={progress}
@@ -413,10 +426,12 @@ export const App: React.FC = () => {
             setView({ kind: 'playground' });
           }}
         />
+        </Suspense>
       )}
 
       {mythWorldOpen && view.kind === 'home' && (
-        <MythWorldModal
+        <Suspense fallback={<div className="lazy-view-fallback" role="status">Loading myth world…</div>}>
+          <MythWorldModal
           progress={progress}
           onClose={() => setMythWorldOpen(false)}
           onStartLesson={(lesson) => {
@@ -425,10 +440,12 @@ export const App: React.FC = () => {
             setView({ kind: 'lesson', lesson });
           }}
         />
+        </Suspense>
       )}
 
       {growthWorldOpen && view.kind === 'home' && (
-        <GrowthWorldModal
+        <Suspense fallback={<div className="lazy-view-fallback" role="status">Loading growth world…</div>}>
+          <GrowthWorldModal
           progress={progress}
           onClose={() => setGrowthWorldOpen(false)}
           onStartLesson={(lesson) => {
@@ -442,6 +459,7 @@ export const App: React.FC = () => {
             setView({ kind: 'playground' });
           }}
         />
+        </Suspense>
       )}
 
       {showParentGate && (
@@ -459,7 +477,7 @@ export const App: React.FC = () => {
       )}
 
       <footer className="app-footer">
-        数学探险岛 · 小小思维家 V2.4.1 英语奇遇岛（12 关 / 72 游戏 / 独立进度 / 统一声线 / 按需联网播放）· 数学岛与英语岛数据互不覆盖
+        数学探险岛 · 小小思维家 V2.4.2 英语奇遇岛（12 关 / 72 游戏 / 声音优先 / 独立进度 / 统一声线 / 按需联网播放）· 数学岛与英语岛数据互不覆盖
       </footer>
     </div>
   );

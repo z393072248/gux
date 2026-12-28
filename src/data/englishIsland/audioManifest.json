@@ -2113,6 +2113,42 @@
       "text": "Thank you for helping me.",
       "voiceId": "ana",
       "category": "dialogue"
+    },
+    {
+      "id": "p_can_you_help_me",
+      "text": "Can you help me?",
+      "src": "./audio/en-island/phrases/p_can_you_help_me.mp3",
+      "voiceId": "ana"
+    },
+    {
+      "id": "p_please_help_me_find_my_mum",
+      "text": "Please help me find my mum.",
+      "src": "./audio/en-island/phrases/p_please_help_me_find_my_mum.mp3",
+      "voiceId": "ana"
+    },
+    {
+      "id": "p_i_will_stay_here",
+      "text": "I will stay here.",
+      "src": "./audio/en-island/phrases/p_i_will_stay_here.mp3",
+      "voiceId": "ana"
+    },
+    {
+      "id": "p_i_will_go_and_look_for_my_mum",
+      "text": "I will go and look for my mum.",
+      "src": "./audio/en-island/phrases/p_i_will_go_and_look_for_my_mum.mp3",
+      "voiceId": "ana"
+    },
+    {
+      "id": "p_ask_a_police_officer_or_a_helper",
+      "text": "Ask a police officer or a helper.",
+      "src": "./audio/en-island/phrases/p_ask_a_police_officer_or_a_helper.mp3",
+      "voiceId": "ana"
+    },
+    {
+      "id": "p_i_will_not_go_with_strangers",
+      "text": "I will not go with strangers.",
+      "src": "./audio/en-island/phrases/p_i_will_not_go_with_strangers.mp3",
+      "voiceId": "ana"
     }
   ]
 }

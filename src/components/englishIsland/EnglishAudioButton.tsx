@@ -1,24 +1,31 @@
 import React from 'react';
+import { phraseIdForAudio } from '../../data/englishIsland';
 import { useEnglishAudio } from './useEnglishAudio';
+import { useEnglishPhraseAudio } from './useEnglishPhraseAudio';
 
 interface EnglishAudioButtonProps {
   audioId: string;
+  phraseId?: string;
   label?: string;
   className?: string;
   rate?: number;
   compact?: boolean;
   testId?: string;
+  onPlayed?: (ok: boolean) => void;
 }
 
 export const EnglishAudioButton: React.FC<EnglishAudioButtonProps> = ({
   audioId,
+  phraseId,
   label = 'Listen',
   className = '',
   rate,
   compact = false,
-  testId
+  testId,
+  onPlayed
 }) => {
-  const { play, isPlaying, failedId } = useEnglishAudio();
+  const { isPlaying, failedId } = useEnglishAudio();
+  const { playPhrase } = useEnglishPhraseAudio();
   const playing = isPlaying(audioId);
   const failed = failedId === audioId;
 
@@ -29,7 +36,8 @@ export const EnglishAudioButton: React.FC<EnglishAudioButtonProps> = ({
       data-testid={testId}
       aria-label={failed ? `${label} again` : label}
       onClick={() => {
-        void play(audioId);
+        void playPhrase(audioId, phraseId || phraseIdForAudio(audioId), 'heard', { rate })
+          .then((ok) => onPlayed?.(ok));
       }}
     >
       <span className="en-audio-icon" aria-hidden="true">{failed ? '🔁' : '🔊'}</span>

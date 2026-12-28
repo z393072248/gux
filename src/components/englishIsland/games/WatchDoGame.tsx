@@ -1,10 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { WatchDoGame } from '../../../types/englishIsland';
+import { phraseIdForAudio } from '../../../data/englishIsland';
 import { EnglishGameFrame } from '../EnglishGameFrame';
 import { EnglishOptionCard } from '../EnglishOptionCard';
 import { EnglishAudioButton } from '../EnglishAudioButton';
 import { EnglishCharacter } from '../EnglishCharacter';
 import { useEnglishAudio } from '../useEnglishAudio';
+import { useEnglishPhraseAudio } from '../useEnglishPhraseAudio';
+import { useEnglishLearning } from '../EnglishLearningContext';
 import { soundEngine } from '../../../utils/sound';
 
 interface WatchDoGameProps {
@@ -22,6 +25,8 @@ export const WatchDoGameView: React.FC<WatchDoGameProps> = ({ game, onComplete }
   const timerRef = useRef<number | null>(null);
   const completedRef = useRef(false);
   const { play } = useEnglishAudio();
+  const { playPhrase } = useEnglishPhraseAudio();
+  const { recordPhrase } = useEnglishLearning();
   const round = game.rounds[roundIndex];
 
   useEffect(() => {
@@ -29,12 +34,12 @@ export const WatchDoGameView: React.FC<WatchDoGameProps> = ({ game, onComplete }
     setWrongIds([]);
     setLocked(false);
     setCharacterMood('idle');
-    if (!round) return;
+    if (!round) return undefined;
     const timer = window.setTimeout(() => {
-      void play(round.audioId, { silentError: true });
+      void playPhrase(round.audioId, phraseIdForAudio(round.audioId, round.id), 'heard', { silentError: true });
     }, 1200);
     return () => window.clearTimeout(timer);
-  }, [round?.id, play]);
+  }, [round?.id, round?.audioId, playPhrase]);
 
   useEffect(() => () => {
     if (timerRef.current) window.clearTimeout(timerRef.current);
@@ -44,10 +49,19 @@ export const WatchDoGameView: React.FC<WatchDoGameProps> = ({ game, onComplete }
 
   const choose = (optionId: string, isCorrect?: boolean) => {
     if (locked || finished) return;
+    const option = round.options.find((item) => item.id === optionId);
     setSelectedId(optionId);
     if (isCorrect) {
       setLocked(true);
       setCharacterMood('happy');
+      if (option) {
+        recordPhrase(
+          option.phraseId || phraseIdForAudio(option.audioId, `${round.id}_${option.id}`),
+          'selected',
+          option.label,
+          option.audioId
+        );
+      }
       soundEngine.playSuccess();
       void play(game.successAudioId);
       timerRef.current = window.setTimeout(() => {

@@ -1,26 +1,30 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { EnglishGame, EnglishIslandProgress, EnglishLevel } from '../../types/englishIsland';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { EnglishGame, EnglishIslandProgress, EnglishLevel, EnglishPhraseBehavior } from '../../types/englishIsland';
 import { getLevelGameIds } from '../../data/englishIsland';
 import {
   countCompletedGames,
   ENGLISH_LEVEL_COMPLETE_GAMES,
   markEnglishGameCompleted,
+  recordEnglishPhraseExposure,
   saveEnglishProgress
 } from '../../utils/englishIsland/englishProgress';
 import { englishAudioManager } from '../../utils/englishIsland/englishAudio';
 import { cacheEnglishLevel, getEnglishLevelCacheStats, isEnglishCacheSupported } from '../../utils/englishIsland/englishCache';
 import { EnglishAudioButton } from './EnglishAudioButton';
+import { EnglishLearningProvider } from './EnglishLearningContext';
 import { ListenFindGameView } from './games/ListenFindGame';
 import { WatchDoGameView } from './games/WatchDoGame';
 import { ChooseReplyGameView } from './games/ChooseReplyGame';
 import { BuildTalkGameView } from './games/BuildTalkGame';
 import { SpeakPlayGameView } from './games/SpeakPlayGame';
 import { MiniRolePlayGameView } from './games/MiniRolePlayGame';
+import { CafeOrderGameView } from './games/CafeOrderGame';
 import { soundEngine } from '../../utils/sound';
 
 interface EnglishLevelRunnerProps {
   level: EnglishLevel;
   progress: EnglishIslandProgress;
+  captionMode: boolean;
   onProgress: (next: EnglishIslandProgress) => void;
   onExit: () => void;
 }
@@ -28,17 +32,20 @@ interface EnglishLevelRunnerProps {
 function renderGame(game: EnglishGame, onComplete: () => void) {
   switch (game.type) {
     case 'listen-find':
-      return <ListenFindGameView game={game} onComplete={onComplete} />;
+      // EN06 咖啡馆先做场景专属点单原型；其余关卡继续使用 Listen & Find。
+      return game.id === 'EN06-G1'
+        ? <CafeOrderGameView key={game.id} game={game} onComplete={onComplete} />
+        : <ListenFindGameView key={game.id} game={game} onComplete={onComplete} />;
     case 'watch-do':
-      return <WatchDoGameView game={game} onComplete={onComplete} />;
+      return <WatchDoGameView key={game.id} game={game} onComplete={onComplete} />;
     case 'choose-reply':
-      return <ChooseReplyGameView game={game} onComplete={onComplete} />;
+      return <ChooseReplyGameView key={game.id} game={game} onComplete={onComplete} />;
     case 'build-talk':
-      return <BuildTalkGameView game={game} onComplete={onComplete} />;
+      return <BuildTalkGameView key={game.id} game={game} onComplete={onComplete} />;
     case 'speak-play':
-      return <SpeakPlayGameView game={game} onComplete={onComplete} />;
+      return <SpeakPlayGameView key={game.id} game={game} onComplete={onComplete} />;
     case 'mini-role-play':
-      return <MiniRolePlayGameView game={game} onComplete={onComplete} />;
+      return <MiniRolePlayGameView key={game.id} game={game} onComplete={onComplete} />;
     default:
       return null;
   }
@@ -47,10 +54,12 @@ function renderGame(game: EnglishGame, onComplete: () => void) {
 export const EnglishLevelRunner: React.FC<EnglishLevelRunnerProps> = ({
   level,
   progress: initialProgress,
+  captionMode,
   onProgress,
   onExit
 }) => {
   const [progress, setProgress] = useState<EnglishIslandProgress>(initialProgress);
+  const progressRef = useRef(initialProgress);
   const [gameIndex, setGameIndex] = useState(0);
   const [gameDone, setGameDone] = useState(Boolean(initialProgress.gameStates[level.games[0]?.id]?.completed));
   const [justCompletedLevel, setJustCompletedLevel] = useState(false);
@@ -65,6 +74,7 @@ export const EnglishLevelRunner: React.FC<EnglishLevelRunnerProps> = ({
   const game = level.games[gameIndex];
 
   useEffect(() => {
+    progressRef.current = initialProgress;
     setProgress(initialProgress);
   }, [initialProgress]);
 
@@ -79,16 +89,33 @@ export const EnglishLevelRunner: React.FC<EnglishLevelRunnerProps> = ({
     return () => englishAudioManager.stop();
   }, [gameIndex]);
 
-  const commit = (next: EnglishIslandProgress) => {
+  const commit = useCallback((next: EnglishIslandProgress) => {
     const saved = saveEnglishProgress(next);
+    progressRef.current = saved;
     setProgress(saved);
     onProgress(saved);
-  };
+  }, [onProgress]);
+
+  const recordPhrase = useCallback((
+    phraseId: string,
+    behavior: EnglishPhraseBehavior,
+    text?: string,
+    audioId?: string
+  ) => {
+    const next = recordEnglishPhraseExposure(progressRef.current, phraseId, behavior, {
+      levelId: level.id,
+      gameId: game?.id,
+      text,
+      audioId
+    });
+    // 只有计数真的变化时才写盘，避免重复点击造成无意义保存。
+    if (next !== progressRef.current) commit(next);
+  }, [commit, game?.id, level.id]);
 
   const handleGameComplete = () => {
     if (!game) return;
-    const next = markEnglishGameCompleted(progress, level.id, game.id, gameIds);
-    const wasComplete = progress.completedLevelIds.includes(level.id);
+    const next = markEnglishGameCompleted(progressRef.current, level.id, game.id, gameIds);
+    const wasComplete = progressRef.current.completedLevelIds.includes(level.id);
     commit(next);
     setGameDone(true);
     soundEngine.playSuccess();
@@ -171,7 +198,16 @@ export const EnglishLevelRunner: React.FC<EnglishLevelRunnerProps> = ({
         </div>
       )}
 
-      {renderGame(game, handleGameComplete)}
+      <EnglishLearningProvider
+        value={{
+          levelId: level.id,
+          gameId: game.id,
+          captionMode,
+          recordPhrase
+        }}
+      >
+        {renderGame(game, handleGameComplete)}
+      </EnglishLearningProvider>
 
       <div className="en-runner-footer">
         <div className="en-cache-control">

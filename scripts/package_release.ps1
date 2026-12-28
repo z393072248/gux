@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
   [string]$Version = "",
   [string]$OutputDir = "",
@@ -33,7 +33,7 @@ New-Item -ItemType Directory -Path $app -Force | Out-Null
 New-Item -ItemType Directory -Path ([System.IO.Path]::Combine($offline, 'source')) -Force | Out-Null
 New-Item -ItemType Directory -Path $code -Force | Out-Null
 
-# app 只放一份构建产物；1273 条 MP3 只在 app/audio 存这一份。
+# app 只放一份构建产物；数学 972 + 英语 307 共 1279 条 MP3 只在 app/audio 存这一份。
 # 用参数数组调用 robocopy，避免 Windows PowerShell 5.1 对括号参数的处理差异。
 if (-not (Test-Path -LiteralPath $dist)) { throw "dist 不存在：[$dist]" }
 if (-not (Test-Path -LiteralPath $app)) { throw "app 不存在：[$app]" }
@@ -73,10 +73,10 @@ if ($codeExit -gt 7) { throw "robocopy project -> code failed ($codeExit)" }
 Remove-PackageNoise $code
 
 $offlineReadme = @'
-数学探险岛 V2.4.1 唯一离线包（offline）
+数学探险岛 V2.4.2 唯一离线包（offline）
 
 结构：
-- app/     可直接运行的构建产物；1273 条 MP3 只在 app/audio 存一份。
+- app/     可直接运行的构建产物；数学 972 条 + 英语 307 条 MP3 只在 app/audio 存一份。
 - source/  源码、脚本、文档与配置；不含 public/audio，不能单独作为语音交付。
 - serve-offline.ps1  本机静态服务器启动脚本。
 
@@ -94,7 +94,7 @@ $offlineReadme = @'
 Set-Content -LiteralPath ([System.IO.Path]::Combine($offline, 'README-OFFLINE.txt')) -Value $offlineReadme -Encoding UTF8
 
 $codeReadme = @'
-数学探险岛 V2.4.1 源码包（code）
+数学探险岛 V2.4.2 源码包（code）
 
 内容：
 - src/、public/（不含 audio）、scripts/、docs/、.github/、配置文件与 package 文件。
@@ -126,17 +126,21 @@ Read-Host '按回车退出'
 Set-Content -LiteralPath ([System.IO.Path]::Combine($offline, 'serve-offline.ps1')) -Value $serveScript -Encoding UTF8
 
 $offlineAudio = @(Get-ChildItem -LiteralPath ([System.IO.Path]::Combine($app, 'audio')) -Recurse -Filter *.mp3)
+$offlineMathAudio = @(Get-ChildItem -LiteralPath ([System.IO.Path]::Combine($app, 'audio', 'en')) -Recurse -Filter *.mp3)
+$offlineEnglishAudio = @(Get-ChildItem -LiteralPath ([System.IO.Path]::Combine($app, 'audio', 'en-island')) -Recurse -Filter *.mp3)
 $sourceAudio = @(Get-ChildItem -LiteralPath ([System.IO.Path]::Combine($offline, 'source')) -Recurse -Filter *.mp3)
 $codeAudio = @(Get-ChildItem -LiteralPath $code -Recurse -Filter *.mp3)
-if ($offlineAudio.Count -ne 1273) { throw "offline app/audio 应为 1273 条，实际 $($offlineAudio.Count)" }
+if ($offlineMathAudio.Count -ne 972) { throw "offline app/audio/en 应为 972 条数学语音，实际 $($offlineMathAudio.Count)" }
+if ($offlineEnglishAudio.Count -ne 307) { throw "offline app/audio/en-island 应为 307 条英语语音，实际 $($offlineEnglishAudio.Count)" }
+if ($offlineAudio.Count -ne 1279) { throw "offline app/audio 应为 1279 条（972 数学 + 307 英语），实际 $($offlineAudio.Count)" }
 if ($sourceAudio.Count -ne 0) { throw "offline source 不应含 MP3，实际 $($sourceAudio.Count)" }
 if ($codeAudio.Count -ne 0) { throw "code 包不应含 MP3，实际 $($codeAudio.Count)" }
 
 $offlineInfo = @"
 package=$name-offline
 audio_total=$($offlineAudio.Count)
-audio_english=$(@(Get-ChildItem -LiteralPath ([System.IO.Path]::Combine($app, 'audio', 'en-island')) -Recurse -Filter *.mp3).Count)
-audio_math=$(@(Get-ChildItem -LiteralPath ([System.IO.Path]::Combine($app, 'audio', 'en')) -Recurse -Filter *.mp3).Count)
+audio_english=$($offlineEnglishAudio.Count)
+audio_math=$($offlineMathAudio.Count)
 audio_source_copy=0
 offline_policy=frozen
 "@

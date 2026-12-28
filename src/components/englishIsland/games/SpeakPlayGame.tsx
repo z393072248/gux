@@ -1,9 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { SpeakPlayGame } from '../../../types/englishIsland';
+import { phraseIdForAudio } from '../../../data/englishIsland';
 import { EnglishGameFrame } from '../EnglishGameFrame';
 import { EnglishAudioButton } from '../EnglishAudioButton';
 import { EnglishCharacter } from '../EnglishCharacter';
 import { useEnglishAudio } from '../useEnglishAudio';
+import { useEnglishPhraseAudio } from '../useEnglishPhraseAudio';
+import { useEnglishLearning } from '../EnglishLearningContext';
 import { soundEngine } from '../../../utils/sound';
 
 interface SpeakPlayGameProps {
@@ -24,13 +27,20 @@ export const SpeakPlayGameView: React.FC<SpeakPlayGameProps> = ({ game, onComple
   const chunksRef = useRef<Blob[]>([]);
   const recordedUrlRef = useRef<string | null>(null);
   const { play } = useEnglishAudio();
+  const { playPhrase } = useEnglishPhraseAudio();
+  const { recordPhrase } = useEnglishLearning();
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      void play(game.promptAudioId, { silentError: true });
+      void playPhrase(
+        game.promptAudioId,
+        game.promptPhraseId || phraseIdForAudio(game.promptAudioId, game.id),
+        'heard',
+        { silentError: true }
+      );
     }, 1200);
     return () => window.clearTimeout(timer);
-  }, [game.promptAudioId, play]);
+  }, [game.promptAudioId, game.promptPhraseId, game.id, playPhrase]);
 
   useEffect(() => () => {
     try {
@@ -44,7 +54,16 @@ export const SpeakPlayGameView: React.FC<SpeakPlayGameProps> = ({ game, onComple
 
   const choose = (choiceId: string, audioId: string) => {
     if (finished) return;
+    const choice = game.choices.find((item) => item.id === choiceId);
     setSelectedChoiceId(choiceId);
+    if (choice) {
+      recordPhrase(
+        phraseIdForAudio(choice.audioId, `${game.id}_${choice.id}`),
+        'used',
+        choice.label,
+        choice.audioId
+      );
+    }
     soundEngine.playTap();
     void play(audioId);
   };

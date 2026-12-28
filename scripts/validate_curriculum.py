@@ -29,10 +29,16 @@ FORBIDDEN_WORDS = ["失败", "太笨", "你怎么又错了", "智商", "笨蛋",
 errors = []
 warnings = []
 checks_passed = 0
+checks_skipped = 0
 
 def ok(msg):
     global checks_passed
     checks_passed += 1
+
+def skip(msg):
+    global checks_skipped
+    checks_skipped += 1
+    print("SKIP:", msg)
 
 def fail(msg):
     errors.append(msg)
@@ -417,6 +423,8 @@ def verify_all_formal_proofs(task_map):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--strict-audio", action="store_true", help="Fail if any MP3 in public/audio/en/ is missing")
+    parser.add_argument("--source-only", action="store_true", help="Source package mode: report missing MP3 as SKIP, not warning/failure")
+    parser.add_argument("--json", default="", help="Optional machine-readable report path")
     args = parser.parse_args()
 
     lessons, growth_lessons, labs, en_voice = load_all()
@@ -821,7 +829,9 @@ def main():
     missing_mp3 = [p for p in mp3_paths if not (PUBLIC_DIR / p.lstrip("./")).exists() or (PUBLIC_DIR / p.lstrip("./")).stat().st_size <= 500]
     if missing_mp3:
         msg = f"{len(missing_mp3)}/{len(mp3_paths)} English MP3 files not yet generated in public/audio/en/ (run `pip install edge-tts && python3 scripts/generate_voice_en.py`)."
-        if args.strict_audio:
+        if args.source_only:
+            skip(f"English MP3 presence check skipped in source-only mode: {len(missing_mp3)}/{len(mp3_paths)} not present")
+        elif args.strict_audio:
             fail(msg)
         else:
             # 交付口径：无论源码包是否携带 MP3，此检查都会计入一次 check，保证 check 总数稳定。
@@ -931,7 +941,7 @@ def main():
         or "skipNextSaveRef" not in app_txt
         or "buildRangeResponse" not in sw_txt
         or "labNotesByChallenge" not in storage_txt
-        or "V2.4.1 英语岛 12 关" not in pp_txt
+        or "V2.4.2 英语岛 12 关" not in pp_txt
         or "72 节原有正式课" not in voice_txt
     ):
         fail("V2.2.3 regression guards missing (in-app banner / range slice / lab note dedupe / echo skip / version copy)")
@@ -1097,22 +1107,22 @@ def main():
             and "'code-lock'" in storage_txt
         )
         v24_version_ok = (
-            pkg_json.get("version") == "2.4.1"
-            and lock_json.get("version") == "2.4.1"
-            and lock_json.get("packages", {}).get("", {}).get("version") == "2.4.1"
-            and "V2.4.1" in index_txt
-            and "V2.4.1" in app_txt
-            and "V2.4.1" in pp_txt
-            and "math-adventure-island-v2.4.1-" in vc_txt_23
-            and "math-adventure-island-dev-v2.4.1" in sw_txt
-            and "math-adventure-island-v2.4.1" in fs_txt
+            pkg_json.get("version") == "2.4.2"
+            and lock_json.get("version") == "2.4.2"
+            and lock_json.get("packages", {}).get("", {}).get("version") == "2.4.2"
+            and "V2.4.2" in index_txt
+            and "V2.4.2" in app_txt
+            and "V2.4.2" in pp_txt
+            and "math-adventure-island-v2.4.2-" in vc_txt_23
+            and "math-adventure-island-dev-v2.4.2" in sw_txt
+            and "math-adventure-island-v2.4.2" in fs_txt
         )
         if not v23_markers_ok:
             fail("V2.3 integration markers missing (growth map/entry/modal, playground, engines, TaskRunner strategy, storage engines)")
         elif not v24_version_ok:
-            fail("V2.4.1 version sync missing (package/lock/index/App/vite/sw; math voice note retained)")
+            fail("V2.4.2 version sync missing (package/lock/index/App/vite/sw; math voice note retained)")
         else:
-            ok("V2.3/V2.4.1 guards verified (growth map + 3 engines + playground + 12-level English version sync)")
+            ok("V2.3/V2.4.2 guards verified (growth map + 3 engines + playground + 12-level English version sync)")
 
     # V2.3.1: teaching spoiler fixes + growth/classic line isolation + voice rate + child-friendly jump copy
     speech_txt = (ROOT / "src/utils/speech.ts").read_text(encoding="utf-8")
@@ -1154,7 +1164,16 @@ def main():
     myth_data_txt = (ROOT / "src/data/mythWorld.ts").read_text(encoding="utf-8")
     decomp_txt = (ROOT / "src/data/decompositionTable.ts").read_text(encoding="utf-8")
     vc_txt_232 = (ROOT / "vite.config.ts").read_text(encoding="utf-8")
-    audio_readme_txt = (PUBLIC_DIR / "audio" / "en" / "README.txt").read_text(encoding="utf-8")
+    audio_readme_path = PUBLIC_DIR / "audio" / "en" / "README.txt"
+    if audio_readme_path.exists():
+        audio_readme_txt = audio_readme_path.read_text(encoding="utf-8")
+    elif args.source_only:
+        # 源码包按交付口径不携带 public/audio，连 README 也不在包内；
+        # 音频文档检查在 source 模式下标记为 SKIP，不能因此把源码包判失败。
+        audio_readme_txt = ""
+    else:
+        fail("public/audio/en/README.txt missing in full mode")
+        audio_readme_txt = ""
     voice_script_txt = (ROOT / "scripts" / "generate_voice_en.py").read_text(encoding="utf-8")
     v232_markers_ok = (
         "CURRENT_SCHEMA_VERSION = 4" in storage_txt
@@ -1205,8 +1224,10 @@ def main():
         and "create-answer" in pg_txt
         and "ask-check" in pg_txt
         and "table-ten" in pg_txt
-        and "972" in audio_readme_txt
-        and "804" not in audio_readme_txt
+        and (
+            args.source_only
+            or ("972" in audio_readme_txt and "804" not in audio_readme_txt)
+        )
         and "972" in voice_script_txt
         and "804" not in voice_script_txt
         and "AUDIO_CACHE_NAME = 'math-adventure-island-audio-v1'" in sw_txt
@@ -1365,9 +1386,25 @@ def main():
                 fail(f"{tf.relative_to(ROOT)}: unresolved import '{rel}'")
     ok(f"Static import check passed for {len(ts_files)} TS/TSX files")
 
-    print(f"=== VALIDATION SUMMARY: {checks_passed} checks passed, {len(warnings)} warnings, {len(errors)} errors ===")
+    print(f"=== VALIDATION SUMMARY: {checks_passed} checks passed, {len(warnings)} warnings, {len(errors)} errors, {checks_skipped} skipped ===")
     for w in warnings:
         print("WARN:", w)
+    if args.json:
+        report_path = pathlib.Path(args.json)
+        if not report_path.is_absolute():
+            report_path = ROOT / report_path
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(json.dumps({
+            "mode": "source" if args.source_only else "full",
+            "summary": {
+                "pass": checks_passed,
+                "warnings": len(warnings),
+                "errors": len(errors),
+                "skip": checks_skipped,
+            },
+            "warnings": warnings,
+            "errors": errors,
+        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if errors:
         for e in errors:
             print("ERROR:", e)

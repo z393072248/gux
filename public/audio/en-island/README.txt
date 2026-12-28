@@ -1,6 +1,6 @@
 English Adventure Island · Audio
 
-V2.4.1 12 关完整英语岛：301 条英文 MP3（common 11 条 + level-01 19 条 + phrases 271 条）。
+V2.4.2 12 关完整英语岛：307 条英文 MP3（common 11 条 + level-01 19 条 + phrases 277 条）。
 
 声音策略
 - 全岛统一使用一个小甜豆 Ana 声线（en-US-AnaNeural），不是四个角色各生成一套声音。

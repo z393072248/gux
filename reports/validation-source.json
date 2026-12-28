@@ -1,0 +1,27 @@
+{
+  "mode": "source",
+  "generatedAt": "2026-12-28T08:50:55.190Z",
+  "summary": {
+    "pass": 2,
+    "fail": 0,
+    "blocked": 0
+  },
+  "results": [
+    {
+      "label": "curriculum",
+      "command": "python scripts/validate_curriculum.py --source-only --json C:\\Users\\user\\Desktop\\math\\math-adventure-island\\reports\\validation-source-curriculum.json",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "label": "english",
+      "command": "C:\\Users\\user\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe scripts/validate_english_island.mjs --source --json C:\\Users\\user\\Desktop\\math\\math-adventure-island\\reports\\validation-source-english.json",
+      "status": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "reports": {
+    "curriculum": "reports\\validation-source-curriculum.json",
+    "english": "reports\\validation-source-english.json"
+  }
+}

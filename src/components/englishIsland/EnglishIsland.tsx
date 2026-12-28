@@ -10,6 +10,7 @@ import { englishAudioManager } from '../../utils/englishIsland/englishAudio';
 import { EnglishScene } from './EnglishScene';
 import { EnglishAudioButton } from './EnglishAudioButton';
 import { EnglishLevelRunner } from './EnglishLevelRunner';
+import { useEnglishSettings } from '../../utils/englishIsland/englishSettings';
 import { soundEngine } from '../../utils/sound';
 
 interface EnglishIslandProps {
@@ -24,6 +25,7 @@ function levelProgressLabel(progress: EnglishIslandProgress, level: EnglishLevel
 
 export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
   const [progress, setProgress] = useState<EnglishIslandProgress>(() => loadEnglishProgress());
+  const [englishSettings] = useEnglishSettings();
   const [activeLevelId, setActiveLevelId] = useState<string | null>(null);
   const activeLevel = useMemo(
     () => ENGLISH_LEVELS.find((level) => level.id === activeLevelId) ?? null,
@@ -46,6 +48,7 @@ export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
       <EnglishLevelRunner
         level={activeLevel}
         progress={progress}
+        captionMode={englishSettings.captionMode}
         onProgress={setProgress}
         onExit={() => {
           englishAudioManager.stop();
@@ -67,7 +70,7 @@ export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
         <div className="en-brand">
           <span className="en-brand-badge">EN</span>
           <div>
-            <div className="en-brand-kicker">V2.4.1 · 12 levels · 72 games</div>
+            <div className="en-brand-kicker">V2.4.2 · 12 levels · 72 games</div>
             <h1>English Adventure Island</h1>
             <p>英语奇遇岛 · 听见、看见、回应</p>
           </div>
@@ -204,3 +207,5 @@ export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
     </main>
   );
 };
+
+export default EnglishIsland;

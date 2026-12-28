@@ -1,10 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { EnglishOption, MiniRolePlayGame } from '../../../types/englishIsland';
+import { phraseIdForAudio } from '../../../data/englishIsland';
 import { EnglishGameFrame } from '../EnglishGameFrame';
 import { EnglishOptionCard } from '../EnglishOptionCard';
 import { EnglishAudioButton } from '../EnglishAudioButton';
 import { EnglishCharacter } from '../EnglishCharacter';
 import { useEnglishAudio } from '../useEnglishAudio';
+import { useEnglishPhraseAudio } from '../useEnglishPhraseAudio';
+import { useEnglishLearning } from '../EnglishLearningContext';
 import { soundEngine } from '../../../utils/sound';
 
 interface MiniRolePlayGameProps {
@@ -26,9 +29,12 @@ export const MiniRolePlayGameView: React.FC<MiniRolePlayGameProps> = ({ game, on
   const [locked, setLocked] = useState(false);
   const [finished, setFinished] = useState(false);
   const [mood, setMood] = useState<'idle' | 'happy' | 'surprised' | 'think'>('idle');
+  const [gentleNote, setGentleNote] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
   const completedRef = useRef(false);
   const { play } = useEnglishAudio();
+  const { playPhrase } = useEnglishPhraseAudio();
+  const { recordPhrase } = useEnglishLearning();
   const turn = game.turns[turnIndex];
 
   useEffect(() => {
@@ -36,12 +42,13 @@ export const MiniRolePlayGameView: React.FC<MiniRolePlayGameProps> = ({ game, on
     setWrongIds([]);
     setLocked(false);
     setMood('idle');
-    if (!turn) return;
+    setGentleNote(null);
+    if (!turn) return undefined;
     const timer = window.setTimeout(() => {
-      void play(turn.audioId, { silentError: true });
+      void playPhrase(turn.audioId, phraseIdForAudio(turn.audioId, turn.id), 'heard', { silentError: true });
     }, 1100);
     return () => window.clearTimeout(timer);
-  }, [turn?.id, play]);
+  }, [turn?.id, turn?.audioId, playPhrase]);
 
   useEffect(() => () => {
     if (timerRef.current) window.clearTimeout(timerRef.current);
@@ -55,6 +62,13 @@ export const MiniRolePlayGameView: React.FC<MiniRolePlayGameProps> = ({ game, on
     if (option.isCorrect) {
       setLocked(true);
       setMood('happy');
+      setGentleNote(null);
+      recordPhrase(
+        option.phraseId || phraseIdForAudio(option.audioId, `${turn.id}_${option.id}`),
+        'used',
+        option.label,
+        option.audioId
+      );
       setTranscript((lines) => [
         ...lines,
         { id: `${turn.id}-npc`, speaker: turn.speakerId === 'mia' ? 'mia' : 'ollie', text: turn.text },
@@ -78,6 +92,7 @@ export const MiniRolePlayGameView: React.FC<MiniRolePlayGameProps> = ({ game, on
     }
     setMood('surprised');
     setWrongIds((ids) => (ids.includes(option.id) ? ids : [...ids, option.id]));
+    setGentleNote(option.gentleFeedback || "It's okay. Think about the safest kind thing to say.");
     soundEngine.playGentleNudge();
     void play(game.retryAudioId);
     setSelectedId(null);
@@ -105,6 +120,25 @@ export const MiniRolePlayGameView: React.FC<MiniRolePlayGameProps> = ({ game, on
           <span className="en-small-note">Turn {turnIndex + 1} of {game.turns.length}</span>
         </div>
 
+        {(game.safetyNote || (game.safetyPhrases && game.safetyPhrases.length > 0)) && (
+          <div className="en-safety-panel" data-testid="english-safety-panel">
+            {game.safetyNote && <p className="en-safety-note">🛟 {game.safetyNote}</p>}
+            {game.safetyPhrases && game.safetyPhrases.length > 0 && (
+              <div className="en-safety-phrases">
+                <span className="en-small-note">Safety words:</span>
+                {game.safetyPhrases.map((phrase) => (
+                  <span key={phrase.audioId} className="en-safety-phrase">
+                    <EnglishAudioButton audioId={phrase.audioId} phraseId={phrase.phraseId} label={phrase.text} compact />
+                  </span>
+                ))}
+              </div>
+            )}
+            <p className="en-small-note">
+              家长提示：游戏只练习表达。现实生活中请和孩子约定走散后的固定集合点，并明确向穿制服的警察、商场或车站工作人员求助；不要跟陌生人离开。
+            </p>
+          </div>
+        )}
+
         <div className="en-options-grid en-options-grid-reply" data-testid="english-role-options">
           {turn.options.map((option) => (
             <EnglishOptionCard
@@ -122,6 +156,12 @@ export const MiniRolePlayGameView: React.FC<MiniRolePlayGameProps> = ({ game, on
             />
           ))}
         </div>
+
+        {gentleNote && (
+          <p className="en-gentle-note" role="status" data-testid="english-role-gentle-note">
+            {gentleNote}
+          </p>
+        )}
 
         {finished && <p className="en-success-text">What a lovely hello! 🌻</p>}
       </div>
