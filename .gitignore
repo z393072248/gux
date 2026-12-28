@@ -9,6 +9,7 @@ dist-single/
 *.zip
 *.html
 !index.html
+release/
 
 # OS / editor
 .DS_Store

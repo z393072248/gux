@@ -13,6 +13,13 @@
 - 单文件 HTML 预览版暂停维护，不再生成或作为交付物；独立的 HTML 成品已清理（历史备份快照中的 HTML 作为记录保留）。
 - 开发需求文档、评审记录、历史版本归档包保留，不随清理删除。
 
+## 📦 交付包结构（V2.4.1 收紧）
+
+- `math-adventure-island-v2.4.1-code.zip`：约 **0.76 MB**，只含源码、脚本、文档与配置，**0 条 MP3**；用于审阅和二次开发。
+- `math-adventure-island-v2.4.1-offline.zip`：约 **34.4 MB**，是可选的唯一离线包；`app/audio/` 存放 **1273 条 MP3 的唯一一份**，`source/` 不再放音频。
+- 不再生成 68 MB 的 `*-complete.zip`；旧包已归档到 `old/v2.4.1-旧68MB包/`。
+- 线上仍按需联网加载音频；离线包只服务明确要断网使用的家庭，**后续不再扩展离线能力**。打包命令：`npm run package:release`，细节见 [`docs/PACKAGING.md`](docs/PACKAGING.md)。
+
 ---
 
 ## 🏝️ V2.4.1 英语奇遇岛（12 关完整版）
