@@ -27,7 +27,7 @@
 - **独立基础设施**：英语存档 `math_adventure_island_english_v1`（schema v1）；数学存档 `math_adventure_island_v1` 与数学音频桶 `math-adventure-island-audio-v1` 完全不动；Service Worker 对 `/audio/en-island/` 单独分支，数学 `/audio/` 分支保持原样。
 - **PWA 体积控制**：`english-island/` 目录不进入安装预缓存；英语岛全部使用原创内联 SVG + Emoji 兜底，无第三方图片素材。
 - **旧档兼容**：V2.4 EN01 的英语存档可直接升级；未完成的 EN02–EN12 不会被误标为完成，也不读取或改写数学存档。
-- **验证结果**：`npm ci`、`npm run validate`、`npm run validate:strict`、`npm run validate:english`（189/189）、`npm run test:english`（30/30）、`npm run build` 全部通过；本地最终构建的 12 关 × 6 游戏 E2E **40/40**，数学回归 24/24 + 22/22，家庭角色 26/26，安卓触控/iPad 横屏 3/3。详见 [`docs/V2.4.1_12_LEVEL_REPORT.md`](docs/V2.4.1_12_LEVEL_REPORT.md) 与 [`docs/V2.4.1_RESOURCE_MANIFEST.md`](docs/V2.4.1_RESOURCE_MANIFEST.md)。
+- **验证结果**：`npm ci`、`npm run validate`、`npm run validate:strict`、`npm run validate:english`（189/189）、`npm run test:english`（30/30）、`npm run build` 全部通过；本地最终构建的 12 关 × 6 游戏 E2E **40/40**，GitHub Pages 线上 12 关 E2E **40/40**；数学回归 24/24 + 22/22，家庭角色 26/26，安卓触控/iPad 横屏 3/3。详见 [`docs/V2.4.1_12_LEVEL_REPORT.md`](docs/V2.4.1_12_LEVEL_REPORT.md) 与 [`docs/V2.4.1_RESOURCE_MANIFEST.md`](docs/V2.4.1_RESOURCE_MANIFEST.md)。
 
 ---
 

@@ -55,6 +55,23 @@ export async function cacheEnglishLevel(
   let failed = 0;
   const emit = (done: boolean) => onProgress?.({ total, cached, failed, done });
 
+  const fetchAudio = async (src: string): Promise<Response> => {
+    let lastError: unknown;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        const response = await fetch(src, { cache: 'reload' });
+        if (response.ok) return response;
+        lastError = new Error(`HTTP ${response.status}`);
+      } catch (error) {
+        lastError = error;
+      }
+      if (attempt < 2) {
+        await new Promise((resolve) => window.setTimeout(resolve, 400 * (attempt + 1)));
+      }
+    }
+    throw lastError instanceof Error ? lastError : new Error('audio fetch failed');
+  };
+
   emit(false);
   for (const entry of entries) {
     try {
@@ -63,13 +80,9 @@ export async function cacheEnglishLevel(
         cached += 1;
         continue;
       }
-      const response = await fetch(entry.src, { cache: 'reload' });
-      if (response.ok) {
-        await cache.put(entry.src, response.clone());
-        cached += 1;
-      } else {
-        failed += 1;
-      }
+      const response = await fetchAudio(entry.src);
+      await cache.put(entry.src, response.clone());
+      cached += 1;
     } catch {
       failed += 1;
     }
