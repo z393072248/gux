@@ -33,7 +33,7 @@ New-Item -ItemType Directory -Path $app -Force | Out-Null
 New-Item -ItemType Directory -Path ([System.IO.Path]::Combine($offline, 'source')) -Force | Out-Null
 New-Item -ItemType Directory -Path $code -Force | Out-Null
 
-# app 只放一份构建产物；数学 972 + 英语 307 共 1279 条 MP3 只在 app/audio 存这一份。
+# app 只放一份构建产物；数学 972 + 英语 310 共 1282 条 MP3 只在 app/audio 存这一份。
 # 用参数数组调用 robocopy，避免 Windows PowerShell 5.1 对括号参数的处理差异。
 if (-not (Test-Path -LiteralPath $dist)) { throw "dist 不存在：[$dist]" }
 if (-not (Test-Path -LiteralPath $app)) { throw "app 不存在：[$app]" }
@@ -73,10 +73,10 @@ if ($codeExit -gt 7) { throw "robocopy project -> code failed ($codeExit)" }
 Remove-PackageNoise $code
 
 $offlineReadme = @'
-数学探险岛 V2.4.2 唯一离线包（offline）
+数学探险岛 V2.4.3 唯一离线包（offline）
 
 结构：
-- app/     可直接运行的构建产物；数学 972 条 + 英语 307 条 MP3 只在 app/audio 存一份。
+- app/     可直接运行的构建产物；数学 972 条 + 英语 310 条 MP3 只在 app/audio 存一份。
 - source/  源码、脚本、文档与配置；不含 public/audio，不能单独作为语音交付。
 - serve-offline.ps1  本机静态服务器启动脚本。
 
@@ -94,7 +94,7 @@ $offlineReadme = @'
 Set-Content -LiteralPath ([System.IO.Path]::Combine($offline, 'README-OFFLINE.txt')) -Value $offlineReadme -Encoding UTF8
 
 $codeReadme = @'
-数学探险岛 V2.4.2 源码包（code）
+数学探险岛 V2.4.3 源码包（code）
 
 内容：
 - src/、public/（不含 audio）、scripts/、docs/、.github/、配置文件与 package 文件。
@@ -104,7 +104,7 @@ $codeReadme = @'
 注意：本包不是完整语音交付包；需要离线运行请使用 offline 包，需要线上运行请使用 GitHub Pages。
 安装：npm ci
 构建：npm run build
-测试：npm run validate:strict / npm run validate:english / npm run test:english
+测试：npm ci 后 npm run validate（自动识别源码包，缺 MP3 记 SKIP；完整版用 validate:full）/ npm run validate:english / npm run test:english
 '@
 Set-Content -LiteralPath ([System.IO.Path]::Combine($code, 'PACKAGE_README.txt')) -Value $codeReadme -Encoding UTF8
 
@@ -131,8 +131,8 @@ $offlineEnglishAudio = @(Get-ChildItem -LiteralPath ([System.IO.Path]::Combine($
 $sourceAudio = @(Get-ChildItem -LiteralPath ([System.IO.Path]::Combine($offline, 'source')) -Recurse -Filter *.mp3)
 $codeAudio = @(Get-ChildItem -LiteralPath $code -Recurse -Filter *.mp3)
 if ($offlineMathAudio.Count -ne 972) { throw "offline app/audio/en 应为 972 条数学语音，实际 $($offlineMathAudio.Count)" }
-if ($offlineEnglishAudio.Count -ne 307) { throw "offline app/audio/en-island 应为 307 条英语语音，实际 $($offlineEnglishAudio.Count)" }
-if ($offlineAudio.Count -ne 1279) { throw "offline app/audio 应为 1279 条（972 数学 + 307 英语），实际 $($offlineAudio.Count)" }
+if ($offlineEnglishAudio.Count -ne 310) { throw "offline app/audio/en-island 应为 310 条英语语音，实际 $($offlineEnglishAudio.Count)" }
+if ($offlineAudio.Count -ne 1282) { throw "offline app/audio 应为 1282 条（972 数学 + 310 英语），实际 $($offlineAudio.Count)" }
 if ($sourceAudio.Count -ne 0) { throw "offline source 不应含 MP3，实际 $($sourceAudio.Count)" }
 if ($codeAudio.Count -ne 0) { throw "code 包不应含 MP3，实际 $($codeAudio.Count)" }
 

@@ -1,6 +1,12 @@
 {
   "mode": "full",
-  "generatedAt": "2026-12-28T08:48:07.772Z",
+  "requestedMode": "full",
+  "detectedAudio": {
+    "present": true,
+    "mp3": 1282,
+    "reason": "public/audio 存在，检测到 1282 条 MP3"
+  },
+  "generatedAt": "2026-12-29T06:41:14.433Z",
   "summary": {
     "pass": 2,
     "fail": 0,

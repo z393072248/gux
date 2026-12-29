@@ -1876,3 +1876,80 @@
     align-items: center;
   }
 }
+
+/* ===== V2.4.3：跨关复习彩蛋（可选、不阻塞通关） ===== */
+.en-round-sep {
+  color: #c5d2e2;
+  font-size: 10px;
+  line-height: 1;
+  align-self: center;
+}
+
+.en-round-dot-review {
+  background: #f1e4c3;
+}
+
+.en-round-dot-review.is-current {
+  background: #e2b550;
+}
+
+.en-review-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #fff8e6;
+  border: 1px dashed #e2b550;
+}
+
+.en-review-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: #6b5625;
+}
+
+.en-review-banner-copy strong {
+  font-size: 13px;
+  color: #8a6412;
+}
+
+.en-review-skip {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.en-review-closed {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #2f805b;
+}
+
+/* ===== V2.4.3：小剧场角色身份标签（如 👮 Police Officer） ===== */
+.en-role-actor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.en-role-cast-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eaf3fb;
+  border: 1px solid #c9dcee;
+  color: #33566f;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}

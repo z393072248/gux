@@ -8,6 +8,8 @@ import { EnglishCharacter } from '../EnglishCharacter';
 import { useEnglishAudio } from '../useEnglishAudio';
 import { useEnglishPhraseAudio } from '../useEnglishPhraseAudio';
 import { useEnglishLearning } from '../EnglishLearningContext';
+import { useEnglishRoundFlow } from '../useEnglishRoundFlow';
+import { EnglishReviewBanner, EnglishRoundProgress } from '../EnglishRoundProgress';
 import { soundEngine } from '../../../utils/sound';
 
 interface ListenFindGameProps {
@@ -16,20 +18,19 @@ interface ListenFindGameProps {
 }
 
 export const ListenFindGameView: React.FC<ListenFindGameProps> = ({ game, onComplete }) => {
-  const [roundIndex, setRoundIndex] = useState(0);
+  const flow = useEnglishRoundFlow(game.rounds, onComplete);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [wrongIds, setWrongIds] = useState<string[]>([]);
   const [locked, setLocked] = useState(false);
-  const [finished, setFinished] = useState(false);
   const [revealedRoundId, setRevealedRoundId] = useState<string | null>(null);
   const [audioError, setAudioError] = useState(false);
   const [gentleNote, setGentleNote] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
-  const completedRef = useRef(false);
   const { play } = useEnglishAudio();
   const { playPhrase } = useEnglishPhraseAudio();
   const { captionMode, recordPhrase } = useEnglishLearning();
-  const round = game.rounds[roundIndex];
+  const round = flow.round;
+  const finished = flow.finished;
   const firstWrongId = wrongIds[0];
   const promptPhraseId = round ? phraseIdForAudio(round.audioId, round.id) : '';
 
@@ -76,15 +77,8 @@ export const ListenFindGameView: React.FC<ListenFindGameProps> = ({ game, onComp
       soundEngine.playSuccess();
       void play(game.successAudioId);
       timerRef.current = window.setTimeout(() => {
-        if (roundIndex >= game.rounds.length - 1) {
-          setFinished(true);
-          if (!completedRef.current) {
-            completedRef.current = true;
-            onComplete();
-          }
-        } else {
-          setRoundIndex((index) => index + 1);
-        }
+        const result = flow.advance();
+        if (result.coreCompleted) flow.notifyCoreComplete();
       }, 1200);
       return;
     }
@@ -100,11 +94,14 @@ export const ListenFindGameView: React.FC<ListenFindGameProps> = ({ game, onComp
 
   return (
     <EnglishGameFrame game={game} gameNumber={1} totalGames={6} hint="Listen first, then tap the picture that matches what you hear.">
-      <div className="en-round-bar" aria-label={`Round ${roundIndex + 1} of ${game.rounds.length}`}>
-        {game.rounds.map((item, index) => (
-          <span key={item.id} className={`en-round-dot ${index === roundIndex ? 'is-current' : ''} ${index < roundIndex ? 'is-done' : ''}`} />
-        ))}
-      </div>
+      <EnglishRoundProgress plan={flow.plan} cursor={flow.cursor} />
+      <EnglishReviewBanner
+        hasReview={flow.plan.hasReview}
+        isReviewPhase={flow.isReviewPhase}
+        finished={finished}
+        skippedReview={flow.skippedReview}
+        onSkip={flow.skipReview}
+      />
 
       <div className="en-prompt-panel en-prompt-sound-first" data-testid="english-listen-prompt">
         <div className="en-prompt-character">
@@ -148,7 +145,7 @@ export const ListenFindGameView: React.FC<ListenFindGameProps> = ({ game, onComp
               selected={selectedId === option.id}
               correct={selectedId === option.id && Boolean(option.isCorrect)}
               wrong={selectedId === option.id && !option.isCorrect}
-              disabled={locked || hideAfterTwo}
+              disabled={locked || finished || hideAfterTwo}
               onSelect={() => choose(option.id, option.isCorrect)}
               testId={`listen-option-${round.id}-${option.id}`}
             />

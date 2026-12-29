@@ -2017,13 +2017,6 @@
       "category": "dialogue"
     },
     {
-      "id": "p_take_my_hand",
-      "src": "./audio/en-island/phrases/p_take_my_hand.mp3",
-      "text": "Take my hand.",
-      "voiceId": "ana",
-      "category": "dialogue"
-    },
-    {
       "id": "p_what_s_wrong",
       "src": "./audio/en-island/phrases/p_what_s_wrong.mp3",
       "text": "What's wrong?",
@@ -2059,51 +2052,9 @@
       "category": "dialogue"
     },
     {
-      "id": "p_let_s_find_her_together",
-      "src": "./audio/en-island/phrases/p_let_s_find_her_together.mp3",
-      "text": "Let's find her together.",
-      "voiceId": "ana",
-      "category": "dialogue"
-    },
-    {
       "id": "p_i_need_help_please",
       "src": "./audio/en-island/phrases/p_i_need_help_please.mp3",
       "text": "I need help, please.",
-      "voiceId": "ana",
-      "category": "dialogue"
-    },
-    {
-      "id": "p_hello_what_s_wrong",
-      "src": "./audio/en-island/phrases/p_hello_what_s_wrong.mp3",
-      "text": "Hello, what's wrong?",
-      "voiceId": "ana",
-      "category": "dialogue"
-    },
-    {
-      "id": "p_don_t_worry_i_can_help",
-      "src": "./audio/en-island/phrases/p_don_t_worry_i_can_help.mp3",
-      "text": "Don't worry. I can help.",
-      "voiceId": "ana",
-      "category": "dialogue"
-    },
-    {
-      "id": "p_is_this_your_mum",
-      "src": "./audio/en-island/phrases/p_is_this_your_mum.mp3",
-      "text": "Is this your mum?",
-      "voiceId": "ana",
-      "category": "dialogue"
-    },
-    {
-      "id": "p_yes_mum",
-      "src": "./audio/en-island/phrases/p_yes_mum.mp3",
-      "text": "Yes! Mum!",
-      "voiceId": "ana",
-      "category": "dialogue"
-    },
-    {
-      "id": "p_no_it_s_my_dad",
-      "src": "./audio/en-island/phrases/p_no_it_s_my_dad.mp3",
-      "text": "No, it's my dad.",
       "voiceId": "ana",
       "category": "dialogue"
     },
@@ -2149,6 +2100,76 @@
       "text": "I will not go with strangers.",
       "src": "./audio/en-island/phrases/p_i_will_not_go_with_strangers.mp3",
       "voiceId": "ana"
+    },
+    {
+      "id": "p_police_officer",
+      "src": "./audio/en-island/phrases/p_police_officer.mp3",
+      "text": "Police officer.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_stay_with_the_police_officer",
+      "src": "./audio/en-island/phrases/p_stay_with_the_police_officer.mp3",
+      "text": "Stay with the police officer.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_let_s_ask_a_police_officer_for_help",
+      "src": "./audio/en-island/phrases/p_let_s_ask_a_police_officer_for_help.mp3",
+      "text": "Let's ask a police officer for help.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_hello_i_am_a_police_officer",
+      "src": "./audio/en-island/phrases/p_hello_i_am_a_police_officer.mp3",
+      "text": "Hello. I am a police officer. What's wrong?",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_please_stay_here_with_me",
+      "src": "./audio/en-island/phrases/p_please_stay_here_with_me.mp3",
+      "text": "Please stay here with me. I can help.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_will_call_your_mum_please_wait_here",
+      "src": "./audio/en-island/phrases/p_i_will_call_your_mum_please_wait_here.mp3",
+      "text": "I will call your mum. Please wait here.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_okay_i_will_wait_here",
+      "src": "./audio/en-island/phrases/p_okay_i_will_wait_here.mp3",
+      "text": "Okay. I will wait here.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_your_mum_is_here",
+      "src": "./audio/en-island/phrases/p_your_mum_is_here.mp3",
+      "text": "Your mum is here now.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_please_call_my_mum",
+      "src": "./audio/en-island/phrases/p_please_call_my_mum.mp3",
+      "text": "Please call my mum.",
+      "voiceId": "ana",
+      "category": "dialogue"
+    },
+    {
+      "id": "p_i_will_wait_here",
+      "src": "./audio/en-island/phrases/p_i_will_wait_here.mp3",
+      "text": "I will wait here.",
+      "voiceId": "ana",
+      "category": "dialogue"
     }
   ]
 }

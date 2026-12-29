@@ -2,10 +2,11 @@
 
 主讲人：小甜豆 Ana（en-US-AnaNeural）。
 
-重要：代码包与完整语音包是两种交付物
-- 源码包（math-adventure-island-v2.3.5-code.zip，*.zip 不含 MP3）：运行 `npm run validate` 会通过（音频缺失仅作为 warning）；
-  此时**不能**声称「完整语音交付已通过」，`npm run validate:strict` 会按设计失败。
-- 完整语音包（math-adventure-island-v2.3.5-complete.zip，含本目录 972 条 MP3）：`npm run validate:strict` 应全部检查项全绿。
+重要：代码包与完整语音包是两种交付物（V2.4.3 起校验入口统一为 scripts/validate_all.mjs）
+- 源码包（math-adventure-island-v2.4.3-code.zip，*.zip 不含 MP3）：`npm run validate` 自动识别为 source 模式，
+  缺 MP3 的检查记为 SKIP（不再报 warning / error），只能证明代码与课程结构通过；**不能**声称「完整语音交付已通过」，`npm run validate:full` / `validate:strict` 会按设计失败。
+- 唯一离线包（math-adventure-island-v2.4.3-offline.zip）的 app/audio 含数学 972 条 + 英语岛 310 条 MP3：在带完整资源的仓库里 `npm run validate`（自动识别 full 模式）与 `npm run validate:strict` 应全部检查项全绿。
+- 旧的 `scripts/run_validate.mjs` / `validate_v242.mjs` 已退役；正式发布只用 `npm run validate`、`npm run validate:source`、`npm run validate:full`、`npm run validate:english`。
 - 如需自行生成：`pip install edge-tts` 后运行 `python3 scripts/generate_voice_en.py`（默认只补齐缺失文件，`--force` 全部重生成）。
 
 生成完成后：

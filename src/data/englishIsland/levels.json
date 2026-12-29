@@ -655,6 +655,37 @@
                 "audioId": "p_toes"
               }
             ]
+          },
+          {
+            "id": "EN02-G2-R4",
+            "audioId": "l01_wave",
+            "lineText": "Wave hello!",
+            "speakerId": "ollie",
+            "reviewOf": {
+              "phraseId": "phrase_l01_wave",
+              "fromLevelId": "EN01"
+            },
+            "options": [
+              {
+                "id": "action-wave",
+                "label": "Wave",
+                "emoji": "👋",
+                "audioId": "l01_wave",
+                "isCorrect": true
+              },
+              {
+                "id": "action-clap",
+                "label": "Clap",
+                "emoji": "👏",
+                "audioId": "l01_clap"
+              },
+              {
+                "id": "action-nose",
+                "label": "Nose",
+                "emoji": "👃",
+                "audioId": "l01_touch_nose"
+              }
+            ]
           }
         ]
       },
@@ -894,7 +925,11 @@
                 "emoji": "👋",
                 "audioId": "l01_hello"
               }
-            ]
+            ],
+            "reuseOf": {
+              "phraseId": "phrase_l01_goodbye",
+              "fromLevelId": "EN01"
+            }
           }
         ]
       }
@@ -1195,6 +1230,37 @@
                 "audioId": "p_they_are_at_the_park"
               }
             ]
+          },
+          {
+            "id": "EN03-G3-R4",
+            "audioId": "l01_how_are_you",
+            "lineText": "How are you?",
+            "speakerId": "ollie",
+            "reviewOf": {
+              "phraseId": "phrase_l01_how_are_you",
+              "fromLevelId": "EN01"
+            },
+            "options": [
+              {
+                "id": "happy",
+                "label": "I'm happy.",
+                "emoji": "😊",
+                "audioId": "l01_im_happy",
+                "isCorrect": true
+              },
+              {
+                "id": "sad",
+                "label": "I'm sad.",
+                "emoji": "😢",
+                "audioId": "l01_im_sad"
+              },
+              {
+                "id": "six",
+                "label": "I'm six.",
+                "emoji": "6️⃣",
+                "audioId": "l01_im_six"
+              }
+            ]
           }
         ]
       },
@@ -1280,7 +1346,11 @@
                 "emoji": "👨",
                 "audioId": "p_this_is_my_dad"
               }
-            ]
+            ],
+            "reuseOf": {
+              "phraseId": "phrase_l01_hello",
+              "fromLevelId": "EN01"
+            }
           },
           {
             "id": "EN03-G6-T2",
@@ -1301,7 +1371,11 @@
                 "emoji": "👋",
                 "audioId": "l01_goodbye"
               }
-            ]
+            ],
+            "reuseOf": {
+              "phraseId": "phrase_l01_hello",
+              "fromLevelId": "EN01"
+            }
           },
           {
             "id": "EN03-G6-T3",
@@ -1729,7 +1803,11 @@
                 "emoji": "🔵",
                 "audioId": "p_it_s_blue"
               }
-            ]
+            ],
+            "reuseOf": {
+              "phraseId": "phrase_l01_hello",
+              "fromLevelId": "EN01"
+            }
           },
           {
             "id": "EN04-G6-T2",
@@ -2000,6 +2078,37 @@
                 "label": "One apple",
                 "emoji": "🍎",
                 "audioId": "p_one_apple"
+              }
+            ]
+          },
+          {
+            "id": "EN05-G2-R4",
+            "audioId": "p_clap_three_times",
+            "lineText": "Clap three times!",
+            "speakerId": "ollie",
+            "reviewOf": {
+              "phraseId": "phrase_p_clap_three_times",
+              "fromLevelId": "EN02"
+            },
+            "options": [
+              {
+                "id": "clap",
+                "label": "Clap",
+                "emoji": "👏",
+                "audioId": "p_clap",
+                "isCorrect": true
+              },
+              {
+                "id": "jump",
+                "label": "Jump",
+                "emoji": "🦘",
+                "audioId": "p_jump"
+              },
+              {
+                "id": "stomp",
+                "label": "Stomp",
+                "emoji": "👣",
+                "audioId": "p_stomp"
               }
             ]
           }
@@ -2689,7 +2798,11 @@
                 "emoji": "🍰",
                 "audioId": "p_a_cake_please"
               }
-            ]
+            ],
+            "reuseOf": {
+              "phraseId": "phrase_l01_hello",
+              "fromLevelId": "EN01"
+            }
           },
           {
             "id": "EN06-G6-T2",
@@ -3169,7 +3282,11 @@
                 "emoji": "👋",
                 "audioId": "p_goodbye"
               }
-            ]
+            ],
+            "reuseOf": {
+              "phraseId": "phrase_l01_hello",
+              "fromLevelId": "EN01"
+            }
           },
           {
             "id": "EN07-G6-T2",
@@ -3440,6 +3557,37 @@
                 "label": "Coat",
                 "emoji": "🧥",
                 "audioId": "p_coat"
+              }
+            ]
+          },
+          {
+            "id": "EN08-G2-R4",
+            "audioId": "p_put_it_in_the_bag",
+            "lineText": "Put it in the bag.",
+            "speakerId": "mia",
+            "reviewOf": {
+              "phraseId": "phrase_p_put_it_in_the_bag",
+              "fromLevelId": "EN07"
+            },
+            "options": [
+              {
+                "id": "bag",
+                "label": "Bag",
+                "emoji": "🛍️",
+                "audioId": "p_bag",
+                "isCorrect": true
+              },
+              {
+                "id": "hat",
+                "label": "Hat",
+                "emoji": "🧢",
+                "audioId": "p_hat"
+              },
+              {
+                "id": "box",
+                "label": "Box",
+                "emoji": "📦",
+                "audioId": "p_box"
               }
             ]
           }
@@ -4280,6 +4428,37 @@
                 "audioId": "p_throw"
               }
             ]
+          },
+          {
+            "id": "EN10-G1-R4",
+            "audioId": "p_it_s_a_yellow_ball",
+            "lineText": "It's a yellow ball.",
+            "speakerId": "pip",
+            "reviewOf": {
+              "phraseId": "phrase_p_it_s_a_yellow_ball",
+              "fromLevelId": "EN04"
+            },
+            "options": [
+              {
+                "id": "yellow-ball",
+                "label": "Yellow ball",
+                "emoji": "🟡",
+                "audioId": "p_yellow_ball",
+                "isCorrect": true
+              },
+              {
+                "id": "red-ball",
+                "label": "Red ball",
+                "emoji": "🔴",
+                "audioId": "p_red_ball"
+              },
+              {
+                "id": "blue-ball",
+                "label": "Blue ball",
+                "emoji": "🔵",
+                "audioId": "p_blue_ball"
+              }
+            ]
           }
         ]
       },
@@ -4547,7 +4726,11 @@
                 "emoji": "🌙",
                 "audioId": "l01_good_night"
               }
-            ]
+            ],
+            "reuseOf": {
+              "phraseId": "phrase_l01_hello",
+              "fromLevelId": "EN01"
+            }
           },
           {
             "id": "EN10-G6-T2",
@@ -5245,28 +5428,28 @@
           },
           {
             "id": "EN12-G2-R3",
-            "audioId": "p_take_my_hand",
-            "lineText": "Take my hand.",
-            "speakerId": "robo",
+            "audioId": "p_stay_with_the_police_officer",
+            "lineText": "Stay with the police officer.",
+            "speakerId": "ollie",
             "options": [
               {
-                "id": "hand",
-                "label": "Hand",
-                "emoji": "🤝",
-                "audioId": "p_hand",
+                "id": "officer",
+                "label": "Police officer",
+                "emoji": "👮",
+                "audioId": "p_police_officer",
                 "isCorrect": true
               },
               {
-                "id": "bag",
-                "label": "Bag",
-                "emoji": "🎒",
-                "audioId": "p_bag"
+                "id": "doctor",
+                "label": "Doctor",
+                "emoji": "🩺",
+                "audioId": "p_doctor"
               },
               {
-                "id": "hat",
-                "label": "Hat",
-                "emoji": "🧢",
-                "audioId": "p_hat"
+                "id": "teacher",
+                "label": "Teacher",
+                "emoji": "🧑‍🏫",
+                "audioId": "p_teacher"
               }
             ]
           }
@@ -5360,6 +5543,37 @@
                 "audioId": "l01_im_six"
               }
             ]
+          },
+          {
+            "id": "EN12-G3-R4",
+            "audioId": "p_are_you_okay",
+            "lineText": "Are you okay?",
+            "speakerId": "ollie",
+            "reviewOf": {
+              "phraseId": "phrase_p_are_you_okay",
+              "fromLevelId": "EN10"
+            },
+            "options": [
+              {
+                "id": "yes",
+                "label": "Yes, I'm okay.",
+                "emoji": "😊",
+                "audioId": "p_yes_i_m_okay",
+                "isCorrect": true
+              },
+              {
+                "id": "no",
+                "label": "No, I'm hurt.",
+                "emoji": "🤕",
+                "audioId": "p_no_i_m_hurt"
+              },
+              {
+                "id": "six",
+                "label": "I'm six.",
+                "emoji": "6️⃣",
+                "audioId": "l01_im_six"
+              }
+            ]
           }
         ]
       },
@@ -5388,8 +5602,8 @@
           {
             "id": "EN12-G4-L3",
             "speakerId": "mia",
-            "text": "Let's find her together.",
-            "audioId": "p_let_s_find_her_together",
+            "text": "Let's ask a police officer for help.",
+            "audioId": "p_let_s_ask_a_police_officer_for_help",
             "order": 3
           }
         ]
@@ -5429,8 +5643,8 @@
           {
             "id": "EN12-G6-T1",
             "speakerId": "ollie",
-            "text": "Hello, what's wrong?",
-            "audioId": "p_hello_what_s_wrong",
+            "text": "Hello. I am a police officer. What's wrong?",
+            "audioId": "p_hello_i_am_a_police_officer",
             "options": [
               {
                 "id": "lost",
@@ -5438,22 +5652,22 @@
                 "emoji": "🧒❓",
                 "audioId": "p_i_can_t_find_my_mum",
                 "isCorrect": true,
-                "gentleFeedback": "Tell the helper what happened."
+                "gentleFeedback": "Tell the police officer what happened."
               },
               {
                 "id": "happy",
                 "label": "I'm happy.",
                 "emoji": "😊",
                 "audioId": "l01_im_happy",
-                "gentleFeedback": "Take a breath and tell the helper what happened."
+                "gentleFeedback": "Take a breath and tell the police officer what happened."
               }
             ]
           },
           {
             "id": "EN12-G6-T2",
             "speakerId": "ollie",
-            "text": "Don't worry. I can help.",
-            "audioId": "p_don_t_worry_i_can_help",
+            "text": "Please stay here with me. I can help.",
+            "audioId": "p_please_stay_here_with_me",
             "options": [
               {
                 "id": "stay",
@@ -5461,62 +5675,65 @@
                 "emoji": "🧍",
                 "audioId": "p_i_will_stay_here",
                 "isCorrect": true,
-                "gentleFeedback": "Staying in this safe public place is the right choice."
+                "gentleFeedback": "Staying here with the police officer is the right choice."
               },
               {
                 "id": "go-look",
                 "label": "I will go and look for my mum.",
                 "emoji": "🏃",
                 "audioId": "p_i_will_go_and_look_for_my_mum",
-                "gentleFeedback": "It is safer to stay here and ask a helper. Do not leave with a stranger."
+                "gentleFeedback": "It is safer to stay here with the police officer. Do not walk away."
               }
             ]
           },
           {
             "id": "EN12-G6-T3",
             "speakerId": "ollie",
-            "text": "Is this your mum?",
-            "audioId": "p_is_this_your_mum",
+            "text": "I will call your mum. Please wait here.",
+            "audioId": "p_i_will_call_your_mum_please_wait_here",
             "options": [
               {
-                "id": "yes",
-                "label": "Yes! Mum!",
-                "emoji": "👩",
-                "audioId": "p_yes_mum",
-                "isCorrect": true
+                "id": "wait",
+                "label": "Okay. I will wait here.",
+                "emoji": "🧍",
+                "audioId": "p_okay_i_will_wait_here",
+                "isCorrect": true,
+                "gentleFeedback": "Wait here where the police officer can see you."
               },
               {
-                "id": "no",
-                "label": "No, it's my dad.",
-                "emoji": "👨",
-                "audioId": "p_no_it_s_my_dad",
-                "gentleFeedback": "Look carefully. Is that your mum?"
+                "id": "leave",
+                "label": "I will go and look for my mum.",
+                "emoji": "🏃",
+                "audioId": "p_i_will_go_and_look_for_my_mum",
+                "gentleFeedback": "The police officer is calling your mum. Stay here and wait."
               }
             ]
           },
           {
             "id": "EN12-G6-T4",
-            "speakerId": "mia",
-            "text": "Thank you for helping me.",
-            "audioId": "p_thank_you_for_helping_me",
+            "speakerId": "ollie",
+            "text": "Your mum is here now.",
+            "audioId": "p_your_mum_is_here",
             "options": [
               {
-                "id": "welcome",
-                "label": "You're welcome.",
-                "emoji": "😊",
-                "audioId": "p_you_re_welcome",
-                "isCorrect": true
+                "id": "thanks",
+                "label": "Thank you for helping me.",
+                "emoji": "🙏",
+                "audioId": "p_thank_you_for_helping_me",
+                "isCorrect": true,
+                "gentleFeedback": "Say thank you to the police officer."
               },
               {
                 "id": "see",
                 "label": "See you.",
                 "emoji": "👋",
-                "audioId": "p_see_you"
+                "audioId": "p_see_you",
+                "gentleFeedback": "Your mum is here now. Say thank you to the police officer."
               }
             ]
           }
         ],
-        "safetyNote": "Stay in this safe public place. Ask a police officer or a station helper. Do not go with strangers.",
+        "safetyNote": "Stay in this safe public place. Tell a uniformed police officer or a shop helper: Please help me find my mum. Wait where they can see you while they call your mum. Do not go with strangers.",
         "safetyPhrases": [
           {
             "audioId": "p_can_you_help_me",
@@ -5527,8 +5744,16 @@
             "text": "Please help me find my mum."
           },
           {
+            "audioId": "p_please_call_my_mum",
+            "text": "Please call my mum."
+          },
+          {
             "audioId": "p_i_will_stay_here",
             "text": "I will stay here."
+          },
+          {
+            "audioId": "p_i_will_wait_here",
+            "text": "I will wait here."
           },
           {
             "audioId": "p_ask_a_police_officer_or_a_helper",
@@ -5538,7 +5763,16 @@
             "audioId": "p_i_will_not_go_with_strangers",
             "text": "I will not go with strangers."
           }
-        ]
+        ],
+        "cast": {
+          "ollie": {
+            "name": "Police Officer",
+            "badge": "👮"
+          },
+          "mia": {
+            "name": "Mia"
+          }
+        }
       }
     ]
   }

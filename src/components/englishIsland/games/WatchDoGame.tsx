@@ -8,6 +8,8 @@ import { EnglishCharacter } from '../EnglishCharacter';
 import { useEnglishAudio } from '../useEnglishAudio';
 import { useEnglishPhraseAudio } from '../useEnglishPhraseAudio';
 import { useEnglishLearning } from '../EnglishLearningContext';
+import { useEnglishRoundFlow } from '../useEnglishRoundFlow';
+import { EnglishReviewBanner, EnglishRoundProgress } from '../EnglishRoundProgress';
 import { soundEngine } from '../../../utils/sound';
 
 interface WatchDoGameProps {
@@ -16,18 +18,17 @@ interface WatchDoGameProps {
 }
 
 export const WatchDoGameView: React.FC<WatchDoGameProps> = ({ game, onComplete }) => {
-  const [roundIndex, setRoundIndex] = useState(0);
+  const flow = useEnglishRoundFlow(game.rounds, onComplete);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [wrongIds, setWrongIds] = useState<string[]>([]);
   const [locked, setLocked] = useState(false);
-  const [finished, setFinished] = useState(false);
   const [characterMood, setCharacterMood] = useState<'idle' | 'happy' | 'surprised'>('idle');
   const timerRef = useRef<number | null>(null);
-  const completedRef = useRef(false);
   const { play } = useEnglishAudio();
   const { playPhrase } = useEnglishPhraseAudio();
   const { recordPhrase } = useEnglishLearning();
-  const round = game.rounds[roundIndex];
+  const round = flow.round;
+  const finished = flow.finished;
 
   useEffect(() => {
     setSelectedId(null);
@@ -65,15 +66,8 @@ export const WatchDoGameView: React.FC<WatchDoGameProps> = ({ game, onComplete }
       soundEngine.playSuccess();
       void play(game.successAudioId);
       timerRef.current = window.setTimeout(() => {
-        if (roundIndex >= game.rounds.length - 1) {
-          setFinished(true);
-          if (!completedRef.current) {
-            completedRef.current = true;
-            onComplete();
-          }
-        } else {
-          setRoundIndex((index) => index + 1);
-        }
+        const result = flow.advance();
+        if (result.coreCompleted) flow.notifyCoreComplete();
       }, 1000);
       return;
     }
@@ -86,11 +80,14 @@ export const WatchDoGameView: React.FC<WatchDoGameProps> = ({ game, onComplete }
 
   return (
     <EnglishGameFrame game={game} gameNumber={2} totalGames={6} hint="Watch the character, then tap the action you hear.">
-      <div className="en-round-bar">
-        {game.rounds.map((item, index) => (
-          <span key={item.id} className={`en-round-dot ${index === roundIndex ? 'is-current' : ''} ${index < roundIndex ? 'is-done' : ''}`} />
-        ))}
-      </div>
+      <EnglishRoundProgress plan={flow.plan} cursor={flow.cursor} />
+      <EnglishReviewBanner
+        hasReview={flow.plan.hasReview}
+        isReviewPhase={flow.isReviewPhase}
+        finished={finished}
+        skippedReview={flow.skippedReview}
+        onSkip={flow.skipReview}
+      />
 
       <div className="en-do-panel">
         <div className={`en-do-character ${characterMood}`}>
@@ -114,7 +111,7 @@ export const WatchDoGameView: React.FC<WatchDoGameProps> = ({ game, onComplete }
             selected={selectedId === option.id}
             correct={selectedId === option.id && Boolean(option.isCorrect)}
             wrong={selectedId === option.id && !option.isCorrect}
-            disabled={locked}
+            disabled={locked || finished}
             onSelect={() => choose(option.id, option.isCorrect)}
             testId={`watch-option-${round.id}-${option.id}`}
           />

@@ -427,6 +427,13 @@ def main():
     parser.add_argument("--json", default="", help="Optional machine-readable report path")
     args = parser.parse_args()
 
+    # V2.4.3：直接裸跑本脚本（不带 --source-only / --strict-audio）时自动识别交付形态。
+    # 源码包不携带 public/audio，自动按 source-only 处理，避免把缺 MP3 的源码包误报成错误；
+    # 正式校验请统一使用 npm run validate / validate:source / validate:full（scripts/validate_all.mjs）。
+    if not args.strict_audio and not args.source_only and not (PUBLIC_DIR / "audio").exists():
+        args.source_only = True
+        print("[validate_curriculum] 未检测到 public/audio，自动切换为源码模式（--source-only）；完整资源请运行 npm run validate:full。")
+
     lessons, growth_lessons, labs, en_voice = load_all()
     base_lessons = [l for l in lessons if not l.get("regionId")]
 
@@ -941,7 +948,7 @@ def main():
         or "skipNextSaveRef" not in app_txt
         or "buildRangeResponse" not in sw_txt
         or "labNotesByChallenge" not in storage_txt
-        or "V2.4.2 英语岛 12 关" not in pp_txt
+        or "V2.4.3 英语岛 12 关" not in pp_txt
         or "72 节原有正式课" not in voice_txt
     ):
         fail("V2.2.3 regression guards missing (in-app banner / range slice / lab note dedupe / echo skip / version copy)")
@@ -1107,22 +1114,22 @@ def main():
             and "'code-lock'" in storage_txt
         )
         v24_version_ok = (
-            pkg_json.get("version") == "2.4.2"
-            and lock_json.get("version") == "2.4.2"
-            and lock_json.get("packages", {}).get("", {}).get("version") == "2.4.2"
-            and "V2.4.2" in index_txt
-            and "V2.4.2" in app_txt
-            and "V2.4.2" in pp_txt
-            and "math-adventure-island-v2.4.2-" in vc_txt_23
-            and "math-adventure-island-dev-v2.4.2" in sw_txt
-            and "math-adventure-island-v2.4.2" in fs_txt
+            pkg_json.get("version") == "2.4.3"
+            and lock_json.get("version") == "2.4.3"
+            and lock_json.get("packages", {}).get("", {}).get("version") == "2.4.3"
+            and "V2.4.3" in index_txt
+            and "V2.4.3" in app_txt
+            and "V2.4.3" in pp_txt
+            and "math-adventure-island-v2.4.3-" in vc_txt_23
+            and "math-adventure-island-dev-v2.4.3" in sw_txt
+            and "math-adventure-island-v2.4.3" in fs_txt
         )
         if not v23_markers_ok:
             fail("V2.3 integration markers missing (growth map/entry/modal, playground, engines, TaskRunner strategy, storage engines)")
         elif not v24_version_ok:
-            fail("V2.4.2 version sync missing (package/lock/index/App/vite/sw; math voice note retained)")
+            fail("V2.4.3 version sync missing (package/lock/index/App/vite/sw; math voice note retained)")
         else:
-            ok("V2.3/V2.4.2 guards verified (growth map + 3 engines + playground + 12-level English version sync)")
+            ok("V2.3/V2.4.3 guards verified (growth map + 3 engines + playground + 12-level English version sync)")
 
     # V2.3.1: teaching spoiler fixes + growth/classic line isolation + voice rate + child-friendly jump copy
     speech_txt = (ROOT / "src/utils/speech.ts").read_text(encoding="utf-8")
@@ -1409,7 +1416,7 @@ def main():
         for e in errors:
             print("ERROR:", e)
         sys.exit(1)
-    print("ALL V2.3.5 CURRICULUM, GROWTH WORLD (48 LESSONS / 240 TASKS), NEW ENGINES, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, EMOJI GLYPH FALLBACK, AND SOURCE CHECKS PASSED!")
+    print("ALL V2.4.3 CURRICULUM, GROWTH WORLD (48 LESSONS / 240 TASKS), NEW ENGINES, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, EMOJI GLYPH FALLBACK, AND SOURCE CHECKS PASSED!")
 
 if __name__ == "__main__":
     main()

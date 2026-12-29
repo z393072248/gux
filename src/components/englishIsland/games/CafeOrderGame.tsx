@@ -8,6 +8,8 @@ import { EnglishCharacter } from '../EnglishCharacter';
 import { useEnglishAudio } from '../useEnglishAudio';
 import { useEnglishPhraseAudio } from '../useEnglishPhraseAudio';
 import { useEnglishLearning } from '../EnglishLearningContext';
+import { useEnglishRoundFlow } from '../useEnglishRoundFlow';
+import { EnglishReviewBanner, EnglishRoundProgress } from '../EnglishRoundProgress';
 import { soundEngine } from '../../../utils/sound';
 
 interface CafeOrderGameProps {
@@ -20,21 +22,24 @@ interface CafeOrderGameProps {
  * 仍然是 Listen & Find 的“听懂后选择”机制，不改 6 个游戏的上层结构。
  */
 export const CafeOrderGameView: React.FC<CafeOrderGameProps> = ({ game, onComplete }) => {
-  const [roundIndex, setRoundIndex] = useState(0);
+  const flow = useEnglishRoundFlow(game.rounds, onComplete);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [wrongIds, setWrongIds] = useState<string[]>([]);
   const [locked, setLocked] = useState(false);
-  const [finished, setFinished] = useState(false);
   const [served, setServed] = useState<string[]>([]);
   const [gentleNote, setGentleNote] = useState<string | null>(null);
   const [revealedRoundId, setRevealedRoundId] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
-  const completedRef = useRef(false);
   const { play } = useEnglishAudio();
   const { playPhrase } = useEnglishPhraseAudio();
   const { captionMode, recordPhrase } = useEnglishLearning();
-  const round = game.rounds[roundIndex];
-  const tableNumber = useMemo(() => 3 + (roundIndex % 3), [roundIndex]);
+  const round = flow.round;
+  const finished = flow.finished;
+  const coreDone = flow.cursor.phase !== 'core';
+  const tableNumber = useMemo(() => 3 + (flow.cursor.index % 3), [flow.cursor.index]);
+  const ticketProgress = flow.cursor.phase === 'review'
+    ? `Bonus ${flow.cursor.index + 1}/${flow.plan.review.length}`
+    : `${Math.min(flow.cursor.index + 1, flow.plan.core.length)} / ${flow.plan.core.length}`;
 
   useEffect(() => {
     setSelectedId(null);
@@ -72,15 +77,8 @@ export const CafeOrderGameView: React.FC<CafeOrderGameProps> = ({ game, onComple
       soundEngine.playSuccess();
       void play(game.successAudioId);
       timerRef.current = window.setTimeout(() => {
-        if (roundIndex >= game.rounds.length - 1) {
-          setFinished(true);
-          if (!completedRef.current) {
-            completedRef.current = true;
-            onComplete();
-          }
-        } else {
-          setRoundIndex((index) => index + 1);
-        }
+        const result = flow.advance();
+        if (result.coreCompleted) flow.notifyCoreComplete();
       }, 1100);
       return;
     }
@@ -97,11 +95,19 @@ export const CafeOrderGameView: React.FC<CafeOrderGameProps> = ({ game, onComple
   return (
     <EnglishGameFrame game={game} gameNumber={1} totalGames={6} hint="Listen to the café order, then put the right food on the tray.">
       <div className="en-cafe-order" data-testid="cafe-order-game">
+        <EnglishRoundProgress plan={flow.plan} cursor={flow.cursor} />
+        <EnglishReviewBanner
+          hasReview={flow.plan.hasReview}
+          isReviewPhase={flow.isReviewPhase}
+          finished={finished}
+          skippedReview={flow.skippedReview}
+          onSkip={flow.skipReview}
+        />
         <div className="en-cafe-top">
           <div className="en-cafe-ticket">
             <span className="en-cafe-ticket-label">ORDER</span>
             <strong>Table {tableNumber}</strong>
-            <span>{roundIndex + 1} / {game.rounds.length}</span>
+            <span data-testid="cafe-order-progress">{ticketProgress}</span>
           </div>
           <div className="en-cafe-tray" data-testid="cafe-order-tray">
             <span className="en-cafe-tray-label">Tray</span>
@@ -139,7 +145,7 @@ export const CafeOrderGameView: React.FC<CafeOrderGameProps> = ({ game, onComple
                 selected={selectedId === option.id}
                 correct={selectedId === option.id && Boolean(option.isCorrect)}
                 wrong={selectedId === option.id && !option.isCorrect}
-                disabled={locked}
+                disabled={locked || finished}
                 onSelect={() => choose(option.id, option.isCorrect)}
                 testId={`cafe-order-option-${round.id}-${option.id}`}
               />
@@ -152,7 +158,7 @@ export const CafeOrderGameView: React.FC<CafeOrderGameProps> = ({ game, onComple
             {gentleNote}
           </p>
         )}
-        {finished && (
+        {coreDone && (
           <p className="en-success-text" data-testid="cafe-order-complete">
             Order complete! The tray is ready. 🍽️
           </p>

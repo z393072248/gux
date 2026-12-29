@@ -198,10 +198,13 @@ function collectGameAudioIds(game: EnglishGame, target: Set<string>): void {
   }
 
   if (game.type === 'mini-role-play') {
-    (game as MiniRolePlayGame).turns.forEach((turn) => {
+    const roleGame = game as MiniRolePlayGame;
+    roleGame.turns.forEach((turn) => {
       target.add(turn.audioId);
       addOptionAudioIds(target, turn.options);
     });
+    // V2.4.3：安全求助短句也属于本关音频，“下载本关语音”会一起带上。
+    (roleGame.safetyPhrases || []).forEach((phrase) => target.add(phrase.audioId));
   }
 }
 

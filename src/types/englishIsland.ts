@@ -42,6 +42,12 @@ export type EnglishArtKey =
 export type EnglishSceneKey = 'plaza' | 'room' | 'home' | 'toys' | 'picnic' | 'cafe'
   | 'shop' | 'weather' | 'house' | 'playground' | 'town' | 'help';
 
+/** 跨关短语链接：指向更早关卡里学过的同一条表达。 */
+export interface EnglishPhraseLink {
+  phraseId: string;
+  fromLevelId: string;
+}
+
 export interface EnglishLine {
   id: string;
   /** 稳定短语 ID；由音频 ID 派生，不依赖句子文本。 */
@@ -50,6 +56,8 @@ export interface EnglishLine {
   text: string;
   audioId: string;
   emotion?: 'happy' | 'curious' | 'kind' | 'excited' | 'calm';
+  /** V2.4.3：新场景台词里自然带出旧表达（不额外增加题目、也不要求重做）。 */
+  reuseOf?: EnglishPhraseLink;
 }
 
 export interface EnglishOption {
@@ -74,11 +82,8 @@ export interface EnglishRound {
   lineText?: string;
   speakerId?: EnglishCharacterId;
   options: EnglishOption[];
-  /** 跨关复现题：记录来自哪一关的哪条表达，便于校验与家长观察。 */
-  reviewOf?: {
-    phraseId: string;
-    fromLevelId: string;
-  };
+  /** 跨关复现题：来自更早关卡的一条表达。V2.4.3 起是可选彩蛋，不参与通关。 */
+  reviewOf?: EnglishPhraseLink;
 }
 
 export interface ListenFindGame {
@@ -148,6 +153,14 @@ export interface MiniRolePlayTurn {
   text: string;
   audioId: string;
   options: EnglishOption[];
+  /** V2.4.3：新场景台词里自然带出旧表达（如 Hello! 出现在新角色对话里）。 */
+  reuseOf?: EnglishPhraseLink;
+}
+
+/** V2.4.3：小剧场里某个角色在本幕的身份（如穿制服的警察），不改变角色原画。 */
+export interface EnglishRoleCast {
+  name: string;
+  badge?: string;
 }
 
 export interface SafetyPhrase {
@@ -164,6 +177,8 @@ export interface MiniRolePlayGame {
   successAudioId: string;
   retryAudioId: string;
   turns: MiniRolePlayTurn[];
+  /** V2.4.3：本幕角色身份（如 ollie → 👮 Police Officer），用于安全剧情明确帮助者身份。 */
+  cast?: Partial<Record<EnglishCharacterId, EnglishRoleCast>>;
   /** EN12 等安全情境的简短行动原则；不替代家长的现实教育。 */
   safetyNote?: string;
   safetyPhrases?: SafetyPhrase[];

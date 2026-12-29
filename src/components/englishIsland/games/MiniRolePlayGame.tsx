@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { EnglishOption, MiniRolePlayGame } from '../../../types/englishIsland';
+import { EnglishCharacterId, EnglishOption, MiniRolePlayGame } from '../../../types/englishIsland';
 import { phraseIdForAudio } from '../../../data/englishIsland';
 import { EnglishGameFrame } from '../EnglishGameFrame';
 import { EnglishOptionCard } from '../EnglishOptionCard';
@@ -17,9 +17,16 @@ interface MiniRolePlayGameProps {
 
 interface TranscriptLine {
   id: string;
-  speaker: 'ollie' | 'mia';
+  speaker: EnglishCharacterId;
   text: string;
 }
+
+const DEFAULT_SPEAKER_NAMES: Record<EnglishCharacterId, string> = {
+  ollie: 'Ollie',
+  mia: 'Mia',
+  pip: 'Pip',
+  robo: 'Robo'
+};
 
 export const MiniRolePlayGameView: React.FC<MiniRolePlayGameProps> = ({ game, onComplete }) => {
   const [turnIndex, setTurnIndex] = useState(0);
@@ -36,6 +43,13 @@ export const MiniRolePlayGameView: React.FC<MiniRolePlayGameProps> = ({ game, on
   const { playPhrase } = useEnglishPhraseAudio();
   const { recordPhrase } = useEnglishLearning();
   const turn = game.turns[turnIndex];
+  const speakerName = (id: EnglishCharacterId) => game.cast?.[id]?.name ?? DEFAULT_SPEAKER_NAMES[id];
+  const castTag = (id: EnglishCharacterId) => {
+    const role = game.cast?.[id];
+    if (!role) return '';
+    return [role.badge, role.name].filter(Boolean).join(' ');
+  };
+  const npcSpeaker: EnglishCharacterId = turn?.speakerId === 'mia' ? 'mia' : (turn?.speakerId ?? 'ollie');
 
   useEffect(() => {
     setSelectedId(null);
@@ -71,7 +85,7 @@ export const MiniRolePlayGameView: React.FC<MiniRolePlayGameProps> = ({ game, on
       );
       setTranscript((lines) => [
         ...lines,
-        { id: `${turn.id}-npc`, speaker: turn.speakerId === 'mia' ? 'mia' : 'ollie', text: turn.text },
+        { id: `${turn.id}-npc`, speaker: npcSpeaker, text: turn.text },
         { id: `${turn.id}-child`, speaker: 'mia', text: option.label ?? '…' }
       ]);
       soundEngine.playSuccess();
@@ -99,18 +113,33 @@ export const MiniRolePlayGameView: React.FC<MiniRolePlayGameProps> = ({ game, on
   };
 
   return (
-    <EnglishGameFrame game={game} gameNumber={6} totalGames={6} hint="Help the friends act out a little story. Choose what to say next.">
+    <EnglishGameFrame
+      game={game}
+      gameNumber={6}
+      totalGames={6}
+      hint={game.safetyNote ? 'Help Mia stay safe. Listen to the helper, then choose what to say.' : 'Help the friends act out a little story. Choose what to say next.'}
+    >
       <div className="en-role-panel">
         <div className="en-role-stage">
-          <EnglishCharacter id="ollie" mood={turn.speakerId === 'ollie' ? mood : 'idle'} size={120} speaking={turn.speakerId === 'ollie' && !locked} />
+          <div className="en-role-actor">
+            <EnglishCharacter id="ollie" mood={turn.speakerId === 'ollie' ? mood : 'idle'} size={120} speaking={turn.speakerId === 'ollie' && !locked} />
+            {castTag('ollie') && (
+              <span className="en-role-cast-tag" data-testid="english-role-cast-ollie">{castTag('ollie')}</span>
+            )}
+          </div>
           <div className="en-speech-bubble en-speech-bubble-large">{turn.text}</div>
-          <EnglishCharacter id="mia" mood={turn.speakerId === 'mia' ? mood : 'happy'} size={120} speaking={turn.speakerId === 'mia' && !locked} />
+          <div className="en-role-actor">
+            <EnglishCharacter id="mia" mood={turn.speakerId === 'mia' ? mood : 'happy'} size={120} speaking={turn.speakerId === 'mia' && !locked} />
+            {castTag('mia') && (
+              <span className="en-role-cast-tag" data-testid="english-role-cast-mia">{castTag('mia')}</span>
+            )}
+          </div>
         </div>
 
         <div className="en-role-transcript" aria-live="polite">
           {transcript.slice(-4).map((line) => (
             <div key={line.id} className={`en-transcript-line is-${line.speaker}`}>
-              <strong>{line.speaker === 'mia' ? 'Mia' : 'Ollie'}:</strong> {line.text}
+              <strong>{speakerName(line.speaker)}:</strong> {line.text}
             </div>
           ))}
         </div>
@@ -147,7 +176,7 @@ export const MiniRolePlayGameView: React.FC<MiniRolePlayGameProps> = ({ game, on
               selected={selectedId === option.id}
               correct={selectedId === option.id && Boolean(option.isCorrect)}
               wrong={wrongIds.includes(option.id)}
-              disabled={locked}
+              disabled={locked || finished}
               onSelect={choose}
               onPreview={(item) => {
                 if (item.audioId) void play(item.audioId);
@@ -163,7 +192,11 @@ export const MiniRolePlayGameView: React.FC<MiniRolePlayGameProps> = ({ game, on
           </p>
         )}
 
-        {finished && <p className="en-success-text">What a lovely hello! 🌻</p>}
+        {finished && (
+          <p className="en-success-text" data-testid="english-role-complete">
+            {game.safetyNote ? 'Great job! You asked for help and stayed safe. 🌟' : 'What a lovely hello! 🌻'}
+          </p>
+        )}
       </div>
     </EnglishGameFrame>
   );

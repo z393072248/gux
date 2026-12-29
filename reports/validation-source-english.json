@@ -1,11 +1,11 @@
 {
   "mode": "source",
-  "generatedAt": "2026-12-28T08:50:55.178Z",
+  "generatedAt": "2026-12-29T06:41:16.777Z",
   "summary": {
-    "total": 250,
-    "pass": 247,
+    "total": 281,
+    "pass": 277,
     "fail": 0,
-    "skip": 3
+    "skip": 4
   },
   "checks": [
     {
@@ -296,7 +296,7 @@
     {
       "name": "EN02-G2 核心 3 个回合 + 可选复现",
       "status": "PASS",
-      "detail": "3"
+      "detail": "4"
     },
     {
       "name": "EN02-G2 每回合至少 2 个选项且只有一个正确",
@@ -381,7 +381,7 @@
     {
       "name": "EN03-G3 核心 3 个回合 + 可选复现",
       "status": "PASS",
-      "detail": "3"
+      "detail": "4"
     },
     {
       "name": "EN03-G3 每回合至少 2 个选项且只有一个正确",
@@ -506,7 +506,7 @@
     {
       "name": "EN05-G2 核心 3 个回合 + 可选复现",
       "status": "PASS",
-      "detail": "3"
+      "detail": "4"
     },
     {
       "name": "EN05-G2 每回合至少 2 个选项且只有一个正确",
@@ -716,7 +716,7 @@
     {
       "name": "EN08-G2 核心 3 个回合 + 可选复现",
       "status": "PASS",
-      "detail": "3"
+      "detail": "4"
     },
     {
       "name": "EN08-G2 每回合至少 2 个选项且只有一个正确",
@@ -841,7 +841,7 @@
     {
       "name": "EN10-G1 核心 3 个回合 + 可选复现",
       "status": "PASS",
-      "detail": "3"
+      "detail": "4"
     },
     {
       "name": "EN10-G1 每回合至少 2 个选项且只有一个正确",
@@ -1011,7 +1011,7 @@
     {
       "name": "EN12-G3 核心 3 个回合 + 可选复现",
       "status": "PASS",
-      "detail": "3"
+      "detail": "4"
     },
     {
       "name": "EN12-G3 每回合至少 2 个选项且只有一个正确",
@@ -1066,7 +1066,7 @@
     {
       "name": "跨关复现至少 3 个真实案例",
       "status": "PASS",
-      "detail": "[{\"levelId\":\"EN06\",\"gameId\":\"EN06-G1\",\"phraseId\":\"phrase_l01_hello\",\"fromLevelId\":\"EN01\"},{\"levelId\":\"EN06\",\"gameId\":\"EN06-G1\",\"phraseId\":\"phrase_p_three_apples\",\"fromLevelId\":\"EN05\"},{\"levelId\":\"EN07\",\"gameId\":\"EN07-G1\",\"phraseId\":\"phrase_p_it_s_red\",\"fromLevelId\":\"EN04\"},{\"levelId\":\"EN09\",\"gameId\":\"EN09-G3\",\"phraseId\":\"phrase_l01_how_are_you\",\"fromLevelId\":\"EN01\"}]"
+      "detail": "[{\"levelId\":\"EN02\",\"gameId\":\"EN02-G2\",\"gameType\":\"watch-do\",\"roundId\":\"EN02-G2-R4\",\"phraseId\":\"phrase_l01_wave\",\"fromLevelId\":\"EN01\"},{\"levelId\":\"EN03\",\"gameId\":\"EN03-G3\",\"gameType\":\"choose-reply\",\"roundId\":\"EN03-G3-R4\",\"phraseId\":\"phrase_l01_how_are_you\",\"fromLevelId\":\"EN01\"},{\"levelId\":\"EN05\",\"gameId\":\"EN05-G2\",\"gameType\":\"watch-do\",\"roundId\":\"EN05-G2-R4\",\"phraseId\":\"phrase_p_clap_three_times\",\"fromLevelId\":\"EN02\"},{\"levelId\":\"EN06\",\"gameId\":\"EN06-G1\",\"gameType\":\"listen-find\",\"roundId\":\"EN06-G1-R4\",\"phraseId\":\"phrase_l01_hello\",\"fromLevelId\":\"EN01\"},{\"levelId\":\"EN06\",\"gameId\":\"EN06-G1\",\"gameType\":\"listen-find\",\"roundId\":\"EN06-G1-R5\",\"phraseId\":\"phrase_p_three_apples\",\"fromLevelId\":\"EN05\"},{\"levelId\":\"EN07\",\"gameId\":\"EN07-G1\",\"gameType\":\"listen-find\",\"roundId\":\"EN07-G1-R4\",\"phraseId\":\"phrase_p_it_s_red\",\"fromLevelId\":\"EN04\"},{\"levelId\":\"EN08\",\"gameId\":\"EN08-G2\",\"gameType\":\"watch-do\",\"roundId\":\"EN08-G2-R4\",\"phraseId\":\"phrase_p_put_it_in_the_bag\",\"fromLevelId\":\"EN07\"},{\"levelId\":\"EN09\",\"gameId\":\"EN09-G3\",\"gameType\":\"choose-reply\",\"roundId\":\"EN09-G3-R4\",\"phraseId\":\"phrase_l01_how_are_you\",\"fromLevelId\":\"EN01\"},{\"levelId\":\"EN10\",\"gameId\":\"EN10-G1\",\"gameType\":\"listen-find\",\"roundId\":\"EN10-G1-R4\",\"phraseId\":\"phrase_p_it_s_a_yellow_ball\",\"fromLevelId\":\"EN04\"},{\"levelId\":\"EN12\",\"gameId\":\"EN12-G3\",\"gameType\":\"choose-reply\",\"roundId\":\"EN12-G3-R4\",\"phraseId\":\"phrase_p_are_you_okay\",\"fromLevelId\":\"EN10\"}]"
     },
     {
       "name": "跨关复现来源关卡存在",
@@ -1081,7 +1081,92 @@
     {
       "name": "至少 3 个不同来源关卡",
       "status": "PASS",
-      "detail": "EN01,EN05,EN04"
+      "detail": "EN01,EN02,EN05,EN04,EN07,EN10"
+    },
+    {
+      "name": "跨关复习彩蛋已扩充到至少 8 个",
+      "status": "PASS",
+      "detail": "10"
+    },
+    {
+      "name": "跨关复习覆盖至少 6 个关卡",
+      "status": "PASS",
+      "detail": "EN02,EN03,EN05,EN06,EN07,EN08,EN09,EN10,EN12"
+    },
+    {
+      "name": "跨关复习分布在至少 3 种游戏机制",
+      "status": "PASS",
+      "detail": "watch-do,choose-reply,listen-find"
+    },
+    {
+      "name": "跨关复习都来自更早的关卡",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "跨关复习 phraseId 的来源关卡标注准确",
+      "status": "PASS",
+      "detail": "[[\"EN02-G2-R4\",\"phrase_l01_wave\",\"EN01\",\"EN01\"],[\"EN03-G3-R4\",\"phrase_l01_how_are_you\",\"EN01\",\"EN01\"],[\"EN05-G2-R4\",\"phrase_p_clap_three_times\",\"EN02\",\"EN02\"],[\"EN06-G1-R4\",\"phrase_l01_hello\",\"EN01\",\"EN01\"],[\"EN06-G1-R5\",\"phrase_p_three_apples\",\"EN05\",\"EN05\"],[\"EN07-G1-R4\",\"phrase_p_it_s_red\",\"EN04\",\"EN04\"],[\"EN08-G2-R4\",\"phrase_p_put_it_in_the_bag\",\"EN07\",\"EN07\"],[\"EN09-G3-R4\",\"phrase_l01_how_are_you\",\"EN01\",\"EN01\"],[\"EN10-G1-R4\",\"phrase_p_it_s_a_yellow_ball\",\"EN04\",\"EN04\"],[\"EN12-G3-R4\",\"phrase_p_are_you_okay\",\"EN10\",\"EN10\"]]"
+    },
+    {
+      "name": "自然复用至少 5 处（新场景对话带出旧表达）",
+      "status": "PASS",
+      "detail": "7"
+    },
+    {
+      "name": "自然复用 phraseId 都在 registry 且来自更早关卡",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "自然复用来源关卡标注准确",
+      "status": "PASS",
+      "detail": "[{\"levelId\":\"EN02\",\"gameId\":\"EN02-G6\",\"itemId\":\"EN02-G6-T4\",\"phraseId\":\"phrase_l01_goodbye\",\"fromLevelId\":\"EN01\"},{\"levelId\":\"EN03\",\"gameId\":\"EN03-G6\",\"itemId\":\"EN03-G6-T1\",\"phraseId\":\"phrase_l01_hello\",\"fromLevelId\":\"EN01\"},{\"levelId\":\"EN03\",\"gameId\":\"EN03-G6\",\"itemId\":\"EN03-G6-T2\",\"phraseId\":\"phrase_l01_hello\",\"fromLevelId\":\"EN01\"},{\"levelId\":\"EN04\",\"gameId\":\"EN04-G6\",\"itemId\":\"EN04-G6-T1\",\"phraseId\":\"phrase_l01_hello\",\"fromLevelId\":\"EN01\"},{\"levelId\":\"EN06\",\"gameId\":\"EN06-G6\",\"itemId\":\"EN06-G6-T1\",\"phraseId\":\"phrase_l01_hello\",\"fromLevelId\":\"EN01\"},{\"levelId\":\"EN07\",\"gameId\":\"EN07-G6\",\"itemId\":\"EN07-G6-T1\",\"phraseId\":\"phrase_l01_hello\",\"fromLevelId\":\"EN01\"},{\"levelId\":\"EN10\",\"gameId\":\"EN10-G6\",\"itemId\":\"EN10-G6-T1\",\"phraseId\":\"phrase_l01_hello\",\"fromLevelId\":\"EN01\"}]"
+    },
+    {
+      "name": "EN06 咖啡馆新角色对话带出旧问候 Hello",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "每关（EN02 起）都保留了来自更早关卡的表达",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "回合计划拆分为 core / review",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "核心回合最后一个答对即触发 coreCompleted",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "四种回合制游戏都接入可选复习流程",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "游戏在核心完成时立即 onComplete，不等复习回合",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "复习条提供跳过按钮且不阻塞 Next",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "跳过复习不触发通关回调（只在组件内定格）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "回合制游戏不再用 game.rounds.length 判定通关",
+      "status": "PASS",
+      "detail": ""
     },
     {
       "name": "统一英语声线为 en-US-AnaNeural",
@@ -1091,7 +1176,12 @@
     {
       "name": "音频清单已覆盖 12 关（>= 300 条）",
       "status": "PASS",
-      "detail": "307"
+      "detail": "310"
+    },
+    {
+      "name": "V2.4.3 英语岛音频清单为 310 条（307 + 10 新 − 7 旧）",
+      "status": "PASS",
+      "detail": "310"
     },
     {
       "name": "音频 ID 唯一",
@@ -1112,6 +1202,11 @@
       "name": "音频文件均非空壳（>1KB）",
       "status": "SKIP",
       "detail": "source 模式不要求携带 MP3；完整资源检查请运行 validate:full"
+    },
+    {
+      "name": "英语岛目录 MP3 数量与清单一致（无残留旧音频）",
+      "status": "SKIP",
+      "detail": "source 模式不要求携带 public/audio；完整资源检查请运行 validate:full"
     },
     {
       "name": "课程引用的音频 ID 全部能在清单找到",
@@ -1210,6 +1305,66 @@
     },
     {
       "name": "EN12 有家长安全提示",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 已移除 Take my hand / Let's find her together / Is this your mum 等旧桥段",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 旧音频已从清单与课程移除",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 小剧场明确帮助者是穿制服的警察",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 警察要求孩子留在原地等待",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 警察明确提出联系家长并请孩子原地等",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 妈妈到场后向警察道谢",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 四个回合都由警察发问/说明（孩子始终是 Mia）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 安全短语包含“请打给我妈妈/我会在这里等”",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 安全短句纳入本关音频下载清单",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 Build the Talk 第 3 句改为“一起向警察求助”",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 Watch & Do 改为“和警察待在一起”并识别警察",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "EN12 小剧场提供角色身份标签（👮 Police Officer）",
       "status": "PASS",
       "detail": ""
     },
