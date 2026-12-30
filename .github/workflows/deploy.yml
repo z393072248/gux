@@ -39,6 +39,9 @@ jobs:
       - name: Test English island progress & audio contracts
         run: npm run test:english
 
+      - name: Test math choice readability contracts
+        run: npm run test:choice
+
       - name: Build production site
         run: npm run build
 

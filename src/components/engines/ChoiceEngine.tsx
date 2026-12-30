@@ -3,6 +3,7 @@ import { EmojiGlyph } from '../common/EmojiGlyph';
 import { RichText } from '../common/RichText';
 import { ChoiceTask } from '../../types/curriculum';
 import { SvgVisual } from '../common/SvgVisual';
+import { ChoiceOptionCue } from './ChoiceOptionCue';
 import { soundEngine } from '../../utils/sound';
 
 interface ChoiceEngineProps {
@@ -78,9 +79,15 @@ export const ChoiceEngine: React.FC<ChoiceEngineProps> = ({
               key={opt.id}
               className={`choice-card ${stateClass}`}
               disabled={solved}
+              data-testid={`choice-option-${opt.id}`}
+              data-cue-kind={opt.visualCue?.kind ?? (opt.emoji ? 'emoji' : 'none')}
               onClick={() => handleSelect(opt.id)}
             >
-              {opt.emoji && <span className="choice-emoji" aria-hidden="true"><EmojiGlyph emoji={opt.emoji} /></span>}
+              {opt.visualCue ? (
+                <ChoiceOptionCue cue={opt.visualCue} />
+              ) : (
+                opt.emoji && <span className="choice-emoji" aria-hidden="true"><EmojiGlyph emoji={opt.emoji} /></span>
+              )}
               <span className="choice-label"><RichText text={opt.label} /></span>
               {solved && isValid && !isSelected && (
                 <span className="also-badge">也对哦</span>

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * V2.4.3 统一校验入口（唯一正式入口）。
+ * V2.4.4 统一校验入口（唯一正式入口）。
  *
  * 用法：
  *   node scripts/validate_all.mjs            # 等同 --auto：自动识别当前目录是源码包还是完整资源
@@ -130,6 +130,6 @@ const report = {
 };
 const out = path.join(reportDir, `validation-${mode}.json`);
 fs.writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
-console.log(`\n=== V2.4.3 ${mode.toUpperCase()} VALIDATION: pass=${report.summary.pass}, fail=${report.summary.fail}, blocked=${report.summary.blocked} ===`);
+console.log(`\n=== V2.4.4 ${mode.toUpperCase()} VALIDATION: pass=${report.summary.pass}, fail=${report.summary.fail}, blocked=${report.summary.blocked} ===`);
 console.log(`Report: ${path.relative(ROOT, out)}`);
 if (failed.length || blocked.length) process.exit(1);

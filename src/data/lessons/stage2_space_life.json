@@ -516,16 +516,28 @@
           {
             "id": "1",
             "label": "1 个小正方形",
-            "distractorPurpose": "混淆叠高与平放"
+            "distractorPurpose": "混淆叠高与平放",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "□"
+            }
           },
           {
             "id": "3_row",
-            "label": "3 个排成一排的正方形"
+            "label": "3 个排成一排的正方形",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "□□□"
+            }
           },
           {
             "id": "circle",
             "label": "1 个大圆形",
-            "distractorPurpose": "形状错误"
+            "distractorPurpose": "形状错误",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "○"
+            }
           }
         ],
         "validAnswers": [
@@ -1045,16 +1057,31 @@
           {
             "id": "8_00",
             "label": "8 点整",
-            "distractorPurpose": "忽略分针指向6"
+            "distractorPurpose": "忽略分针指向6",
+            "visualCue": {
+              "kind": "clock",
+              "hour": 8,
+              "minute": 0
+            }
           },
           {
             "id": "8_30",
-            "label": "8 点半 (8:30)"
+            "label": "8 点半 (8:30)",
+            "visualCue": {
+              "kind": "clock",
+              "hour": 8,
+              "minute": 30
+            }
           },
           {
             "id": "9_30",
             "label": "9 点半 (9:30)",
-            "distractorPurpose": "时针还没走到9"
+            "distractorPurpose": "时针还没走到9",
+            "visualCue": {
+              "kind": "clock",
+              "hour": 9,
+              "minute": 30
+            }
           }
         ],
         "validAnswers": [
@@ -1081,17 +1108,32 @@
         "options": [
           {
             "id": "3_30",
-            "label": "3 点半 (3:30)"
+            "label": "3 点半 (3:30)",
+            "visualCue": {
+              "kind": "clock",
+              "hour": 3,
+              "minute": 30
+            }
           },
           {
             "id": "4_30",
             "label": "4 点半 (4:30)",
-            "distractorPurpose": "时针未到4"
+            "distractorPurpose": "时针未到4",
+            "visualCue": {
+              "kind": "clock",
+              "hour": 4,
+              "minute": 30
+            }
           },
           {
             "id": "6_15",
             "label": "6 点多",
-            "distractorPurpose": "混淆时针和分针"
+            "distractorPurpose": "混淆时针和分针",
+            "visualCue": {
+              "kind": "clock",
+              "hour": 6,
+              "minute": 15
+            }
           }
         ],
         "validAnswers": [
@@ -1287,16 +1329,58 @@
         "options": [
           {
             "id": "cake_book",
-            "label": "蛋糕(6元) + 绘本(8元)"
+            "label": "蛋糕(6元) + 绘本(8元)",
+            "visualCue": {
+              "kind": "combo",
+              "parts": [
+                {
+                  "emoji": "🎂"
+                },
+                {
+                  "text": "+"
+                },
+                {
+                  "emoji": "📘"
+                }
+              ]
+            }
           },
           {
             "id": "cake_bear",
-            "label": "蛋糕(6元) + 小熊(9元)"
+            "label": "蛋糕(6元) + 小熊(9元)",
+            "visualCue": {
+              "kind": "combo",
+              "parts": [
+                {
+                  "emoji": "🎂"
+                },
+                {
+                  "text": "+"
+                },
+                {
+                  "emoji": "🧸"
+                }
+              ]
+            }
           },
           {
             "id": "book_bear",
             "label": "绘本(8元) + 小熊(9元)",
-            "distractorPurpose": "8+9=17元，超过15元"
+            "distractorPurpose": "8+9=17元，超过15元",
+            "visualCue": {
+              "kind": "combo",
+              "parts": [
+                {
+                  "emoji": "📘"
+                },
+                {
+                  "text": "+"
+                },
+                {
+                  "emoji": "🧸"
+                }
+              ]
+            }
           }
         ],
         "validAnswers": [

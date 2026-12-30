@@ -29,6 +29,7 @@ import { NumberJumpEngine } from './NumberJumpEngine';
 import { CodeLockEngine } from './CodeLockEngine';
 import { soundEngine } from '../../utils/sound';
 import { speechEngine } from '../../utils/speech';
+import { buildChoiceOptionsSpeech } from '../../utils/choiceOptions';
 import { getFamilyWorld, getLessonCompanion } from '../../data/familyWorlds';
 import { FamilyCharacter } from '../common/FamilyCharacter';
 
@@ -155,6 +156,13 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
     } else {
       setSpeechNotice(null);
     }
+  };
+
+  /** V2.4.4：选择题「读选项」——逐项中文朗读，帮助还不识字的低龄孩子理解选项。 */
+  const handleReadOptions = () => {
+    if (currentTask.engine !== 'choice') return;
+    soundEngine.playTap();
+    speakText(buildChoiceOptionsSpeech(currentTask.options));
   };
 
   /** English Voice Mode：播放指定英文台词（本地 MP3）并显示英文字幕；rate=0.85 用于「🐢 慢一点」慢速重听 */
@@ -538,6 +546,17 @@ export const TaskRunner: React.FC<TaskRunnerProps> = ({
           >
             🔊 听题目
           </button>
+          {currentTask.engine === 'choice' && (
+            <button
+              type="button"
+              className="btn-speak btn-read-options"
+              data-testid="read-options-btn"
+              onClick={handleReadOptions}
+              aria-label="朗读选项"
+            >
+              🔊 读选项
+            </button>
+          )}
           <button
             type="button"
             className="btn-speak btn-slow"

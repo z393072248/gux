@@ -250,17 +250,29 @@
         "options": [
           {
             "id": "yes_2_5",
-            "label": "有！比如 2 和 5"
+            "label": "有！比如 2 和 5",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "2 + 5 = 7"
+            }
           },
           {
             "id": "no_only",
             "label": "没有了，只有 3 和 4",
-            "distractorPurpose": "认为一种拆分是唯一答案"
+            "distractorPurpose": "认为一种拆分是唯一答案",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "只有 3 + 4"
+            }
           },
           {
             "id": "yes_2_4",
             "label": "有！比如 2 和 4",
-            "distractorPurpose": "忽略总数必须是7（2+4=6）"
+            "distractorPurpose": "忽略总数必须是7（2+4=6）",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "2 + 4 = 6"
+            }
           }
         ],
         "validAnswers": [
@@ -381,16 +393,28 @@
           {
             "id": "blue",
             "label": "蓝积木更多",
-            "distractorPurpose": "未仔细观察长度差异"
+            "distractorPurpose": "未仔细观察长度差异",
+            "visualCue": {
+              "kind": "color",
+              "color": "#5b8def"
+            }
           },
           {
             "id": "yellow",
-            "label": "黄积木更多"
+            "label": "黄积木更多",
+            "visualCue": {
+              "kind": "color",
+              "color": "#f3b74c"
+            }
           },
           {
             "id": "same",
             "label": "一样多",
-            "distractorPurpose": "忽略末尾多出的块"
+            "distractorPurpose": "忽略末尾多出的块",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "＝"
+            }
           }
         ],
         "validAnswers": [
@@ -503,16 +527,28 @@
           {
             "id": "blue",
             "label": "蓝宝石更多",
-            "distractorPurpose": "被排得更长产生视觉误导（守恒未建立）"
+            "distractorPurpose": "被排得更长产生视觉误导（守恒未建立）",
+            "visualCue": {
+              "kind": "color",
+              "color": "#5b8def"
+            }
           },
           {
             "id": "red",
-            "label": "红宝石更多"
+            "label": "红宝石更多",
+            "visualCue": {
+              "kind": "color",
+              "color": "#e25a58"
+            }
           },
           {
             "id": "same",
             "label": "一样多",
-            "distractorPurpose": "猜测"
+            "distractorPurpose": "猜测",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "＝"
+            }
           }
         ],
         "validAnswers": [
@@ -843,16 +879,28 @@
         "options": [
           {
             "id": "6plus2",
-            "label": "6 + 2 = 8（先数红的再数青的）"
+            "label": "6 + 2 = 8（先数红的再数青的）",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "6 + 2 = 8"
+            }
           },
           {
             "id": "2plus6",
-            "label": "2 + 6 = 8（先数青的再数红的）"
+            "label": "2 + 6 = 8（先数青的再数红的）",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "2 + 6 = 8"
+            }
           },
           {
             "id": "6minus2",
             "label": "6 - 2 = 4（用减法）",
-            "distractorPurpose": "求总数时误用减法"
+            "distractorPurpose": "求总数时误用减法",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "6 − 2 = 4"
+            }
           }
         ],
         "validAnswers": [

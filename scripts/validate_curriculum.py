@@ -1114,22 +1114,22 @@ def main():
             and "'code-lock'" in storage_txt
         )
         v24_version_ok = (
-            pkg_json.get("version") == "2.4.3"
-            and lock_json.get("version") == "2.4.3"
-            and lock_json.get("packages", {}).get("", {}).get("version") == "2.4.3"
-            and "V2.4.3" in index_txt
-            and "V2.4.3" in app_txt
-            and "V2.4.3" in pp_txt
-            and "math-adventure-island-v2.4.3-" in vc_txt_23
-            and "math-adventure-island-dev-v2.4.3" in sw_txt
-            and "math-adventure-island-v2.4.3" in fs_txt
+            pkg_json.get("version") == "2.4.4"
+            and lock_json.get("version") == "2.4.4"
+            and lock_json.get("packages", {}).get("", {}).get("version") == "2.4.4"
+            and "V2.4.4" in index_txt
+            and "V2.4.4" in app_txt
+            and "V2.4.4" in pp_txt
+            and "math-adventure-island-v2.4.4-" in vc_txt_23
+            and "math-adventure-island-dev-v2.4.4" in sw_txt
+            and "math-adventure-island-v2.4.4" in fs_txt
         )
         if not v23_markers_ok:
             fail("V2.3 integration markers missing (growth map/entry/modal, playground, engines, TaskRunner strategy, storage engines)")
         elif not v24_version_ok:
-            fail("V2.4.3 version sync missing (package/lock/index/App/vite/sw; math voice note retained)")
+            fail("V2.4.4 version sync missing (package/lock/index/App/ParentPanel/vite/sw/finalize_single; math voice note retained)")
         else:
-            ok("V2.3/V2.4.3 guards verified (growth map + 3 engines + playground + 12-level English version sync)")
+            ok("V2.3/V2.4.4 guards verified (growth map + 3 engines + playground + 12-level English version sync)")
 
     # V2.3.1: teaching spoiler fixes + growth/classic line isolation + voice rate + child-friendly jump copy
     speech_txt = (ROOT / "src/utils/speech.ts").read_text(encoding="utf-8")
@@ -1378,6 +1378,67 @@ def main():
     else:
         ok("V2.3.5 white-box review guards verified (130-lesson sort-order token integrity, SortOrder/Choice/Mascot/Scaffold glyphs, playground solved counter & op hints, parent myth picker + consolidation, Jerry drag family skin, storage/SW polish)")
 
+    # V2.4.4：数学选择题选项无障碍（视觉锚点 + 读选项）与题库/英语岛回归保护
+    choice_cue_txt = (ROOT / "src/components/engines/ChoiceOptionCue.tsx").read_text(encoding="utf-8") if (ROOT / "src/components/engines/ChoiceOptionCue.tsx").exists() else ""
+    choice_options_txt = (ROOT / "src/utils/choiceOptions.ts").read_text(encoding="utf-8") if (ROOT / "src/utils/choiceOptions.ts").exists() else ""
+    v244_target_answers = {
+        "W01-T1": ["blue"], "W01-T2": ["yellow"], "SH01-T2": ["winged"], "NG04-T1": ["blue"],
+        "D03-T1": ["yellow"], "D03-T4": ["red"], "NG38-T4": ["both"], "W03-T3": ["apple_milk", "apple_bread"],
+        "W06-T3": ["cake_book", "cake_bear"], "NG02-T1": ["a"], "W05-T1": ["8_30"], "W05-T2": ["3_30"],
+        "S07-T1": ["3_row"], "W10-T2": ["3_rem2"], "NG04-T5": ["a"], "D02-T3": ["yes_2_5"],
+        "D05-T3": ["6plus2", "2plus6"], "L02-T4": ["small_silver"]
+    }
+    v244_errors = []
+    v244_cued_options = 0
+    v244_seen = set()
+    all_math_lessons = list(lessons) + list(growth_lessons) + list(myth_lessons)
+    for l in all_math_lessons:
+        for t in l.get("tasks", []):
+            if t.get("engine") != "choice":
+                continue
+            for opt in t.get("options", []):
+                if "visualCue" not in opt:
+                    continue
+                v244_cued_options += 1
+                cue = opt.get("visualCue") or {}
+                kind = cue.get("kind")
+                valid_cue = (
+                    (kind == "color" and isinstance(cue.get("color"), str) and cue["color"].startswith("#"))
+                    or (kind == "emoji" and isinstance(cue.get("emoji"), str) and len(cue["emoji"]) > 0)
+                    or (kind == "symbol" and isinstance(cue.get("symbol"), str) and len(cue["symbol"]) > 0)
+                    or (kind == "combo" and isinstance(cue.get("parts"), list) and len(cue["parts"]) > 0 and all(isinstance(p, dict) and (p.get("emoji") or p.get("text") or p.get("color")) for p in cue["parts"]))
+                    or (kind == "clock" and isinstance(cue.get("hour"), int) and isinstance(cue.get("minute"), int) and 0 <= cue["hour"] <= 23 and 0 <= cue["minute"] < 60)
+                    or (kind == "sticks" and isinstance(cue.get("tens"), int) and isinstance(cue.get("ones"), int) and 0 <= cue["tens"] <= 9 and 0 <= cue["ones"] <= 9)
+                )
+                if not valid_cue:
+                    v244_errors.append(f"{t.get('id')}/{opt.get('id')}: malformed visualCue {cue}")
+    for l in all_math_lessons:
+        for t in l.get("tasks", []):
+            if t.get("id") not in v244_target_answers:
+                continue
+            v244_seen.add(t["id"])
+            if t.get("validAnswers") != v244_target_answers[t["id"]]:
+                v244_errors.append(f"{t['id']}: validAnswers changed to {t.get('validAnswers')}")
+            opts = t.get("options", [])
+            if len(opts) != 3 or any("visualCue" not in o for o in opts):
+                v244_errors.append(f"{t['id']}: expected 3 cued options, got {len(opts)}")
+    if set(v244_target_answers) - v244_seen:
+        v244_errors.append(f"missing target tasks: {sorted(set(v244_target_answers) - v244_seen)}")
+    v244_markers_ok = (
+        not v244_errors
+        and v244_cued_options == 54
+        and "<ChoiceOptionCue cue={opt.visualCue} />" in choice_txt
+        and "<RichText text={opt.label} />" in choice_txt
+        and 'data-testid="read-options-btn"' in task_txt
+        and "buildChoiceOptionsSpeech(currentTask.options)" in task_txt
+        and "buildChoiceOptionsSpeech" in choice_options_txt
+        and all(k in choice_cue_txt for k in ["'color'", "'emoji'", "'symbol'", "'combo'", "'clock'", "'sticks'"])
+    )
+    if not v244_markers_ok:
+        fail(f"V2.4.4 choice readability guards missing (cued={v244_cued_options}, errors={v244_errors[:5]})")
+    else:
+        ok("V2.4.4 choice readability verified (54 option visualCues on 7 P0 + 10 P1 + L02-T4, answers unchanged, option read-aloud button wired)")
+
     # Static TS/TSX import check
     src_dir = ROOT / "src"
     ts_files = list(src_dir.rglob("*.ts")) + list(src_dir.rglob("*.tsx"))
@@ -1416,7 +1477,7 @@ def main():
         for e in errors:
             print("ERROR:", e)
         sys.exit(1)
-    print("ALL V2.4.3 CURRICULUM, GROWTH WORLD (48 LESSONS / 240 TASKS), NEW ENGINES, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, EMOJI GLYPH FALLBACK, AND SOURCE CHECKS PASSED!")
+    print("ALL V2.4.4 CURRICULUM, GROWTH WORLD (48 LESSONS / 240 TASKS), NEW ENGINES, FAMILY WORLDS, FORMAL LOGIC, CHASE-MAZE BFS, SUDOKU, CUBE-STACK, VOICE SCRIPT, MIGRATION, CONCURRENCY, EMOJI GLYPH FALLBACK, AND SOURCE CHECKS PASSED!")
 
 if __name__ == "__main__":
     main()

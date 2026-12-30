@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
   [string]$Version = "",
   [string]$OutputDir = "",
@@ -73,7 +73,7 @@ if ($codeExit -gt 7) { throw "robocopy project -> code failed ($codeExit)" }
 Remove-PackageNoise $code
 
 $offlineReadme = @'
-数学探险岛 V2.4.3 唯一离线包（offline）
+数学探险岛 V2.4.4 唯一离线包（offline）
 
 结构：
 - app/     可直接运行的构建产物；数学 972 条 + 英语 310 条 MP3 只在 app/audio 存一份。
@@ -94,7 +94,7 @@ $offlineReadme = @'
 Set-Content -LiteralPath ([System.IO.Path]::Combine($offline, 'README-OFFLINE.txt')) -Value $offlineReadme -Encoding UTF8
 
 $codeReadme = @'
-数学探险岛 V2.4.3 源码包（code）
+数学探险岛 V2.4.4 源码包（code）
 
 内容：
 - src/、public/（不含 audio）、scripts/、docs/、.github/、配置文件与 package 文件。
@@ -104,7 +104,7 @@ $codeReadme = @'
 注意：本包不是完整语音交付包；需要离线运行请使用 offline 包，需要线上运行请使用 GitHub Pages。
 安装：npm ci
 构建：npm run build
-测试：npm ci 后 npm run validate（自动识别源码包，缺 MP3 记 SKIP；完整版用 validate:full）/ npm run validate:english / npm run test:english
+测试：npm ci 后 npm run validate（自动识别源码包，缺 MP3 记 SKIP；完整版用 validate:full）/ npm run validate:english / npm run test:english / npm run test:choice
 '@
 Set-Content -LiteralPath ([System.IO.Path]::Combine($code, 'PACKAGE_README.txt')) -Value $codeReadme -Encoding UTF8
 

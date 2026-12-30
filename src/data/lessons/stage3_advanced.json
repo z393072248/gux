@@ -1715,17 +1715,68 @@
         "options": [
           {
             "id": "3_rem2",
-            "label": "每只 3 颗，剩 2 颗"
+            "label": "每只 3 颗，剩 2 颗",
+            "visualCue": {
+              "kind": "combo",
+              "parts": [
+                {
+                  "emoji": "🐰"
+                },
+                {
+                  "text": "×3"
+                },
+                {
+                  "emoji": "🍬"
+                },
+                {
+                  "text": "余2"
+                }
+              ]
+            }
           },
           {
             "id": "2_rem5",
             "label": "每只 2 颗，剩 5 颗",
-            "distractorPurpose": "剩下5颗还可以再每只分1颗，没分完"
+            "distractorPurpose": "剩下5颗还可以再每只分1颗，没分完",
+            "visualCue": {
+              "kind": "combo",
+              "parts": [
+                {
+                  "emoji": "🐰"
+                },
+                {
+                  "text": "×2"
+                },
+                {
+                  "emoji": "🍬"
+                },
+                {
+                  "text": "余5"
+                }
+              ]
+            }
           },
           {
             "id": "4_rem0",
             "label": "每只 4 颗，剩 0 颗",
-            "distractorPurpose": "4+4+4=12颗，超过11颗"
+            "distractorPurpose": "4+4+4=12颗，超过11颗",
+            "visualCue": {
+              "kind": "combo",
+              "parts": [
+                {
+                  "emoji": "🐰"
+                },
+                {
+                  "text": "×4"
+                },
+                {
+                  "emoji": "🍬"
+                },
+                {
+                  "text": "余0"
+                }
+              ]
+            }
           }
         ],
         "validAnswers": [

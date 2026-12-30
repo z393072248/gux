@@ -351,18 +351,30 @@
             "id": "big_gold",
             "label": "大金钥匙",
             "emoji": "🔑",
-            "distractorPurpose": "是金色"
+            "distractorPurpose": "是金色",
+            "visualCue": {
+              "kind": "color",
+              "color": "#e0aa2b"
+            }
           },
           {
             "id": "small_gold",
             "label": "小金钥匙",
             "emoji": "🗝️",
-            "distractorPurpose": "是金色"
+            "distractorPurpose": "是金色",
+            "visualCue": {
+              "kind": "color",
+              "color": "#e0aa2b"
+            }
           },
           {
             "id": "small_silver",
             "label": "小银钥匙",
-            "emoji": "🗝️"
+            "emoji": "🗝️",
+            "visualCue": {
+              "kind": "color",
+              "color": "#9aa6b5"
+            }
           }
         ],
         "validAnswers": [

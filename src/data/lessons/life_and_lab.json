@@ -46,17 +46,29 @@
           "options": [
             {
               "id": "blue",
-              "label": "蓝铅笔更长"
+              "label": "蓝铅笔更长",
+              "visualCue": {
+                "kind": "color",
+                "color": "#557fe0"
+              }
             },
             {
               "id": "pink",
               "label": "粉蜡笔更长",
-              "distractorPurpose": "看反长短"
+              "distractorPurpose": "看反长短",
+              "visualCue": {
+                "kind": "color",
+                "color": "#ee82a1"
+              }
             },
             {
               "id": "same",
               "label": "一样长",
-              "distractorPurpose": "未仔细观察刻度"
+              "distractorPurpose": "未仔细观察刻度",
+              "visualCue": {
+                "kind": "symbol",
+                "symbol": "＝"
+              }
             }
           ],
           "validAnswers": [
@@ -97,16 +109,28 @@
             {
               "id": "green",
               "label": "绿彩带更长",
-              "distractorPurpose": "只看左端起点"
+              "distractorPurpose": "只看左端起点",
+              "visualCue": {
+                "kind": "color",
+                "color": "#5dbd8a"
+              }
             },
             {
               "id": "yellow",
-              "label": "黄彩带更长"
+              "label": "黄彩带更长",
+              "visualCue": {
+                "kind": "color",
+                "color": "#f3b74c"
+              }
             },
             {
               "id": "same",
               "label": "一样长",
-              "distractorPurpose": "没有实际数格子"
+              "distractorPurpose": "没有实际数格子",
+              "visualCue": {
+                "kind": "symbol",
+                "symbol": "＝"
+              }
             }
           ],
           "validAnswers": [
@@ -465,16 +489,58 @@
           "options": [
             {
               "id": "apple_milk",
-              "label": "苹果(3元) + 牛奶(4元)"
+              "label": "苹果(3元) + 牛奶(4元)",
+              "visualCue": {
+                "kind": "combo",
+                "parts": [
+                  {
+                    "emoji": "🍎"
+                  },
+                  {
+                    "text": "+"
+                  },
+                  {
+                    "emoji": "🥛"
+                  }
+                ]
+              }
             },
             {
               "id": "apple_bread",
-              "label": "苹果(3元) + 面包(5元)"
+              "label": "苹果(3元) + 面包(5元)",
+              "visualCue": {
+                "kind": "combo",
+                "parts": [
+                  {
+                    "emoji": "🍎"
+                  },
+                  {
+                    "text": "+"
+                  },
+                  {
+                    "emoji": "🍞"
+                  }
+                ]
+              }
             },
             {
               "id": "milk_bread",
               "label": "牛奶(4元) + 面包(5元)",
-              "distractorPurpose": "4+5=9元，超过了8元"
+              "distractorPurpose": "4+5=9元，超过了8元",
+              "visualCue": {
+                "kind": "combo",
+                "parts": [
+                  {
+                    "emoji": "🥛"
+                  },
+                  {
+                    "text": "+"
+                  },
+                  {
+                    "emoji": "🍞"
+                  }
+                ]
+              }
             }
           ],
           "validAnswers": [

@@ -70,7 +70,7 @@ export const EnglishIsland: React.FC<EnglishIslandProps> = ({ onBack }) => {
         <div className="en-brand">
           <span className="en-brand-badge">EN</span>
           <div>
-            <div className="en-brand-kicker">V2.4.3 · 12 levels · 72 games</div>
+            <div className="en-brand-kicker">V2.4.4 · 12 levels · 72 games</div>
             <h1>English Adventure Island</h1>
             <p>英语奇遇岛 · 听见、看见、回应</p>
           </div>

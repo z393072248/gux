@@ -247,17 +247,32 @@
         "options": [
           {
             "id": "a",
-            "label": "1 个十和 6 个一"
+            "label": "1 个十和 6 个一",
+            "visualCue": {
+              "kind": "sticks",
+              "tens": 1,
+              "ones": 6
+            }
           },
           {
             "id": "b",
             "label": "6 个十和 1 个一",
-            "distractorPurpose": "把十位和个位说反了"
+            "distractorPurpose": "把十位和个位说反了",
+            "visualCue": {
+              "kind": "sticks",
+              "tens": 6,
+              "ones": 1
+            }
           },
           {
             "id": "c",
             "label": "1 个十和 5 个一",
-            "distractorPurpose": "漏数一根"
+            "distractorPurpose": "漏数一根",
+            "visualCue": {
+              "kind": "sticks",
+              "tens": 1,
+              "ones": 5
+            }
           }
         ],
         "validAnswers": [
@@ -762,16 +777,28 @@
         "options": [
           {
             "id": "red",
-            "label": "红队多"
+            "label": "红队多",
+            "visualCue": {
+              "kind": "color",
+              "color": "#ef6f6c"
+            }
           },
           {
             "id": "blue",
-            "label": "蓝队多"
+            "label": "蓝队多",
+            "visualCue": {
+              "kind": "color",
+              "color": "#6c9df5"
+            }
           },
           {
             "id": "same",
             "label": "一样多",
-            "distractorPurpose": "没有比较个位"
+            "distractorPurpose": "没有比较个位",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "＝"
+            }
           }
         ],
         "validAnswers": [
@@ -938,17 +965,29 @@
         "options": [
           {
             "id": "a",
-            "label": "15 大，大 3"
+            "label": "15 大，大 3",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "15 > 12 · +3"
+            }
           },
           {
             "id": "b",
             "label": "12 大，大 3",
-            "distractorPurpose": "把大小说反了"
+            "distractorPurpose": "把大小说反了",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "12 > 15 · +3"
+            }
           },
           {
             "id": "c",
             "label": "15 大，大 2",
-            "distractorPurpose": "数错相差数"
+            "distractorPurpose": "数错相差数",
+            "visualCue": {
+              "kind": "symbol",
+              "symbol": "15 > 12 · +2"
+            }
           }
         ],
         "validAnswers": [
@@ -7975,17 +8014,59 @@
         "options": [
           {
             "id": "both",
-            "label": "买一个玩具熊和一辆小汽车"
+            "label": "买一个玩具熊和一辆小汽车",
+            "visualCue": {
+              "kind": "combo",
+              "parts": [
+                {
+                  "emoji": "🧸"
+                },
+                {
+                  "text": "+"
+                },
+                {
+                  "emoji": "🚗"
+                }
+              ]
+            }
           },
           {
             "id": "bears",
             "label": "买两个玩具熊",
-            "distractorPurpose": "8+8=16，超过 15"
+            "distractorPurpose": "8+8=16，超过 15",
+            "visualCue": {
+              "kind": "combo",
+              "parts": [
+                {
+                  "emoji": "🧸"
+                },
+                {
+                  "text": "+"
+                },
+                {
+                  "emoji": "🧸"
+                }
+              ]
+            }
           },
           {
             "id": "cars",
             "label": "买两辆小汽车",
-            "distractorPurpose": "7+7=14，还剩 1 元"
+            "distractorPurpose": "7+7=14，还剩 1 元",
+            "visualCue": {
+              "kind": "combo",
+              "parts": [
+                {
+                  "emoji": "🚗"
+                },
+                {
+                  "text": "+"
+                },
+                {
+                  "emoji": "🚗"
+                }
+              ]
+            }
           }
         ],
         "validAnswers": [

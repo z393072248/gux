@@ -62,10 +62,27 @@ export interface VisualSpec {
   data: Record<string, unknown>;
 }
 
+export type ChoiceVisualCuePart = {
+  emoji?: string;
+  text?: string;
+  color?: string;
+};
+
+/** V2.4.4：选择题选项的视觉锚点（图/色块/符号/钟面/小棒/组合图标）。 */
+export type ChoiceVisualCue =
+  | { kind: 'color'; color: string }
+  | { kind: 'emoji'; emoji: string }
+  | { kind: 'symbol'; symbol: string; tone?: 'neutral' | 'yes' | 'no' }
+  | { kind: 'combo'; parts: ChoiceVisualCuePart[] }
+  | { kind: 'clock'; hour: number; minute: number }
+  | { kind: 'sticks'; tens: number; ones: number };
+
 export interface ChoiceOption {
   id: string;
   label: string;
   emoji?: string;
+  /** V2.4.4：不认字也能区分选项的视觉提示；保留中文标签用于家长/后续识字。 */
+  visualCue?: ChoiceVisualCue;
   distractorPurpose?: string;
 }
 

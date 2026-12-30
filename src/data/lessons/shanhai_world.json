@@ -81,17 +81,29 @@
         "options": [
           {
             "id": "winged",
-            "label": "鹰和蝴蝶"
+            "label": "鹰和蝴蝶",
+            "visualCue": {
+              "kind": "emoji",
+              "emoji": "🦅🦋"
+            }
           },
           {
             "id": "fourlegs",
             "label": "狮子和大象",
-            "distractorPurpose": "它们有四条腿，但没有翅膀"
+            "distractorPurpose": "它们有四条腿，但没有翅膀",
+            "visualCue": {
+              "kind": "emoji",
+              "emoji": "🦁🐘"
+            }
           },
           {
             "id": "all",
             "label": "全部动物",
-            "distractorPurpose": "狮子和大象并没有翅膀"
+            "distractorPurpose": "狮子和大象并没有翅膀",
+            "visualCue": {
+              "kind": "emoji",
+              "emoji": "🐾"
+            }
           }
         ],
         "validAnswers": [

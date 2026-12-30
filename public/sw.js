@@ -16,7 +16,7 @@ const PRECACHE_ASSETS = /* __PRECACHE_MANIFEST__ */ [
 ];
 
 const RESOLVED_CACHE_NAME = CACHE_NAME.startsWith('__')
-  ? 'math-adventure-island-dev-v2.4.3'
+  ? 'math-adventure-island-dev-v2.4.4'
   : CACHE_NAME;
 
 function rangeNotSatisfiable(total) {
