@@ -18,7 +18,7 @@
     "verify:english": "npm run validate:english && npm run test:english",
     "build:single": "tsc && vite build --config vite.config.single.ts && node scripts/finalize_single.mjs",
     "build:release": "npm run validate:full && npm run build && npm run package:release",
-    "package:release": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package_release.ps1"
+    "package:release": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/package_release.ps1"
   },
   "dependencies": {
     "react": "^18.3.1",

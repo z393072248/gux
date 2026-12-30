@@ -15,7 +15,7 @@
 
 ## 📦 交付包结构（V2.4.4）
 
-- `math-adventure-island-v2.4.4-code.zip`：约 **0.84 MB**，只含源码、脚本、文档与配置，**0 条 MP3**；用于审阅和二次开发。解压后在完整依赖环境执行 `npm ci` 后运行 `npm run validate` 会自动识别为源码包模式，缺音频检查记为 `SKIP`，不冒充完整语音交付。
+- `math-adventure-island-v2.4.4-code.zip`：约 **0.85 MB**，只含源码、脚本、文档与配置，**0 条 MP3**；用于审阅和二次开发。解压后在完整依赖环境执行 `npm ci` 后运行 `npm run validate` 会自动识别为源码包模式，缺音频检查记为 `SKIP`，不冒充完整语音交付。
 - `math-adventure-island-v2.4.4-offline.zip`：约 **35 MB**，是可选的唯一离线包；`app/audio/` 存放 **1282 条 MP3（数学 972 + 英语 310）的唯一一份**，`source/` 不再放音频。
 - 不再生成 68 MB 的 `*-complete.zip`；V2.4.3 及更早旧包归档到 `old/`。
 - 线上仍按需联网加载音频；离线包只服务明确要断网使用的家庭，**后续不再扩展离线能力**。打包命令：`npm run package:release`，细节见 [`docs/PACKAGING.md`](docs/PACKAGING.md)。
